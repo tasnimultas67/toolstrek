@@ -4,7 +4,7 @@ export const metadata = {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/roman-numeral-converter" },
   title: "Roman Numeral Converter",
   description:
-    "Convert standard numbers to Roman numerals and back with ease. Real-time conversion, step-by-step mathematical breakdown, interactive Roman keyboard, and full reference guide.",
+    "Convert numbers and Roman numerals in both directions, including extended overline notation up to 3,999,999. Batch-convert values, view step-by-step breakdowns, and export results.",
   keywords: [
     "roman numeral converter",
     "roman numerals",
@@ -14,12 +14,15 @@ export const metadata = {
     "roman numbers",
     "roman digit calculator",
     "roman numeral reference table",
+    "extended roman numerals",
+    "overline roman numeral converter",
+    "batch roman numeral converter",
     "ToolsTrek",
   ],
   openGraph: {
     title: "Roman Numeral Converter | ToolsTrek",
     description:
-      "Convert standard numbers to Roman numerals and back with ease. Real-time conversion, step-by-step mathematical breakdown, interactive Roman keyboard, and full reference guide.",
+      "Convert standard and extended Roman numerals in both directions, with batch conversion and step-by-step breakdowns.",
     url: "https://toolstrek.vercel.app/tools/roman-numeral-converter",
     siteName: "ToolsTrek",
     type: "website",
@@ -28,7 +31,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Roman Numeral Converter | ToolsTrek",
     description:
-      "Convert standard numbers to Roman numerals and back with ease. Real-time conversion, step-by-step mathematical breakdown, interactive Roman keyboard, and full reference guide.",
+      "Convert standard and extended Roman numerals in both directions, with batch conversion, step-by-step breakdowns, and a full reference guide.",
   },
 };
 

@@ -1038,6 +1038,26 @@
     ]
   },
   {
+    "title": "HEIC Converter",
+    "link": "/tools/heic-converter",
+    "description": "Convert HEIC and HEIF photos to JPEG, PNG, or WebP in your browser. Customize compression quality, resize large images, batch-process photos, and download the results individually or as a ZIP without uploading files.",
+    "icon": "FileImage",
+    "keywords": [
+      "heic converter",
+      "heif converter",
+      "heic to jpg",
+      "heic to jpeg",
+      "heic to png",
+      "heic to webp",
+      "iphone photo converter",
+      "batch heic converter",
+      "convert heic online"
+    ],
+    "categories": [
+      "Media"
+    ]
+  },
+  {
     "title": "Image to PDF Converter",
     "link": "/tools/image-to-pdf",
     "description": "Compile distinct photographs, graphical designs, or scanned documents directly into a standardized multi-page PDF document. Arrange image orders dynamically to create polished digital portfolios, reports, or shared handouts.",
@@ -2155,7 +2175,7 @@
   {
     "title": "Roman Numeral Converter",
     "link": "/tools/roman-numeral-converter",
-    "description": "Convert numbers to Roman numerals and back with ease. Features real-time conversion, step-by-step mathematical breakdown, interactive Roman keyboard, historical presets, and a detailed reference cheat sheet.",
+    "description": "Convert numbers and Roman numerals in both directions, including extended overline notation up to 3,999,999. Batch-convert values, view step-by-step breakdowns, use a Roman keyboard, and consult the reference guide.",
     "icon": "Hash",
     "keywords": [
       "roman numeral converter",
@@ -2165,7 +2185,10 @@
       "roman numeral translator",
       "roman numbers",
       "math converter",
-      "roman digit calculator"
+      "roman digit calculator",
+      "extended roman numerals",
+      "overline roman numeral converter",
+      "batch roman numeral converter"
     ],
     "categories": [
       "Productivity",

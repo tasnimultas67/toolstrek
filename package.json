@@ -43,6 +43,7 @@
     "diff": "^9.0.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.38.0",
+    "heic-to": "^1.6.7",
     "highlight.js": "^11.11.1",
     "html2canvas": "^1.4.1",
     "js-beautify": "^2.0.3",
