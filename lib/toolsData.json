@@ -1333,6 +1333,126 @@
     ]
   },
   {
+    "title": "Bangla Dummy Text Generator",
+    "link": "/tools/bangla-dummy-text-generator",
+    "description": "Generate customizable Bangla placeholder text by words, characters, sentences, or paragraphs, with local copy and export options.",
+    "icon": "FileText",
+    "keywords": ["bangla dummy text generator", "bengali placeholder text", "bangla lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Arabic Dummy Text Generator",
+    "link": "/tools/arabic-dummy-text-generator",
+    "description": "Generate customizable Arabic placeholder text with right-to-left preview, flexible lengths, formatting, and local export.",
+    "icon": "FileText",
+    "keywords": ["arabic dummy text generator", "arabic placeholder text", "arabic lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Persian Dummy Text Generator",
+    "link": "/tools/persian-dummy-text-generator",
+    "description": "Create Persian placeholder copy with configurable word, character, sentence, and paragraph counts, right-to-left preview, and export.",
+    "icon": "FileText",
+    "keywords": ["persian dummy text generator", "farsi placeholder text", "persian lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "French Dummy Text Generator",
+    "link": "/tools/french-dummy-text-generator",
+    "description": "Build French placeholder text with adjustable length, sentence rhythm, paragraph structure, custom vocabulary, and export formats.",
+    "icon": "FileText",
+    "keywords": ["french dummy text generator", "french placeholder text", "french lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Portuguese Dummy Text Generator",
+    "link": "/tools/portuguese-dummy-text-generator",
+    "description": "Generate Portuguese placeholder copy with customizable length, layout, vocabulary, formatting, and download options.",
+    "icon": "FileText",
+    "keywords": ["portuguese dummy text generator", "portuguese placeholder text", "portuguese lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Turkish Dummy Text Generator",
+    "link": "/tools/turkish-dummy-text-generator",
+    "description": "Create Turkish placeholder text with adjustable counts, sentence patterns, custom vocabulary, case controls, and exports.",
+    "icon": "FileText",
+    "keywords": ["turkish dummy text generator", "turkish placeholder text", "turkish lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Spanish Dummy Text Generator",
+    "link": "/tools/spanish-dummy-text-generator",
+    "description": "Generate Spanish placeholder text in your chosen length and structure, then copy or download plain text, Markdown, or HTML.",
+    "icon": "FileText",
+    "keywords": ["spanish dummy text generator", "spanish placeholder text", "spanish lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "German Dummy Text Generator",
+    "link": "/tools/german-dummy-text-generator",
+    "description": "Generate German placeholder copy with custom length, paragraph rhythm, vocabulary, text case, and export format.",
+    "icon": "FileText",
+    "keywords": ["german dummy text generator", "german placeholder text", "german lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Russian Dummy Text Generator",
+    "link": "/tools/russian-dummy-text-generator",
+    "description": "Build Russian placeholder text with word, character, sentence, and paragraph controls plus Markdown, HTML, and text exports.",
+    "icon": "FileText",
+    "keywords": ["russian dummy text generator", "russian placeholder text", "russian lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Indonesian Dummy Text Generator",
+    "link": "/tools/indonesian-dummy-text-generator",
+    "description": "Generate Indonesian placeholder text with adjustable size, sentence rhythm, custom vocabulary, structure, and export.",
+    "icon": "FileText",
+    "keywords": ["indonesian dummy text generator", "bahasa indonesia placeholder text", "indonesian lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Italian Dummy Text Generator",
+    "link": "/tools/italian-dummy-text-generator",
+    "description": "Create Italian placeholder copy with configurable counts, layout, vocabulary, capitalization, and local file downloads.",
+    "icon": "FileText",
+    "keywords": ["italian dummy text generator", "italian placeholder text", "italian lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Ukrainian Dummy Text Generator",
+    "link": "/tools/ukrainian-dummy-text-generator",
+    "description": "Generate Ukrainian placeholder text with adjustable size and layout, custom vocabulary, repeatable seeds, and export formats.",
+    "icon": "FileText",
+    "keywords": ["ukrainian dummy text generator", "ukrainian placeholder text", "ukrainian lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Chinese Dummy Text Generator",
+    "link": "/tools/chinese-dummy-text-generator",
+    "description": "Generate Chinese placeholder copy with adjustable text units, character counts, paragraph layouts, custom vocabulary, and export.",
+    "icon": "FileText",
+    "keywords": ["chinese dummy text generator", "chinese placeholder text", "chinese lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Hindi Dummy Text Generator",
+    "link": "/tools/hindi-dummy-text-generator",
+    "description": "Build Hindi placeholder copy with flexible word, character, sentence, and paragraph counts plus HTML, Markdown, and text output.",
+    "icon": "FileText",
+    "keywords": ["hindi dummy text generator", "hindi placeholder text", "hindi lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
+    "title": "Nepali Dummy Text Generator",
+    "link": "/tools/nepali-dummy-text-generator",
+    "description": "Generate Nepali placeholder text with customizable length, sentence and paragraph rhythm, vocabulary, and export settings.",
+    "icon": "FileText",
+    "keywords": ["nepali dummy text generator", "nepali placeholder text", "nepali lorem ipsum"],
+    "categories": ["Text"]
+  },
+  {
     "title": "Morse Code Decoder",
     "link": "/tools/morse-code-decoder",
     "description": "Instantly translate text to Morse code or decode Morse signals back to readable text. Features real-time translation, audio playback with adjustable speed and tone, a visual dot/dash display, and a complete A–Z reference chart — all client-side with no uploads needed.",
@@ -3726,5 +3846,69 @@
     "categories": [
       "Developer"
     ]
+  },
+  {
+    "title": "Nutrition Calculator",
+    "link": "/tools/nutrition-calculator",
+    "description": "Build a meal nutrition panel from editable food profiles. Calculate calories, protein, carbohydrates, fat, fiber, sugar and sodium, adjust serving counts and comparison targets, and export a CSV summary.",
+    "icon": "Apple",
+    "keywords": ["nutrition calculator", "meal nutrition calculator", "macro calculator", "food nutrition tracker", "meal calorie calculator"],
+    "categories": ["Health", "Calculator"]
+  },
+  {
+    "title": "Calorie Calculator",
+    "link": "/tools/calorie-calculator",
+    "description": "Estimate resting energy, daily maintenance calories and customizable targets using metric or imperial inputs, Mifflin–St Jeor or Katch–McArdle equations, activity levels and macro splits.",
+    "icon": "Flame",
+    "keywords": ["calorie calculator", "TDEE calculator", "BMR calculator", "daily calorie needs", "macro calculator", "Mifflin St Jeor calculator"],
+    "categories": ["Health", "Calculator"]
+  },
+  {
+    "title": "Cooking Converter",
+    "link": "/tools/cooking-converter",
+    "description": "Convert kitchen volume, weight, ingredient measures and oven temperatures. Scale recipe quantities by servings and customize ingredient density and decimal precision.",
+    "icon": "CookingPot",
+    "keywords": ["cooking converter", "kitchen measurement converter", "cups to grams", "recipe converter", "cooking measurement calculator", "oven temperature converter"],
+    "categories": ["Calculator", "Education"]
+  },
+  {
+    "title": "Running Pace Calculator",
+    "link": "/tools/running-pace-calculator",
+    "description": "Calculate running pace and speed, plan even-pace checkpoints, and project 5K, 10K, half-marathon and marathon times in kilometers or miles with a customizable prediction exponent.",
+    "icon": "Footprints",
+    "keywords": ["running pace calculator", "pace per km", "pace per mile", "race time predictor", "running split calculator", "5k pace calculator"],
+    "categories": ["Health", "Calculator"]
+  },
+  {
+    "title": "Tic Tac Toe",
+    "link": "/tools/tic-tac-toe",
+    "description": "Play Tic Tac Toe against a computer with easy, tactical or unbeatable difficulty, or challenge a friend locally. Track wins, draws and undo moves.",
+    "icon": "Grid",
+    "keywords": ["tic tac toe", "tic tac toe online", "play noughts and crosses", "tic tac toe computer", "two player tic tac toe"],
+    "categories": ["Fun"]
+  },
+  {
+    "title": "Rock Paper Scissors",
+    "link": "/tools/rock-paper-scissors",
+    "description": "Play Rock Paper Scissors online with classic or Lizard–Spock rules, configurable best-of matches, a running score and recent-round history.",
+    "icon": "Hand",
+    "keywords": ["rock paper scissors", "rock paper scissors online", "lizard spock game", "play rock paper scissors", "best of rock paper scissors"],
+    "categories": ["Fun"]
+  },
+  {
+    "title": "Number Guessing Game",
+    "link": "/tools/number-guessing-game",
+    "description": "Play a number guessing game with custom ranges, adjustable attempts, higher/lower clues, warmer/colder hints, streaks and guess history.",
+    "icon": "Target",
+    "keywords": ["number guessing game", "guess the number", "number game online", "higher lower guessing game", "number guessing challenge"],
+    "categories": ["Fun"]
+  },
+  {
+    "title": "Memory Match Game",
+    "link": "/tools/memory-match-game",
+    "description": "Play a responsive memory card game with adjustable pair counts, animal, food and symbol themes, move tracking and a timer.",
+    "icon": "Brain",
+    "keywords": ["memory match game", "memory card game online", "matching pairs game", "brain memory game", "flip card matching game"],
+    "categories": ["Fun"]
   }
 ]

@@ -1,831 +1,425 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
-  FileText,
-  Type,
-  Hash,
   AlignLeft,
-  Copy,
+  ArrowUpRight,
   Check,
+  ChevronDown,
+  Clipboard,
+  Code2,
   Download,
-  Sparkles,
-  Code,
+  FileText,
+  Hash,
+  Languages,
+  List,
+  ListOrdered,
   RefreshCw,
-  Info,
+  Settings2,
+  Sparkles,
+  Type,
+  WandSparkles,
 } from "lucide-react";
+import BackButton from "@/components/BackButton";
+import FavoriteButton from "@/components/FavoriteButton";
+import toolsData from "@/lib/toolsData.json";
 import ToolPageShell from "../ToolPageShell";
+import {
+  DUMMY_TEXT_LANGUAGES,
+  generateDummyText,
+  getDummyTextLanguage,
+} from "@/lib/dummyTextLanguages";
 
-// Dictionary lists for custom generation
-const WORD_LISTS = {
-  lorem: [
-    "lorem",
-    "ipsum",
-    "dolor",
-    "sit",
-    "amet",
-    "consectetur",
-    "adipiscing",
-    "elit",
-    "sed",
-    "do",
-    "eiusmod",
-    "tempor",
-    "incididunt",
-    "ut",
-    "labore",
-    "et",
-    "dolore",
-    "magna",
-    "aliqua",
-    "ut",
-    "enim",
-    "ad",
-    "minim",
-    "veniam",
-    "quis",
-    "nostrud",
-    "exercitation",
-    "ullamco",
-    "laboris",
-    "nisi",
-    "ut",
-    "aliquip",
-    "ex",
-    "ea",
-    "commodo",
-    "consequat",
-    "duis",
-    "aute",
-    "irure",
-    "dolor",
-    "in",
-    "reprehenderit",
-    "in",
-    "voluptate",
-    "velit",
-    "esse",
-    "cillum",
-    "dolore",
-    "eu",
-    "fugiat",
-    "nulla",
-    "pariatur",
-    "excepteur",
-    "sint",
-    "occaecat",
-    "cupidatat",
-    "non",
-    "proident",
-    "sunt",
-    "in",
-    "culpa",
-    "qui",
-    "officia",
-    "deserunt",
-    "mollit",
-    "anim",
-    "id",
-    "est",
-    "laborum",
-    "tempus",
-    "iaculis",
-    "feugiat",
-    "cursus",
-    "vulputate",
-    "vestibulum",
-    "sodales",
-    "convallis",
-    "condimentum",
-    "phasellus",
-    "porttitor",
-    "ornare",
-    "aenean",
-    "fringilla",
-    "mauris",
-    "pharetra",
-    "scelerisque",
-    "sollicitudin",
-  ],
-  tech: [
-    "agile",
-    "synergy",
-    "paradigm",
-    "cloud",
-    "scale",
-    "blockchain",
-    "leverage",
-    "disrupt",
-    "framework",
-    "bandwidth",
-    "platform",
-    "microservices",
-    "deployment",
-    "kubernetes",
-    "react",
-    "nextjs",
-    "algorithm",
-    "api",
-    "database",
-    "backend",
-    "frontend",
-    "fullstack",
-    "saas",
-    "dashboard",
-    "analytics",
-    "pipeline",
-    "devops",
-    "automation",
-    "integration",
-    "workflow",
-    "serverless",
-    "responsive",
-    "interface",
-    "experience",
-    "scalability",
-    "latency",
-    "protocol",
-    "compliance",
-    "optimization",
-    "caching",
-    "query",
-    "refactor",
-    "iteration",
-    "sprint",
-    "velocity",
-    "backlog",
-    "telemetry",
-    "observability",
-    "asynchronous",
-    "efficiency",
-    "artificial",
-    "intelligence",
-    "neural",
-    "network",
-    "deep",
-    "learning",
-    "data",
-    "mining",
-    "server",
-    "latency",
-    "loadbalancer",
-    "container",
-    "encryption",
-    "firewall",
-  ],
-  scifi: [
-    "nebula",
-    "quantum",
-    "warp",
-    "singularity",
-    "orbit",
-    "galaxy",
-    "hyperdrive",
-    "exoplanet",
-    "cosmos",
-    "supernova",
-    "asteroid",
-    "meteor",
-    "pulsar",
-    "quasar",
-    "teleportation",
-    "wormhole",
-    "firmament",
-    "gravity",
-    "relativity",
-    "constellation",
-    "eclipse",
-    "stellar",
-    "solstice",
-    "nanotechnology",
-    "android",
-    "cybernetic",
-    "biosphere",
-    "multiverse",
-    "dimension",
-    "interstellar",
-    "spacecraft",
-    "astronaut",
-    "cosmonaut",
-    "atmosphere",
-    "stratosphere",
-    "tether",
-    "probe",
-    "satellite",
-    "beacon",
-    "odyssey",
-    "galactic",
-    "terrestrial",
-    "cyborg",
-    "robotics",
-    "chronology",
-    "telepathic",
-    "aurora",
-    "comet",
-    "fusion",
-    "photon",
-    "darkmatter",
-  ],
+const MODE_CONFIG = {
+  words: { label: "Words", icon: Type, min: 1, max: 3000, step: 10 },
+  characters: { label: "Characters", icon: Hash, min: 10, max: 20000, step: 50 },
+  paragraphs: { label: "Paragraphs", icon: AlignLeft, min: 1, max: 50, step: 1 },
+  sentences: { label: "Sentences", icon: List, min: 1, max: 500, step: 5 },
 };
+const MODE_DEFAULT_COUNTS = { words: 180, characters: 1000, paragraphs: 3, sentences: 12 };
 
-export default function DummyTextGenerator() {
-  // Client-side states
-  const [mode, setMode] = useState("words"); // "words" | "characters" | "paragraphs"
-  const [wordCount, setWordCount] = useState(200);
-  const [charCount, setCharCount] = useState(1000);
-  const [paragraphCount, setParagraphCount] = useState(3);
-  const [theme, setTheme] = useState("lorem"); // "lorem" | "tech" | "scifi"
-  const [useHtml, setUseHtml] = useState(false);
-  const [outputText, setOutputText] = useState("");
+const FIELD_CLASS =
+  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-purple-700 dark:focus:ring-purple-950";
+const LABEL_CLASS =
+  "mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400";
+const CARD_CLASS =
+  "rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900";
+
+function getInitialSettings(language) {
+  return {
+    mode: "words",
+    count: language.id === "english" ? 180 : 160,
+    wordsPerSentence: 12,
+    sentencesPerParagraph: 4,
+    format: "plain",
+    structure: "prose",
+    theme: language.id === "english" ? "lorem" : "native",
+    paragraphSpacing: "double",
+    textCase: "sentence",
+    includeHeading: false,
+    heading: language.heading,
+    customWords: "",
+    seed: `${language.id}-studio-2026`,
+  };
+}
+
+export default function DummyTextGenerator({ languageId = "english" }) {
+  const language = getDummyTextLanguage(languageId) || getDummyTextLanguage("english");
+  const [settings, setSettings] = useState(() => getInitialSettings(language));
+  const [generated, setGenerated] = useState(() =>
+    generateDummyText(language, getInitialSettings(language)),
+  );
   const [copied, setCopied] = useState(false);
-  const [isRotating, setIsRotating] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const copyTimer = useRef(null);
 
-  // Statistics of generated text
-  const [stats, setStats] = useState({
-    words: 0,
-    characters: 0,
-    paragraphs: 0,
-  });
-
-  // Generate sentences dynamically
-  const generateSentence = useCallback(
-    (vocabulary, minWords = 6, maxWords = 14) => {
-      const len =
-        Math.floor(Math.random() * (maxWords - minWords + 1)) + minWords;
-      const sentenceWords = [];
-      for (let i = 0; i < len; i++) {
-        const idx = Math.floor(Math.random() * vocabulary.length);
-        sentenceWords.push(vocabulary[idx]);
-      }
-      let sentence = sentenceWords.join(" ");
-      sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
-
-      const punct = [".", ".", ".", "?", "!"];
-      const ending = punct[Math.floor(Math.random() * punct.length)];
-      return sentence + ending;
+  useEffect(
+    () => () => {
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
     },
     [],
   );
 
-  // Generate paragraphs dynamically
-  const generateParagraph = useCallback(
-    (vocabulary, minSentences = 3, maxSentences = 6) => {
-      const len =
-        Math.floor(Math.random() * (maxSentences - minSentences + 1)) +
-        minSentences;
-      const sentences = [];
-      for (let i = 0; i < len; i++) {
-        sentences.push(generateSentence(vocabulary));
-      }
-      return sentences.join(" ");
-    },
-    [generateSentence],
-  );
-
-  // Main Generator Logic
-  const handleGenerate = useCallback(
-    (forceNew = false) => {
-      const vocabulary = WORD_LISTS[theme] || WORD_LISTS.lorem;
-      let text = "";
-
-      if (mode === "words") {
-        const words = [];
-        // Optionally prepopulate classic lorem with standard starter
-        if (theme === "lorem") {
-          const starter = [
-            "lorem",
-            "ipsum",
-            "dolor",
-            "sit",
-            "amet",
-            "consectetur",
-            "adipiscing",
-            "elit",
-          ];
-          for (let i = 0; i < Math.min(wordCount, starter.length); i++) {
-            words.push(starter[i]);
-          }
-        }
-
-        while (words.length < wordCount) {
-          const w = vocabulary[Math.floor(Math.random() * vocabulary.length)];
-          words.push(w);
-        }
-
-        // Format words into sentences
-        const sentences = [];
-        let idx = 0;
-        while (idx < wordCount) {
-          const sentenceLen = Math.min(
-            Math.floor(Math.random() * 9) + 6, // 6 to 14 words
-            wordCount - idx,
-          );
-          if (sentenceLen <= 0) break;
-
-          const chunk = words.slice(idx, idx + sentenceLen);
-          let s = chunk.join(" ");
-          s = s.charAt(0).toUpperCase() + s.slice(1);
-          if (idx + sentenceLen >= wordCount) {
-            s += ".";
-          } else {
-            const puncts = [".", ".", ".", "?", "!"];
-            s += puncts[Math.floor(Math.random() * puncts.length)];
-          }
-          sentences.push(s);
-          idx += sentenceLen;
-        }
-
-        // Chunk sentences into paragraphs of about 5 sentences
-        const paragraphs = [];
-        const sentencesPerParagraph = 5;
-        for (let i = 0; i < sentences.length; i += sentencesPerParagraph) {
-          const pText = sentences.slice(i, i + sentencesPerParagraph).join(" ");
-          if (useHtml) {
-            paragraphs.push(`<p>${pText}</p>`);
-          } else {
-            paragraphs.push(pText);
-          }
-        }
-        text = paragraphs.join("\n\n");
-      } else if (mode === "characters") {
-        // Generate a massive block of sentences to slice
-        const paragraphs = [];
-        for (let i = 0; i < 25; i++) {
-          paragraphs.push(generateParagraph(vocabulary));
-        }
-        const massiveText = paragraphs.join(" ");
-        let sliced = massiveText.slice(0, charCount);
-
-        // Ensure the text ends cleanly (optionally with a period if sliced abruptly)
-        if (sliced.length > 0 && !/[.!?]$/.test(sliced)) {
-          // Strip trailing spaces or partial words if desired, but as per spec:
-          // "slice the text exactly to this character length"
-          // We will keep it exactly sliced.
-        }
-
-        if (useHtml) {
-          // Split sliced text into paragraphs of ~300 chars to avoid one giant <p>
-          const charParagraphs = [];
-          const words = sliced.split(" ");
-          const wordsPerParagraph = 45;
-          for (let i = 0; i < words.length; i += wordsPerParagraph) {
-            const chunk = words.slice(i, i + wordsPerParagraph).join(" ");
-            if (chunk.trim()) {
-              charParagraphs.push(`<p>${chunk}</p>`);
-            }
-          }
-          text = charParagraphs.join("\n\n");
-        } else {
-          // Just join in double newlines for paragraph look
-          const charParagraphs = [];
-          const words = sliced.split(" ");
-          const wordsPerParagraph = 45;
-          for (let i = 0; i < words.length; i += wordsPerParagraph) {
-            const chunk = words.slice(i, i + wordsPerParagraph).join(" ");
-            if (chunk.trim()) {
-              charParagraphs.push(chunk);
-            }
-          }
-          text = charParagraphs.join("\n\n");
-        }
-      } else if (mode === "paragraphs") {
-        const paragraphs = [];
-        for (let i = 0; i < paragraphCount; i++) {
-          const pText = generateParagraph(vocabulary);
-          if (useHtml) {
-            paragraphs.push(`<p>${pText}</p>`);
-          } else {
-            paragraphs.push(pText);
-          }
-        }
-        text = paragraphs.join("\n\n");
-      }
-
-      setOutputText(text);
-
-      // Calculate actual specs for stats panel
-      const cleanText = text.replace(/<\/?[^>]+(>|$)/g, ""); // Strip HTML tags for stats
-      const wCount =
-        cleanText.trim() === "" ? 0 : cleanText.trim().split(/\s+/).length;
-      const cCount = cleanText.length;
-      const pCount = text.split("\n\n").filter((p) => p.trim() !== "").length;
-
-      setStats({
-        words: wCount,
-        characters: cCount,
-        paragraphs: pCount,
-      });
-    },
-    [
-      mode,
-      wordCount,
-      charCount,
-      paragraphCount,
-      theme,
-      useHtml,
-      generateParagraph,
-    ],
-  );
-
-  // Handle regeneration manual trigger
-  const handleRegenerateClick = () => {
-    setIsRotating(true);
-    handleGenerate(true);
-    setTimeout(() => setIsRotating(false), 600);
+  const updateSetting = (key, value) => {
+    setSettings((current) => ({ ...current, [key]: value }));
   };
 
-  // Safe Copy to Clipboard
+  const generate = (nextSettings = settings) => {
+    setSettings(nextSettings);
+    setGenerated(generateDummyText(language, nextSettings));
+    setCopied(false);
+    setCopyError(false);
+  };
+
+  const setMode = (mode) => {
+    setSettings((current) => ({
+      ...current,
+      mode,
+      count: MODE_DEFAULT_COUNTS[mode],
+    }));
+  };
+
+  const randomizeSeed = () => {
+    const next = {
+      ...settings,
+      seed: `${language.id}-${Math.random().toString(36).slice(2, 9)}`,
+    };
+    generate(next);
+  };
+
   const handleCopy = async () => {
-    if (!outputText) return;
     try {
-      await navigator.clipboard.writeText(outputText);
+      await navigator.clipboard.writeText(generated.text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy text: ", err);
+      setCopyError(false);
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopyError(true);
+      setCopied(false);
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopyError(false), 2600);
     }
   };
 
-  // Download text file
   const handleDownload = () => {
-    if (!outputText) return;
-    const ext = useHtml ? "html" : "txt";
-    const mime = useHtml ? "text/html" : "text/plain";
-    const blob = new Blob([outputText], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `dummy-text-${theme}-${mode}.${ext}`;
-    link.click();
-    URL.revokeObjectURL(url);
+    const extension = settings.format === "html" ? "html" : settings.format === "markdown" ? "md" : "txt";
+    const contents = settings.format === "html"
+      ? `<!doctype html>\n<html lang="${language.locale}" dir="${language.direction}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${language.title}</title>\n</head>\n<body>\n${generated.text}\n</body>\n</html>`
+      : generated.text;
+    const mime = settings.format === "html" ? "text/html;charset=utf-8" : "text/plain;charset=utf-8";
+    const url = URL.createObjectURL(new Blob([contents], { type: mime }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `${language.id}-dummy-text-${settings.mode}.${extension}`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  // Automatically generate on page load and control state changes.
-  // Deferred to a task so the random generation (which calls setState) runs
-  // outside the synchronous effect commit.
-  useEffect(() => {
-    const timer = setTimeout(() => handleGenerate(), 0);
-    return () => clearTimeout(timer);
-  }, [handleGenerate]);
+  const modeConfig = MODE_CONFIG[settings.mode];
+  const ModeIcon = modeConfig.icon;
+  const countLabel = language.id === "chinese" && settings.mode === "words" ? "Text units" : modeConfig.label;
+  const favoriteTool = toolsData.find((item) => item.link === language.route) || {
+    link: language.route,
+    title: language.title,
+  };
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-4 pt-26 pb-10">
-      <div className="dark:text-slate-100 font-sans">
-        {/* Header Section */}
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-3 dark:from-slate-200 dark:to-slate-400">
-            Dummy Text Generator
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mx-auto dark:text-slate-400">
-            Generate custom, database-free placeholder text instantly in
-            multiple formats, lengths, and themes.
-          </p>
+    <ToolPageShell widthClassName="max-w-7xl">
+      <main className="space-y-6 pb-10 text-slate-800 dark:text-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <BackButton className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:border-purple-300 hover:text-purple-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-purple-300" />
+            <span className="hidden h-5 w-px bg-slate-300 dark:bg-slate-700 sm:block" />
+            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="rounded-lg bg-purple-500/10 p-1.5 text-purple-700 dark:text-purple-300">
+                <Languages className="h-4 w-4" />
+              </span>
+              Text Tools
+            </span>
+          </div>
+          <FavoriteButton tool={favoriteTool} />
         </div>
 
-        {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column - Controls Panel (5 Columns) */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Control Panel Glassmorphism Container */}
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-slate-200/50 p-6 space-y-6 transition-all hover:shadow-md dark:bg-slate-900/80 dark:border-slate-800 dark:shadow-slate-950/20">
-              {/* Tab Selector */}
+        <section className="relative overflow-hidden rounded-3xl border border-purple-200/80 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-6 shadow-sm dark:border-purple-900/40 dark:from-slate-900 dark:via-purple-950/20 dark:to-slate-950 sm:p-8">
+          <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-purple-400/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl" />
+          <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-3xl space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-purple-800 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-200">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  Multilingual Text Studio
+                </span>
+                <span className="rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300">
+                  {language.nativeName} · {language.locale.toUpperCase()}
+                </span>
+              </div>
               <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-                  Generation Mode
-                </label>
-                <div className="flex bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/20">
-                  {[
-                    { id: "words", label: "Words", icon: Type },
-                    { id: "characters", label: "Characters", icon: Hash },
-                    { id: "paragraphs", label: "Paragraphs", icon: AlignLeft },
-                  ].map((tab) => {
-                    const IconComponent = tab.icon;
-                    const isActive = mode === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        onClick={() => setMode(tab.id)}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-medium transition-all cursor-pointer ${
-                          isActive
-                            ? "bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
-                            : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-                        }`}
-                      >
-                        <IconComponent className="w-4 h-4" />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
+                  {language.title}
+                </h1>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-base">
+                  Shape realistic placeholder copy in {language.name}. Set the length, rhythm, layout, writing style, and export format, then copy or download your result.
+                </p>
               </div>
-
-              {/* Dynamic Length Controls */}
-              <div className="space-y-4">
-                {mode === "words" && (
-                  <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                        Word Count
-                      </label>
-                      <input
-                        type="number"
-                        min="10"
-                        max="2000"
-                        value={wordCount}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value) || 0;
-                          setWordCount(Math.min(2000, Math.max(1, val)));
-                        }}
-                        className="w-20 px-2 py-1 text-right text-sm font-medium bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-slate-400 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200"
-                      />
-                    </div>
-                    <input
-                      type="range"
-                      min="10"
-                      max="2000"
-                      step="10"
-                      value={wordCount}
-                      onChange={(e) => setWordCount(parseInt(e.target.value))}
-                      className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800 dark:bg-slate-700 dark:accent-slate-400"
-                    />
-                    <div className="flex justify-between text-xs text-slate-400 mt-1">
-                      <span>10 words</span>
-                      <span>2,000 words</span>
-                    </div>
-                  </div>
-                )}
-
-                {mode === "characters" && (
-                  <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                        Character Limit
-                      </label>
-                      <input
-                        type="number"
-                        min="50"
-                        max="10000"
-                        value={charCount}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value) || 0;
-                          setCharCount(Math.min(10000, Math.max(10, val)));
-                        }}
-                        className="w-24 px-2 py-1 text-right text-sm font-medium bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-slate-400 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200"
-                      />
-                    </div>
-                    <input
-                      type="range"
-                      min="50"
-                      max="5000"
-                      step="50"
-                      value={charCount <= 5000 ? charCount : 5000}
-                      onChange={(e) => setCharCount(parseInt(e.target.value))}
-                      className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800 dark:bg-slate-700 dark:accent-slate-400"
-                    />
-                    <div className="flex justify-between text-xs text-slate-400 mt-1">
-                      <span>50 chars</span>
-                      <span>5,000+ chars</span>
-                    </div>
-                  </div>
-                )}
-
-                {mode === "paragraphs" && (
-                  <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                        Paragraph Count
-                      </label>
-                      <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        value={paragraphCount}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value) || 0;
-                          setParagraphCount(Math.min(20, Math.max(1, val)));
-                        }}
-                        className="w-16 px-2 py-1 text-right text-sm font-medium bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-slate-400 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200"
-                      />
-                    </div>
-                    <input
-                      type="range"
-                      min="1"
-                      max="20"
-                      step="1"
-                      value={paragraphCount}
-                      onChange={(e) =>
-                        setParagraphCount(parseInt(e.target.value))
-                      }
-                      className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800 dark:bg-slate-700 dark:accent-slate-400"
-                    />
-                    <div className="flex justify-between text-xs text-slate-400 mt-1">
-                      <span>1 paragraph</span>
-                      <span>20 paragraphs</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Theme Settings */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-                  Text Theme / Vocabulary
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: "lorem", label: "Lorem Ipsum" },
-                    { id: "tech", label: "Tech SaaS" },
-                    { id: "scifi", label: "Sci-Fi Space" },
-                  ].map((t) => (
-                    <button
-                      key={t.id}
-                      onClick={() => setTheme(t.id)}
-                      className={`py-2 px-1 text-xs font-semibold rounded-lg border transition-all cursor-pointer text-center ${
-                        theme === t.id
-                          ? "bg-slate-900 border-slate-900 text-white dark:bg-slate-100 dark:border-slate-100 dark:text-slate-950 shadow-sm"
-                          : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Formatting & Controls */}
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2">
-                  <Code className="w-4 h-4 text-slate-500" />
-                  <div>
-                    <span className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                      HTML Tags
-                    </span>
-                    <span className="block text-xs text-slate-400">
-                      Wraps blocks in &lt;p&gt; tags
-                    </span>
-                  </div>
-                </div>
-
-                {/* Switch Toggle */}
-                <button
-                  onClick={() => setUseHtml(!useHtml)}
-                  className={`w-11 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-200 focus:outline-none ${
-                    useHtml
-                      ? "bg-slate-800 dark:bg-slate-200"
-                      : "bg-slate-200 dark:bg-slate-700"
-                  }`}
-                  aria-label="Toggle HTML tags"
-                >
-                  <div
-                    className={`bg-white dark:bg-slate-900 w-4 h-4 rounded-full shadow-md transform transition-transform duration-200 ${
-                      useHtml ? "translate-x-5" : "translate-x-0"
-                    }`}
-                  />
-                </button>
-              </div>
-
-              {/* Action Button */}
-              <button
-                onClick={handleRegenerateClick}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-medium transition-all active:scale-[0.98] cursor-pointer dark:bg-slate-100 dark:hover:bg-white dark:text-slate-950"
-              >
-                <RefreshCw
-                  className={`w-4 h-4 ${isRotating ? "animate-spin" : ""}`}
-                />
-                <span>Regenerate Text</span>
-              </button>
             </div>
-
-            {/* Info Tips Panel */}
-            <div className="bg-blue-50/40 border border-blue-100/50 rounded-xl p-4 flex gap-3 text-xs text-blue-700/90 dark:bg-blue-950/20 dark:border-blue-900/30 dark:text-blue-300/90">
-              <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
+            <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/80 bg-white/75 p-4 shadow-xs backdrop-blur dark:border-slate-700 dark:bg-slate-900/75">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+                <ModeIcon className="h-5 w-5" />
+              </div>
               <div>
-                <p className="font-semibold mb-1">
-                  Local Client-Side Generation
-                </p>
-                <p>
-                  All calculations are done directly inside your web browser. No
-                  network calls are made, guaranteeing maximum speed and
-                  privacy.
-                </p>
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Current output</div>
+                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">{generated.stats.words.toLocaleString()} {language.id === "chinese" ? "units" : "words"} · {generated.stats.paragraphs} paragraphs</div>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Right Column - Output & Stats Area (7 Columns) */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* Stats Panel */}
-            <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+          <section className={`space-y-5 p-5 sm:p-6 xl:col-span-5 ${CARD_CLASS}`} aria-label="Generator settings">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+                  <Settings2 className="h-5 w-5 text-purple-600 dark:text-purple-300" />
+                  Generator controls
+                </div>
+                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">Tune the text, then generate a fresh preview.</p>
+              </div>
+              <span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">Local</span>
+            </div>
+
+            <div>
+              <label className={LABEL_CLASS}>Output quantity</label>
+              <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800 sm:grid-cols-4">
+                {Object.entries(MODE_CONFIG).map(([id, item]) => {
+                  const Icon = item.icon;
+                  const active = settings.mode === id;
+                  return (
+                    <button
+                      type="button"
+                      key={id}
+                      onClick={() => setMode(id)}
+                      className={`flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition ${active ? "bg-white text-purple-800 shadow-sm dark:bg-slate-700 dark:text-purple-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" /> {language.id === "chinese" && id === "words" ? "Units" : item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <label htmlFor="dummy-count" className="text-sm font-semibold text-slate-700 dark:text-slate-200">{countLabel}</label>
+                <input
+                  id="dummy-count"
+                  className={`${FIELD_CLASS} w-28 py-2 text-right font-semibold tabular-nums`}
+                  type="number"
+                  min={modeConfig.min}
+                  max={modeConfig.max}
+                  value={settings.count}
+                  onChange={(event) => updateSetting("count", Math.max(modeConfig.min, Math.min(modeConfig.max, Number(event.target.value) || modeConfig.min)))}
+                />
+              </div>
+              <input
+                className="h-2 w-full cursor-pointer accent-purple-600"
+                type="range"
+                min={modeConfig.min}
+                max={modeConfig.max}
+                step={modeConfig.step}
+                value={Math.min(settings.count, modeConfig.max)}
+                onChange={(event) => updateSetting("count", Number(event.target.value))}
+                aria-label={`${countLabel} amount`}
+              />
+              <div className="mt-1 flex justify-between text-[11px] text-slate-400"><span>{modeConfig.min.toLocaleString()}</span><span>{modeConfig.max.toLocaleString()} max</span></div>
+            </div>
+
+            {language.id === "english" && <div>
+              <label className={LABEL_CLASS} htmlFor="dummy-theme">Vocabulary theme</label>
+              <select id="dummy-theme" className={FIELD_CLASS} value={settings.theme} onChange={(event) => updateSetting("theme", event.target.value)}>
+                <option value="lorem">Classic Lorem Ipsum</option><option value="tech">Tech Speak</option><option value="scifi">Sci-Fi</option>
+              </select>
+            </div>}
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className={LABEL_CLASS} htmlFor="dummy-sentence-length">{language.id === "chinese" ? "Text units per sentence" : "Words per sentence"}</label>
+                <input id="dummy-sentence-length" className={FIELD_CLASS} type="number" min="3" max="30" value={settings.wordsPerSentence} onChange={(event) => updateSetting("wordsPerSentence", Math.max(3, Math.min(30, Number(event.target.value) || 3)))} />
+              </div>
+              <div>
+                <label className={LABEL_CLASS} htmlFor="dummy-sentences-per-paragraph">Sentences per paragraph</label>
+                <input id="dummy-sentences-per-paragraph" className={FIELD_CLASS} type="number" min="1" max="20" value={settings.sentencesPerParagraph} onChange={(event) => updateSetting("sentencesPerParagraph", Math.max(1, Math.min(20, Number(event.target.value) || 1)))} />
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className={LABEL_CLASS} htmlFor="dummy-format">Output format</label>
+                <select id="dummy-format" className={FIELD_CLASS} value={settings.format} onChange={(event) => updateSetting("format", event.target.value)}>
+                  <option value="plain">Plain text</option><option value="markdown">Markdown</option><option value="html">HTML markup</option>
+                </select>
+              </div>
+              <div>
+                <label className={LABEL_CLASS} htmlFor="dummy-structure">Content structure</label>
+                <select id="dummy-structure" className={FIELD_CLASS} value={settings.structure} onChange={(event) => updateSetting("structure", event.target.value)}>
+                  <option value="prose">Paragraphs</option><option value="bullets">Bulleted list</option><option value="numbered">Numbered list</option>
+                </select>
+              </div>
+              <div>
+                <label className={LABEL_CLASS} htmlFor="dummy-case">Letter case</label>
+                <select id="dummy-case" className={FIELD_CLASS} value={settings.textCase} onChange={(event) => updateSetting("textCase", event.target.value)}>
+                  <option value="sentence">Sentence case</option><option value="lower">lowercase</option><option value="upper">UPPERCASE</option>
+                </select>
+              </div>
+              <div>
+                <label className={LABEL_CLASS} htmlFor="dummy-spacing">Paragraph spacing</label>
+                <select id="dummy-spacing" className={FIELD_CLASS} value={settings.paragraphSpacing} onChange={(event) => updateSetting("paragraphSpacing", event.target.value)}>
+                  <option value="double">Blank line</option><option value="single">Single line</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+              <label className="flex cursor-pointer items-start gap-3">
+                <input className="mt-1 h-4 w-4 accent-purple-600" type="checkbox" checked={settings.includeHeading} onChange={(event) => updateSetting("includeHeading", event.target.checked)} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">Add a section heading</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">Include a custom title in the exported text.</span>
+                </span>
+              </label>
+              {settings.includeHeading && <input className={`${FIELD_CLASS} mt-3`} value={settings.heading} onChange={(event) => updateSetting("heading", event.target.value)} aria-label="Section heading" maxLength={100} />}
+            </div>
+
+            <div>
+              <label className={LABEL_CLASS} htmlFor="dummy-custom-words">Custom vocabulary</label>
+              <textarea id="dummy-custom-words" className={`${FIELD_CLASS} min-h-20 resize-y`} value={settings.customWords} onChange={(event) => updateSetting("customWords", event.target.value)} placeholder="Optional: add words separated by commas or new lines" />
+              <p className="mt-1.5 text-[11px] leading-4 text-slate-500 dark:text-slate-400">When supplied, your own vocabulary powers the generated copy.</p>
+            </div>
+
+            <div>
+              <label className={LABEL_CLASS} htmlFor="dummy-seed">Repeatable seed</label>
+              <div className="flex gap-2">
+                <input id="dummy-seed" className={FIELD_CLASS} value={settings.seed} onChange={(event) => updateSetting("seed", event.target.value)} maxLength={60} />
+                <button type="button" onClick={randomizeSeed} className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:border-purple-300 hover:text-purple-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200" title="Generate a new variation">
+                  <RefreshCw className="h-4 w-4" /><span className="hidden sm:inline">New seed</span>
+                </button>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-4 text-slate-500 dark:text-slate-400">The same seed and settings reproduce the same output.</p>
+            </div>
+
+            <button type="button" onClick={() => generate()} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-purple-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 dark:bg-purple-600 dark:hover:bg-purple-500">
+              <WandSparkles className="h-4 w-4" /> Generate {language.name} text
+            </button>
+
+            <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Quick presets</div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "Short sample", mode: "paragraphs", count: 2 },
+                  { label: "Article preview", mode: "words", count: 240 },
+                  { label: "Long-form", mode: "words", count: 1200 },
+                ].map((preset) => (
+                  <button key={preset.label} type="button" onClick={() => generate({ ...settings, mode: preset.mode, count: preset.count })} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-purple-300 hover:text-purple-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:text-purple-300">{preset.label}</button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-5 xl:col-span-7" aria-label="Generated text">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: "Words", value: stats.words, icon: Type },
-                { label: "Characters", value: stats.characters, icon: Hash },
-                {
-                  label: "Paragraphs",
-                  value: stats.paragraphs,
-                  icon: AlignLeft,
-                },
-              ].map((stat, idx) => {
-                const StatIcon = stat.icon;
-                return (
-                  <div
-                    key={idx}
-                    className="bg-white/60 backdrop-blur-sm border border-slate-200/30 rounded-xl p-3 flex items-center justify-between shadow-xs dark:bg-slate-900/40 dark:border-slate-800"
-                  >
-                    <div>
-                      <span className="block text-xs font-medium text-slate-400 uppercase tracking-wider">
-                        {stat.label}
-                      </span>
-                      <span className="text-lg font-bold text-slate-800 dark:text-slate-100">
-                        {stat.value.toLocaleString()}
-                      </span>
-                    </div>
-                    <StatIcon className="w-5 h-5 text-slate-400/80" />
-                  </div>
-                );
+                { label: language.id === "chinese" ? "Units" : "Words", value: generated.stats.words, icon: Type },
+                { label: "Characters", value: generated.stats.characters, icon: Hash },
+                { label: "Paragraphs", value: generated.stats.paragraphs, icon: AlignLeft },
+                { label: "Sentences", value: generated.stats.sentences, icon: ListOrdered },
+              ].map((stat) => {
+                const Icon = stat.icon;
+                return <div key={stat.label} className={`flex min-w-0 items-center justify-between gap-2 p-3 sm:p-4 ${CARD_CLASS}`}>
+                  <div className="min-w-0"><div className="text-[10px] font-bold uppercase tracking-wide text-slate-400 sm:text-[11px]">{stat.label}</div><div className="mt-1 truncate text-lg font-extrabold tabular-nums text-slate-900 dark:text-white sm:text-xl">{stat.value.toLocaleString()}</div></div>
+                  <Icon className="h-4 w-4 shrink-0 text-purple-500/70 sm:h-5 sm:w-5" />
+                </div>;
               })}
             </div>
 
-            {/* Output Display Container */}
-            <div className="relative bg-white border border-slate-200/50 rounded-2xl shadow-sm overflow-hidden dark:bg-slate-900 dark:border-slate-800">
-              {/* Output Actions Bar */}
-              <div className="flex justify-between items-center py-3 px-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <div className="flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-slate-500" />
-                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                    Generated Output
-                  </span>
-                </div>
-
+            <div className={`overflow-hidden ${CARD_CLASS}`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60 sm:px-5">
                 <div className="flex items-center gap-2">
-                  {/* Download Button */}
-                  <button
-                    onClick={handleDownload}
-                    title={`Download as .${useHtml ? "html" : "txt"}`}
-                    className="p-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-all cursor-pointer dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800"
-                  >
-                    <Download className="w-4 h-4" />
+                  <FileText className="h-4 w-4 text-purple-600 dark:text-purple-300" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Generated preview</span>
+                  {settings.format === "html" && <span className="rounded-md bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">HTML</span>}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={handleDownload} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-purple-300 hover:text-purple-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-purple-300" title="Download generated text">
+                    <Download className="h-3.5 w-3.5" /><span className="hidden sm:inline">Download</span>
                   </button>
-
-                  {/* Copy Button */}
-                  <button
-                    onClick={handleCopy}
-                    className={`flex items-center gap-1.5 py-1 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-                      copied
-                        ? "bg-green-50 border-green-200 text-green-700 dark:bg-green-950/20 dark:border-green-900/30 dark:text-green-400"
-                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
-                    }`}
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        <span>Copied! ✓</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
+                  <button type="button" onClick={handleCopy} className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition ${copied ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300" : "border-purple-700 bg-purple-700 text-white hover:bg-purple-800 dark:border-purple-600 dark:bg-purple-600 dark:hover:bg-purple-500"}`}>
+                    {copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}{copied ? "Copied" : "Copy text"}
                   </button>
                 </div>
               </div>
-
-              {/* Text Area Content */}
-              <div className="p-6 max-h-[500px] overflow-y-auto min-h-[300px]">
-                <pre className="whitespace-pre-wrap font-mono text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                  {outputText}
-                </pre>
+              <div className="relative">
+                <pre dir={language.direction} className="min-h-[420px] max-h-[720px] overflow-auto whitespace-pre-wrap break-words p-5 text-sm leading-7 text-slate-700 [overflow-wrap:anywhere] dark:text-slate-200 sm:min-h-[560px] sm:p-7 sm:text-base" aria-live="polite">{generated.text}</pre>
+                {copyError && <div role="status" className="absolute bottom-3 left-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 shadow-sm dark:border-rose-900 dark:bg-rose-950/70 dark:text-rose-200">Clipboard access was unavailable. Select and copy the preview instead.</div>}
               </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:px-5">
+                <span className="inline-flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5" /> Output: {settings.format === "plain" ? "Plain text" : settings.format === "markdown" ? "Markdown" : "HTML markup"}</span>
+                <span dir="auto">Writing direction: {language.direction === "rtl" ? "right to left" : "left to right"}</span>
+              </div>
+              <div className="border-t border-slate-100 px-4 py-2.5 text-[11px] leading-5 text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:px-5">Statistics count the generated body; formatting wrappers and an optional heading are excluded.</div>
             </div>
 
-            {/* Quick Presets Panel */}
-            <div className="flex justify-between items-center text-xs text-slate-400/80 px-2">
-              <span>Dynamic generation</span>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => {
-                    setMode("words");
-                    setWordCount(200);
-                  }}
-                  className="hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                >
-                  Preset: 200 Words
-                </button>
-                <span>•</span>
-                <button
-                  onClick={() => {
-                    setMode("paragraphs");
-                    setParagraphCount(5);
-                  }}
-                  className="hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                >
-                  Preset: 5 Paragraphs
-                </button>
+            <details className={`group p-4 sm:p-5 ${CARD_CLASS}`}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-800 marker:hidden dark:text-slate-100">
+                <span className="flex items-center gap-2"><Languages className="h-4 w-4 text-purple-600 dark:text-purple-300" /> Explore language editions</span>
+                <ChevronDown className="h-4 w-4 text-slate-400 transition group-open:rotate-180" />
+              </summary>
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {DUMMY_TEXT_LANGUAGES.map((item) => (
+                  <Link key={item.id} href={item.route} aria-current={item.id === language.id ? "page" : undefined} className={`flex min-w-0 items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${item.id === language.id ? "border-purple-300 bg-purple-50 text-purple-800 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200" : "border-slate-200 text-slate-600 hover:border-purple-300 hover:bg-purple-50/50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"}`}>
+                    <span className="truncate">{item.name}</span><span className="shrink-0 opacity-70">{item.nativeName}</span>
+                  </Link>
+                ))}
               </div>
-            </div>
-          </div>
+            </details>
+          </section>
         </div>
-      </div>
+
+        <section className={`p-5 sm:p-6 ${CARD_CLASS}`}>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Built for flexible layouts</h2>
+              <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">Use the generated copy to test page designs, localization layouts, forms, and editorial components. Text is generated in your browser and is not uploaded.</p>
+            </div>
+            <Link href="/tools/dummy-text-generator" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-700 transition hover:border-purple-300 hover:text-purple-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:text-purple-300 sm:self-auto">
+              English generator <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      </main>
     </ToolPageShell>
   );
 }

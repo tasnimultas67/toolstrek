@@ -2,83 +2,158 @@
 
 import React, { useMemo } from "react";
 import { usePathname } from "next/navigation";
+import { Sparkles } from "lucide-react";
 import toolsData from "@/lib/toolsData.json";
 import ToolsCard from "@/app/(main)/tools-compo/ToolsCard";
-import { Sparkles } from "lucide-react";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { formatRelativeTime } from "@/lib/utils";
+
+const STOP_WORDS = new Set([
+  "and",
+  "for",
+  "from",
+  "online",
+  "tool",
+  "tools",
+  "free",
+  "with",
+  "your",
+  "the",
+  "into",
+  "make",
+  "create",
+  "generator",
+  "calculator",
+  "editor",
+  "maker",
+]);
+
+function normalizePath(path) {
+  return typeof path === "string" ? path.split(/[?#]/, 1)[0].replace(/\/+$/, "") : "";
+}
+
+function getCategories(tool) {
+  const categories = Array.isArray(tool.categories)
+    ? tool.categories
+    : [tool.category].filter(Boolean);
+  return [...new Set(categories.filter((category) => typeof category === "string" && category.trim()))];
+}
+
+function normalizePhrase(value) {
+  return String(value || "")
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function getPhrases(tool) {
+  return [...new Set([tool.title, ...(Array.isArray(tool.keywords) ? tool.keywords : [])]
+    .map(normalizePhrase)
+    .filter((phrase) => phrase.split(" ").length > 1))];
+}
+
+function getMeaningfulTokens(phrases) {
+  return new Set(
+    phrases
+      .flatMap((phrase) => phrase.split(" "))
+      .filter((word) => word.length > 1 && !STOP_WORDS.has(word)),
+  );
+}
+
+function getRelevance(currentTool, candidate) {
+  const currentCategories = getCategories(currentTool);
+  const candidateCategories = getCategories(candidate);
+  const sharedCategories = candidateCategories.filter((category) => currentCategories.includes(category));
+  const currentPhrases = getPhrases(currentTool);
+  const candidatePhrases = getPhrases(candidate);
+  const phraseMatches = currentPhrases.filter((currentPhrase) =>
+    candidatePhrases.some((candidatePhrase) =>
+      currentPhrase === candidatePhrase ||
+      currentPhrase.startsWith(`${candidatePhrase} `) ||
+      candidatePhrase.startsWith(`${currentPhrase} `),
+    ),
+  ).length;
+  const currentTokens = getMeaningfulTokens(currentPhrases);
+  const candidateTokens = getMeaningfulTokens(candidatePhrases);
+  const tokenMatches = [...currentTokens].filter((word) => candidateTokens.has(word)).length;
+
+  return {
+    sharedCategories,
+    categoryMatches: sharedCategories.length,
+    phraseMatches,
+    tokenMatches,
+    score: sharedCategories.length * 30 + phraseMatches * 12 + tokenMatches * 2,
+  };
+}
+
+function getRelatedTools(currentTool) {
+  return toolsData
+    .filter((tool) => normalizePath(tool.link) !== normalizePath(currentTool.link))
+    .map((tool, catalogIndex) => ({
+      tool,
+      catalogIndex,
+      relevance: getRelevance(currentTool, tool),
+    }))
+    .filter(({ relevance }) =>
+      relevance.categoryMatches > 0 || relevance.phraseMatches > 0 || relevance.tokenMatches >= 2,
+    )
+    .sort((left, right) =>
+      right.relevance.score - left.relevance.score || left.catalogIndex - right.catalogIndex,
+    )
+    .slice(0, 4);
+}
 
 export default function RelatedTools() {
   const pathname = usePathname();
   const { recentTools } = useRecentTools();
-
   const recentToolsMap = useMemo(() => {
     const map = {};
     if (Array.isArray(recentTools)) {
-      recentTools.forEach((t) => {
-        if (t.link) map[t.link] = t.lastUsedAt;
+      recentTools.forEach((tool) => {
+        if (tool.link) map[tool.link] = tool.lastUsedAt;
       });
     }
     return map;
   }, [recentTools]);
-  if (!pathname) return null;
 
-  const cleanPathname = pathname.replace(/\/$/, "");
-  const isIndividualToolPage = cleanPathname.startsWith("/tools/") && cleanPathname !== "/tools";
+  const cleanPathname = normalizePath(pathname);
 
-  if (!isIndividualToolPage) return null;
+  if (!cleanPathname.startsWith("/tools/") || cleanPathname === "/tools") return null;
 
-  // Find the current tool
-  const currentTool = toolsData.find(
-    (t) => t.link.replace(/\/$/, "") === cleanPathname
-  );
+  const currentTool = toolsData.find((tool) => normalizePath(tool.link) === cleanPathname);
   if (!currentTool) return null;
 
-  // Filter tools by category (supports array categories) and exclude current tool
-  const currentCats = Array.isArray(currentTool.categories)
-    ? currentTool.categories
-    : [currentTool.category || 'General'];
+  const relatedTools = getRelatedTools(currentTool);
+  if (relatedTools.length === 0) return null;
 
-  let related = toolsData.filter((t) => {
-    const toolCats = Array.isArray(t.categories)
-      ? t.categories
-      : [t.category || 'General'];
-    const sharesCategory = toolCats.some((c) => currentCats.includes(c));
-    return sharesCategory && t.link.replace(/\/$/, '') !== cleanPathname;
-  });
-
-  // If we have fewer than 3 tools, add tools from other categories
-  if (related.length < 4) {
-    const fallbackTools = toolsData.filter(
-      (t) =>
-        t.link.replace(/\/$/, "") !== cleanPathname &&
-        !related.some((r) => r.link === t.link)
-    );
-    related = [...related, ...fallbackTools.slice(0, 4 - related.length)];
-  }
-
-  // Limit to exactly 3 related tools
-  const finalRelated = related.slice(0, 4);
+  const currentCategories = getCategories(currentTool);
+  const finalRelated = relatedTools.slice(0, 4).map(({ tool }) => tool);
 
   return (
-    <section className="py-16 border-t border-gray-200 dark:border-gray-800 bg-gray-50/20 dark:bg-gray-900/10">
-      <div className="w-11/12 mx-auto">
-        <div className="flex flex-col items-start mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider text-brandColor uppercase bg-brandColor/10 dark:bg-brandColor/20 mb-3 animate-pulse">
-            <Sparkles className="w-3.5 h-3.5 text-brandColor dark:text-brandColor/90" />
+    <section className="border-t border-gray-200 bg-gray-50/20 py-16 dark:border-gray-800 dark:bg-gray-900/10">
+      <div className="mx-auto w-11/12">
+        <div className="mb-10 flex flex-col items-start">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brandColor/10 px-3 py-1.5 text-xs font-semibold tracking-wider text-brandColor dark:bg-brandColor/20">
+            <Sparkles className="h-3.5 w-3.5 text-brandColor dark:text-brandColor/90" />
             <span className="text-brandColor dark:text-brandColor/90">Discover More</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
             Related Tools
           </h2>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Explore other utilities in the <span className="font-semibold text-brandColor">{currentCats.join(' / ')}</span> category to boost your productivity.
+            Explore other utilities in the <span className="font-semibold text-brandColor">{currentCategories.join(" / ")}</span> category to boost your productivity.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {finalRelated.map((tool, index) => (
-            <ToolsCard key={tool.link} index={index} {...tool} lastUsed={formatRelativeTime(recentToolsMap[tool.link])} />
+            <ToolsCard
+              key={tool.link}
+              index={index}
+              {...tool}
+              lastUsed={formatRelativeTime(recentToolsMap[tool.link])}
+            />
           ))}
         </div>
       </div>
