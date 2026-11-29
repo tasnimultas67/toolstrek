@@ -3974,5 +3974,13 @@
     "icon": "Smile",
     "keywords": ["emoji remover", "remove emoji from text", "emoji extractor", "extract emoji from text", "emoji replacement tool", "emoji stripper", "remove emojis online", "unicode emoji grapheme", "extract unique emoji", "emoji counter", "remove emoji from string", "emoji text cleaner"],
     "categories": ["Text"]
+  },
+  {
+    "title": "Kanban Board Online",
+    "link": "/tools/kanban-board-online",
+    "description": "Use a private, customizable Kanban board with drag-and-drop cards, editable workflow columns, WIP limits that flag overloaded lanes, priorities, due dates, labels, browser storage, and Markdown or JSON export.",
+    "icon": "Columns3",
+    "keywords": ["kanban board online", "free kanban board", "online kanban planner", "kanban board tool", "kanban task board", "drag and drop kanban", "work in progress limits", "wip limit board", "kanban markdown export", "private kanban board", "project workflow board", "task board online", "kanban board with priorities", "browser based kanban"],
+    "categories": ["Productivity"]
   }
 ]

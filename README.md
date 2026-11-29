@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>191 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>192 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-191_Available-10b981?style=flat-square" alt="191 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-192_Available-10b981?style=flat-square" alt="192 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,7 +63,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (191 Tools)
+## 🛠️ Tool Library (192 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
@@ -151,7 +151,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **PDF to Image** | `/tools/pdf-to-image` | Extract individual elements or complete document layouts from cumbersome portable files. Convert distinct PDF pages into high-resolution PNG, JPEG, or WebP graphic assets for seamless inclusion in web galleries or presentation decks. |
 | **PDF Unlocker** | `/tools/pdf-unlocker` | Audit PDF encryption, page counts and print/copy/edit restrictions, then remove passwords and permission flags locally with a lossless qpdf engine. Optionally linearize, scrub metadata or flatten annotations, and fall back to a raster page rebuild for maximum compatibility. |
 
-### Productivity (26)
+### Productivity (27)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -165,6 +165,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Fake Info Generator** | `/tools/fake-info-generator` | Generate comprehensive, realistic mock data and user identities for development and QA testing. Create randomized names, addresses, phone numbers, and emails instantly without exposing real or sensitive user information. |
 | **HTML Email Signature Generator** | `/tools/html-email-signature-generator` | Build a professional HTML email signature with five templates, live desktop, tablet and mobile previews, brand colors, custom fonts, photo upload, social links and call-to-action buttons. Copy rich HTML for Gmail or Outlook, or export HTML, plain text, vCard and JSON. |
 | **JWT Decoder** | `/tools/jwt-decoder` | Decode and analyze JSON Web Tokens (JWT) in real-time. Inspect the header, payload, signature, and verify signatures using a custom secret or public key. Adheres to strict security checks. |
+| **Kanban Board Online** | `/tools/kanban-board-online` | Use a private, customizable Kanban board with drag-and-drop cards, editable workflow columns, WIP limits that flag overloaded lanes, priorities, due dates, labels, browser storage, and Markdown or JSON export. |
 | **Link Shortener** | `/tools/link-shortner` | Transform long, clunky URLs into neat, compact, and easily shareable links. This tool is perfect for maximizing character counts on social media, improving click-through rates, and tracking link management seamlessly. |
 | **Meeting Time Planner** | `/tools/meeting-time-planner` | Find the best meeting time for teams across time zones. Score every slot against each participant's working hours, handle daylight saving automatically, compare local times and date shifts, filter for perfect overlaps, and export an .ics calendar invite. 100% browser-based and private. |
 | **NATO Alphabet** | `/tools/nato-phonetic-converter` | Convert any text to the NATO phonetic alphabet (Alpha, Bravo, Charlie…) used by military, aviation, and emergency services worldwide. Features real-time conversion, character-by-character breakdown with pronunciations, bidirectional decoding, and a full interactive reference chart. |
@@ -482,7 +483,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 191 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 192 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -513,7 +514,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 191 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 192 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation
