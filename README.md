@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>164 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>191 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-164_Available-10b981?style=flat-square" alt="164 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-191_Available-10b981?style=flat-square" alt="191 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,11 +63,11 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (164 Tools)
+## 🛠️ Tool Library (191 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
-### Developer (32)
+### Developer (34)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -78,6 +78,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Color Converter** | `/tools/color-converter` | Convert color codes between HEX, RGB, HSL, HSV, and CMYK formats. Adjust interactive sliders in real-time, generate color harmonies, verify WCAG readability contrast, simulate color blindness, and inspect tints & shades. |
 | **Config File Generator** | `/tools/config-file-generator` | Generate .gitignore, robots.txt, HTML meta tags and Apache .htaccess files from explained, selectable options. Cover operating systems, editors, frameworks, secrets, crawl rules, Open Graph, Twitter cards, security headers, caching, error pages and maintenance mode, then copy or download everything as a ZIP. |
 | **Cron Expression Builder** | `/tools/cron-expression-builder` | Build and explain standard five-field cron expressions with numbers, lists, ranges and steps, then preview upcoming run times in the browser's local timezone or UTC. Supports Unix-style syntax, not Quartz extensions. |
+| **CSS Grid Generator** | `/tools/css-grid-generator` | Design responsive CSS Grid layouts with a live preview. Set rows, columns, and gaps, add items in the canvas, drag to reposition, resize across tracks, customize the item styling, and copy HTML plus CSS, Tailwind, Bootstrap 5, or SCSS. |
 | **CSV Editor** | `/tools/csv-viewer` | An advanced, interactive CSV viewer and editor. Upload or paste CSV data to explore dynamically with table pagination, cell editing, column visibility toggles, descriptive column data profiling, custom SVG chart generation, and multi-format exports. |
 | **DNS & Email Authentication Checker** | `/tools/dns-email-auth-checker` | Look up public A, AAAA, CNAME, MX, NS, CAA and TXT records, then check SPF and DMARC records and query a chosen DKIM selector. Results are served from the DNS lookup endpoint; no email content or passwords are requested. |
 | **Domain Age Checker** | `/tools/domain-age-checker` | Uncover critical web history insights by looking up the exact registration date and age of any website domain. Essential for digital marketers, SEO specialists, and cybersecurity researchers analyzing site authority and trustworthiness. |
@@ -85,6 +86,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Email Detector** | `/tools/disposable-email-detector` | Detect temporary and disposable emails instantly. Verify syntax, check live MX records, find role-based addresses, correct common spelling typos, and process email lists in bulk. |
 | **Format Converter** | `/tools/media-format-converter` | Convert video and audio files (MP4, WebM, MKV, MOV, MP3, WAV, OGG, FLAC) directly in your browser. Local, private, and hardware-accelerated transcoding powered by MediaBunny. |
 | **Full Page Screenshot Tool** | `/tools/full-page-screenshot` | Capture high-quality full-page screenshots of any website. Customize viewports, enforce minimum font sizes (12px on mobile, 14px on desktop), block cookie banners/ads, and download as PNG, JPG, PDF, or WebP. |
+| **Google SERP Preview Tool** | `/tools/google-serp-preview` | Preview a Google-style SERP title and meta description with browser canvas pixel-width measurement, real-time desktop/mobile truncation, custom fonts and budgets, URL breadcrumbs, date and favicon controls. Copy production-ready meta tags; all processing is client-side. |
 | **Gradient Generator** | `/tools/gradient-generator` | Create beautiful CSS and Tailwind gradients. Customize colors, add multiple stops, choose linear, radial, or conic styles, and access advanced options like image export (PNG/SVG) and repeating gradients. |
 | **Hash Generator** | `/tools/hash-generator` | Generate, verify, benchmark, and analyze cryptographic hashes (SHA-256, MD5, SHA-1, SHA-512, SHA-3, Keccak-256, RIPEMD-160, CRC32, HMAC, PBKDF2). Features custom salt, HMAC keys, batch multi-line mode, file checksums, live matrix, and code generator. |
 | **IP Checker** | `/tools/ip-checker` | Inspect your public IP address or look up any IP address/domain to get detailed geolocation, network provider (ISP), timezone, local time, security flags, and an interactive map location. |
@@ -104,7 +106,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **UUID / ULID Generator** | `/tools/uuid-ulid-generator` | Generate cryptographically secure UUID v4, v7, v1 and v5 values, sortable ULIDs or custom NanoIDs. Format batches of up to 1,000, choose case, hyphens, braces and separators, inspect any UUID or ULID, and copy or download as TXT, JSON or CSV. 100% browser-based and private. |
 | **View Metadata** | `/tools/view-metadata` | Instantly reveal every hidden metadata detail inside any file — images (EXIF, GPS, camera info), PDFs, audio, video, documents, and more. No upload needed; everything runs 100% in your browser. |
 
-### Media (20)
+### Media (21)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -115,6 +117,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Color Palette Extractor** | `/tools/color-palette-extractor` | Analyze digital artwork or photos to capture dominant visual theme colors. Grab precise individual coordinates, extract detailed HEX, RGB, and HSL palettes, and export configurations directly into clean CSS sheets or Tailwind styling structures. |
 | **Favicon Generator** | `/tools/favicon-generator` | Create a professional favicon pack from any image in seconds. Apply rounded corners, background color, and custom padding, then download all standard sizes (16×16 to 512×512) as a ready-to-use ZIP — fully client-side with no uploads required. |
 | **GIF Maker** | `/tools/gif-maker` | Create animated GIFs from multiple images entirely in your browser. Upload frames, drag to reorder, set per-frame delays, choose output size and quality, enable ping-pong loops, dithering, transparency and more. No server uploads — 100% private. |
+| **HEIC Converter** | `/tools/heic-converter` | Convert HEIC and HEIF photos to JPEG, PNG, or WebP in your browser. Customize compression quality, resize large images, batch-process photos, and download the results individually or as a ZIP without uploading files. |
 | **Image Compressor** | `/tools/image-compressor` | Compress JPG, PNG, WebP and AVIF images directly in your browser. Target an exact file size, tune quality and dimensions, batch-compress large photo queues with no artificial count or file-size caps and per-file progress, compare before and after previews, and download individually or as a ZIP — with automatic EXIF/GPS metadata removal. |
 | **Image Cropper** | `/tools/image-cropper` | Crop, straighten, rotate and resize photos online with pixel-perfect control. Lock any aspect ratio, use social media presets, zoom and pan, flip images, apply composition grids and export at full source resolution as PNG, JPEG or WebP. Drag-and-drop, file picker and clipboard paste supported — all locally in your browser. |
 | **Image Editor** | `/tools/image-editor` | Apply professional photo filters including grayscale, sepia, invert, brightness, contrast, saturation, and blur. 100% client-side processing with intensity controls. No uploads required. |
@@ -170,7 +173,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Paragraph Formatter** | `/tools/paragraph-formatter` | Clean, format, and adjust alignments, line-spacings, case types, and styling of text paragraphs. Generate styled HTML or download clean text instantly. |
 | **Pomodoro Timer** | `/tools/pomodoro-timer` | Professional Pomodoro focus timer with customizable intervals, synthesized ambient audio (brown noise, rain, 40Hz gamma focus tone), integrated sprint task estimation, daily streak analytics, and distraction-free Zen mode. |
 | **Resume / CV Builder** | `/tools/resume-builder` | Build an ATS-friendly resume or CV with a live A4 or US Letter preview. Choose from four templates, customise the accent colour, typeface, spacing and margins, reorder or hide sections, add a photo, and compare your draft against a job advert. Print a vector PDF or export JSON, all locally. |
-| **Roman Numeral Converter** | `/tools/roman-numeral-converter` | Convert numbers to Roman numerals and back with ease. Features real-time conversion, step-by-step mathematical breakdown, interactive Roman keyboard, historical presets, and a detailed reference cheat sheet. |
+| **Roman Numeral Converter** | `/tools/roman-numeral-converter` | Convert numbers and Roman numerals in both directions, including extended overline notation up to 3,999,999. Batch-convert values, view step-by-step breakdowns, use a Roman keyboard, and consult the reference guide. |
 | **Task Prioritizer** | `/tools/task-prioritizer` | Professional Eisenhower Decision Matrix and multi-framework task prioritizer. Sort tasks by urgency and importance (Do First, Schedule, Delegate, Eliminate), evaluate Action Priority ROI, view Kanban boards, track deadlines, and export to CSV, JSON, PNG, or Markdown. |
 | **Text Analyzer Hub** | `/tools/text-analyzer-hub` | An all-in-one text processing utility hub. Analyze character, word, sentence, and line counts. Perform advanced case conversions, text cleanup (duplicate/empty line removal), find & replace with regular expressions, and base64/hex/binary/url encoding and decoding. |
 | **Time Greeting** | `/tools/dynamic-time-greeting-generator` | Create, customize, and generate personalized time-of-day greetings tailored to any target timezone. Features custom time brackets, recipient placeholders, 11+ multilingual packs, tone presets, 24-hour time simulator, visual card exporter, and ready-to-use React, JS, HTML, and email template snippets. |
@@ -179,13 +182,14 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Typing Test** | `/tools/typing-test` | Improve your typing speed and accuracy with this interactive typing speed test. Features live stats, real-time WPM graphs, key-by-key response heatmap, synthesized mechanical sound effects, and dynamic certificate downloads. |
 | **Zip Creator** | `/tools/zip-creator` | Bundle, compress, and create downloadable ZIP folders from multiple files or entire directory trees directly in your browser. Configure compression levels (Store, Fast, Balanced, Max Deflate), manage folder hierarchies, preview contents, inspect archives, and download instantly with 100% privacy. |
 
-### Calculator (22)
+### Calculator (23)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Age Calculator** | `/tools/age-calculate` | Calculate your precise chronological age or the exact duration between two dates down to the exact number of years, months, weeks, and days. Perfect for birthday countdowns, milestone tracking, and administrative record-keeping. |
 | **BMI Calculator** | `/tools/bmi-calculator` | Evaluate body composition by calculating your Body Mass Index (BMI) using your height and weight parameters. This health tool categorizes results according to standard medical ranges to help you monitor your overall fitness and wellness. |
 | **Bra Calculator** | `/tools/bra-size-calculator` | Calculate your professional and accurate bra size using the gold-standard r/ABraThatFits 6-measurement algorithm or standard basic sizing. Supports international conversions, sister sizing, shape adjustments, AMAB trans-inclusive sizing, and features an interactive SVG visualizer with exportable PDF fit reports. |
+| **Cooking Converter** | `/tools/cooking-converter` | Convert kitchen volume, weight, ingredient measures and oven temperatures. Scale recipe quantities by servings and customize ingredient density and decimal precision. |
 | **Days Tracker** | `/tools/days-tracker` | An intuitive calendar planning utility that calculates the exact target end date by adding or subtracting a specific number of days from your chosen starting point. Great for project timelines, deadline tracking, and shipping estimations. |
 | **Discount Calculator** | `/tools/discount-calculator` | Calculate discount savings, sale prices, double discounts, tax rates, BOGO deals, and compare unit prices. Features history tracking, custom currencies, and exportable PDF summaries. |
 | **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
@@ -206,7 +210,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Water Calculator** | `/tools/water-intake-calculator` | Calculate your daily fluid and water requirements based on body weight, age, gender, activity level, climate, pregnancy/breastfeeding, caffeine, and diet. Features advanced options, metric & imperial unit toggles, an interactive daily intake logger, hourly schedules, and downloadable PDF reports. |
 | **Zakat Calculator** | `/tools/zakat-calculator` | Calculate your yearly Zakat obligation easily. Enter cash, gold, silver, investments, and liabilities to find your net wealth and due Zakat with advanced Nisab, calendar rate adjustments, and custom settings. |
 
-### Fun (7)
+### Fun (11)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -214,7 +218,11 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Coin Flip & Dice** | `/tools/coin-flip-dice` | Flip custom coins with editable faces, colours and weights, or roll d4, d6, d8, d10, d12, d20, d100 or any side count from 2 to 1000. Roll pools with flat modifiers, use advantage or disadvantage, and review distribution stats and a private session history with CSV export. |
 | **Dog & Cat Age Calculator** | `/tools/dog-cat-age-calculator` | Convert your dog or cat's age into human years with size-aware dog charts and lifestyle-aware cat conversions, then explore life stages, typical lifespan and remaining years. Add a gotcha day, track the next birthday and milestone dates, and export a share link, branded PNG card, CSV or JSON — 100% in your browser. |
 | **Love Compatibility Test** | `/tools/love-compatibility-test` | Discover how compatible you are with your partner using name numerology, zodiac astrology, love languages, MBTI personality types, and relationship goals. A fun and insightful multi-dimensional compatibility analysis. |
+| **Memory Match Game** | `/tools/memory-match-game` | Play a responsive memory card game with adjustable pair counts, animal, food and symbol themes, move tracking and a timer. |
+| **Number Guessing Game** | `/tools/number-guessing-game` | Play a number guessing game with custom ranges, adjustable attempts, higher/lower clues, warmer/colder hints, streaks and guess history. |
 | **Random Picker** | `/tools/random-picker` | Draw one winner or several names, shuffle an entire list, split people into balanced teams, or generate unique random numbers. Filter duplicates, apply per-item weights, tune the reveal animation, then export results and history as CSV. Your pool starts empty and never leaves the browser. |
+| **Rock Paper Scissors** | `/tools/rock-paper-scissors` | Play Rock Paper Scissors online with classic or Lizard–Spock rules, configurable best-of matches, a running score and recent-round history. |
+| **Tic Tac Toe** | `/tools/tic-tac-toe` | Play Tic Tac Toe against a computer with easy, tactical or unbeatable difficulty, or challenge a friend locally. Track wins, draws and undo moves. |
 | **Wheel Spinner** | `/tools/wheel-spinner` | Spin a customisable prize wheel built from your own options, each with its own weight and colour. Choose weighted or equal odds, bulk-paste lists, apply palettes, add sound and confetti, remove winners for elimination rounds, and export the wheel or spin history as JSON or CSV. |
 | **Zodiac Sign Calculator** | `/tools/zodiac-sign-calculator` | Calculate your exact Zodiac Sun Sign, Vedic Rashi, Chinese Zodiac animal, Decan sub-ruler, Cusp traits, and love compatibility with an interactive astrological breakdown, personality matrix, and exportable PNG profile card. |
 
@@ -243,20 +251,36 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Password Strength Tester** | `/tools/password-strength-tester` | Analyze your password strength with entropy calculation, crack time estimation, security checklist, and advanced character analysis — all locally in your browser. |
 | **Suspicious URL Analyzer** | `/tools/suspicious-url-analyzer` | Analyze any URL for phishing signals with 27 heuristics covering punycode, lookalike domains, risky TLDs, IP hosts, URL shorteners, credential traps and more. Score risk with adjustable strictness, bulk-scan a list, add custom allow and block rules, inspect URL anatomy and export the findings. |
 
-### Text (10)
+### Text (26)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
+| **Arabic Dummy Text Generator** | `/tools/arabic-dummy-text-generator` | Generate customizable Arabic placeholder text with right-to-left preview, flexible lengths, formatting, and local export. |
 | **Bangla Converter** | `/tools/bijoy-unicode-converter` | Convert Bengali text seamlessly between legacy Bijoy (SutonnyMJ/ANSI) and modern Unicode layouts. Includes support for SomewhereIn and Boishakhi keyboard formats, dynamic font scaling, file imports, character references, and instant downloads. |
+| **Bangla Dummy Text Generator** | `/tools/bangla-dummy-text-generator` | Generate customizable Bangla placeholder text by words, characters, sentences, or paragraphs, with local copy and export options. |
 | **Binary Converter** | `/tools/binary-decoder` | Instantly convert text to binary code and decode binary back to plain text. Customize byte separators (spaces, commas, none), explore bit-level editing, check character statistics, and view a complete ASCII binary reference chart. |
 | **Braille Converter** | `/tools/braille-decoder` | Encode text into Braille or decode Braille back to readable text. Supports Bangla (Bengali Braille) and English (Grade 1 Standard Braille) with a full visual dot-pattern reference chart. Real-time conversion — all client-side with no uploads needed. |
 | **Case Converter** | `/tools/case-converter` | Streamline text editing by instantly shifting code or copy blocks between standard string schemas. Safely swap formatting between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case. |
+| **Chinese Dummy Text Generator** | `/tools/chinese-dummy-text-generator` | Generate Chinese placeholder copy with adjustable text units, character counts, paragraph layouts, custom vocabulary, and export. |
 | **Deduplicate Lines** | `/tools/remove-duplicate-lines` | Instantly remove duplicate lines from any text. Supports case-insensitive matching, leading/trailing whitespace trimming, blank line removal, regex-based line filtering, 6 sort modes (A–Z, Z–A, length, reverse, shuffle), and optional line-number prepending. Copy or download your clean output in one click. |
 | **Dummy Text Generator** | `/tools/dummy-text-generator` | Generate customized dummy text locally. Specify exact word count, character limits, or paragraph quantities. Choose from classic Lorem Ipsum, modern Tech Speak, or Sci-Fi Space vocabularies, with support for standard HTML paragraph tags. |
+| **Emoji Remover & Extractor** | `/tools/emoji-remover-extractor` | Remove emoji from text, extract every occurrence or unique glyphs, and replace them with custom tags. Unicode grapheme-aware handling keeps ZWJ family sequences, regional flags, keycaps and skin-tone variants together. Copy or download results locally. |
 | **Fancy Text** | `/tools/fancy-text-generator` | Transform plain text into cool Unicode styles, cursive fonts, gothic calligraphy, and glitch styles for profiles and social posts. |
+| **French Dummy Text Generator** | `/tools/french-dummy-text-generator` | Build French placeholder text with adjustable length, sentence rhythm, paragraph structure, custom vocabulary, and export formats. |
+| **German Dummy Text Generator** | `/tools/german-dummy-text-generator` | Generate German placeholder copy with custom length, paragraph rhythm, vocabulary, text case, and export format. |
+| **Hindi Dummy Text Generator** | `/tools/hindi-dummy-text-generator` | Build Hindi placeholder copy with flexible word, character, sentence, and paragraph counts plus HTML, Markdown, and text output. |
+| **Indonesian Dummy Text Generator** | `/tools/indonesian-dummy-text-generator` | Generate Indonesian placeholder text with adjustable size, sentence rhythm, custom vocabulary, structure, and export. |
+| **Italian Dummy Text Generator** | `/tools/italian-dummy-text-generator` | Create Italian placeholder copy with configurable counts, layout, vocabulary, capitalization, and local file downloads. |
 | **Morse Code Decoder** | `/tools/morse-code-decoder` | Instantly translate text to Morse code or decode Morse signals back to readable text. Features real-time translation, audio playback with adjustable speed and tone, a visual dot/dash display, and a complete A–Z reference chart — all client-side with no uploads needed. |
+| **Nepali Dummy Text Generator** | `/tools/nepali-dummy-text-generator` | Generate Nepali placeholder text with customizable length, sentence and paragraph rhythm, vocabulary, and export settings. |
+| **Persian Dummy Text Generator** | `/tools/persian-dummy-text-generator` | Create Persian placeholder copy with configurable word, character, sentence, and paragraph counts, right-to-left preview, and export. |
+| **Portuguese Dummy Text Generator** | `/tools/portuguese-dummy-text-generator` | Generate Portuguese placeholder copy with customizable length, layout, vocabulary, formatting, and download options. |
+| **Russian Dummy Text Generator** | `/tools/russian-dummy-text-generator` | Build Russian placeholder text with word, character, sentence, and paragraph controls plus Markdown, HTML, and text exports. |
+| **Spanish Dummy Text Generator** | `/tools/spanish-dummy-text-generator` | Generate Spanish placeholder text in your chosen length and structure, then copy or download plain text, Markdown, or HTML. |
 | **Text Repeater** | `/tools/text-repeater` | Automate tedious data generation tasks by replicating text loops thousands of times instantly. Configure tailored styling constraints such as custom item delimiters, specific spacing additions, or programmatic line breaks. |
 | **TrekGlyph Tool** | `/tools/trekglyph-encoder-decoder` | Instantly translate plain text into exclusive custom geometric TrekGlyph cipher using '▲' and '▼' symbols, and decode it back in real-time. Features real-time interactive conversion, a click-to-insert symbol pad, and a complete symbol reference dictionary. |
+| **Turkish Dummy Text Generator** | `/tools/turkish-dummy-text-generator` | Create Turkish placeholder text with adjustable counts, sentence patterns, custom vocabulary, case controls, and exports. |
+| **Ukrainian Dummy Text Generator** | `/tools/ukrainian-dummy-text-generator` | Generate Ukrainian placeholder text with adjustable size and layout, custom vocabulary, repeatable seeds, and export formats. |
 
 ### Time & Date (1)
 
@@ -282,13 +306,16 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Travel Budget** | `/tools/travel-budget-splitter` | Plan, track, and split travel expenses with group members. Supports customizable travel categories, budget limits, multi-currency conversion, custom exchange rates, complex split rules (equal, weights, percentages, unequal, exclusions), debt simplification settlement, and PDF export. |
 | **Visited Countries Map** | `/tools/country-visited-map` | Track every country you've been to on an interactive world map. Mark countries, see what % of the world you've explored, and build a shareable travel map you can keep updating. Fully customizable colors, export to PNG/JSON/CSV, and shareable links — all client-side and private. |
 
-### Health (3)
+### Health (6)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Baby Growth Percentile & Feeding Calculator** | `/tools/baby-growth-feeding-calculator` | Track baby weight, length and head circumference against WHO-aligned references. See z-scores, percentiles and a growth chart, apply corrected age for premature babies, log measurements over time, estimate daily milk volume, formula scoops and feed times, and export a PDF summary or CSV log. |
+| **Calorie Calculator** | `/tools/calorie-calculator` | Estimate resting energy, daily maintenance calories and customizable targets using metric or imperial inputs, Mifflin–St Jeor or Katch–McArdle equations, activity levels and macro splits. |
 | **Health Recommender** | `/tools/health-checkup-recommender` | Generate an evidence-based, fully customizable medical checkup & preventive screening plan based on age, gender, lifestyle habits, vitals (BMI), symptoms, family genetics, and diagnosed conditions. Features 36+ clinical investigations, interactive test checklist, custom test adder, doctor discussion guide, and downloadable high-resolution multi-page PDF reports with custom branding. |
+| **Nutrition Calculator** | `/tools/nutrition-calculator` | Build a meal nutrition panel from editable food profiles. Calculate calories, protein, carbohydrates, fat, fiber, sugar and sodium, adjust serving counts and comparison targets, and export a CSV summary. |
 | **Pregnancy Due Date Calculator** | `/tools/pregnancy-due-date-calculator` | Estimate your pregnancy due date from your last period, conception date, ultrasound scan or IVF transfer. See gestational age, trimester progress, days to go, conception and implantation estimates, full-term and milestone windows, then copy a summary or download an .ics calendar. 100% browser-based and private. |
+| **Running Pace Calculator** | `/tools/running-pace-calculator` | Calculate running pace and speed, plan even-pace checkpoints, and project 5K, 10K, half-marathon and marathon times in kilometers or miles with a customizable prediction exponent. |
 
 ### Design (11)
 
@@ -455,7 +482,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 164 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 191 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -486,7 +513,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 164 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 191 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation

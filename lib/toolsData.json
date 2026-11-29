@@ -3958,5 +3958,21 @@
     "icon": "Brain",
     "keywords": ["memory match game", "memory card game online", "matching pairs game", "brain memory game", "flip card matching game"],
     "categories": ["Fun"]
+  },
+  {
+    "title": "Google SERP Preview Tool",
+    "link": "/tools/google-serp-preview",
+    "description": "Preview a Google-style SERP title and meta description with browser canvas pixel-width measurement, real-time desktop/mobile truncation, custom fonts and budgets, URL breadcrumbs, date and favicon controls. Copy production-ready meta tags; all processing is client-side.",
+    "icon": "Search",
+    "keywords": ["google serp preview", "serp preview tool", "google search result preview", "meta title preview", "meta description preview", "seo snippet preview", "pixel width title checker", "serp simulator", "google title truncation checker", "meta description pixel checker", "desktop mobile serp preview", "seo tools"],
+    "categories": ["Developer"]
+  },
+  {
+    "title": "Emoji Remover & Extractor",
+    "link": "/tools/emoji-remover-extractor",
+    "description": "Remove emoji from text, extract every occurrence or unique glyphs, and replace them with custom tags. Unicode grapheme-aware handling keeps ZWJ family sequences, regional flags, keycaps and skin-tone variants together. Copy or download results locally.",
+    "icon": "Smile",
+    "keywords": ["emoji remover", "remove emoji from text", "emoji extractor", "extract emoji from text", "emoji replacement tool", "emoji stripper", "remove emojis online", "unicode emoji grapheme", "extract unique emoji", "emoji counter", "remove emoji from string", "emoji text cleaner"],
+    "categories": ["Text"]
   }
 ]
