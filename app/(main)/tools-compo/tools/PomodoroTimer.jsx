@@ -75,9 +75,17 @@ import {
 
 const STORAGE_KEY = "toolstrek_pomodoro_state_v1";
 
+const getNotificationPermission = () => {
+  if (typeof window === "undefined") return "default";
+  if (!window.isSecureContext) return "insecure";
+  if (!("Notification" in window)) return "unsupported";
+  return window.Notification.permission;
+};
+
 export default function PomodoroTimer() {
   // ─── Settings & Preferences State ───
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [notificationPermission, setNotificationPermission] = useState("checking");
 
   // ─── Timer State ───
   const [mode, setMode] = useState(TIMER_MODES.FOCUS);
@@ -116,6 +124,17 @@ export default function PomodoroTimer() {
   // Latest timeLeft, kept outside deps so the timer engine interval isn't
   // re-created on every tick.
   const timeLeftRef = useRef(timeLeft);
+
+  useEffect(() => {
+    // Read permission after hydration so the server and first client render match.
+    const syncPermission = () => setNotificationPermission(getNotificationPermission());
+    const timerId = window.setTimeout(syncPermission, 0);
+    window.addEventListener("focus", syncPermission);
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener("focus", syncPermission);
+    };
+  }, []);
 
   // ─── Current Theme Lookup ───
   const currentTheme = useMemo(() => {
@@ -240,16 +259,74 @@ export default function PomodoroTimer() {
   }, []);
 
   // ─── Request Desktop Notification Permission ───
-  const requestNotificationPermission = useCallback(async () => {
-    if (typeof window !== "undefined" && "Notification" in window) {
-      if (Notification.permission === "default") {
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          toast.success("Desktop notifications enabled!");
-        }
+  const requestNotificationPermission = useCallback(async ({ showFeedback = false } = {}) => {
+    let permission = getNotificationPermission();
+    if (permission === "insecure" || permission === "unsupported") {
+      setNotificationPermission(permission);
+      if (showFeedback) {
+        toast.error(
+          permission === "insecure"
+            ? "Desktop notifications require a secure HTTPS connection."
+            : "This browser does not support desktop notifications."
+        );
+      }
+      return false;
+    }
+
+    if (permission === "default") {
+      try {
+        permission = await window.Notification.requestPermission();
+      } catch (error) {
+        console.warn("Could not request desktop notification permission", error);
+        permission = getNotificationPermission();
       }
     }
+
+    setNotificationPermission(permission);
+    if (permission === "granted") {
+      if (showFeedback) toast.success("Desktop notifications are enabled.");
+      return true;
+    }
+
+    if (showFeedback && permission === "denied") {
+      toast.error("Notifications are blocked for this site. Allow them in your browser’s site settings.");
+    }
+    return false;
   }, []);
+
+  const showDesktopNotification = useCallback((title, body) => {
+    if (!settings.desktopNotifications) return false;
+
+    const permission = getNotificationPermission();
+    setNotificationPermission(permission);
+    if (permission !== "granted") return false;
+
+    try {
+      const notification = new window.Notification(title, {
+        body,
+        icon: "/favicon.ico",
+        tag: "toolstrek-pomodoro-session",
+        renotify: true
+      });
+      notification.onclick = () => {
+        window.focus();
+        notification.close();
+      };
+      return true;
+    } catch (error) {
+      console.error("Could not display the Pomodoro desktop notification", error);
+      toast.error("The browser could not display the notification. Check this site’s and your system’s notification settings.");
+      return false;
+    }
+  }, [settings.desktopNotifications]);
+
+  const handleTestNotification = useCallback(() => {
+    if (showDesktopNotification("Pomodoro notifications are working", "Your next completed focus session or break will notify you here.")) {
+      toast.success("Test notification sent to your desktop.");
+    } else {
+      toast.error("Could not send the test notification. Check this site’s and your system’s notification settings.");
+    }
+  }, [showDesktopNotification]);
 
   // ─── Switch Modes ───
   const switchMode = useCallback(
@@ -285,23 +362,15 @@ export default function PomodoroTimer() {
     }
 
     // 2. Browser Desktop Notification
-    if (settings.desktopNotifications && typeof window !== "undefined" && "Notification" in window) {
-      if (Notification.permission === "granted") {
-        const title =
-          mode === TIMER_MODES.FOCUS
-            ? "🍅 Focus Session Complete!"
-            : "☕ Break Finished! Ready to focus?";
-        const body =
-          mode === TIMER_MODES.FOCUS
-            ? "Fantastic work! Step away, stretch, and recharge."
-            : "Break is over. Let's get into the flow state!";
-        try {
-          new Notification(title, {
-            body,
-            icon: "/favicon.ico"
-          });
-        } catch (_) {}
-      }
+    if (settings.desktopNotifications) {
+      const isFocusComplete = mode === TIMER_MODES.FOCUS;
+      const title = isFocusComplete ? "🍅 Focus session complete" : "☕ Break finished";
+      const body = isFocusComplete
+        ? activeTask?.title
+          ? `Great work on “${activeTask.title}”. Time to take a break.`
+          : "Great work. Time to take a restorative break."
+        : "Your break is over. Ready to focus again?";
+      showDesktopNotification(title, body);
     }
 
     // 3. Update Session History & Analytics
@@ -377,7 +446,8 @@ export default function PomodoroTimer() {
     dailyFocusMinutes,
     switchMode,
     triggerConfetti,
-    saveToStorage
+    saveToStorage,
+    showDesktopNotification
   ]);
 
   // Keep the latest timeLeft readable by the timer engine without adding it to deps
@@ -524,8 +594,8 @@ export default function PomodoroTimer() {
 
   // ─── Timer Action Handlers ───
   const handleTogglePlay = () => {
-    if (!isRunning) {
-      requestNotificationPermission();
+    if (!isRunning && settings.desktopNotifications) {
+      void requestNotificationPermission();
     }
     setIsRunning((prev) => !prev);
   };
@@ -1739,11 +1809,53 @@ export default function PomodoroTimer() {
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (val) requestNotificationPermission();
+                      if (val) void requestNotificationPermission({ showFeedback: true });
                     }}
                     className="accent-rose-600 rounded-sm w-4 h-4 cursor-pointer"
                   />
                 </label>
+                <div className="rounded-xl border border-gray-200 bg-white/70 p-3 dark:border-gray-700 dark:bg-gray-900/50" role="status" aria-live="polite">
+                  <div className="flex items-start gap-2">
+                    {notificationPermission === "granted" ? (
+                      <Bell className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <BellOff className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" />
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">
+                        {notificationPermission === "granted" && "Browser permission is allowed"}
+                        {notificationPermission === "checking" && "Checking browser notification permission…"}
+                        {notificationPermission === "default" && "Browser permission has not been granted yet"}
+                        {notificationPermission === "denied" && "Notifications are blocked for this site"}
+                        {notificationPermission === "unsupported" && "This browser does not support desktop notifications"}
+                        {notificationPermission === "insecure" && "Desktop notifications need a secure HTTPS connection"}
+                      </p>
+                      <p className="mt-1 text-[10px] leading-relaxed text-gray-500 dark:text-gray-400">
+                        {notificationPermission === "denied"
+                          ? "Use the site controls beside the address bar to allow notifications, then return here."
+                          : "Keep this timer tab open; it can run in the background. Browser or system Focus / Do Not Disturb settings can hide desktop alerts."}
+                      </p>
+                    </div>
+                  </div>
+                  {settings.desktopNotifications && notificationPermission === "default" && (
+                    <button
+                      type="button"
+                      onClick={() => void requestNotificationPermission({ showFeedback: true })}
+                      className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-700 transition hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                    >
+                      Enable desktop notifications
+                    </button>
+                  )}
+                  {settings.desktopNotifications && notificationPermission === "granted" && (
+                    <button
+                      type="button"
+                      onClick={handleTestNotification}
+                      className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-700 transition hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                    >
+                      Send test notification
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Color Theme Selector */}

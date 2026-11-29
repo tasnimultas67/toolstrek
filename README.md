@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>198 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>205 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-198_Available-10b981?style=flat-square" alt="198 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-205_Available-10b981?style=flat-square" alt="205 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,7 +63,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (198 Tools)
+## 🛠️ Tool Library (205 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
@@ -135,12 +135,13 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Video Trimmer** | `/tools/video-trimmer` | Trim video and audio with frame-accurate in and out points, a scrubbable timeline and live selection preview. Resize, set the bitrate, mute audio, then export MP4, WebM, MKV, M4A, MP3, WAV or OGG. Processing runs locally with MediaBunny and WebCodecs, so files never leave your device. |
 | **Voice Recorder & Mic / Camera Test** | `/tools/voice-recorder` | Record voice notes, inspect your microphone with a live waveform, dB meter, noise floor and clipping readout, and check any webcam with resolution selection, framing guides and PNG snapshots. Choose WebM, OGG, M4A or WAV with bitrate, sample rate, mono or stereo and audio processing. Nothing is uploaded. |
 
-### PDF (14)
+### PDF (18)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Email Converter** | `/tools/email-to-pdf` | Convert EML email files to high-quality PDF documents right in your browser. Configure paper size (A4, Letter, A3), orientation, margins, headers toggle, font styles, and color modes, while extracting and downloading attachments. |
 | **Image to PDF Converter** | `/tools/image-to-pdf` | Compile distinct photographs, graphical designs, or scanned documents directly into a standardized multi-page PDF document. Arrange image orders dynamically to create polished digital portfolios, reports, or shared handouts. |
+| **Markdown to PDF** | `/tools/markdown-to-pdf` | Convert Markdown into a paginated PDF with GitHub Flavored Markdown, syntax-highlighted code, tables, task lists, typography, paper sizes, margins, page numbers, and private local rendering. |
 | **N-Up PDF** | `/tools/n-up-pdf` | Optimize layout designs and printing overhead costs by packing multiple distinct target pages onto a single sheet of paper. Fully customize grid distributions ($2$-up, $4$-up, etc.) for streamlined hand-out creation and material conservation. |
 | **PDF Attachments** | `/tools/add-attachments` | Supercharge document packets by embedding supplementary files, supporting spread-sheets, or media assets directly within the internal architecture of your target PDF. Keep all project context bound inside one neat container. |
 | **PDF Combiner** | `/tools/combine-files-to-pdf` | An advanced file assembly hub designed to stitch independent document fragments into unified, high-quality portfolios. Easily organize diverse pages in logical sequences and lock them down within a single clean master file. |
@@ -153,6 +154,9 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **PDF Splitter** | `/tools/pdf-split` | Break down large, bulky PDF records into targeted standalone files. Extract specific page ranges, divide individual chapters, or isolate single-page certificates quickly and efficiently without modifying original structures. |
 | **PDF to Image** | `/tools/pdf-to-image` | Extract individual elements or complete document layouts from cumbersome portable files. Convert distinct PDF pages into high-resolution PNG, JPEG, or WebP graphic assets for seamless inclusion in web galleries or presentation decks. |
 | **PDF Unlocker** | `/tools/pdf-unlocker` | Audit PDF encryption, page counts and print/copy/edit restrictions, then remove passwords and permission flags locally with a lossless qpdf engine. Optionally linearize, scrub metadata or flatten annotations, and fall back to a raster page rebuild for maximum compatibility. |
+| **Remove PDF Annotations** | `/tools/remove-pdf-annotations` | Inspect and remove PDF comments, highlights, drawings, stamps, or links by type and page range. Preserve interactive form fields, verify what remains, and download the cleaned PDF locally. |
+| **Remove PDF Restrictions** | `/tools/remove-pdf-restrictions` | Audit and remove printing, copying, and editing permission restrictions from PDFs you are authorized to modify. Process documents locally with a lossless qpdf engine and verify the output. |
+| **Sign PDF** | `/tools/sign-pdf` | Add a visible electronic signature to PDF pages. Draw it, type a script-style name, or upload a signature image; set page, size, opacity and placement, add optional signer details, and export locally. |
 
 ### Productivity (27)
 
@@ -186,7 +190,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Typing Test** | `/tools/typing-test` | Improve your typing speed and accuracy with this interactive typing speed test. Features live stats, real-time WPM graphs, key-by-key response heatmap, synthesized mechanical sound effects, and dynamic certificate downloads. |
 | **Zip Creator** | `/tools/zip-creator` | Bundle, compress, and create downloadable ZIP folders from multiple files or entire directory trees directly in your browser. Configure compression levels (Store, Fast, Balanced, Max Deflate), manage folder hierarchies, preview contents, inspect archives, and download instantly with 100% privacy. |
 
-### Calculator (26)
+### Calculator (28)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -199,10 +203,12 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
 | **Factorial Calculator** | `/tools/factorial-calculator` | Calculate factorials with exact BigInt precision, including double factorials, derangements, permutations, combinations and prime factorization. See trailing zeros, digit counts and Stirling's approximation, generate a reference table and copy or download full values up to n = 100,000. |
 | **Fibonacci Generator** | `/tools/fibonacci-generator` | Generate exact Fibonacci sequences with BigInt up to index 100,000. Choose custom seeds, ranges, steps and negative indices, check whether a number is Fibonacci, inspect prime terms, digit counts and golden-ratio convergence, build Zeckendorf decompositions, and export as text, CSV or JSON. |
+| **Land Unit Converter** | `/tools/land-unit-converter` | Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration. |
 | **Matrix Calculator** | `/tools/matrix-calculator` | Add, multiply, invert and decompose matrices up to 8 × 8 with live results. Sixteen operations include determinant, inverse, rank, trace, adjugate, cofactor, RREF, integer powers, Kronecker and Hadamard products and solving Ax = b, with precision controls and CSV, TSV, LaTeX or JSON export. |
 | **Matrix Generator** | `/tools/matrix-generator` | Generate random, identity, diagonal, triangular, symmetric, skew-symmetric, sparse, Hilbert, Vandermonde and other matrices in one click. Control size, number range, decimals and seed reproducibility, edit cells directly, inspect determinant, rank, inverse and transpose, and export to CSV, TSV, JSON, LaTeX, Markdown, Python, MATLAB or JavaScript. |
 | **Paint Calculator** | `/tools/paint-calculator` | Estimate paint and primer for room walls and optional ceilings. Deduct door and window openings, customize coats, coverage and waste, then plan the least-cost combination of editable tin sizes and example prices in litres or US gallons. |
 | **Percentage Calculator** | `/tools/percentage-calculator` | A five-in-one percentage calculator for X% of Y, what percent X is of Y, percentage increase or decrease, adding or subtracting a percentage, and reverse percentages. Every result includes the substituted formula, step-by-step working and one-click copy. |
+| **Projectile Motion Calculator** | `/tools/projectile-motion-calculator` | Calculate and plot projectile range, peak height, and flight time from launch speed, angle, starting elevation, and gravity. Add custom gravity, quadratic drag, wind, object properties, and output units. |
 | **Random Number Generator** | `/tools/random-number-generator` | Cryptographically secure (CSPRNG) and reproducible seeded Random Number Generator. Features customizable ranges, polyhedral RPG dice roller (D20, D6, D100 with Advantage/Disadvantage), Gaussian/Poisson/Binomial probability distributions, lottery & raffle picker, interactive empirical histogram, and multi-format export. |
 | **Savings Calculator** | `/tools/savings-calculator` | Calculate how your savings grow over time. Plan with initial deposits, recurring contributions, compound interest intervals, and advanced options like inflation, taxes, and annual increase step-ups. Export clean PDF reports. |
 | **Shoe & Clothing Size Converter** | `/tools/shoe-clothing-size-converter` | Convert shoe and clothing sizes between EU, UK, US, Mondopoint and centimetres for women, men and children. Add foot or body measurements for a size recommendation, compare brand-specific fit notes, build a custom conversion chart and export it as CSV or PDF. |
@@ -303,12 +309,13 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Invoice Generator** | `/tools/invoice-generator` | Create professional invoices online for free with a live preview and instant totals. Add unlimited line items with per-item tax and discounts, choose inclusive or exclusive tax, switch between 40 currencies, upload your logo, pick a template and accent colour, then download a print-ready vector PDF or print directly. Drafts auto-save locally in your browser. |
 | **Wedding Budget** | `/tools/wedding-budget-allocator` | Allocate, customize, and track your wedding budget. Features guest count sliders, interactive priority profiles, manual category sliders, estimated vs. actual itemized trackers, custom categories, a dynamic SVG donut chart, and high-quality PDF exports. |
 
-### Travel (5)
+### Travel (6)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Flight Duration Calculator** | `/tools/flight-duration-calculator` | Calculate exact flight duration with automatic time zone and daylight-saving handling. Solve for duration, arrival time or departure time, build multi-city itineraries with up to six flights, check layover risk, add door-to-door airport buffers and export a PDF report. 100% browser-based and private. |
 | **Fuel Cost & Road Trip Calculator** | `/tools/fuel-cost-calculator` | Calculate fuel cost for any road trip in metric or imperial units. Include round trips, L/100 km, km/L, US or UK MPG, passenger splits, tolls, parking, accommodation, food, budget, fuel stops and CO₂, then copy a summary or download a CSV. 100% browser-based and private. |
+| **Geodetic Distance Calculator** | `/tools/geodetic-distance-calculator` | Measure the shortest ellipsoid surface distance and bearings between geographic coordinates. Choose WGS 84, GRS 80, Clarke 1866, or a custom model, inspect a route diagram, and optionally include an elevation-difference estimate. |
 | **Packing List Generator** | `/tools/packing-list-generator` | Build a fully customizable travel packing checklist with collapsible categories, priority levels (High / Medium / Low), add/edit/delete items and categories, trip settings (name, destination, dates, travelers, trip type), mark-all / clear-all, filter by packed/unpacked, and one-click PDF export. |
 | **Travel Budget** | `/tools/travel-budget-splitter` | Plan, track, and split travel expenses with group members. Supports customizable travel categories, budget limits, multi-currency conversion, custom exchange rates, complex split rules (equal, weights, percentages, unequal, exclusions), debt simplification settlement, and PDF export. |
 | **Visited Countries Map** | `/tools/country-visited-map` | Track every country you've been to on an interactive world map. Mark countries, see what % of the world you've explored, and build a shareable travel map you can keep updating. Fully customizable colors, export to PNG/JSON/CSV, and shareable links — all client-side and private. |
@@ -489,7 +496,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 198 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 205 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -520,7 +527,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 198 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 205 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation

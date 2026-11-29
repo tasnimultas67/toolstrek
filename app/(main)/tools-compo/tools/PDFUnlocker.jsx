@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   AlertCircle,
@@ -27,26 +27,7 @@ import {
   UploadCloud,
   X,
 } from "lucide-react";
-import ToolPageShell from "../ToolPageShell";
-import BackButton from "@/components/BackButton";
-import FavoriteButton from "@/components/FavoriteButton";
-import { useRecentTools } from "@/hooks/useRecentTools";
-
-const TOOL_META = {
-  title: "PDF Unlocker",
-  link: "/tools/pdf-unlocker",
-  description:
-    "Remove PDF passwords and restrictions locally with a lossless qpdf engine, audit encryption and permissions, or rebuild protected pages when needed.",
-  icon: "Unlock",
-  keywords: [
-    "pdf unlocker",
-    "remove pdf password",
-    "unlock pdf",
-    "pdf restrictions remover",
-    "decrypt pdf",
-  ],
-  categories: ["PDF", "Security"],
-};
+import StudioPage from "./StudioPage";
 
 const DEFAULT_OPTIONS = {
   engine: "lossless",
@@ -93,9 +74,9 @@ function formatBytes(bytes) {
   return `${value.toFixed(value >= 10 || index === 0 ? 0 : 1)} ${units[index]}`;
 }
 
-function getOutputName(name, rebuilt = false) {
+function getOutputName(name, rebuilt = false, restrictionMode = false) {
   const base = String(name || "document.pdf").replace(/\.pdf$/i, "");
-  return `${base}-${rebuilt ? "rebuilt" : "unlocked"}.pdf`;
+  return `${base}-${rebuilt ? "rebuilt" : restrictionMode ? "restrictions-removed" : "unlocked"}.pdf`;
 }
 
 function isPdf(file) {
@@ -404,7 +385,8 @@ function buildQpdfArgs(options, password) {
   return args;
 }
 
-export default function PDFUnlocker() {
+export default function PDFUnlocker({ mode = "unlocker" }) {
+  const restrictionMode = mode === "restrictions";
   const [file, setFile] = useState(null);
   const [bytes, setBytes] = useState(null);
   const [password, setPassword] = useState("");
@@ -424,12 +406,6 @@ export default function PDFUnlocker() {
   const [qpdfReady, setQpdfReady] = useState(false);
   const [isolation, setIsolation] = useState(true);
   const fileInputRef = useRef(null);
-  const { addRecentTool } = useRecentTools();
-
-  useEffect(() => {
-    addRecentTool(TOOL_META);
-  }, [addRecentTool]);
-
   useEffect(() => {
     // The route's COOP/COEP headers are only observable after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -586,7 +562,7 @@ export default function PDFUnlocker() {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast.success("Unlocked PDF downloaded.");
+    toast.success(restrictionMode ? "Updated PDF downloaded." : "Unlocked PDF downloaded.");
   };
 
   const unlock = async () => {
@@ -608,7 +584,7 @@ export default function PDFUnlocker() {
     setResult(null);
 
     try {
-      if (options.engine === "raster") {
+      if (!restrictionMode && options.engine === "raster") {
         setBusyStage("Rebuilding pages with a compatible renderer…");
         setProgress(10);
         const output = await rebuildWithRaster(
@@ -621,7 +597,7 @@ export default function PDFUnlocker() {
         setResult({
           blob,
           bytes: output,
-          name: getOutputName(file.name, true),
+          name: getOutputName(file.name, true, restrictionMode),
           originalBytes: file.size,
           outputBytes: output.length,
           pages: audit?.pages ?? null,
@@ -629,7 +605,7 @@ export default function PDFUnlocker() {
           note: "The rebuilt PDF is image-based, so text may no longer be selectable. The password and restrictions are removed.",
         });
         setProgress(100);
-        toast.success("PDF rebuilt and password removed. Download it below.");
+        toast.success(restrictionMode ? "PDF restrictions removed. Download it below." : "PDF rebuilt and password removed. Download it below.");
         return;
       }
 
@@ -644,7 +620,7 @@ export default function PDFUnlocker() {
         // No previous output.
       }
 
-      setBusyStage("Removing encryption and restrictions…");
+      setBusyStage(restrictionMode ? "Removing permission restrictions…" : "Removing encryption and restrictions…");
       const unlockRun = await runQpdf(buildQpdfArgs(options, password));
       setProgress(76);
 
@@ -675,22 +651,24 @@ export default function PDFUnlocker() {
       setResult({
         blob,
         bytes: output,
-        name: getOutputName(file.name, false),
+        name: getOutputName(file.name, false, restrictionMode),
         originalBytes: file.size,
         outputBytes: output.length,
         pages: audit?.pages ?? null,
         engine: "Lossless qpdf",
         note: `Encryption and permission restrictions were removed without rasterising the pages. ${verifyNotes}`,
       });
-      toast.success("PDF unlocked losslessly. Download it below.");
+      toast.success(restrictionMode ? "PDF restrictions removed losslessly. Download it below." : "PDF unlocked losslessly. Download it below.");
     } catch (unlockError) {
       console.error("PDF unlock failed:", unlockError);
       const message =
         unlockError?.message ||
-        "The PDF could not be unlocked. Check the password and try the rebuilt-pages engine.";
+        restrictionMode
+          ? "The restrictions could not be removed. Check the password and confirm the PDF can be processed by the lossless engine."
+          : "The PDF could not be unlocked. Check the password and try the rebuilt-pages engine.";
       setError(message);
       if (/cross-origin isolated|SharedArrayBuffer|Worker/i.test(message)) {
-        toast.error("The lossless engine is unavailable here. Switch to Rebuild pages and try again.");
+        toast.error(restrictionMode ? "The lossless engine needs a cross-origin isolated page. Check the local qpdf runtime and try again." : "The lossless engine is unavailable here. Switch to Rebuild pages and try again.");
       } else {
         toast.error(message);
       }
@@ -716,48 +694,19 @@ export default function PDFUnlocker() {
   const passwordProblem = audit?.wrongPassword;
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-sky-600 dark:text-sky-400">
-            PDF &amp; Security Tools
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 sm:inline-flex dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Files stay in your browser
-          </span>
-          <FavoriteButton
-            tool={TOOL_META}
-            className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-          />
-        </div>
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sky-700 sm:text-sm dark:bg-sky-950/40 dark:text-sky-300">
-          <Unlock className="h-3.5 w-3.5" />
-          Free PDF Unlocker
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Open locked PDFs{" "}
-          <span className="text-sky-600 dark:text-sky-400">without a server.</span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Audit encryption, page counts and print/copy permissions, then remove
-          password protection with a real lossless qpdf engine. Prefer a universal
-          fallback? Rebuild protected pages into a clean, unencrypted PDF.
-        </p>
-      </div>
-
-      <div className="mx-auto mb-6 max-w-3xl">
-        <div className="flex items-start gap-2 rounded-xl border border-sky-100 bg-sky-50/70 px-4 py-3 text-xs leading-relaxed text-sky-800 dark:border-sky-900/50 dark:bg-sky-950/20 dark:text-sky-200">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" />
-          Only unlock PDFs you own or have permission to modify. ToolsTrek processes the file locally; it never uploads or stores your document or password.
-        </div>
+    <StudioPage
+      title={restrictionMode ? "Remove PDF Restrictions" : "PDF Unlocker"}
+      description={restrictionMode
+        ? "Inspect printing, copying, and editing permissions, then remove restrictions from PDFs you are authorized to modify. A lossless local engine preserves the document pages."
+        : "Audit PDF encryption and permissions, then unlock documents locally with a lossless qpdf engine or a compatibility rebuild option."}
+      category="PDF"
+      href={restrictionMode ? "/tools/remove-pdf-restrictions" : "/tools/pdf-unlocker"}
+      icon={restrictionMode ? ShieldCheck : Unlock}
+      badge={restrictionMode ? "PDF Permissions Studio" : "PDF Security Studio"}
+    >
+      <div className="mb-6 flex items-start gap-2 rounded-xl border border-purple-100 bg-purple-50/70 px-4 py-3 text-xs leading-relaxed text-purple-900 dark:border-purple-900/50 dark:bg-purple-950/20 dark:text-purple-200">
+        <Info className="mt-0.5 h-4 w-4 shrink-0" />
+        Only process PDFs you own or have permission to modify. Your document and any password stay in this browser tab and are never uploaded.
       </div>
 
       {!file ? (
@@ -780,17 +729,16 @@ export default function PDFUnlocker() {
             accept="application/pdf,.pdf"
             className="sr-only"
             onChange={handleInput}
-            aria-label="Upload a PDF to unlock"
+            aria-label={restrictionMode ? "Upload a PDF to remove restrictions" : "Upload a PDF to unlock"}
           />
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 dark:bg-sky-950/50 dark:text-sky-300">
             <UploadCloud className="h-8 w-8" />
           </div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-            Drop a password-protected PDF here
+            {restrictionMode ? "Drop a PDF with restricted permissions here" : "Drop a password-protected PDF here"}
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-            Up to 200 MB. We read the encryption dictionary, show what is restricted,
-            and remove the password locally. Nothing is uploaded.
+            Up to 200 MB. We inspect its security dictionary and permission flags, then update the PDF locally. Nothing is uploaded.
           </p>
           <button
             type="button"
@@ -802,7 +750,7 @@ export default function PDFUnlocker() {
             {busy ? busyStage : "Choose a PDF"}
           </button>
           <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">
-            AES-256, AES-128, RC4 and owner-password restrictions supported.
+            {restrictionMode ? "Printing, copying, and editing permissions are inspected before export." : "AES-256, AES-128, RC4 and owner-password restrictions supported."}
           </p>
         </div>
       ) : null}
@@ -812,7 +760,7 @@ export default function PDFUnlocker() {
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             This browser session is not cross-origin isolated, so the lossless engine
-            cannot start. Rebuild pages works here and still removes the password.
+            cannot start. {restrictionMode ? "Open this tool on a cross-origin isolated origin to use the lossless permissions engine." : "Rebuild pages works here and still removes the password."}
           </span>
         </div>
       ) : null}
@@ -830,7 +778,7 @@ export default function PDFUnlocker() {
             <div className="flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-sky-600 dark:text-sky-400" />
               <h2 className="text-sm font-bold text-gray-900 sm:text-base dark:text-white">
-                Unlock settings
+                {restrictionMode ? "Restriction removal settings" : "Unlock settings"}
               </h2>
             </div>
             <button
@@ -879,7 +827,7 @@ export default function PDFUnlocker() {
                   accept="application/pdf,.pdf"
                   className="sr-only"
                   onChange={handleInput}
-                  aria-label="Upload a PDF to unlock"
+                  aria-label={restrictionMode ? "Upload a PDF to remove restrictions" : "Upload a PDF to unlock"}
                 />
               </div>
             ) : (
@@ -967,7 +915,7 @@ export default function PDFUnlocker() {
                     </span>
                   </span>
                 </label>
-                <label className={`flex cursor-pointer gap-2 rounded-xl border p-3 transition-all ${options.engine === "raster" ? "border-sky-300 bg-sky-50/70 dark:border-sky-800 dark:bg-sky-950/20" : "border-gray-200 dark:border-gray-700"}`}>
+                {!restrictionMode && <label className={`flex cursor-pointer gap-2 rounded-xl border p-3 transition-all ${options.engine === "raster" ? "border-sky-300 bg-sky-50/70 dark:border-sky-800 dark:bg-sky-950/20" : "border-gray-200 dark:border-gray-700"}`}>
                   <input
                     type="radio"
                     name="pdf-engine"
@@ -985,15 +933,15 @@ export default function PDFUnlocker() {
                       Works everywhere by rendering each page to an image. Removes the password but text becomes non-selectable.
                     </span>
                   </span>
-                </label>
+                </label>}
               </div>
               {options.engine === "lossless" && !isolation ? (
                 <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
                   <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" />
-                  The lossless engine needs a cross-origin isolated page. Rebuild pages is available here.
+                  {restrictionMode ? "This page needs cross-origin isolation to start the local lossless engine." : "The lossless engine needs a cross-origin isolated page. Rebuild pages is available here."}
                 </p>
               ) : null}
-              {options.engine === "raster" ? (
+              {!restrictionMode && options.engine === "raster" ? (
                 <label className="mt-3 block">
                   <span className="mb-1 block text-[11px] font-semibold text-gray-600 dark:text-gray-300">Rebuild quality</span>
                   <select
@@ -1052,7 +1000,7 @@ export default function PDFUnlocker() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlock className="h-4 w-4" />}
-              {busy ? busyStage || "Unlocking…" : "Unlock PDF"}
+              {busy ? busyStage || (restrictionMode ? "Removing restrictions…" : "Unlocking…") : restrictionMode ? "Remove PDF restrictions" : "Unlock PDF"}
             </button>
             <p className="text-center text-[11px] leading-relaxed text-gray-400 dark:text-gray-500">
               {options.engine === "lossless"
@@ -1062,7 +1010,7 @@ export default function PDFUnlocker() {
           </fieldset>
         </aside>
 
-        <main className="min-w-0 space-y-5">
+        <section className="min-w-0 space-y-5">
           {file ? (
             <>
               {result ? (
@@ -1070,7 +1018,7 @@ export default function PDFUnlocker() {
                   <div className="flex items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 px-4 py-3 sm:px-5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <h2 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">Your PDF is unlocked</h2>
+                      <h2 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">{restrictionMode ? "PDF permissions are unrestricted" : "Your PDF is unlocked"}</h2>
                     </div>
                     <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                       {result.engine}
@@ -1083,7 +1031,7 @@ export default function PDFUnlocker() {
                         <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{formatBytes(result.originalBytes)}</p>
                       </div>
                       <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Unlocked</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{restrictionMode ? "Updated" : "Unlocked"}</p>
                         <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{formatBytes(result.outputBytes)}</p>
                       </div>
                       <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
@@ -1302,12 +1250,12 @@ export default function PDFUnlocker() {
               </div>
             </div>
           )}
-        </main>
+        </section>
       </div>
 
       <p className="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
         qpdf and pdf.js run locally via WebAssembly. ToolsTrek cannot recover a forgotten password — only remove protection when you know it.
       </p>
-    </ToolPageShell>
+    </StudioPage>
   );
 }

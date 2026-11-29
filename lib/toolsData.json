@@ -4030,5 +4030,61 @@
     "icon": "Grid2X2",
     "keywords": ["tile calculator", "floor tile calculator", "wall tile calculator", "how many tiles do I need", "tile box calculator", "tile waste calculator", "grout calculator", "tile cost calculator", "tile quantity estimator", "room tile planner"],
     "categories": ["Calculator", "Design"]
+  },
+  {
+    "title": "Geodetic Distance Calculator",
+    "link": "/tools/geodetic-distance-calculator",
+    "description": "Measure the shortest ellipsoid surface distance and bearings between geographic coordinates. Choose WGS 84, GRS 80, Clarke 1866, or a custom model, inspect a route diagram, and optionally include an elevation-difference estimate.",
+    "icon": "Globe",
+    "keywords": ["geodetic distance calculator", "ellipsoid distance calculator", "coordinate distance", "vincenty inverse", "GPS distance and bearing", "latitude longitude distance"],
+    "categories": ["Travel", "Calculator"]
+  },
+  {
+    "title": "Land Unit Converter",
+    "link": "/tools/land-unit-converter",
+    "description": "Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration.",
+    "icon": "LandPlot",
+    "keywords": ["land unit converter", "bigha to square feet", "katha converter", "decimal to acre", "marla to kanal", "land area converter", "regional land measurement"],
+    "categories": ["Calculator", "Travel"]
+  },
+  {
+    "title": "Projectile Motion Calculator",
+    "link": "/tools/projectile-motion-calculator",
+    "description": "Calculate and plot projectile range, peak height, and flight time from launch speed, angle, starting elevation, and gravity. Add custom gravity, quadratic drag, wind, object properties, and output units.",
+    "icon": "Crosshair",
+    "keywords": ["projectile motion calculator", "projectile range calculator", "projectile trajectory graph", "flight time calculator", "projectile height calculator", "drag trajectory simulator"],
+    "categories": ["Calculator", "Education"]
+  },
+  {
+    "title": "Sign PDF",
+    "link": "/tools/sign-pdf",
+    "description": "Add a visible electronic signature to PDF pages. Draw it, type a script-style name, or upload a signature image; set page, size, opacity and placement, add optional signer details, and export locally.",
+    "icon": "FileSignature",
+    "keywords": ["sign PDF online", "add signature to PDF", "electronic signature PDF", "draw signature PDF", "type signature PDF", "PDF signer"],
+    "categories": ["PDF", "Productivity"]
+  },
+  {
+    "title": "Remove PDF Annotations",
+    "link": "/tools/remove-pdf-annotations",
+    "description": "Inspect and remove PDF comments, highlights, drawings, stamps, or links by type and page range. Preserve interactive form fields, verify what remains, and download the cleaned PDF locally.",
+    "icon": "MessageSquareOff",
+    "keywords": ["remove PDF annotations", "delete comments from PDF", "remove PDF highlights", "PDF markup remover", "PDF annotation cleaner", "remove PDF links"],
+    "categories": ["PDF"]
+  },
+  {
+    "title": "Markdown to PDF",
+    "link": "/tools/markdown-to-pdf",
+    "description": "Convert Markdown into a paginated PDF with GitHub Flavored Markdown, syntax-highlighted code, tables, task lists, typography, paper sizes, margins, page numbers, and private local rendering.",
+    "icon": "FileText",
+    "keywords": ["Markdown to PDF", "convert Markdown to PDF", "GFM to PDF", "Markdown PDF export", "Markdown document converter", "syntax highlighted PDF"],
+    "categories": ["PDF", "Developer"]
+  },
+  {
+    "title": "Remove PDF Restrictions",
+    "link": "/tools/remove-pdf-restrictions",
+    "description": "Audit and remove printing, copying, and editing permission restrictions from PDFs you are authorized to modify. Process documents locally with a lossless qpdf engine and verify the output.",
+    "icon": "ShieldCheck",
+    "keywords": ["remove PDF restrictions", "unlock PDF permissions", "enable PDF printing", "enable PDF copying", "PDF permission remover", "unlock PDF editing"],
+    "categories": ["PDF", "Security"]
   }
 ]
