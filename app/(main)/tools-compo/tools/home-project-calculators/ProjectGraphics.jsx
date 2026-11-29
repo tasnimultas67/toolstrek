@@ -1,15 +1,15 @@
 export function StairDiagram({ result, heightMm, goingMm, riserCount, unitLabel }) {
-  if (!result) return null;
+  if (!result || heightMm <= 0 || goingMm <= 0 || riserCount < 2) return null;
   const bottom = 248;
   const top = 58;
   const firstX = 95;
-  const drawnTreads = Math.min(result.treadCount, 20);
-  const dx = drawnTreads ? Math.min(330 / drawnTreads, 42) : 0;
-  const dy = top / Math.max(2, Math.min(riserCount, 20));
+  const drawnTreads = Math.max(1, result.treadCount);
+  const dx = Math.min(330 / drawnTreads, 42);
+  const dy = top / Math.max(2, riserCount);
   let x = firstX;
   let y = bottom;
   let path = `M ${firstX} ${bottom}`;
-  const stepsToDraw = Math.min(riserCount, 20);
+  const stepsToDraw = riserCount;
   for (let index = 1; index <= stepsToDraw; index += 1) {
     y -= dy;
     path += ` L ${x} ${y}`;
@@ -37,17 +37,18 @@ export function StairDiagram({ result, heightMm, goingMm, riserCount, unitLabel 
 
 export function PaintRoomDiagram({ width, length, height, doors, windows, area, unit, coats }) {
   const lengthText = unit === "metric" ? `${length.toFixed(1)} × ${width.toFixed(1)} × ${height.toFixed(1)} m` : `${length.toFixed(1)} × ${width.toFixed(1)} × ${height.toFixed(1)} ft`;
+  const areaText = unit === "metric" ? `${area.toFixed(1)} m²` : `${(area * 10.7639104167).toFixed(0)} ft²`;
   return <svg viewBox="0 0 520 300" role="img" aria-label={`Illustrated room, ${lengthText}, with ${doors} doors and ${windows} windows. Paintable surface ${area.toFixed(1)} square metres.`} className="h-auto w-full">
     <defs><linearGradient id="paintWall" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#f5f3ff" /><stop offset="1" stopColor="#ddd6fe" /></linearGradient><linearGradient id="paintSide" x1="0" x2="1"><stop offset="0" stopColor="#e0e7ff" /><stop offset="1" stopColor="#c7d2fe" /></linearGradient></defs>
     <path d="M75 78L260 34L445 78L260 126Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" /><path d="M75 78L260 126V250L75 205Z" fill="url(#paintSide)" stroke="#a5b4fc" strokeWidth="2" /><path d="M260 126L445 78V205L260 250Z" fill="url(#paintWall)" stroke="#c4b5fd" strokeWidth="2" /><path d="M75 205L260 250L445 205" fill="none" stroke="#94a3b8" strokeWidth="2" />
-    <path d="M316 119L382 102V160L316 177Z" fill="#bfdbfe" stroke="#64748b" strokeWidth="2" /><path d="M347 110V169M316 148L382 131" stroke="#ffffff" strokeWidth="2" />
-    <path d="M111 127L165 141V206L111 192Z" fill="#c4b5fd" stroke="#64748b" strokeWidth="2" /><path d="M111 127L138 117L191 131V195L165 206" fill="none" stroke="#64748b" strokeWidth="2" /><circle cx="155" cy="170" r="3" fill="#64748b" />
-    <rect x="190" y="266" width="140" height="24" rx="12" fill="#fff" stroke="#e2e8f0" /><text x="260" y="282" textAnchor="middle" className="fill-slate-700 text-[11px] font-bold">{area.toFixed(1)} m² paint area · {coats} coats</text>
+    {windows > 0 && <><path d="M316 119L382 102V160L316 177Z" fill="#bfdbfe" stroke="#64748b" strokeWidth="2" /><path d="M347 110V169M316 148L382 131" stroke="#ffffff" strokeWidth="2" /></>}
+    {doors > 0 && <><path d="M111 127L165 141V206L111 192Z" fill="#c4b5fd" stroke="#64748b" strokeWidth="2" /><path d="M111 127L138 117L191 131V195L165 206" fill="none" stroke="#64748b" strokeWidth="2" /><circle cx="155" cy="170" r="3" fill="#64748b" /></>}
+    <rect x="190" y="266" width="152" height="24" rx="12" fill="#fff" stroke="#e2e8f0" /><text x="266" y="282" textAnchor="middle" className="fill-slate-700 text-[11px] font-bold">{areaText} · {coats} coats</text>
     <text x="260" y="18" textAnchor="middle" className="fill-slate-500 text-[11px]">Room surfaces · openings removed before coat allowance</text>
   </svg>;
 }
 
-export function TilePlanDiagram({ cols, rows, roomWidth, roomLength, unit, tileWidth, tileLength, pattern, tileCount }) {
+export function TilePlanDiagram({ cols, rows, roomWidth, roomLength, unit, pattern, tileCount }) {
   const left = 74; const top = 40; const width = 370; const height = 190;
   const colsShown = Math.min(12, Math.max(1, cols)); const rowsShown = Math.min(7, Math.max(1, rows));
   const cellWidth = width / colsShown; const cellHeight = height / rowsShown;

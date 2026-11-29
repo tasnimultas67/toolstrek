@@ -59,7 +59,7 @@ export const STAIR_PROFILES = {
     targetRiser: 160,
     minGoing: 250,
     maxGoing: 400,
-    maxPitch: 38,
+    maxPitch: null,
     minHeadroom: 2000,
     minWidth: null,
     maxFlight: null,
@@ -89,12 +89,12 @@ export function chooseRiserCount(heightMm, profile) {
   const lowest = Math.max(2, Math.ceil(heightMm / profile.maxRiser));
   const highest = profile.minRiser ? Math.floor(heightMm / profile.minRiser) : Math.max(lowest, Math.round(heightMm / profile.targetRiser));
   if (lowest > highest) return lowest;
-  return Math.min(highest, Math.max(lowest, Math.round(heightMm / profile.targetRiser)));
+  return Math.min(100, highest, Math.max(lowest, Math.round(heightMm / profile.targetRiser)));
 }
 
 export function calculateStair({ heightMm, goingMm, riserCount, profile, clearWidthMm, headroomMm, bnbcAssembly = false, ibcLowOccupant = false }) {
   const valid = heightMm > 0 && goingMm > 0 && riserCount >= 2;
-  if (!valid) return null;
+  if (!valid) return { riseMm: 0, treadCount: 0, runMm: 0, pitch: 0, stringerMm: 0, checks: [{ label: "Flight dimensions", pass: false, detail: "Enter a positive floor height and tread going." }], allPass: false };
   const riseMm = heightMm / riserCount;
   const treadCount = riserCount - 1;
   const runMm = treadCount * goingMm;

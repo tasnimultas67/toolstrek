@@ -4006,5 +4006,29 @@
     "icon": "Accessibility",
     "keywords": ["accessibility audit assistant", "html accessibility checker", "wcag checker", "website accessibility audit", "accessibility testing tool", "html a11y checker", "form label checker", "image alt checker", "wcag 2.2 audit", "web accessibility tools"],
     "categories": ["Developer", "Design"]
+  },
+  {
+    "title": "Staircase Calculator",
+    "link": "/tools/staircase-calculator",
+    "description": "Plan an equal-riser stair flight from floor-to-floor height. Calculate risers, treads, total run, pitch and approximate stringer length; view a scaled profile diagram and screen dimensions against selected IRC residential, IBC general, England Part K, BNBC 2020, or custom limits.",
+    "icon": "DraftingCompass",
+    "keywords": ["staircase calculator", "stair calculator", "stair rise and run calculator", "stair riser calculator", "stair tread calculator", "stair pitch calculator", "IRC stair calculator", "IBC stair calculator", "UK Part K stairs", "BNBC stair calculator"],
+    "categories": ["Calculator", "Design"]
+  },
+  {
+    "title": "Paint Calculator",
+    "link": "/tools/paint-calculator",
+    "description": "Estimate paint and primer for room walls and optional ceilings. Deduct door and window openings, customize coats, coverage and waste, then plan the least-cost combination of editable tin sizes and example prices in litres or US gallons.",
+    "icon": "Paintbrush",
+    "keywords": ["paint calculator", "room paint calculator", "how much paint do I need", "paint coverage calculator", "paint and primer calculator", "paint tin calculator", "paint gallons calculator", "paint litres calculator", "wall paint estimator", "ceiling paint calculator"],
+    "categories": ["Calculator", "Design"]
+  },
+  {
+    "title": "Tile Calculator",
+    "link": "/tools/tile-calculator",
+    "description": "Estimate floor or wall tile quantities from room dimensions, tile size, grout joint, orientation, pattern and waste. Calculate complete box counts, tile budget and estimated grout weight in metric or imperial units, with a top-down plan preview.",
+    "icon": "Grid2X2",
+    "keywords": ["tile calculator", "floor tile calculator", "wall tile calculator", "how many tiles do I need", "tile box calculator", "tile waste calculator", "grout calculator", "tile cost calculator", "tile quantity estimator", "room tile planner"],
+    "categories": ["Calculator", "Design"]
   }
 ]
