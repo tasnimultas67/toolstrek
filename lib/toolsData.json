@@ -3982,5 +3982,29 @@
     "icon": "Columns3",
     "keywords": ["kanban board online", "free kanban board", "online kanban planner", "kanban board tool", "kanban task board", "drag and drop kanban", "work in progress limits", "wip limit board", "kanban markdown export", "private kanban board", "project workflow board", "task board online", "kanban board with priorities", "browser based kanban"],
     "categories": ["Productivity"]
+  },
+  {
+    "title": "CSS Flexbox Generator",
+    "link": "/tools/css-flexbox-generator",
+    "description": "Build responsive CSS Flexbox layouts with a live canvas, layout recipes, container alignment and wrapping controls, per-item grow, shrink, basis, order and align-self settings, mobile breakpoint rules, and exports for CSS, SCSS, Tailwind JSX or Bootstrap 5. Connects to the CSS Grid Generator for two-dimensional layouts.",
+    "icon": "AlignCenter",
+    "keywords": ["css flexbox generator", "flexbox layout generator", "flexbox playground", "flexbox visualizer", "css flex generator", "flex grow calculator", "flexbox responsive layout", "tailwind flexbox generator", "bootstrap flexbox generator", "css layout tools"],
+    "categories": ["Developer", "Design"]
+  },
+  {
+    "title": "PageSpeed & Core Web Vitals Analyzer",
+    "link": "/tools/pagespeed-core-web-vitals",
+    "description": "Analyze a public URL with Google PageSpeed Insights. Compare mobile and desktop Lighthouse scores, inspect lab metrics and audit opportunities, and review CrUX field data when Google returns it. Optionally provide a Google API key for quota; report and key stay in the page session.",
+    "icon": "Gauge",
+    "keywords": ["pagespeed analyzer", "core web vitals checker", "google pagespeed insights", "lighthouse performance audit", "website speed test", "LCP checker", "CLS checker", "INP checker", "mobile page speed", "web performance analyzer"],
+    "categories": ["Developer"]
+  },
+  {
+    "title": "Accessibility Audit Assistant",
+    "link": "/tools/accessibility-audit-assistant",
+    "description": "Scan pasted or uploaded HTML locally for common accessibility issues. Review page language, title, landmarks, headings, image alternatives, link and form names, keyboard risks, duplicate IDs, tables and explicit inline color contrast with WCAG references and fix guidance. Includes impact filters, manual review prompts and Markdown export.",
+    "icon": "Accessibility",
+    "keywords": ["accessibility audit assistant", "html accessibility checker", "wcag checker", "website accessibility audit", "accessibility testing tool", "html a11y checker", "form label checker", "image alt checker", "wcag 2.2 audit", "web accessibility tools"],
+    "categories": ["Developer", "Design"]
   }
 ]

@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>192 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>195 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-192_Available-10b981?style=flat-square" alt="192 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-195_Available-10b981?style=flat-square" alt="195 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,14 +63,15 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (192 Tools)
+## 🛠️ Tool Library (195 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
-### Developer (34)
+### Developer (37)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
+| **Accessibility Audit Assistant** | `/tools/accessibility-audit-assistant` | Scan pasted or uploaded HTML locally for common accessibility issues. Review page language, title, landmarks, headings, image alternatives, link and form names, keyboard risks, duplicate IDs, tables and explicit inline color contrast with WCAG references and fix guidance. Includes impact filters, manual review prompts and Markdown export. |
 | **API Request Builder** | `/tools/api-request-builder` | Compose GET, POST, PUT, PATCH, DELETE and HEAD requests directly from your browser. Configure JSON headers and bodies, inspect formatted responses and timing, and keep credentials transient without a ToolsTrek proxy. |
 | **Barcode Generator** | `/tools/barcode-generator` | Generate print-ready EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF-14, MSI and Codabar barcodes in your browser. Repair GS1 check digits, audit quiet zones, bar width and contrast, verify with a real ZXing scan, and export PNG, SVG, JPEG, PDF labels or batch CSV label sheets. |
 | **Box Shadow Generator** | `/tools/box-shadow-generator` | Visually design modern, smooth CSS and Tailwind box shadows. Customize horizontal/vertical offsets, blur radius, spread, colors, and multi-layer depth with 1-click CSS code copy. |
@@ -78,6 +79,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Color Converter** | `/tools/color-converter` | Convert color codes between HEX, RGB, HSL, HSV, and CMYK formats. Adjust interactive sliders in real-time, generate color harmonies, verify WCAG readability contrast, simulate color blindness, and inspect tints & shades. |
 | **Config File Generator** | `/tools/config-file-generator` | Generate .gitignore, robots.txt, HTML meta tags and Apache .htaccess files from explained, selectable options. Cover operating systems, editors, frameworks, secrets, crawl rules, Open Graph, Twitter cards, security headers, caching, error pages and maintenance mode, then copy or download everything as a ZIP. |
 | **Cron Expression Builder** | `/tools/cron-expression-builder` | Build and explain standard five-field cron expressions with numbers, lists, ranges and steps, then preview upcoming run times in the browser's local timezone or UTC. Supports Unix-style syntax, not Quartz extensions. |
+| **CSS Flexbox Generator** | `/tools/css-flexbox-generator` | Build responsive CSS Flexbox layouts with a live canvas, layout recipes, container alignment and wrapping controls, per-item grow, shrink, basis, order and align-self settings, mobile breakpoint rules, and exports for CSS, SCSS, Tailwind JSX or Bootstrap 5. Connects to the CSS Grid Generator for two-dimensional layouts. |
 | **CSS Grid Generator** | `/tools/css-grid-generator` | Design responsive CSS Grid layouts with a live preview. Set rows, columns, and gaps, add items in the canvas, drag to reposition, resize across tracks, customize the item styling, and copy HTML plus CSS, Tailwind, Bootstrap 5, or SCSS. |
 | **CSV Editor** | `/tools/csv-viewer` | An advanced, interactive CSV viewer and editor. Upload or paste CSV data to explore dynamically with table pagination, cell editing, column visibility toggles, descriptive column data profiling, custom SVG chart generation, and multi-format exports. |
 | **DNS & Email Authentication Checker** | `/tools/dns-email-auth-checker` | Look up public A, AAAA, CNAME, MX, NS, CAA and TXT records, then check SPF and DMARC records and query a chosen DKIM selector. Results are served from the DNS lookup endpoint; no email content or passwords are requested. |
@@ -94,6 +96,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Markdown Previewer** | `/tools/markdown-previewer` | An interactive, side-by-side editing suite designed to write and review Markdown prose. Watch your raw text convert to fully rendered HTML code in real-time, making it perfect for perfecting GitHub repositories and project READMEs. |
 | **Metadata Cleaner** | `/tools/remove-metadata` | Strip hidden EXIF tags, GPS location coordinates, camera models, serial numbers, author info, and tracking details from photos (JPG, PNG, WebP) and PDF documents. 100% private, client-side, zero cloud uploads with batch processing and ZIP download. |
 | **Monitor Hz Test** | `/tools/monitor-hz-test` | Detect your display refresh rate using interactive flicker, pulse, and motion tests. Supports 30Hz, 60Hz, 120Hz, 144Hz, 240Hz and custom frequencies. 100% private and runs entirely in your browser. |
+| **PageSpeed & Core Web Vitals Analyzer** | `/tools/pagespeed-core-web-vitals` | Analyze a public URL with Google PageSpeed Insights. Compare mobile and desktop Lighthouse scores, inspect lab metrics and audit opportunities, and review CrUX field data when Google returns it. Optionally provide a Google API key for quota; report and key stay in the page session. |
 | **Regex Tester** | `/tools/regex-tester` | Test, debug, match, replace, split, and explain regular expressions in real-time. Features interactive capture group inspection, AST syntax explainer, multi-language code generator (JS, Python, PHP, Java, C#, Go, Rust, Ruby, Swift, Bash), custom themes, and zero initial demo data with on-demand presets. |
 | **Responsive Viewport Tester** | `/tools/responsive-viewport` | Preview any website across 80+ real device viewports including iPhones, Android phones, tablets, laptops, desktops, TVs, and wearables. Check breakpoints, measure dimensions in px/em/rem/cm, inspect DPR, generate CSS media queries, and add custom device sizes. |
 | **Robots.txt & Sitemap Validator** | `/tools/robots-sitemap-validator` | Validate robots.txt directives and sitemap XML structure, absolute URLs, duplicate entries and common file limits. Paste content or load a local file; validation happens in your browser without fetching the domain. |
@@ -483,7 +486,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 192 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 195 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -514,7 +517,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 192 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 195 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation
