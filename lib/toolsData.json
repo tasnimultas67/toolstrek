@@ -2106,6 +2106,31 @@
     ]
   },
   {
+    "title": "CSS Grid Generator",
+    "link": "/tools/css-grid-generator",
+    "description": "Design responsive CSS Grid layouts with a live preview. Set rows, columns, and gaps, add items in the canvas, drag to reposition, resize across tracks, customize the item styling, and copy HTML plus CSS, Tailwind, Bootstrap 5, or SCSS.",
+    "icon": "Grid2X2",
+    "keywords": [
+      "css grid generator",
+      "drag and drop css grid generator",
+      "css grid layout generator",
+      "css grid item placement",
+      "grid layout editor",
+      "grid template columns generator",
+      "responsive grid generator",
+      "tailwind css grid generator",
+      "bootstrap grid generator",
+      "css grid builder",
+      "css grid playground",
+      "grid layout maker",
+      "css grid code generator"
+    ],
+    "categories": [
+      "Developer",
+      "Design"
+    ]
+  },
+  {
     "title": "Code Formatter",
     "link": "/tools/code-formatter",
     "description": "Format and beautify your source code instantly. Supports JavaScript, TypeScript, HTML, CSS, JSON, XML, and SQL with customizable indent sizing, theme support, line wrapping options, and direct file upload/download capabilities.",
