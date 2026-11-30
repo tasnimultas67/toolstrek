@@ -301,7 +301,7 @@
       "developer tools"
     ],
     "categories": [
-      "Calculator",
+      "Math",
       "Developer",
       "Fun"
     ]
@@ -2220,8 +2220,9 @@
       "batch roman numeral converter"
     ],
     "categories": [
-      "Productivity",
-      "Education"
+      "Math",
+      "Education",
+      "Productivity"
     ]
   },
   {
@@ -3618,7 +3619,7 @@
       "fibonacci primes"
     ],
     "categories": [
-      "Calculator",
+      "Math",
       "Education"
     ]
   },
@@ -3677,7 +3678,7 @@
       "reproducible matrix seed"
     ],
     "categories": [
-      "Calculator",
+      "Math",
       "Education"
     ]
   },
@@ -4199,6 +4200,42 @@
     "categories": [
       "Calculator",
       "Education"
+    ]
+  },
+  {
+    "title": "Prime Number Explorer",
+    "link": "/tools/prime-number-explorer",
+    "description": "Explore prime density, twin primes and gap patterns across a range, then inspect the exact factorization of any integer up to one trillion. A sieve-backed number grid and live gap chart make number theory visible.",
+    "icon": "Sigma",
+    "keywords": [
+      "prime number explorer",
+      "prime number chart",
+      "prime gap analysis",
+      "twin prime finder",
+      "prime factorization",
+      "number theory explorer",
+      "sieve of eratosthenes"
+    ],
+    "categories": [
+      "Math"
+    ]
+  },
+  {
+    "title": "Sequence Pattern Explorer",
+    "link": "/tools/sequence-pattern-explorer",
+    "description": "Detect arithmetic, geometric, Fibonacci-like and finite-difference patterns. Extend a sequence with a live term chart, difference table, configurable models and step-by-step working.",
+    "icon": "TrendingUp",
+    "keywords": [
+      "sequence pattern explorer",
+      "number sequence generator",
+      "sequence pattern finder",
+      "arithmetic sequence",
+      "geometric sequence",
+      "finite difference table",
+      "number pattern explorer"
+    ],
+    "categories": [
+      "Math"
     ]
   }
 ]

@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>210 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>212 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-210_Available-10b981?style=flat-square" alt="210 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-212_Available-10b981?style=flat-square" alt="212 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,7 +63,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (210 Tools)
+## 🛠️ Tool Library (212 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
@@ -159,7 +159,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Remove PDF Restrictions** | `/tools/remove-pdf-restrictions` | Audit and remove printing, copying, and editing permission restrictions from PDFs you are authorized to modify. Process documents locally with a lossless qpdf engine and verify the output. |
 | **Sign PDF** | `/tools/sign-pdf` | Add a visible electronic signature to PDF pages. Draw it, type a script-style name, or upload a signature image; set page, size, opacity and placement, add optional signer details, and export locally. |
 
-### Productivity (27)
+### Productivity (26)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -182,7 +182,6 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Paragraph Formatter** | `/tools/paragraph-formatter` | Clean, format, and adjust alignments, line-spacings, case types, and styling of text paragraphs. Generate styled HTML or download clean text instantly. |
 | **Pomodoro Timer** | `/tools/pomodoro-timer` | Professional Pomodoro focus timer with customizable intervals, synthesized ambient audio (brown noise, rain, 40Hz gamma focus tone), integrated sprint task estimation, daily streak analytics, and distraction-free Zen mode. |
 | **Resume / CV Builder** | `/tools/resume-builder` | Build an ATS-friendly resume or CV with a live A4 or US Letter preview. Choose from four templates, customise the accent colour, typeface, spacing and margins, reorder or hide sections, add a photo, and compare your draft against a job advert. Print a vector PDF or export JSON, all locally. |
-| **Roman Numeral Converter** | `/tools/roman-numeral-converter` | Convert numbers and Roman numerals in both directions, including extended overline notation up to 3,999,999. Batch-convert values, view step-by-step breakdowns, use a Roman keyboard, and consult the reference guide. |
 | **Task Prioritizer** | `/tools/task-prioritizer` | Professional Eisenhower Decision Matrix and multi-framework task prioritizer. Sort tasks by urgency and importance (Do First, Schedule, Delegate, Eliminate), evaluate Action Priority ROI, view Kanban boards, track deadlines, and export to CSV, JSON, PNG, or Markdown. |
 | **Text Analyzer Hub** | `/tools/text-analyzer-hub` | An all-in-one text processing utility hub. Analyze character, word, sentence, and line counts. Perform advanced case conversions, text cleanup (duplicate/empty line removal), find & replace with regular expressions, and base64/hex/binary/url encoding and decoding. |
 | **Time Greeting** | `/tools/dynamic-time-greeting-generator` | Create, customize, and generate personalized time-of-day greetings tailored to any target timezone. Features custom time brackets, recipient placeholders, 11+ multilingual packs, tone presets, 24-hour time simulator, visual card exporter, and ready-to-use React, JS, HTML, and email template snippets. |
@@ -191,40 +190,16 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Typing Test** | `/tools/typing-test` | Improve your typing speed and accuracy with this interactive typing speed test. Features live stats, real-time WPM graphs, key-by-key response heatmap, synthesized mechanical sound effects, and dynamic certificate downloads. |
 | **Zip Creator** | `/tools/zip-creator` | Bundle, compress, and create downloadable ZIP folders from multiple files or entire directory trees directly in your browser. Configure compression levels (Store, Fast, Balanced, Max Deflate), manage folder hierarchies, preview contents, inspect archives, and download instantly with 100% privacy. |
 
-### Calculator (30)
+### Math (6)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
-| **Age Calculator** | `/tools/age-calculate` | Calculate your precise chronological age or the exact duration between two dates down to the exact number of years, months, weeks, and days. Perfect for birthday countdowns, milestone tracking, and administrative record-keeping. |
-| **BMI Calculator** | `/tools/bmi-calculator` | Evaluate body composition by calculating your Body Mass Index (BMI) using your height and weight parameters. This health tool categorizes results according to standard medical ranges to help you monitor your overall fitness and wellness. |
-| **Bra Calculator** | `/tools/bra-size-calculator` | Calculate your professional and accurate bra size using the gold-standard r/ABraThatFits 6-measurement algorithm or standard basic sizing. Supports international conversions, sister sizing, shape adjustments, AMAB trans-inclusive sizing, and features an interactive SVG visualizer with exportable PDF fit reports. |
-| **Cooking Converter** | `/tools/cooking-converter` | Convert kitchen volume, weight, ingredient measures and oven temperatures. Scale recipe quantities by servings and customize ingredient density and decimal precision. |
-| **Days Tracker** | `/tools/days-tracker` | An intuitive calendar planning utility that calculates the exact target end date by adding or subtracting a specific number of days from your chosen starting point. Great for project timelines, deadline tracking, and shipping estimations. |
-| **Discount Calculator** | `/tools/discount-calculator` | Calculate discount savings, sale prices, double discounts, tax rates, BOGO deals, and compare unit prices. Features history tracking, custom currencies, and exportable PDF summaries. |
-| **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
-| **Factorial Calculator** | `/tools/factorial-calculator` | Calculate factorials with exact BigInt precision, including double factorials, derangements, permutations, combinations and prime factorization. See trailing zeros, digit counts and Stirling's approximation, generate a reference table and copy or download full values up to n = 100,000. |
 | **Fibonacci Generator** | `/tools/fibonacci-generator` | Generate exact Fibonacci sequences with BigInt up to index 100,000. Choose custom seeds, ranges, steps and negative indices, check whether a number is Fibonacci, inspect prime terms, digit counts and golden-ratio convergence, build Zeckendorf decompositions, and export as text, CSV or JSON. |
-| **Fraction Calculator** | `/tools/fraction-calculator` | Add, subtract, multiply, divide and reduce fractions using exact integer arithmetic. Follow every step, enter mixed numbers or decimals, and view improper and mixed forms, exact terminating decimals, percent conversions and a live number line. |
-| **Land Unit Converter** | `/tools/land-unit-converter` | Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration. |
-| **Matrix Calculator** | `/tools/matrix-calculator` | Add, multiply, invert and decompose matrices up to 8 × 8 with live results. Sixteen operations include determinant, inverse, rank, trace, adjugate, cofactor, RREF, integer powers, Kronecker and Hadamard products and solving Ax = b, with precision controls and CSV, TSV, LaTeX or JSON export. |
 | **Matrix Generator** | `/tools/matrix-generator` | Generate random, identity, diagonal, triangular, symmetric, skew-symmetric, sparse, Hilbert, Vandermonde and other matrices in one click. Control size, number range, decimals and seed reproducibility, edit cells directly, inspect determinant, rank, inverse and transpose, and export to CSV, TSV, JSON, LaTeX, Markdown, Python, MATLAB or JavaScript. |
-| **Paint Calculator** | `/tools/paint-calculator` | Estimate paint and primer for room walls and optional ceilings. Deduct door and window openings, customize coats, coverage and waste, then plan the least-cost combination of editable tin sizes and example prices in litres or US gallons. |
-| **Percentage Calculator** | `/tools/percentage-calculator` | A five-in-one percentage calculator for X% of Y, what percent X is of Y, percentage increase or decrease, adding or subtracting a percentage, and reverse percentages. Every result includes the substituted formula, step-by-step working and one-click copy. |
-| **Projectile Motion Calculator** | `/tools/projectile-motion-calculator` | Calculate and plot projectile range, peak height, and flight time from launch speed, angle, starting elevation, and gravity. Add custom gravity, quadratic drag, wind, object properties, and output units. |
-| **Quadratic Equation Solver** | `/tools/quadratic-equation` | Solve ax² + bx + c = 0 with exact rational or radical roots, discriminant analysis, vertex, axis of symmetry, y-intercept, a live responsive parabola graph and step-by-step working. |
+| **Prime Number Explorer** | `/tools/prime-number-explorer` | Explore prime density, twin primes and gap patterns across a range, then inspect the exact factorization of any integer up to one trillion. A sieve-backed number grid and live gap chart make number theory visible. |
 | **Random Number Generator** | `/tools/random-number-generator` | Cryptographically secure (CSPRNG) and reproducible seeded Random Number Generator. Features customizable ranges, polyhedral RPG dice roller (D20, D6, D100 with Advantage/Disadvantage), Gaussian/Poisson/Binomial probability distributions, lottery & raffle picker, interactive empirical histogram, and multi-format export. |
-| **Savings Calculator** | `/tools/savings-calculator` | Calculate how your savings grow over time. Plan with initial deposits, recurring contributions, compound interest intervals, and advanced options like inflation, taxes, and annual increase step-ups. Export clean PDF reports. |
-| **Shoe & Clothing Size Converter** | `/tools/shoe-clothing-size-converter` | Convert shoe and clothing sizes between EU, UK, US, Mondopoint and centimetres for women, men and children. Add foot or body measurements for a size recommendation, compare brand-specific fit notes, build a custom conversion chart and export it as CSV or PDF. |
-| **Sleep Calculator** | `/tools/sleep-calculator` | Find your perfect bedtime or wake-up time with a free sleep cycle calculator. Works out the best times in 90-minute cycles based on your age, how long you take to fall asleep, your chronotype and daily habits like caffeine, screens, alcohol and stress. Includes sleep quality score, sleep stage breakdown, smart nap guide and a downloadable PDF sleep plan. |
-| **Smoking Cost** | `/tools/smoking-cost-calculator` | Calculate the true financial and health cost of smoking cigarettes, vape, or tobacco. View expenses per day, 7 days, 1 month, 6 months, 1 year, 5 years, 10 years, and 20 years. Features BDT default and 30+ global currencies, tabs for Per Pack, Per Pcs, Vape, and compound interest investment growth. |
-| **Staircase Calculator** | `/tools/staircase-calculator` | Plan an equal-riser stair flight from floor-to-floor height. Calculate risers, treads, total run, pitch and approximate stringer length; view a scaled profile diagram and screen dimensions against selected IRC residential, IBC general, England Part K, BNBC 2020, or custom limits. |
-| **Tax Calculator** | `/tools/vat-gst-calculator` | Calculate VAT, GST, Sales Tax, and Tax-Inclusive Prices instantly. Add or remove tax, calculate tax amount only, download professional PDF reports, and use country presets. |
-| **Tile Calculator** | `/tools/tile-calculator` | Estimate floor or wall tile quantities from room dimensions, tile size, grout joint, orientation, pattern and waste. Calculate complete box counts, tile budget and estimated grout weight in metric or imperial units, with a top-down plan preview. |
-| **Tip Calculator** | `/tools/tip-calculator` | Calculate tips, split bills, rate service quality, apply tax/discounts, and split costs evenly or by custom shares. Keeps history stored locally and offers advanced calculation options. |
-| **Trigonometric Function Calculator** | `/tools/trigonometric-calculator` | Evaluate all six trigonometric functions plus hyperbolics in degrees, radians, gradians or turns, with exact values at special angles, inverse functions, atan2 quadrant handling, a right-triangle solver and an interactive unit circle. Includes step-by-step identities, reference angles and CSV export. |
-| **Unit Converter** | `/tools/unit-converter` | An all-in-one dimensional calculator capable of instantly transforming measurement metrics. Calculate scales across length, mass weight, temperature variations, square area limits, speed intervals, time zones, and data storage. |
-| **Water Calculator** | `/tools/water-intake-calculator` | Calculate your daily fluid and water requirements based on body weight, age, gender, activity level, climate, pregnancy/breastfeeding, caffeine, and diet. Features advanced options, metric & imperial unit toggles, an interactive daily intake logger, hourly schedules, and downloadable PDF reports. |
-| **Zakat Calculator** | `/tools/zakat-calculator` | Calculate your yearly Zakat obligation easily. Enter cash, gold, silver, investments, and liabilities to find your net wealth and due Zakat with advanced Nisab, calendar rate adjustments, and custom settings. |
+| **Roman Numeral Converter** | `/tools/roman-numeral-converter` | Convert numbers and Roman numerals in both directions, including extended overline notation up to 3,999,999. Batch-convert values, view step-by-step breakdowns, use a Roman keyboard, and consult the reference guide. |
+| **Sequence Pattern Explorer** | `/tools/sequence-pattern-explorer` | Detect arithmetic, geometric, Fibonacci-like and finite-difference patterns. Extend a sequence with a live term chart, difference table, configurable models and step-by-step working. |
 
 ### Fun (11)
 
@@ -257,6 +232,38 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **QR Code Generator** | `/tools/qr-code-generator` | Generate scalable, bespoke QR codes tailored for marketing campaigns, physical inventory tags, business cards, or product labels. Supports direct input mapping for custom web links, plain text messages, or email drafts. |
 | **QR Code Scanner** | `/tools/qr-scanner` | Use your smartphone or computer's built-in camera to quickly decode any QR code or barcode. Instantly read URLs, contact information, text payloads, or Wi-Fi configurations without needing to download external native applications. |
 | **WiFi QR Generator** | `/tools/wifi-qr` | Create a custom QR code that allows guests to instantly connect to your local Wi-Fi network without manually typing complex passwords. Simply fill in your network name and security type, then print or display the generated image. |
+
+### Calculator (27)
+
+| Tool | Route | Description |
+| :--- | :--- | :--- |
+| **Age Calculator** | `/tools/age-calculate` | Calculate your precise chronological age or the exact duration between two dates down to the exact number of years, months, weeks, and days. Perfect for birthday countdowns, milestone tracking, and administrative record-keeping. |
+| **BMI Calculator** | `/tools/bmi-calculator` | Evaluate body composition by calculating your Body Mass Index (BMI) using your height and weight parameters. This health tool categorizes results according to standard medical ranges to help you monitor your overall fitness and wellness. |
+| **Bra Calculator** | `/tools/bra-size-calculator` | Calculate your professional and accurate bra size using the gold-standard r/ABraThatFits 6-measurement algorithm or standard basic sizing. Supports international conversions, sister sizing, shape adjustments, AMAB trans-inclusive sizing, and features an interactive SVG visualizer with exportable PDF fit reports. |
+| **Cooking Converter** | `/tools/cooking-converter` | Convert kitchen volume, weight, ingredient measures and oven temperatures. Scale recipe quantities by servings and customize ingredient density and decimal precision. |
+| **Days Tracker** | `/tools/days-tracker` | An intuitive calendar planning utility that calculates the exact target end date by adding or subtracting a specific number of days from your chosen starting point. Great for project timelines, deadline tracking, and shipping estimations. |
+| **Discount Calculator** | `/tools/discount-calculator` | Calculate discount savings, sale prices, double discounts, tax rates, BOGO deals, and compare unit prices. Features history tracking, custom currencies, and exportable PDF summaries. |
+| **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
+| **Factorial Calculator** | `/tools/factorial-calculator` | Calculate factorials with exact BigInt precision, including double factorials, derangements, permutations, combinations and prime factorization. See trailing zeros, digit counts and Stirling's approximation, generate a reference table and copy or download full values up to n = 100,000. |
+| **Fraction Calculator** | `/tools/fraction-calculator` | Add, subtract, multiply, divide and reduce fractions using exact integer arithmetic. Follow every step, enter mixed numbers or decimals, and view improper and mixed forms, exact terminating decimals, percent conversions and a live number line. |
+| **Land Unit Converter** | `/tools/land-unit-converter` | Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration. |
+| **Matrix Calculator** | `/tools/matrix-calculator` | Add, multiply, invert and decompose matrices up to 8 × 8 with live results. Sixteen operations include determinant, inverse, rank, trace, adjugate, cofactor, RREF, integer powers, Kronecker and Hadamard products and solving Ax = b, with precision controls and CSV, TSV, LaTeX or JSON export. |
+| **Paint Calculator** | `/tools/paint-calculator` | Estimate paint and primer for room walls and optional ceilings. Deduct door and window openings, customize coats, coverage and waste, then plan the least-cost combination of editable tin sizes and example prices in litres or US gallons. |
+| **Percentage Calculator** | `/tools/percentage-calculator` | A five-in-one percentage calculator for X% of Y, what percent X is of Y, percentage increase or decrease, adding or subtracting a percentage, and reverse percentages. Every result includes the substituted formula, step-by-step working and one-click copy. |
+| **Projectile Motion Calculator** | `/tools/projectile-motion-calculator` | Calculate and plot projectile range, peak height, and flight time from launch speed, angle, starting elevation, and gravity. Add custom gravity, quadratic drag, wind, object properties, and output units. |
+| **Quadratic Equation Solver** | `/tools/quadratic-equation` | Solve ax² + bx + c = 0 with exact rational or radical roots, discriminant analysis, vertex, axis of symmetry, y-intercept, a live responsive parabola graph and step-by-step working. |
+| **Savings Calculator** | `/tools/savings-calculator` | Calculate how your savings grow over time. Plan with initial deposits, recurring contributions, compound interest intervals, and advanced options like inflation, taxes, and annual increase step-ups. Export clean PDF reports. |
+| **Shoe & Clothing Size Converter** | `/tools/shoe-clothing-size-converter` | Convert shoe and clothing sizes between EU, UK, US, Mondopoint and centimetres for women, men and children. Add foot or body measurements for a size recommendation, compare brand-specific fit notes, build a custom conversion chart and export it as CSV or PDF. |
+| **Sleep Calculator** | `/tools/sleep-calculator` | Find your perfect bedtime or wake-up time with a free sleep cycle calculator. Works out the best times in 90-minute cycles based on your age, how long you take to fall asleep, your chronotype and daily habits like caffeine, screens, alcohol and stress. Includes sleep quality score, sleep stage breakdown, smart nap guide and a downloadable PDF sleep plan. |
+| **Smoking Cost** | `/tools/smoking-cost-calculator` | Calculate the true financial and health cost of smoking cigarettes, vape, or tobacco. View expenses per day, 7 days, 1 month, 6 months, 1 year, 5 years, 10 years, and 20 years. Features BDT default and 30+ global currencies, tabs for Per Pack, Per Pcs, Vape, and compound interest investment growth. |
+| **Staircase Calculator** | `/tools/staircase-calculator` | Plan an equal-riser stair flight from floor-to-floor height. Calculate risers, treads, total run, pitch and approximate stringer length; view a scaled profile diagram and screen dimensions against selected IRC residential, IBC general, England Part K, BNBC 2020, or custom limits. |
+| **Tax Calculator** | `/tools/vat-gst-calculator` | Calculate VAT, GST, Sales Tax, and Tax-Inclusive Prices instantly. Add or remove tax, calculate tax amount only, download professional PDF reports, and use country presets. |
+| **Tile Calculator** | `/tools/tile-calculator` | Estimate floor or wall tile quantities from room dimensions, tile size, grout joint, orientation, pattern and waste. Calculate complete box counts, tile budget and estimated grout weight in metric or imperial units, with a top-down plan preview. |
+| **Tip Calculator** | `/tools/tip-calculator` | Calculate tips, split bills, rate service quality, apply tax/discounts, and split costs evenly or by custom shares. Keeps history stored locally and offers advanced calculation options. |
+| **Trigonometric Function Calculator** | `/tools/trigonometric-calculator` | Evaluate all six trigonometric functions plus hyperbolics in degrees, radians, gradians or turns, with exact values at special angles, inverse functions, atan2 quadrant handling, a right-triangle solver and an interactive unit circle. Includes step-by-step identities, reference angles and CSV export. |
+| **Unit Converter** | `/tools/unit-converter` | An all-in-one dimensional calculator capable of instantly transforming measurement metrics. Calculate scales across length, mass weight, temperature variations, square area limits, speed intervals, time zones, and data storage. |
+| **Water Calculator** | `/tools/water-intake-calculator` | Calculate your daily fluid and water requirements based on body weight, age, gender, activity level, climate, pregnancy/breastfeeding, caffeine, and diet. Features advanced options, metric & imperial unit toggles, an interactive daily intake logger, hourly schedules, and downloadable PDF reports. |
+| **Zakat Calculator** | `/tools/zakat-calculator` | Calculate your yearly Zakat obligation easily. Enter cash, gold, silver, investments, and liabilities to find your net wealth and due Zakat with advanced Nisab, calendar rate adjustments, and custom settings. |
 
 ### Security (4)
 
@@ -501,7 +508,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 210 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 212 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -532,7 +539,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 210 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 212 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation

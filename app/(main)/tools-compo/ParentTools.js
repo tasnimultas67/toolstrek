@@ -19,6 +19,11 @@ const CATEGORY_CONTENT = {
     description:
       "Crunch numbers effortlessly — from BMI and EMI to savings and unit conversions.",
   },
+  Math: {
+    title: "Explore *Mathematics*.",
+    description:
+      "Discover number theory, sequences, numeral systems, and mathematical patterns through interactive tools.",
+  },
   Design: {
     title: "Design *Tools*.",
     description:
