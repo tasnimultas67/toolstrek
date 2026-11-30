@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>207 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>210 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-207_Available-10b981?style=flat-square" alt="207 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-210_Available-10b981?style=flat-square" alt="210 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,11 +63,11 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (207 Tools)
+## 🛠️ Tool Library (210 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
-### Developer (37)
+### Developer (38)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -92,6 +92,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Gradient Generator** | `/tools/gradient-generator` | Create beautiful CSS and Tailwind gradients. Customize colors, add multiple stops, choose linear, radial, or conic styles, and access advanced options like image export (PNG/SVG) and repeating gradients. |
 | **Hash Generator** | `/tools/hash-generator` | Generate, verify, benchmark, and analyze cryptographic hashes (SHA-256, MD5, SHA-1, SHA-512, SHA-3, Keccak-256, RIPEMD-160, CRC32, HMAC, PBKDF2). Features custom salt, HMAC keys, batch multi-line mode, file checksums, live matrix, and code generator. |
 | **IP Checker** | `/tools/ip-checker` | Inspect your public IP address or look up any IP address/domain to get detailed geolocation, network provider (ISP), timezone, local time, security flags, and an interactive map location. |
+| **Is It Down?** | `/tools/is-it-down` | Compare a website response from your device and the ToolsTrek server region. Inspect HTTP status, response time, DNS address, redirects, TLS certificate details, repeat attempts and a session response-time chart. |
 | **JSON Editor** | `/tools/json-editor` | An advanced online JSON editor and viewer. Format, minify, sort, query, diff, and validate JSON against schema. Interactively edit, add, and delete nodes using the visual tree view. Instantly convert between JSON and XML/YAML/CSV formats. |
 | **Markdown Previewer** | `/tools/markdown-previewer` | An interactive, side-by-side editing suite designed to write and review Markdown prose. Watch your raw text convert to fully rendered HTML code in real-time, making it perfect for perfecting GitHub repositories and project READMEs. |
 | **Metadata Cleaner** | `/tools/remove-metadata` | Strip hidden EXIF tags, GPS location coordinates, camera models, serial numbers, author info, and tracking details from photos (JPG, PNG, WebP) and PDF documents. 100% private, client-side, zero cloud uploads with batch processing and ZIP download. |
@@ -190,7 +191,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Typing Test** | `/tools/typing-test` | Improve your typing speed and accuracy with this interactive typing speed test. Features live stats, real-time WPM graphs, key-by-key response heatmap, synthesized mechanical sound effects, and dynamic certificate downloads. |
 | **Zip Creator** | `/tools/zip-creator` | Bundle, compress, and create downloadable ZIP folders from multiple files or entire directory trees directly in your browser. Configure compression levels (Store, Fast, Balanced, Max Deflate), manage folder hierarchies, preview contents, inspect archives, and download instantly with 100% privacy. |
 
-### Calculator (28)
+### Calculator (30)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -203,12 +204,14 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
 | **Factorial Calculator** | `/tools/factorial-calculator` | Calculate factorials with exact BigInt precision, including double factorials, derangements, permutations, combinations and prime factorization. See trailing zeros, digit counts and Stirling's approximation, generate a reference table and copy or download full values up to n = 100,000. |
 | **Fibonacci Generator** | `/tools/fibonacci-generator` | Generate exact Fibonacci sequences with BigInt up to index 100,000. Choose custom seeds, ranges, steps and negative indices, check whether a number is Fibonacci, inspect prime terms, digit counts and golden-ratio convergence, build Zeckendorf decompositions, and export as text, CSV or JSON. |
+| **Fraction Calculator** | `/tools/fraction-calculator` | Add, subtract, multiply, divide and reduce fractions using exact integer arithmetic. Follow every step, enter mixed numbers or decimals, and view improper and mixed forms, exact terminating decimals, percent conversions and a live number line. |
 | **Land Unit Converter** | `/tools/land-unit-converter` | Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration. |
 | **Matrix Calculator** | `/tools/matrix-calculator` | Add, multiply, invert and decompose matrices up to 8 × 8 with live results. Sixteen operations include determinant, inverse, rank, trace, adjugate, cofactor, RREF, integer powers, Kronecker and Hadamard products and solving Ax = b, with precision controls and CSV, TSV, LaTeX or JSON export. |
 | **Matrix Generator** | `/tools/matrix-generator` | Generate random, identity, diagonal, triangular, symmetric, skew-symmetric, sparse, Hilbert, Vandermonde and other matrices in one click. Control size, number range, decimals and seed reproducibility, edit cells directly, inspect determinant, rank, inverse and transpose, and export to CSV, TSV, JSON, LaTeX, Markdown, Python, MATLAB or JavaScript. |
 | **Paint Calculator** | `/tools/paint-calculator` | Estimate paint and primer for room walls and optional ceilings. Deduct door and window openings, customize coats, coverage and waste, then plan the least-cost combination of editable tin sizes and example prices in litres or US gallons. |
 | **Percentage Calculator** | `/tools/percentage-calculator` | A five-in-one percentage calculator for X% of Y, what percent X is of Y, percentage increase or decrease, adding or subtracting a percentage, and reverse percentages. Every result includes the substituted formula, step-by-step working and one-click copy. |
 | **Projectile Motion Calculator** | `/tools/projectile-motion-calculator` | Calculate and plot projectile range, peak height, and flight time from launch speed, angle, starting elevation, and gravity. Add custom gravity, quadratic drag, wind, object properties, and output units. |
+| **Quadratic Equation Solver** | `/tools/quadratic-equation` | Solve ax² + bx + c = 0 with exact rational or radical roots, discriminant analysis, vertex, axis of symmetry, y-intercept, a live responsive parabola graph and step-by-step working. |
 | **Random Number Generator** | `/tools/random-number-generator` | Cryptographically secure (CSPRNG) and reproducible seeded Random Number Generator. Features customizable ranges, polyhedral RPG dice roller (D20, D6, D100 with Advantage/Disadvantage), Gaussian/Poisson/Binomial probability distributions, lottery & raffle picker, interactive empirical histogram, and multi-format export. |
 | **Savings Calculator** | `/tools/savings-calculator` | Calculate how your savings grow over time. Plan with initial deposits, recurring contributions, compound interest intervals, and advanced options like inflation, taxes, and annual increase step-ups. Export clean PDF reports. |
 | **Shoe & Clothing Size Converter** | `/tools/shoe-clothing-size-converter` | Convert shoe and clothing sizes between EU, UK, US, Mondopoint and centimetres for women, men and children. Add foot or body measurements for a size recommendation, compare brand-specific fit notes, build a custom conversion chart and export it as CSV or PDF. |
@@ -483,7 +486,7 @@ toolstrek/
 ├── app/
 │   ├── (main)/                                # Main application route group
 │   │   ├── about-us/                          # About page
-│   │   ├── api/                               # Server-side Route Handlers (8)
+│   │   ├── api/                               # Server-side Route Handlers (9)
 │   │   │   ├── check-domain-age/              #   WHOIS lookup
 │   │   │   ├── check-email/                   #   Disposable email + MX verification
 │   │   │   ├── check-ip/                      #   IP geolocation
@@ -498,7 +501,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 207 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 210 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -529,7 +532,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 207 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 210 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation

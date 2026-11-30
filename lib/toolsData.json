@@ -4136,5 +4136,69 @@
       "Text",
       "Fun"
     ]
+  },
+  {
+    "title": "Is It Down?",
+    "link": "/tools/is-it-down",
+    "description": "Compare a website response from your device and the ToolsTrek server region. Inspect HTTP status, response time, DNS address, redirects, TLS certificate details, repeat attempts and a session response-time chart.",
+    "icon": "Globe",
+    "keywords": [
+      "is it down",
+      "website down checker",
+      "website availability checker",
+      "site status checker",
+      "website response time",
+      "HTTP status checker",
+      "check website uptime",
+      "DNS response checker",
+      "website TLS status"
+    ],
+    "categories": [
+      "Developer"
+    ]
+  },
+  {
+    "title": "Fraction Calculator",
+    "link": "/tools/fraction-calculator",
+    "description": "Add, subtract, multiply, divide and reduce fractions using exact integer arithmetic. Follow every step, enter mixed numbers or decimals, and view improper and mixed forms, exact terminating decimals, percent conversions and a live number line.",
+    "icon": "Calculator",
+    "keywords": [
+      "fraction calculator",
+      "fraction calculator with steps",
+      "add fractions",
+      "subtract fractions",
+      "multiply fractions",
+      "divide fractions",
+      "simplify fractions",
+      "mixed number calculator",
+      "fraction to decimal",
+      "fraction to percent",
+      "fraction number line"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
+    ]
+  },
+  {
+    "title": "Quadratic Equation Solver",
+    "link": "/tools/quadratic-equation",
+    "description": "Solve ax² + bx + c = 0 with exact rational or radical roots, discriminant analysis, vertex, axis of symmetry, y-intercept, a live responsive parabola graph and step-by-step working.",
+    "icon": "Triangle",
+    "keywords": [
+      "quadratic equation solver",
+      "quadratic formula calculator",
+      "solve ax2 bx c",
+      "quadratic equation graph",
+      "discriminant calculator",
+      "parabola vertex calculator",
+      "exact quadratic roots",
+      "quadratic equation with steps",
+      "complex quadratic roots"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
+    ]
   }
 ]
