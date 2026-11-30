@@ -3650,7 +3650,8 @@
     ],
     "categories": [
       "Calculator",
-      "Education"
+      "Education",
+      "Math"
     ]
   },
   {
@@ -4236,6 +4237,120 @@
     ],
     "categories": [
       "Math"
+    ]
+  },
+  {
+    "title": "Ratio & Proportion Calculator",
+    "link": "/tools/ratio-proportion-calculator",
+    "description": "Solve a:b = c:d for any missing term, reduce both ratios exactly, check cross-products with a customizable tolerance, and compare the proportions in a live diagram.",
+    "icon": "Scale",
+    "keywords": [
+      "ratio calculator",
+      "proportion calculator",
+      "missing proportion term",
+      "equivalent ratio solver",
+      "ratio simplifier",
+      "cross multiplication",
+      "scale ratio calculator"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
+    ]
+  },
+  {
+    "title": "Scientific Calculator",
+    "link": "/tools/scientific-calculator",
+    "description": "Evaluate trigonometric functions, powers, roots, logarithms and factorials with degree or radian mode, memory, recent history and an optional live graph for expressions containing x.",
+    "icon": "Calculator",
+    "keywords": [
+      "scientific calculator",
+      "online scientific calculator",
+      "trigonometry calculator",
+      "logarithm calculator",
+      "function graph calculator",
+      "degree radian calculator",
+      "scientific calculator with memory"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
+    ]
+  },
+  {
+    "title": "Scientific Notation Converter",
+    "link": "/tools/scientific-notation-converter",
+    "description": "Convert decimal values to scientific, engineering or E notation. Choose significant figures and rounding behavior, compare formats, and inspect order of magnitude on a responsive scale.",
+    "icon": "Sigma",
+    "keywords": [
+      "scientific notation converter",
+      "engineering notation converter",
+      "E notation converter",
+      "significant figures converter",
+      "decimal to scientific notation",
+      "large number notation",
+      "small number notation"
+    ],
+    "categories": [
+      "Math",
+      "Education"
+    ]
+  },
+  {
+    "title": "Volume Calculator",
+    "link": "/tools/volume-calculator",
+    "description": "Calculate capacity for rectangular and triangular prisms, cubes, cylinders, spheres, cones and square pyramids. Convert common volume units, set a fill level and optionally estimate mass from material density.",
+    "icon": "Cuboid",
+    "keywords": [
+      "volume calculator",
+      "volume of a cylinder",
+      "volume of a sphere",
+      "volume of a cone",
+      "3d shape volume calculator",
+      "container capacity calculator",
+      "cubic unit converter"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
+    ]
+  },
+  {
+    "title": "Area Calculator",
+    "link": "/tools/area-calculator",
+    "description": "Calculate area for rectangles, squares, circles, triangles, trapezoids, parallelograms and ellipses. Convert area units, inspect dimensions, include perimeter and optionally estimate material cost.",
+    "icon": "DraftingCompass",
+    "keywords": [
+      "area calculator",
+      "rectangle area calculator",
+      "circle area calculator",
+      "triangle area calculator",
+      "shape area calculator",
+      "area unit converter",
+      "perimeter calculator"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
+    ]
+  },
+  {
+    "title": "Half Life Calculator",
+    "link": "/tools/half-life-calculator",
+    "description": "Model exponential decay with customizable half-life and elapsed-time units. Calculate remaining and decayed amounts, decay constant and target time, then view the live decay curve.",
+    "icon": "Radiation",
+    "keywords": [
+      "half life calculator",
+      "half-life decay calculator",
+      "exponential decay calculator",
+      "remaining amount calculator",
+      "decay constant calculator",
+      "time to target amount",
+      "half-life graph"
+    ],
+    "categories": [
+      "Calculator",
+      "Education"
     ]
   }
 ]

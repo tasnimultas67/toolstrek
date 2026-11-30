@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>212 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>218 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-212_Available-10b981?style=flat-square" alt="212 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-218_Available-10b981?style=flat-square" alt="218 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,7 +63,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (212 Tools)
+## 🛠️ Tool Library (218 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
@@ -190,7 +190,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Typing Test** | `/tools/typing-test` | Improve your typing speed and accuracy with this interactive typing speed test. Features live stats, real-time WPM graphs, key-by-key response heatmap, synthesized mechanical sound effects, and dynamic certificate downloads. |
 | **Zip Creator** | `/tools/zip-creator` | Bundle, compress, and create downloadable ZIP folders from multiple files or entire directory trees directly in your browser. Configure compression levels (Store, Fast, Balanced, Max Deflate), manage folder hierarchies, preview contents, inspect archives, and download instantly with 100% privacy. |
 
-### Math (6)
+### Math (7)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -199,6 +199,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Prime Number Explorer** | `/tools/prime-number-explorer` | Explore prime density, twin primes and gap patterns across a range, then inspect the exact factorization of any integer up to one trillion. A sieve-backed number grid and live gap chart make number theory visible. |
 | **Random Number Generator** | `/tools/random-number-generator` | Cryptographically secure (CSPRNG) and reproducible seeded Random Number Generator. Features customizable ranges, polyhedral RPG dice roller (D20, D6, D100 with Advantage/Disadvantage), Gaussian/Poisson/Binomial probability distributions, lottery & raffle picker, interactive empirical histogram, and multi-format export. |
 | **Roman Numeral Converter** | `/tools/roman-numeral-converter` | Convert numbers and Roman numerals in both directions, including extended overline notation up to 3,999,999. Batch-convert values, view step-by-step breakdowns, use a Roman keyboard, and consult the reference guide. |
+| **Scientific Notation Converter** | `/tools/scientific-notation-converter` | Convert decimal values to scientific, engineering or E notation. Choose significant figures and rounding behavior, compare formats, and inspect order of magnitude on a responsive scale. |
 | **Sequence Pattern Explorer** | `/tools/sequence-pattern-explorer` | Detect arithmetic, geometric, Fibonacci-like and finite-difference patterns. Extend a sequence with a live term chart, difference table, configurable models and step-by-step working. |
 
 ### Fun (11)
@@ -233,11 +234,12 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **QR Code Scanner** | `/tools/qr-scanner` | Use your smartphone or computer's built-in camera to quickly decode any QR code or barcode. Instantly read URLs, contact information, text payloads, or Wi-Fi configurations without needing to download external native applications. |
 | **WiFi QR Generator** | `/tools/wifi-qr` | Create a custom QR code that allows guests to instantly connect to your local Wi-Fi network without manually typing complex passwords. Simply fill in your network name and security type, then print or display the generated image. |
 
-### Calculator (27)
+### Calculator (32)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Age Calculator** | `/tools/age-calculate` | Calculate your precise chronological age or the exact duration between two dates down to the exact number of years, months, weeks, and days. Perfect for birthday countdowns, milestone tracking, and administrative record-keeping. |
+| **Area Calculator** | `/tools/area-calculator` | Calculate area for rectangles, squares, circles, triangles, trapezoids, parallelograms and ellipses. Convert area units, inspect dimensions, include perimeter and optionally estimate material cost. |
 | **BMI Calculator** | `/tools/bmi-calculator` | Evaluate body composition by calculating your Body Mass Index (BMI) using your height and weight parameters. This health tool categorizes results according to standard medical ranges to help you monitor your overall fitness and wellness. |
 | **Bra Calculator** | `/tools/bra-size-calculator` | Calculate your professional and accurate bra size using the gold-standard r/ABraThatFits 6-measurement algorithm or standard basic sizing. Supports international conversions, sister sizing, shape adjustments, AMAB trans-inclusive sizing, and features an interactive SVG visualizer with exportable PDF fit reports. |
 | **Cooking Converter** | `/tools/cooking-converter` | Convert kitchen volume, weight, ingredient measures and oven temperatures. Scale recipe quantities by servings and customize ingredient density and decimal precision. |
@@ -246,13 +248,16 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
 | **Factorial Calculator** | `/tools/factorial-calculator` | Calculate factorials with exact BigInt precision, including double factorials, derangements, permutations, combinations and prime factorization. See trailing zeros, digit counts and Stirling's approximation, generate a reference table and copy or download full values up to n = 100,000. |
 | **Fraction Calculator** | `/tools/fraction-calculator` | Add, subtract, multiply, divide and reduce fractions using exact integer arithmetic. Follow every step, enter mixed numbers or decimals, and view improper and mixed forms, exact terminating decimals, percent conversions and a live number line. |
+| **Half Life Calculator** | `/tools/half-life-calculator` | Model exponential decay with customizable half-life and elapsed-time units. Calculate remaining and decayed amounts, decay constant and target time, then view the live decay curve. |
 | **Land Unit Converter** | `/tools/land-unit-converter` | Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration. |
 | **Matrix Calculator** | `/tools/matrix-calculator` | Add, multiply, invert and decompose matrices up to 8 × 8 with live results. Sixteen operations include determinant, inverse, rank, trace, adjugate, cofactor, RREF, integer powers, Kronecker and Hadamard products and solving Ax = b, with precision controls and CSV, TSV, LaTeX or JSON export. |
 | **Paint Calculator** | `/tools/paint-calculator` | Estimate paint and primer for room walls and optional ceilings. Deduct door and window openings, customize coats, coverage and waste, then plan the least-cost combination of editable tin sizes and example prices in litres or US gallons. |
 | **Percentage Calculator** | `/tools/percentage-calculator` | A five-in-one percentage calculator for X% of Y, what percent X is of Y, percentage increase or decrease, adding or subtracting a percentage, and reverse percentages. Every result includes the substituted formula, step-by-step working and one-click copy. |
 | **Projectile Motion Calculator** | `/tools/projectile-motion-calculator` | Calculate and plot projectile range, peak height, and flight time from launch speed, angle, starting elevation, and gravity. Add custom gravity, quadratic drag, wind, object properties, and output units. |
 | **Quadratic Equation Solver** | `/tools/quadratic-equation` | Solve ax² + bx + c = 0 with exact rational or radical roots, discriminant analysis, vertex, axis of symmetry, y-intercept, a live responsive parabola graph and step-by-step working. |
+| **Ratio & Proportion Calculator** | `/tools/ratio-proportion-calculator` | Solve a:b = c:d for any missing term, reduce both ratios exactly, check cross-products with a customizable tolerance, and compare the proportions in a live diagram. |
 | **Savings Calculator** | `/tools/savings-calculator` | Calculate how your savings grow over time. Plan with initial deposits, recurring contributions, compound interest intervals, and advanced options like inflation, taxes, and annual increase step-ups. Export clean PDF reports. |
+| **Scientific Calculator** | `/tools/scientific-calculator` | Evaluate trigonometric functions, powers, roots, logarithms and factorials with degree or radian mode, memory, recent history and an optional live graph for expressions containing x. |
 | **Shoe & Clothing Size Converter** | `/tools/shoe-clothing-size-converter` | Convert shoe and clothing sizes between EU, UK, US, Mondopoint and centimetres for women, men and children. Add foot or body measurements for a size recommendation, compare brand-specific fit notes, build a custom conversion chart and export it as CSV or PDF. |
 | **Sleep Calculator** | `/tools/sleep-calculator` | Find your perfect bedtime or wake-up time with a free sleep cycle calculator. Works out the best times in 90-minute cycles based on your age, how long you take to fall asleep, your chronotype and daily habits like caffeine, screens, alcohol and stress. Includes sleep quality score, sleep stage breakdown, smart nap guide and a downloadable PDF sleep plan. |
 | **Smoking Cost** | `/tools/smoking-cost-calculator` | Calculate the true financial and health cost of smoking cigarettes, vape, or tobacco. View expenses per day, 7 days, 1 month, 6 months, 1 year, 5 years, 10 years, and 20 years. Features BDT default and 30+ global currencies, tabs for Per Pack, Per Pcs, Vape, and compound interest investment growth. |
@@ -262,6 +267,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Tip Calculator** | `/tools/tip-calculator` | Calculate tips, split bills, rate service quality, apply tax/discounts, and split costs evenly or by custom shares. Keeps history stored locally and offers advanced calculation options. |
 | **Trigonometric Function Calculator** | `/tools/trigonometric-calculator` | Evaluate all six trigonometric functions plus hyperbolics in degrees, radians, gradians or turns, with exact values at special angles, inverse functions, atan2 quadrant handling, a right-triangle solver and an interactive unit circle. Includes step-by-step identities, reference angles and CSV export. |
 | **Unit Converter** | `/tools/unit-converter` | An all-in-one dimensional calculator capable of instantly transforming measurement metrics. Calculate scales across length, mass weight, temperature variations, square area limits, speed intervals, time zones, and data storage. |
+| **Volume Calculator** | `/tools/volume-calculator` | Calculate capacity for rectangular and triangular prisms, cubes, cylinders, spheres, cones and square pyramids. Convert common volume units, set a fill level and optionally estimate mass from material density. |
 | **Water Calculator** | `/tools/water-intake-calculator` | Calculate your daily fluid and water requirements based on body weight, age, gender, activity level, climate, pregnancy/breastfeeding, caffeine, and diet. Features advanced options, metric & imperial unit toggles, an interactive daily intake logger, hourly schedules, and downloadable PDF reports. |
 | **Zakat Calculator** | `/tools/zakat-calculator` | Calculate your yearly Zakat obligation easily. Enter cash, gold, silver, investments, and liabilities to find your net wealth and due Zakat with advanced Nisab, calendar rate adjustments, and custom settings. |
 
@@ -508,7 +514,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 212 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 218 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -539,7 +545,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 212 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 218 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation

@@ -24,10 +24,11 @@ import { SelectField, STUDIO_FIELD, STUDIO_LABEL, StudioCard, StudioStat } from 
 
 const TOOL_HREF = "/tools/is-it-down";
 
-function normalizeDisplayTarget(value, scheme) {
+function normalizeDisplayTarget(value) {
   const trimmed = value.trim();
-  if (/^https?:\/\//iu.test(trimmed)) return trimmed;
-  return `${scheme}://${trimmed}`;
+  if (!trimmed) return "";
+  if (/^[a-z][a-z\d+.-]*:\/\//iu.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
 }
 
 function StatusPill({ reachable, statusCode }) {
@@ -64,7 +65,6 @@ async function copyText(value) {
 
 export default function IsItDown() {
   const [domain, setDomain] = useState("");
-  const [scheme, setScheme] = useState("https");
   const [timeoutSeconds, setTimeoutSeconds] = useState("8");
   const [attemptCount, setAttemptCount] = useState("1");
   const [maxRedirects, setMaxRedirects] = useState("4");
@@ -76,7 +76,7 @@ export default function IsItDown() {
   const [error, setError] = useState("");
   const [history, setHistory] = useState([]);
 
-  const targetUrl = useMemo(() => normalizeDisplayTarget(domain, scheme), [domain, scheme]);
+  const targetUrl = useMemo(() => normalizeDisplayTarget(domain), [domain]);
   const latest = serverChecks.at(-1) || null;
   const latestServerResult = latest?.result || null;
   const connectedAttempts = serverChecks.filter((item) => item.result?.statusCode).length;
@@ -113,7 +113,7 @@ export default function IsItDown() {
 
     let parsedUrl;
     try {
-      parsedUrl = new URL(normalizeDisplayTarget(cleanDomain, scheme));
+      parsedUrl = new URL(normalizeDisplayTarget(cleanDomain));
       if (!["http:", "https:"].includes(parsedUrl.protocol) || !parsedUrl.hostname) throw new Error("Invalid URL");
       const hostname = parsedUrl.hostname.replace(/^\[|\]$/gu, "");
       const isIpLiteral = /^\d{1,3}(?:\.\d{1,3}){3}$/u.test(hostname) || hostname.includes(":");
@@ -220,12 +220,12 @@ export default function IsItDown() {
           <div className="mb-5 flex items-start gap-3"><div className="rounded-xl bg-purple-100 p-2 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300"><Globe className="h-5 w-5" /></div><div><h2 className="text-lg font-bold text-slate-900 dark:text-white">Check a website</h2><p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">We compare a lightweight browser connection with a server-region HTTP probe.</p></div></div>
           <form onSubmit={handleCheck} className="space-y-4">
             <div>
-              <label htmlFor="is-it-down-domain" className={STUDIO_LABEL}>Domain or URL</label>
-              <div className="flex min-w-0 gap-2">
-                <select aria-label="Website protocol" value={scheme} onChange={(event) => setScheme(event.target.value)} className={`${STUDIO_FIELD} w-28 shrink-0`}><option value="https">https://</option><option value="http">http://</option></select>
-                <input id="is-it-down-domain" value={domain} onChange={(event) => { setDomain(event.target.value.slice(0, 1800)); setError(""); }} placeholder="example.com" autoCapitalize="none" autoCorrect="off" spellCheck="false" className={`${STUDIO_FIELD} min-w-0`} />
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><label htmlFor="is-it-down-domain" className={`${STUDIO_LABEL} mb-0`}>Website URL to check</label><span className="rounded-full bg-purple-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-purple-700 dark:bg-purple-950/40 dark:text-purple-200">Required</span></div>
+              <div className="relative">
+                <Globe aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-500" />
+                <input id="is-it-down-domain" name="websiteUrl" type="text" inputMode="url" autoComplete="url" aria-required="true" aria-invalid={Boolean(error)} maxLength="1800" value={domain} onChange={(event) => { setDomain(event.target.value); setError(""); }} placeholder="https://yourwebsite.com" aria-describedby="is-it-down-url-help" autoCapitalize="none" autoCorrect="off" spellCheck="false" className={`${STUDIO_FIELD} min-w-0 py-3 pl-11 text-base ${error ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100 dark:focus:ring-rose-950" : ""}`} />
               </div>
-              <p className="mt-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">Use a public website on standard HTTP or HTTPS ports. Local and private network addresses are blocked.</p>
+              <p id="is-it-down-url-help" className="mt-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">Paste your website address here, for example <span className="font-semibold text-slate-700 dark:text-slate-300">https://example.com</span>. You can also enter just <span className="font-semibold text-slate-700 dark:text-slate-300">example.com</span>; HTTPS is assumed. Public websites only.</p>
             </div>
 
             <div className="rounded-2xl border border-purple-200 bg-purple-50/80 p-4 dark:border-purple-900/50 dark:bg-purple-950/20">
