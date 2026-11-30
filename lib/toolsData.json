@@ -670,7 +670,7 @@
   {
     "title": "Numbers to Words",
     "link": "/tools/numbers-to-words",
-    "description": "Instantly convert numerical values into their full written text representation. Ideal for writing out official financial checks, drafting legal documents, completing banking forms, or verifying the correct spelling of large numbers.",
+    "description": "Convert whole numbers up to 66 digits in Western mode or 21 digits in Bangladeshi/Indian mode into words. Format decimals and currencies with customizable spelling, rounding and hyphen options, then copy ready-to-use results.",
     "icon": "Text",
     "keywords": [
       "numbers to words",
@@ -678,6 +678,10 @@
       "convert numbers",
       "spell numbers",
       "word representation",
+      "large number to words",
+      "billions to words",
+      "trillions to words",
+      "currency amount in words",
       "productivity"
     ],
     "categories": [
