@@ -4086,5 +4086,51 @@
     "icon": "ShieldCheck",
     "keywords": ["remove PDF restrictions", "unlock PDF permissions", "enable PDF printing", "enable PDF copying", "PDF permission remover", "unlock PDF editing"],
     "categories": ["PDF", "Security"]
+  },
+  {
+    "title": "Text to ASCII Art Generator",
+    "link": "/tools/text-to-ascii-art-generator",
+    "description": "Create copy-ready ASCII text art with five bundled styles: Standard, Block, Banner, Slant and Mini. Customize output characters, letter and line spacing, alignment and line wrapping. No upload, network font request or install is needed.",
+    "icon": "Type",
+    "keywords": [
+      "text to ascii art",
+      "ascii text generator",
+      "figlet text generator",
+      "ascii banner maker",
+      "text art generator",
+      "standard ascii font",
+      "block letters text",
+      "slant ascii text",
+      "mini ascii font",
+      "copy ascii art",
+      "online text art"
+    ],
+    "categories": [
+      "Text",
+      "Developer"
+    ]
+  },
+  {
+    "title": "Emoji Copy",
+    "link": "/tools/emoji-copy",
+    "description": "Search and copy from a bundled catalog of 3,521 Unicode emoji across nine groups, including flags and ZWJ sequences. Apply compatible skin tones, build emoji strings, and save favorites and recent picks privately in your browser.",
+    "icon": "Smile",
+    "keywords": [
+      "emoji copy",
+      "emoji picker",
+      "copy emoji",
+      "emoji catalog",
+      "emoji keyboard online",
+      "emoji search",
+      "emoji symbols",
+      "emoji flags",
+      "emoji with skin tone",
+      "favorite emoji",
+      "emoji clipboard"
+    ],
+    "categories": [
+      "Text",
+      "Fun"
+    ]
   }
 ]

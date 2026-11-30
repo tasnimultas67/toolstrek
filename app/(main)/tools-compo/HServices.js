@@ -27,7 +27,7 @@ const HServices = () => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         // lg breakpoint
-        setCardsToShow(8);
+        setCardsToShow(12);
       } else {
         setCardsToShow(4);
       }

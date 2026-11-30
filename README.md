@@ -8,14 +8,14 @@
 
 <p align="center">
   A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>205 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  Featuring <strong>207 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-205_Available-10b981?style=flat-square" alt="205 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-207_Available-10b981?style=flat-square" alt="207 Tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -63,7 +63,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 
 ---
 
-## 🛠️ Tool Library (205 Tools)
+## 🛠️ Tool Library (207 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
@@ -264,7 +264,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Password Strength Tester** | `/tools/password-strength-tester` | Analyze your password strength with entropy calculation, crack time estimation, security checklist, and advanced character analysis — all locally in your browser. |
 | **Suspicious URL Analyzer** | `/tools/suspicious-url-analyzer` | Analyze any URL for phishing signals with 27 heuristics covering punycode, lookalike domains, risky TLDs, IP hosts, URL shorteners, credential traps and more. Score risk with adjustable strictness, bulk-scan a list, add custom allow and block rules, inspect URL anatomy and export the findings. |
 
-### Text (26)
+### Text (28)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -277,6 +277,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Chinese Dummy Text Generator** | `/tools/chinese-dummy-text-generator` | Generate Chinese placeholder copy with adjustable text units, character counts, paragraph layouts, custom vocabulary, and export. |
 | **Deduplicate Lines** | `/tools/remove-duplicate-lines` | Instantly remove duplicate lines from any text. Supports case-insensitive matching, leading/trailing whitespace trimming, blank line removal, regex-based line filtering, 6 sort modes (A–Z, Z–A, length, reverse, shuffle), and optional line-number prepending. Copy or download your clean output in one click. |
 | **Dummy Text Generator** | `/tools/dummy-text-generator` | Generate customized dummy text locally. Specify exact word count, character limits, or paragraph quantities. Choose from classic Lorem Ipsum, modern Tech Speak, or Sci-Fi Space vocabularies, with support for standard HTML paragraph tags. |
+| **Emoji Copy** | `/tools/emoji-copy` | Search and copy from a bundled catalog of 3,521 Unicode emoji across nine groups, including flags and ZWJ sequences. Apply compatible skin tones, build emoji strings, and save favorites and recent picks privately in your browser. |
 | **Emoji Remover & Extractor** | `/tools/emoji-remover-extractor` | Remove emoji from text, extract every occurrence or unique glyphs, and replace them with custom tags. Unicode grapheme-aware handling keeps ZWJ family sequences, regional flags, keycaps and skin-tone variants together. Copy or download results locally. |
 | **Fancy Text** | `/tools/fancy-text-generator` | Transform plain text into cool Unicode styles, cursive fonts, gothic calligraphy, and glitch styles for profiles and social posts. |
 | **French Dummy Text Generator** | `/tools/french-dummy-text-generator` | Build French placeholder text with adjustable length, sentence rhythm, paragraph structure, custom vocabulary, and export formats. |
@@ -291,6 +292,7 @@ References: [OpenAI crawler documentation](https://developers.openai.com/api/doc
 | **Russian Dummy Text Generator** | `/tools/russian-dummy-text-generator` | Build Russian placeholder text with word, character, sentence, and paragraph controls plus Markdown, HTML, and text exports. |
 | **Spanish Dummy Text Generator** | `/tools/spanish-dummy-text-generator` | Generate Spanish placeholder text in your chosen length and structure, then copy or download plain text, Markdown, or HTML. |
 | **Text Repeater** | `/tools/text-repeater` | Automate tedious data generation tasks by replicating text loops thousands of times instantly. Configure tailored styling constraints such as custom item delimiters, specific spacing additions, or programmatic line breaks. |
+| **Text to ASCII Art Generator** | `/tools/text-to-ascii-art-generator` | Create copy-ready ASCII text art with five bundled styles: Standard, Block, Banner, Slant and Mini. Customize output characters, letter and line spacing, alignment and line wrapping. No upload, network font request or install is needed. |
 | **TrekGlyph Tool** | `/tools/trekglyph-encoder-decoder` | Instantly translate plain text into exclusive custom geometric TrekGlyph cipher using '▲' and '▼' symbols, and decode it back in real-time. Features real-time interactive conversion, a click-to-insert symbol pad, and a complete symbol reference dictionary. |
 | **Turkish Dummy Text Generator** | `/tools/turkish-dummy-text-generator` | Create Turkish placeholder text with adjustable counts, sentence patterns, custom vocabulary, case controls, and exports. |
 | **Ukrainian Dummy Text Generator** | `/tools/ukrainian-dummy-text-generator` | Generate Ukrainian placeholder text with adjustable size and layout, custom vocabulary, repeatable seeds, and export formats. |
@@ -496,7 +498,7 @@ toolstrek/
 │   │   ├── favorites/                         # ⭐ Saved favorite tools
 │   │   ├── privacy-policy/                    # Privacy policy
 │   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 205 tool route pages (one folder per tool)
+│   │   ├── tools/                             # 207 tool route pages (one folder per tool)
 │   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
 │   │   │   └── ...
 │   │   ├── tools-compo/                       # Shared UI & tool logic components
@@ -527,7 +529,7 @@ toolstrek/
 │   └── useRecentTools.js                      # SSR-safe localStorage recents hook
 │
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 205 tools (source of truth)
+│   ├── toolsData.json                         # Central registry for all 207 tools (source of truth)
 │   ├── siteConfig.js                          # Shared site URL and registry-derived count
 │   ├── cronExpression.js                      # Cron parser and next-run calculations
 │   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation
