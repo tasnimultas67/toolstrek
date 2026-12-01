@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import SmokingCostCalculator from "@/app/(main)/tools-compo/tools/SmokingCostCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/smoking-cost-calculator", {
   title: "Smoking Cost Calculator - Calculate Cigarette, Vape & Tobacco Expenses",
   description:
     "Free online Smoking Cost Calculator. Calculate how much money you spend on cigarettes per day, month, 1 year, 5 years, 10 years, and 20 years. Includes BDT default & global currencies, tabs for Per Pack, Per Piece, Vape, and compound interest investment projections.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <SmokingCostCalculator />;

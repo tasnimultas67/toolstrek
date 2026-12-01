@@ -273,28 +273,19 @@ export function AgeCal() {
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-5xl pt-24 pb-12">
-      {/* Hero Header Area */}
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-black tracking-tight text-gray-900 dark:text-white sm:text-4xl flex items-center justify-center gap-3">
-          <Timer className="w-9 h-9 text-blue-600" />
-          Age <span className="text-blue-600">Dashboard</span>
-        </h1>
-        <p className="mt-2.5 text-sm font-semibold text-gray-400 uppercase tracking-widest">
-          Highly precise age analysis & celestial milestones
-        </p>
-      </div>
+    <ToolPageShell widthClassName="max-w-7xl">
+      <div className="age-calculator-workspace space-y-8">
 
       {/* Tabs Menu */}
-      <div className="flex bg-gray-100/60 dark:bg-gray-800/30 p-1.5 rounded-2xl w-full max-w-sm mx-auto mb-10 border border-gray-100/10 shadow-inner backdrop-blur-xs">
+      <div className="mx-auto flex w-full max-w-lg rounded-2xl border border-purple-100 bg-white/80 p-1.5 shadow-sm backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/70">
         <button
           type="button"
           onClick={() => setActiveTab("calculator")}
           className={cn(
-            "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer",
+            "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600",
             activeTab === "calculator"
-              ? "bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 shadow-md"
-              : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
+              ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/10 dark:bg-emerald-500"
+              : "text-slate-500 hover:bg-purple-50 hover:text-purple-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-purple-200"
           )}
         >
           <Cake className="w-4 h-4" />
@@ -304,10 +295,10 @@ export function AgeCal() {
           type="button"
           onClick={() => setActiveTab("difference")}
           className={cn(
-            "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer",
+            "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600",
             activeTab === "difference"
-              ? "bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 shadow-md"
-              : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
+              ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/10 dark:bg-emerald-500"
+              : "text-slate-500 hover:bg-purple-50 hover:text-purple-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-purple-200"
           )}
         >
           <Users className="w-4 h-4" />
@@ -323,10 +314,10 @@ export function AgeCal() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            className="space-y-10 font-sans"
+            className="space-y-8 font-sans"
           >
             {/* Horizontal Input Panel at top */}
-            <Card className="bg-white dark:bg-gray-900 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.02)] border border-gray-100/50 dark:border-gray-800/50 p-6 md:p-8">
+              <Card className="rounded-3xl border border-purple-100/70 bg-white p-5 shadow-md shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900 sm:p-6 md:p-8">
               <form onSubmit={handleCalculateAge} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
                 <div className="md:col-span-5">
                   <CustomDatePicker
@@ -351,7 +342,7 @@ export function AgeCal() {
                   <Button
                     type="submit"
                     disabled={!birthDate}
-                    className="w-full h-15 text-base font-black uppercase tracking-wider text-white rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-100 dark:shadow-none transition-all active:scale-95 cursor-pointer"
+                    className="h-14 w-full cursor-pointer rounded-2xl bg-emerald-600 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-700/15 transition-all hover:bg-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:hover:bg-emerald-600 sm:h-15 sm:text-base"
                   >
                     Calculate Age
                   </Button>
@@ -369,12 +360,12 @@ export function AgeCal() {
                 {/* Main Results Column (span 8) */}
                 <div className="lg:col-span-8 space-y-6">
                   {/* Large Unified Age Board */}
-                  <Card className="bg-linear-to-br from-slate-900 via-slate-950 to-black text-white rounded-3xl border-none shadow-2xl p-8 md:p-10 relative overflow-hidden">
+                  <Card className="relative overflow-hidden rounded-3xl border border-purple-400/20 bg-linear-to-br from-purple-950 via-slate-950 to-indigo-950 p-6 text-white shadow-2xl shadow-purple-950/15 sm:p-8 md:p-10">
                     {/* Glowing Accent Circle */}
-                    <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+                    <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-purple-500/15 blur-3xl" />
 
                     <div className="flex items-center justify-between mb-8 z-10 relative">
-                      <span className="text-xs font-black uppercase text-blue-400 tracking-widest">
+                      <span className="text-xs font-black uppercase tracking-widest text-purple-300">
                         Exact Duration
                       </span>
                       {result.isLive && (
@@ -404,7 +395,7 @@ export function AgeCal() {
                     {result.isLive && liveAge && (
                       <div className="mt-10 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 z-10 relative">
                         <span className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-blue-400" /> Time Lived
+                          <Clock className="w-4 h-4 text-purple-300" /> Time Lived
                         </span>
                         <div className="flex gap-4 text-center font-mono">
                           <div>
@@ -418,7 +409,7 @@ export function AgeCal() {
                           </div>
                           <span className="text-2xl font-bold text-slate-600">:</span>
                           <div>
-                            <span className="text-2xl font-black text-blue-400 block tracking-widest">{String(liveAge.seconds).padStart(2, "0")}</span>
+                            <span className="text-2xl font-black text-purple-300 block tracking-widest">{String(liveAge.seconds).padStart(2, "0")}</span>
                             <span className="text-[8px] uppercase tracking-wider text-slate-500">seconds</span>
                           </div>
                         </div>
@@ -429,7 +420,7 @@ export function AgeCal() {
                   {/* Next Birthday & Celestial Widget Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Countdown Banner */}
-                    <Card className="bg-linear-to-br from-blue-600 to-indigo-750 text-white rounded-3xl p-6 shadow-xl border-none flex flex-col justify-between relative overflow-hidden min-h-[200px]">
+                    <Card className="relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-3xl border border-purple-300/20 bg-linear-to-br from-purple-700 to-indigo-800 p-6 text-white shadow-xl shadow-purple-900/10">
                       <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
                         <Cake size={130} />
                       </div>
@@ -438,7 +429,7 @@ export function AgeCal() {
                           <Cake className="w-6 h-6 text-pink-300" />
                         </div>
                         <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-blue-200">Next Birthday</p>
+                          <p className="text-[10px] font-black uppercase tracking-widest text-purple-100">Next Birthday</p>
                           <p className="text-sm font-extrabold">{result.formattedNextBirthday}</p>
                         </div>
                       </div>
@@ -447,23 +438,23 @@ export function AgeCal() {
                         <div className="mt-8 pt-4 border-t border-white/10 grid grid-cols-4 gap-2 text-center z-10">
                           <div>
                             <span className="text-2xl font-black block">{liveAge.countdown.days}</span>
-                            <span className="text-[8px] uppercase font-bold text-blue-200">Days</span>
+                            <span className="text-[8px] uppercase font-bold text-purple-100">Days</span>
                           </div>
                           <div>
                             <span className="text-2xl font-black block">{liveAge.countdown.hours}</span>
-                            <span className="text-[8px] uppercase font-bold text-blue-200">Hours</span>
+                            <span className="text-[8px] uppercase font-bold text-purple-100">Hours</span>
                           </div>
                           <div>
                             <span className="text-2xl font-black block">{liveAge.countdown.minutes}</span>
-                            <span className="text-[8px] uppercase font-bold text-blue-200">Mins</span>
+                            <span className="text-[8px] uppercase font-bold text-purple-100">Mins</span>
                           </div>
                           <div>
                             <span className="text-2xl font-black block font-mono text-emerald-300">{liveAge.countdown.seconds}</span>
-                            <span className="text-[8px] uppercase font-bold text-blue-200">Secs</span>
+                            <span className="text-[8px] uppercase font-bold text-purple-100">Secs</span>
                           </div>
                         </div>
                       ) : (
-                        <div className="mt-6 text-[10px] text-blue-100 font-bold bg-white/5 p-3 rounded-xl text-center">
+                        <div className="mt-6 rounded-xl border border-white/10 bg-purple-950/35 p-3 text-center text-[11px] font-semibold leading-5 text-white shadow-sm backdrop-blur">
                           Birthday countdown runs live for &ldquo;Today&rdquo; calculations.
                         </div>
                       )}
@@ -613,7 +604,7 @@ export function AgeCal() {
                       </div>
                       <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800/40 rounded-xl">
                         <span className="text-gray-400">Total Seconds</span>
-                        <span className="text-blue-500 font-mono">
+                        <span className="text-purple-500 font-mono dark:text-purple-300">
                           {(displayAge.totalSeconds || 0).toLocaleString()}
                         </span>
                       </div>
@@ -622,14 +613,14 @@ export function AgeCal() {
                 </div>
               </motion.div>
             ) : (
-              <div className="min-h-[250px] flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-3xl bg-gray-50/10 dark:bg-gray-900/10">
-                <div className="w-16 h-16 bg-gray-50 dark:bg-gray-800/80 rounded-2xl flex items-center justify-center mb-4 shadow-xs">
-                  <Sparkles className="text-gray-300 dark:text-gray-600 w-7 h-7 animate-pulse" />
+              <div className="flex min-h-[240px] flex-col items-center justify-center rounded-3xl border border-dashed border-purple-200 bg-white/75 p-6 text-center shadow-xs dark:border-slate-700 dark:bg-slate-900/60 sm:p-8">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 shadow-xs dark:bg-purple-950/50">
+                  <Sparkles className="h-7 w-7 animate-pulse text-purple-600 dark:text-purple-300" />
                 </div>
-                <h3 className="text-sm font-extrabold text-gray-500 dark:text-gray-400">
+                <h3 className="text-sm font-extrabold text-slate-800 dark:text-white">
                   Ready to Calculate
                 </h3>
-                <p className="text-xs text-gray-400 mt-1 max-w-[280px]">
+                <p className="mt-1 max-w-[280px] text-xs leading-5 text-slate-600 dark:text-slate-300">
                   Provide your date of birth and hit calculate to unlock detailed, real-time age analysis.
                 </p>
               </div>
@@ -659,7 +650,7 @@ export function AgeCal() {
                         value={personAName}
                         onChange={(e) => setPersonAName(e.target.value)}
                         placeholder="Person A"
-                        className="w-full h-14 px-4 rounded-2xl border text-sm font-semibold transition-all outline-none bg-gray-50/50 dark:bg-gray-800/40 border-gray-100 dark:border-gray-800/80 text-gray-800 dark:text-gray-100 focus:bg-white dark:focus:bg-gray-900 focus:border-blue-500/80 dark:focus:border-blue-600/80 focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/10"
+                        className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-800 outline-none transition-all focus:border-purple-500/80 focus:bg-white focus:ring-4 focus:ring-purple-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100 dark:focus:border-purple-400 dark:focus:bg-slate-900 dark:focus:ring-purple-900/20"
                       />
                     </div>
 
@@ -682,7 +673,7 @@ export function AgeCal() {
                         value={personBName}
                         onChange={(e) => setPersonBName(e.target.value)}
                         placeholder="Person B"
-                        className="w-full h-14 px-4 rounded-2xl border text-sm font-semibold transition-all outline-none bg-gray-50/50 dark:bg-gray-800/40 border-gray-100 dark:border-gray-800/80 text-gray-800 dark:text-gray-100 focus:bg-white dark:focus:bg-gray-900 focus:border-blue-500/80 dark:focus:border-blue-600/80 focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/10"
+                        className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 text-sm font-semibold text-slate-800 outline-none transition-all focus:border-purple-500/80 focus:bg-white focus:ring-4 focus:ring-purple-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100 dark:focus:border-purple-400 dark:focus:bg-slate-900 dark:focus:ring-purple-900/20"
                       />
                     </div>
 
@@ -698,7 +689,7 @@ export function AgeCal() {
                 <Button
                   type="submit"
                   disabled={!personABirthDate || !personBBirthDate}
-                  className="w-full h-14 text-base font-black uppercase tracking-wider text-white rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-blue-100 dark:shadow-none transition-all active:scale-95 cursor-pointer"
+                        className="h-14 w-full cursor-pointer rounded-2xl bg-emerald-600 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-emerald-700/15 transition-all hover:bg-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:hover:bg-emerald-600 sm:text-base"
                 >
                   Compare Ages
                 </Button>
@@ -730,9 +721,9 @@ export function AgeCal() {
                   ) : (
                     <div className="space-y-8">
                       {/* Older Person banner */}
-                      <div className="p-6 bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100/30 dark:border-blue-900/20 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-purple-100 bg-purple-50/60 p-5 dark:border-purple-900/40 dark:bg-purple-950/20 sm:flex-row sm:items-center sm:p-6">
                         <div>
-                          <p className="text-[10px] font-bold text-blue-500 dark:text-blue-400 uppercase tracking-wider mb-1">
+                          <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">
                             Older Individual
                           </p>
                           <h4 className="text-2xl font-black text-gray-800 dark:text-gray-100 tracking-tight">
@@ -780,7 +771,7 @@ export function AgeCal() {
                       {/* Narrative text block */}
                       <div className="p-5 bg-gray-50 dark:bg-gray-850 rounded-2xl text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
                         <strong>{diffResult.olderName}</strong> is older than <strong>{diffResult.youngerName}</strong> by exactly{" "}
-                        <span className="text-blue-600 dark:text-blue-400 font-bold">
+                        <span className="font-bold text-purple-700 dark:text-purple-300">
                           {diffResult.years} {diffResult.years === 1 ? "year" : "years"}, {diffResult.months} {diffResult.months === 1 ? "month" : "months"}, and {diffResult.days} {diffResult.days === 1 ? "day" : "days"}
                         </span>.
                         <div className="mt-2 pt-2.5 border-t border-gray-200/40 dark:border-gray-800/40">
@@ -792,14 +783,14 @@ export function AgeCal() {
                 </Card>
               </motion.div>
             ) : (
-              <div className="min-h-[250px] flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-3xl bg-gray-50/10 dark:bg-gray-900/10">
-                <div className="w-16 h-16 bg-gray-50 dark:bg-gray-800/80 rounded-2xl flex items-center justify-center mb-4 shadow-xs">
-                  <Users className="text-gray-300 dark:text-gray-600 w-7 h-7 animate-pulse" />
+              <div className="flex min-h-[240px] flex-col items-center justify-center rounded-3xl border border-dashed border-purple-200 bg-white/75 p-6 text-center shadow-xs dark:border-slate-700 dark:bg-slate-900/60 sm:p-8">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 shadow-xs dark:bg-purple-950/50">
+                  <Users className="h-7 w-7 animate-pulse text-purple-600 dark:text-purple-300" />
                 </div>
-                <h3 className="text-sm font-extrabold text-gray-500 dark:text-gray-400">
+                <h3 className="text-sm font-extrabold text-slate-800 dark:text-white">
                   Compare Age Gap
                 </h3>
-                <p className="text-xs text-gray-400 mt-1 max-w-[280px]">
+                <p className="mt-1 max-w-[280px] text-xs leading-5 text-slate-600 dark:text-slate-300">
                   Provide the birth dates of two individuals to see who is older, how much the gap is, and other interesting milestones.
                 </p>
               </div>
@@ -807,6 +798,7 @@ export function AgeCal() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </ToolPageShell>
   );
 }

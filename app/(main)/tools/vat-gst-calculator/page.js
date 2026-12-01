@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import VatCalculator from "@/app/(main)/tools-compo/tools/vat-calculator/VatCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/vat-gst-calculator", {
   title: "VAT & GST Calculator - Calculate Tax Online Worldwide",
   description:
     "Free online VAT and GST calculator. Add tax, remove tax, calculate tax amounts, download PDF reports, and use country-specific tax presets.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <VatCalculator />;

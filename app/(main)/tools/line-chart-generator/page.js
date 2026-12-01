@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import LineChartGenerator from "@/app/(main)/tools-compo/tools/line-chart-generator/LineChartGenerator";
 import { LINE_FAQS } from "@/app/(main)/tools-compo/tools/line-chart-generator/lineChartData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/line-chart-generator", {
   title: "Line Chart Generator | Free Online Line & Area Chart Maker",
   description:
     "Free online line chart generator and area chart maker. Import a CSV or Excel file, or type your data, to instantly build straight, smooth or step line charts and stacked area charts with multiple series, curated colour palettes, markers, adjustable axes, gridlines, labels, legends and one-click PNG or SVG export.",
@@ -47,7 +48,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/line-chart-generator",
   },
-};
+});
 
 const page = () => {
   return (

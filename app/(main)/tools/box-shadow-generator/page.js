@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BoxShadowGenerator from "@/app/(main)/tools-compo/tools/BoxShadowGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/box-shadow-generator", {
   title: "CSS Box Shadow Generator | Visual CSS & Tailwind Shadow Maker",
   description:
     "Free online CSS box shadow generator. Design smooth, multi-layer box shadows with live visual preview, customizable blur, spread, offsets, opacity, inset shadows, curated presets, and instant CSS/Tailwind code export.",
@@ -36,7 +37,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/box-shadow-generator",
   },
-};
+});
 
 const page = () => {
   return (

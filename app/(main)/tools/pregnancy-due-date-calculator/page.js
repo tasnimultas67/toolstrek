@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PregnancyDueDateCalculator from "@/app/(main)/tools-compo/tools/pregnancy-due-date-calculator/PregnancyDueDateCalculator";
 import { PREGNANCY_FAQS } from "@/app/(main)/tools-compo/tools/pregnancy-due-date-calculator/pregnancyData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pregnancy-due-date-calculator", {
   title: "Pregnancy Due Date Calculator - Due Date, Weeks & Milestones",
   description:
     "Calculate your pregnancy due date from your last period, conception date, ultrasound scan or IVF transfer. See gestational age, trimester progress, days to go, conception and implantation estimates, full-term and milestone windows, then copy a summary or download an .ics calendar. Free, private and 100% browser-based.",
@@ -44,7 +45,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

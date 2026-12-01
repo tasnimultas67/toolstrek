@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ScreenRecorder from "@/app/(main)/tools-compo/tools/screen-recorder/ScreenRecorder";
 import { RECORDER_FAQS } from "@/app/(main)/tools-compo/tools/screen-recorder/recorderData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/screen-recorder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/screen-recorder", {
   title: "Screen Recorder - Free Online Screen Capture with Audio",
   description:
     "Record your screen, a window or a browser tab with system audio and microphone narration. Add a webcam bubble, timer or watermark, choose WebM or MP4, and download instantly. No uploads, no account and no time limit.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

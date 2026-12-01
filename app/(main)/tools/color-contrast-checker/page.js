@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ColorContrastChecker from "@/app/(main)/tools-compo/tools/color-contrast-checker/ColorContrastChecker";
 import { COLOR_CONTRAST_FAQS } from "@/app/(main)/tools-compo/tools/color-contrast-checker/contrastData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/color-contrast-checker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/color-contrast-checker", {
   title: "Color Contrast Checker - WCAG AA, AAA & APCA",
   description:
     "Check any text and background color against WCAG 2.2 AA and AAA, score APCA contrast, simulate color-vision deficiency and generate accessible color fixes. Supports hex, RGB and HSL with a live interface preview.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

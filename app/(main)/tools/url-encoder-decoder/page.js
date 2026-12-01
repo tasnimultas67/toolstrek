@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import UrlEncoderDecoder from "@/app/(main)/tools-compo/tools/url-encoder-decoder/UrlEncoderDecoder";
 import { URL_FAQS } from "@/app/(main)/tools-compo/tools/url-encoder-decoder/urlCodecData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/url-encoder-decoder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/url-encoder-decoder", {
   title: "URL Encoder & Decoder - Encode URLs, Query Strings & Form Data",
   description:
     "Encode or decode URLs, query strings and form data online for free. Switch between component, full-URL and form encoding, choose uppercase or lowercase hex, process values line by line, inspect every URL part and build query strings — all locally in your browser.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

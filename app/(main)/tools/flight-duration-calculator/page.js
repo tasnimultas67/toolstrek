@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FlightDurationCalculator from "@/app/(main)/tools-compo/tools/flight-duration-calculator/FlightDurationCalculator";
 import { FLIGHT_FAQS } from "@/app/(main)/tools-compo/tools/flight-duration-calculator/flightDurationData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/flight-duration-calculator", {
   title: "Flight Duration Calculator - Flight Time, Arrival & Layover Planner",
   description:
     "Calculate exact flight duration between any two airports with automatic time zone and daylight-saving handling. Switch between duration, arrival and departure modes, add up to six connecting flights, check layover risks, include door-to-door airport buffers, and export a PDF report. Free, private and 100% browser-based.",
@@ -44,7 +45,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

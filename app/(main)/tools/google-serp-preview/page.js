@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import GoogleSerpPreview from "@/app/(main)/tools-compo/tools/GoogleSerpPreview";
 
 const CANONICAL = "https://toolstrek.vercel.app/tools/google-serp-preview";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/google-serp-preview", {
   alternates: { canonical: CANONICAL },
   title: "Google SERP Preview Tool — Pixel-Width Snippet Tester | ToolsTrek",
   description:
@@ -35,7 +36,7 @@ export const metadata = {
     description:
       "Preview search snippets with pixel-width truncation, live desktop and mobile views, and customizable typography. 100% client-side.",
   },
-};
+});
 
 export default function GoogleSerpPreviewPage() {
   return <GoogleSerpPreview />;

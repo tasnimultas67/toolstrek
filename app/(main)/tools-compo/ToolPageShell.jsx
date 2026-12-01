@@ -15,7 +15,13 @@ export default function ToolPageShell({
 
   return (
     <section className="tool-page-shell">
-      <div className={cn("tool-page-shell-inner", cleanedWidthClassName, cleanedClassName)}>
+      <div
+        className={cn(
+          "tool-page-shell-inner tool-page-content",
+          cleanedWidthClassName,
+          cleanedClassName,
+        )}
+      >
         {children}
       </div>
     </section>

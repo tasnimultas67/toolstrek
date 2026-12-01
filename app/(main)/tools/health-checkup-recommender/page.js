@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import HealthCheckupRecommender from "@/app/(main)/tools-compo/tools/HealthCheckupRecommender";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/health-checkup-recommender", {
   title: "Health Checkup Recommender – Get Personalized Medical Test Suggestions",
   description:
     "Discover which medical checkups you need based on your age, gender, lifestyle, family history, and existing conditions. Generate a personalized health screening plan and download a professional PDF report.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <HealthCheckupRecommender />;

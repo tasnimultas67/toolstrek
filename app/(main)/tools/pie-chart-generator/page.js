@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PieChartGenerator from "@/app/(main)/tools-compo/tools/pie-chart-generator/PieChartGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pie-chart-generator", {
   title: "Pie Chart Generator | Free Online Pie & Donut Chart Maker",
   description:
     "Free online pie chart generator and donut chart maker. Import a CSV or Excel file, or type your data, to instantly create beautiful, customizable pie and donut charts with live preview, curated colour palettes, adjustable labels, legends, exploded slices, and one-click PNG or SVG export.",
@@ -43,7 +44,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/pie-chart-generator",
   },
-};
+});
 
 const faqs = [
   {

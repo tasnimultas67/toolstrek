@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PomodoroTimer from "@/app/(main)/tools-compo/tools/PomodoroTimer";
 import React, { Suspense } from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pomodoro-timer", {
   title: "Pomodoro Timer — Productivity & Deep Work Studio",
   description:
     "Free online Pomodoro focus timer with customizable intervals, synthesized ambient audio (brown noise, rain, 40Hz gamma tone), integrated task sprint estimation, daily streak analytics, and distraction-free Zen mode.",
@@ -37,7 +38,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/pomodoro-timer"
   }
-};
+});
 
 export default function PomodoroTimerPage() {
   return (

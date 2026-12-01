@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PassportPhotoMaker from "@/app/(main)/tools-compo/tools/passport-photo-maker/PassportPhotoMaker";
 import { PASSPORT_FAQS, PASSPORT_FEATURES } from "@/app/(main)/tools-compo/tools/passport-photo-maker/passportPhotoData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/passport-photo-maker", {
   title: "Passport / ID Photo Maker - Free, Private & Print-Ready",
   description:
     "Create a correctly sized passport, visa or ID photo from any portrait. Choose from 10 international presets, align head and eye guides, run print-resolution and background checks, and export a 300 DPI JPEG, PNG or PDF print sheet — all privately in your browser.",
@@ -44,7 +45,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

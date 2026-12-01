@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BinaryDecoder from "@/app/(main)/tools-compo/tools/BinaryDecoder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/binary-decoder", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/binary-decoder" },
   title: "Binary Code Decoder & Encoder",
   description:
@@ -31,7 +32,7 @@ export const metadata = {
     description:
       "Free online Binary Code Decoder and Encoder. Instantly convert text to binary code and decode binary back to plain text with real-time translation.",
   },
-};
+});
 
 const page = () => {
   return (

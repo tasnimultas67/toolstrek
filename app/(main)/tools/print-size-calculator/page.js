@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PrintSizeCalculator from "@/app/(main)/tools-compo/tools/print-size-calculator/PrintSizeCalculator";
 import { PRINT_FAQS } from "@/app/(main)/tools-compo/tools/print-size-calculator/printSizeData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/print-size-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/print-size-calculator", {
   title: "Print Size Calculator - Pixels to Inches, DPI & Paper Sizes",
   description:
     "Convert pixels to print size or print size to pixels at any DPI. Check resolution quality, add bleed and safe margins, preview crop marks, and work out how many cards fit on a sheet. Free, private and browser-based.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

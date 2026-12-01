@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MeetingTimePlanner from "@/app/(main)/tools-compo/tools/meeting-time-planner/MeetingTimePlanner";
 import { MEETING_FAQS } from "@/app/(main)/tools-compo/tools/meeting-time-planner/meetingTimeData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/meeting-time-planner", {
   title: "Meeting Time Planner - Find the Best Time Across Time Zones",
   description:
     "Find the best meeting time for teams in different time zones. Compare every slot against each participant's working hours, handle daylight saving automatically, see local times and date shifts, then copy the schedule or download an .ics calendar invite. Free and 100% private.",
@@ -44,7 +45,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

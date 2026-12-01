@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CalendarGenerator from "@/app/(main)/tools-compo/tools/CalendarGenerator";
 import React, { Suspense } from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/calendar-generator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/calendar-generator" },
   title: "Custom Calendar Generator — Print & Download PDF/PNG (2027 & Beyond)",
   description:
@@ -36,7 +37,7 @@ export const metadata = {
     description:
       "Advanced custom calendar studio: custom page sizes, holidays, personal events, moon phases, and PDF/image export.",
   },
-};
+});
 
 export default function CalendarGeneratorPage() {
   return (

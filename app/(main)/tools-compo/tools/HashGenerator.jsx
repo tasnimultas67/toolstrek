@@ -607,33 +607,15 @@ export default function HashGenerator() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl" className="pb-16 pt-4 px-4 sm:px-6 lg:px-8">
-      {/* ─── Breadcrumb & Header ────────────────────────────────────────────── */}
-      <div className="space-y-3 mb-8">
-        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span>Home</span>
-          <span>/</span>
-          <span>Developer Tools</span>
-          <span>/</span>
-          <span className="text-indigo-600 dark:text-indigo-400 font-medium">Hash Generator</span>
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="inline-flex flex-wrap items-center gap-2 self-start rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <Sparkles className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+          <span>Cryptographic Hash Suite 2026</span>
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">100% Client-Side</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-              <span>Cryptographic Hash Suite 2026</span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">100% Client-Side</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Online Cryptographic Hash Generator
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
-              Compute, verify, benchmark, and analyze SHA-256, MD5, SHA-512, Keccak, CRC-32, HMACs, and PBKDF2 hashes instantly. Zero data is ever sent to any server.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             <button
               onClick={() => setShowAdvanced(!showAdvanced)}
               className={cn(
@@ -647,7 +629,6 @@ export default function HashGenerator() {
               <span>Advanced Options</span>
               {showAdvanced ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
-          </div>
         </div>
       </div>
 

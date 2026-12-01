@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import CombineFilesToPDFTool from "../../tools-compo/tools/CombineFilesToPDFTool";
 
 // SEO Metadata for the Combine Files to PDF Tool
-export const metadata = {
+export const metadata = withToolMetadata("/tools/combine-files-to-pdf", {
   title: "Combine Files into PDF",
   description:
     "Merge multiple images or documents into a single high-quality PDF. ToolsTrek makes it easy to combine files online without any installation.",
@@ -30,7 +31,7 @@ export const metadata = {
     title: "Combine Files to PDF | ToolsTrek",
     description: "Merge multiple files into one PDF document in seconds.",
   },
-};
+});
 
 const page = () => {
   return (

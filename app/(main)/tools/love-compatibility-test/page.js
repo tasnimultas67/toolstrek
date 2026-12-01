@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import LoveCompatibilityTest from "@/app/(main)/tools-compo/tools/LoveCompatibilityTest";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/love-compatibility-test", {
   title: "Love Compatibility Test — Zodiac, Numerology & More",
   description:
     "Discover how compatible you are with your partner using our free Love Compatibility Test. Combines name numerology, zodiac astrology, love languages, MBTI personality types, and relationship goals for a deep, multi-dimensional compatibility analysis.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <LoveCompatibilityTest />;

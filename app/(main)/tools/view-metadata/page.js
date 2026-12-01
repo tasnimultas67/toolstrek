@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MetadataViewer from "@/app/(main)/tools-compo/tools/MetadataViewer";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/view-metadata", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/view-metadata" },
   title: "File Metadata Viewer",
   description:
@@ -28,7 +29,7 @@ export const metadata = {
     url: "https://toolstrek.vercel.app/tools/view-metadata",
     type: "website",
   },
-};
+});
 
 const page = () => {
   return (

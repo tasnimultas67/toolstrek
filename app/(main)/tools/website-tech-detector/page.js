@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import WebTechDetector from "@/app/(main)/tools-compo/tools/WebTechDetector";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/website-tech-detector", {
   title: "Website Technology Detector | Detect Tech Stack Online",
   description:
     "Free online website technology detector. Instantly discover the tech stack powering any website — CMS, JavaScript frameworks, web servers, CDNs, analytics tools, security headers, and more.",
@@ -35,7 +36,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/website-tech-detector",
   },
-};
+});
 
 const page = () => {
   return (

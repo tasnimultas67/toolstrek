@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ImageCropper from "@/app/(main)/tools-compo/tools/image-cropper/ImageCropper";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
 import { CROP_FAQS } from "@/app/(main)/tools-compo/tools/image-cropper/cropperData";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/image-cropper";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-cropper", {
   title: "Image Cropper - Crop, Resize, Rotate & Straighten Photos Online",
   description:
     "Crop images online for free with pixel-perfect control. Lock any aspect ratio, use social media presets, zoom and pan, rotate, flip and straighten, then export at full source resolution as PNG, JPEG or WebP. All processing happens in your browser — nothing is uploaded.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

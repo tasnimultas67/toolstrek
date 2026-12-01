@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import TimezoneClock from "@/app/(main)/tools-compo/tools/TimezoneClock";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/timezone-clock", {
   title: "World Timezone Clock & Meeting Planner",
   description:
     "Free online timezone converter and world clock. Track real-time clocks for multiple cities, compare times with an interactive meeting planner slider, set local timezone alarms, and check UTC offsets.",
@@ -34,7 +35,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/timezone-clock",
   },
-};
+});
 
 const page = () => {
   return (

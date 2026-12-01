@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BMICal from "@/app/(main)/tools-compo/tools/BMICal";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/bmi-calculator", {
   title: "BMI Calculator - Check Your Body Mass Index | Free Health Tool",
   description:
     "Calculate your BMI instantly with our free online BMI calculator. Get personalized health insights based on your age, gender, and body measurements. Includes ideal weight range, health risk assessment, and personalized tips.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <BMICal />;

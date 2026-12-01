@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DisposableEmailDetector from "@/app/(main)/tools-compo/tools/DisposableEmailDetector";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/disposable-email-detector", {
   title: "Disposable Email Detector | Verify Temporary Email Domains",
   description:
     "Free online disposable email detector and validator. Instantly verify syntax, check live MX records, identify role-based addresses, detect typos, and bulk scan lists of emails.",
@@ -33,7 +34,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/disposable-email-detector",
   },
-};
+});
 
 const page = () => {
   return (

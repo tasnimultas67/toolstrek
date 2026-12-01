@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import CsvViewer from "./CsvViewer";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/csv-viewer", {
   title: "CSV Viewer & Editor — View, Analyze & Edit CSV Files Online",
   keywords: [
     "csv viewer",
@@ -33,7 +34,7 @@ export const metadata = {
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/csv-viewer" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 const page = () => {
   return (

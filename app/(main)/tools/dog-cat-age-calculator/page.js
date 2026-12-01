@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DogCatAgeCalculator from "@/app/(main)/tools-compo/tools/dog-cat-age-calculator/DogCatAgeCalculator";
 import {
   PET_FAQS,
@@ -5,7 +6,7 @@ import {
 } from "@/app/(main)/tools-compo/tools/dog-cat-age-calculator/petData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/dog-cat-age-calculator", {
   title: "Dog & Cat Age Calculator - Convert Pet Years to Human Years",
   description:
     "Find out how old your dog or cat is in human years. Size-aware dog age charts, cat lifestyle options, life stages, typical lifespan, next birthday, milestone dates and fun lifetime stats — plus a shareable report card. Free, private and 100% in your browser.",
@@ -62,7 +63,7 @@ export const metadata = {
   formatDetection: {
     telephone: false,
   },
-};
+});
 
 const page = () => {
   return (

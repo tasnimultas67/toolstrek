@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FullPageScreenshot from "@/app/(main)/tools-compo/tools/FullPageScreenshot";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/full-page-screenshot", {
   title: "Full Page Screenshot Tool | Capture Webpages Online",
   description:
     "Capture high-resolution, full-page screenshots of any website for free. Enforce mobile 12px or laptop 14px minimum font sizes, emulate dark mode, block cookie banners, and download as PNG, JPG, PDF, or WebP. 100% browser-based screenshot exporter.",
@@ -36,7 +37,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/full-page-screenshot",
   },
-};
+});
 
 const page = () => {
   return (

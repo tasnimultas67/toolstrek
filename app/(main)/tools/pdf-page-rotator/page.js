@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PDFPageRotator from "@/app/(main)/tools-compo/tools/pdf-page-rotator/PDFPageRotator";
 import { PDF_ROTATOR_FAQS } from "@/app/(main)/tools-compo/tools/pdf-page-rotator/pdfRotatorData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/pdf-page-rotator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pdf-page-rotator", {
   title: "PDF Page Rotator - Rotate PDF Pages Online Free",
   description:
     "Rotate PDF pages left, right or upside down without losing quality. Rotate individual pages, ranges such as 1-3,5, or every page, preview thumbnails, export selected pages only and keep full control — all locally in your browser.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

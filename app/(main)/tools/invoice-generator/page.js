@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import InvoiceGenerator from "@/app/(main)/tools-compo/tools/invoice-generator/InvoiceGenerator";
 import { INVOICE_FAQS } from "@/app/(main)/tools-compo/tools/invoice-generator/invoiceData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/invoice-generator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/invoice-generator", {
   title: "Free Invoice Generator - Create & Download PDF Invoices Online",
   description:
     "Create professional invoices online for free. Add your logo, line items, per-item tax and discounts, 40 currencies, payment details and notes, then download a vector PDF or print instantly. Drafts auto-save in your browser and never leave your device.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

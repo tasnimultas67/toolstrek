@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import VideoTrimmer from "@/app/(main)/tools-compo/tools/video-trimmer/VideoTrimmer";
 import { TRIM_FAQS } from "@/app/(main)/tools-compo/tools/video-trimmer/videoTrimData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/video-trimmer";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/video-trimmer", {
   title: "Video Trimmer - Cut Video & Audio Online Without Uploading",
   description:
     "Trim MP4, WebM, MKV, MOV, MP3, M4A, WAV, OGG or FLAC with frame-accurate in and out points. Preview the selection, resize or mute, then export MP4, WebM, MKV or audio-only files locally with WebCodecs. No upload, no watermark.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

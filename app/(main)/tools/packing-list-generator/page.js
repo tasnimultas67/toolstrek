@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PackingListGenerator from "@/app/(main)/tools-compo/tools/PackingListGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/packing-list-generator", {
   title: "Packing List Generator – Build & Export Your Travel Checklist",
   description:
     "Create a fully customizable travel packing list with priority levels, collapsible categories, and PDF export. Add, edit, and organize items across categories like Clothing, Toiletries, Documents, Electronics, and more. 100% free and browser-based.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <PackingListGenerator />;

@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import BarcodeGenerator from "@/app/(main)/tools-compo/tools/BarcodeGenerator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/barcode-generator", {
   title: "Barcode Generator - Create EAN, UPC & Code 128 Barcodes",
   description:
     "Generate barcodes online for free without uploading your data. Create EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF-14, MSI and Codabar barcodes, repair check digits, audit quiet zones and contrast, verify with a real scanner, export print-ready PNG, SVG, JPEG and PDF labels, and batch-generate CSV label sheets. 100% browser-based.",
@@ -41,7 +42,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/barcode-generator",
   },
-};
+});
 
 const page = () => {
   return (

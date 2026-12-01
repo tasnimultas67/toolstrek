@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FreelanceRateCalculator from "@/app/(main)/tools-compo/tools/freelance-rate-calculator/FreelanceRateCalculator";
 import { RATE_FAQS } from "@/app/(main)/tools-compo/tools/freelance-rate-calculator/freelanceRateData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/freelance-rate-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/freelance-rate-calculator", {
   title: "Freelance Rate Calculator - Hourly, Day & Project Rates",
   description:
     "Calculate the hourly, day and project rate your freelance business needs after expenses, tax, retirement and unbillable time. Model utilisation, profit margin and fixed-price quotes with a free private calculator.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

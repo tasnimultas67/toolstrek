@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import ZipCreator from "@/app/(main)/tools-compo/tools/ZipCreator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/zip-creator", {
   title: "ZIP File Creator & Compressor - Bundle & Compress Files Online",
   description:
     "Create, compress, and bundle unlimited files and folders into downloadable ZIP archives online for free. Features recursive folder drag-and-drop, custom compression levels (Store, Deflate), inline file management, zip extraction, and 100% private in-browser processing.",
@@ -37,7 +38,7 @@ export const metadata = {
     description:
       "Create and compress downloadable ZIP archives from your files and folders in seconds. Free, private, and works on all devices.",
   },
-};
+});
 
 const page = () => {
   return <ZipCreator />;

@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ClassScheduleMaker from "@/app/(main)/tools-compo/tools/ClassScheduleMaker";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/class-schedule-maker", {
   title: "Class Schedule Maker — Build & Export Your Weekly Timetable",
   description:
     "Create your perfect weekly class schedule with our free Class Schedule Maker. Add classes, choose from 6 stunning themes, and export as PDF or PNG image. Includes live preview, advanced settings, and customizable time slots.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <ClassScheduleMaker />;

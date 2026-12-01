@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DummyTextGenerator from "@/app/(main)/tools-compo/tools/DummyTextGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/dummy-text-generator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/dummy-text-generator" },
   title: "Advanced Dummy Text Generator",
   description:
@@ -29,7 +30,7 @@ export const metadata = {
     description:
       "Free online dummy text generator tool. Instantly generate Lorem Ipsum, Tech Speak, or Sci-Fi Space placeholder text by words, characters, or paragraphs with HTML formatting.",
   },
-};
+});
 
 const page = () => {
   return (

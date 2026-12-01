@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import HashGenerator from "@/app/(main)/tools-compo/tools/HashGenerator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/hash-generator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/hash-generator" },
   title: "Online Hash Generator & Verifier (SHA-256, MD5, SHA-512, Keccak)",
   description:
@@ -33,7 +34,7 @@ export const metadata = {
     description:
       "Compute, verify, benchmark, and analyze SHA-256, MD5, SHA-512, Keccak, CRC-32, HMACs, and PBKDF2 hashes instantly."
   }
-};
+});
 
 const page = () => {
   return (

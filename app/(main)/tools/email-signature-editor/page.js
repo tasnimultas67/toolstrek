@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import EmailSignatureEditor from "@/app/(main)/tools-compo/tools/EmailSignatureEditor";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/email-signature-editor", {
   title: "Email Signature Editor | Professional Signature Generator",
   description:
     "Create stunning professional email signatures online for free. Customize fonts, colors, layouts, social icons, photos, logos, CTA buttons, disclaimers & more. Export to HTML for Gmail, Outlook, Apple Mail and more.",
@@ -38,7 +39,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/email-signature-editor",
   },
-};
+});
 
 const page = () => {
   return (

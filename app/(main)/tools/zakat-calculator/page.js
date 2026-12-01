@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ZakatCalculator from "@/app/(main)/tools-compo/tools/ZakatCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/zakat-calculator", {
   title: "Zakat Calculator — Calculate Your Zakat Instantly",
   description:
     "Calculate your Zakat easily and accurately. Input your assets (gold, silver, cash, investments) and liabilities to determine your payable Zakat based on current Nisab rates.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <ZakatCalculator />;

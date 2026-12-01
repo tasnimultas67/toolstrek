@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import WeddingBudgetAllocator from "@/app/(main)/tools-compo/tools/wedding-budget-allocator/WeddingBudgetAllocator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/wedding-budget-allocator", {
   title: "Wedding Budget Allocator & Expense Tracker",
   description:
     "Free online Wedding Budget Allocator and Expense Tracker. Estimate costs, adjust sliders, track estimated vs. actual expenses with variance calculations, choose budget presets (Foodie, Photogenic, Party), view dynamic SVG charts, and download complete PDF reports.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <WeddingBudgetAllocator />;

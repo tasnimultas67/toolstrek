@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MatrixCalculator from "@/app/(main)/tools-compo/tools/matrix-calculator/MatrixCalculator";
 import { MATRIX_FAQS } from "@/app/(main)/tools-compo/tools/matrix-calculator/matrixMath";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/matrix-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/matrix-calculator", {
   title: "Matrix Calculator - Multiply, Invert, Determinant & RREF",
   description:
     "Free matrix calculator for addition, subtraction, multiplication, Hadamard and Kronecker products, scalar multiplication, transpose, determinant, inverse, rank, trace, adjugate, cofactor, RREF, powers and solving Ax = b. Matrices up to 8 × 8 with live results, precision controls and CSV, TSV, LaTeX or JSON export.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

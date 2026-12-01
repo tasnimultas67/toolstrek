@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import AudioConverter from "@/app/(main)/tools-compo/tools/AudioConverter";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/audio-converter", {
   title: "Audio Converter - Convert MP3, WAV & OGG in Your Browser",
   description:
     "Convert audio files between MP3, WAV and OGG formats with bitrate, sample rate and channel settings. Trim, normalize and add fade in/out — all 100% client-side, no uploads.",
@@ -34,7 +35,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/audio-converter",
   },
-};
+});
 
 const page = () => {
   return (

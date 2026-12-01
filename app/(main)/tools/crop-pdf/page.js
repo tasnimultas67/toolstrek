@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CropPDF from "../../tools-compo/tools/CropPDF";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/crop-pdf", {
   title: "Crop PDF — Remove Margins & Trim PDF Pages Online",
   description:
     "Crop and trim unwanted margins from PDF pages instantly in your browser. Free, secure, 100% client-side — your files never leave your device.",
@@ -22,7 +23,7 @@ export const metadata = {
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/crop-pdf" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 export default function CropPDFPage() {
   return <CropPDF />;

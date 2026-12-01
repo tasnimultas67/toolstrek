@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DiscountCalculator from "@/app/(main)/tools-compo/tools/DiscountCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/discount-calculator", {
   title: "Discount Calculator - Calculate Sale Price & Savings",
   description:
     "Free online Advanced Discount Calculator. Calculate sale prices, savings, double stacked discounts, sales tax, buy-one-get-one (BOGO) deals, and compare unit prices. Keep a history of your calculations and export reports to PDF.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <DiscountCalculator />;

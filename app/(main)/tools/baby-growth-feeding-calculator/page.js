@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BabyGrowthFeedingCalculator from "@/app/(main)/tools-compo/tools/baby-growth-feeding-calculator/BabyGrowthFeedingCalculator";
 import { BABY_FAQS } from "@/app/(main)/tools-compo/tools/baby-growth-feeding-calculator/babyGrowthData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/baby-growth-feeding-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/baby-growth-feeding-calculator", {
   title: "Baby Growth Percentile & Feeding Calculator - Free WHO Chart Tool",
   description:
     "Track baby weight, length and head circumference with WHO-aligned growth percentiles and z-scores. Use corrected age for premature babies, view a growth chart, calculate milk volumes and formula scoops, plan feeds and export a PDF summary.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

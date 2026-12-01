@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import EmailToPDF from "../../tools-compo/tools/EmailToPDF";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/email-to-pdf", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/email-to-pdf" },
   title: "Convert Email to PDF Online",
   description:
@@ -28,7 +29,7 @@ export const metadata = {
     title: "Email to PDF Converter | ToolsTrek",
     description: "Fast, private, and free web-based Email to PDF conversion.",
   },
-};
+});
 
 const page = () => {
   return (

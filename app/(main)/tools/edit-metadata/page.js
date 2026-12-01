@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MetadataEditor from "@/app/(main)/tools-compo/tools/MetadataEditor";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/edit-metadata", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/edit-metadata" },
   title: "File Metadata Editor",
   description:
@@ -26,7 +27,7 @@ export const metadata = {
     url: "https://toolstrek.vercel.app/tools/edit-metadata",
     type: "website",
   },
-};
+});
 
 const page = () => {
   return (

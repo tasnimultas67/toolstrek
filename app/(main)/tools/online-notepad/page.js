@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import OnlineNotepad from "@/app/(main)/tools-compo/tools/OnlineNotepad";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/online-notepad", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/online-notepad" },
   title: "Online Notepad & Scratchpad Studio",
   description:
@@ -38,7 +39,7 @@ export const metadata = {
     description:
       "Private in-browser notepad with multi-tab workspace, live Markdown preview, typewriter audio, voice dictation, password lock, and PDF export.",
   },
-};
+});
 
 export default function OnlineNotepadPage() {
   return (

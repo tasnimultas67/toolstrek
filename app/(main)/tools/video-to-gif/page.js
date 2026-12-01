@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import VideoToGifStudio from "@/app/(main)/tools-compo/tools/video-to-gif/VideoToGifStudio";
 import { GIF_FAQS } from "@/app/(main)/tools-compo/tools/video-to-gif/videoGifData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/video-to-gif";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/video-to-gif", {
   title: "Video to GIF Converter - Free, Private & No Watermark",
   description:
     "Convert MP4, WebM, MOV, MKV or OGG video to GIF in your browser. Trim the exact range, set frame rate, width, speed, dithering and ping-pong loops, then download a clean GIF. No uploads, no watermark, no account.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FactorialCalculator from "@/app/(main)/tools-compo/tools/factorial-calculator/FactorialCalculator";
 import { FACTORIAL_FAQS } from "@/app/(main)/tools-compo/tools/factorial-calculator/factorialData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/factorial-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/factorial-calculator", {
   title: "Factorial Calculator - Exact n!, Double Factorial & Derangements",
   description:
     "Calculate exact factorials up to 10,000! with no floating-point overflow. Explore n!, n!!, subfactorials, prime factorisation, trailing zeros, Stirling's approximation, permutations and combinations, and export the full result.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

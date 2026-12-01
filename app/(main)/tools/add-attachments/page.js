@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import AddAttachmentsTool from "../../tools-compo/tools/AddAttachmentsTool";
 
 // SEO Metadata for the Add Attachments Tool
-export const metadata = {
+export const metadata = withToolMetadata("/tools/add-attachments", {
   title: "Add Attachments to PDF Online",
   description:
     "Attach files, documents, or images directly to your PDF. ToolsTrek offers a secure and easy way to manage PDF attachments online for free.",
@@ -22,7 +23,7 @@ export const metadata = {
     description:
       "Fast and secure tool to add file attachments to any PDF document.",
   },
-};
+});
 
 const page = () => {
   return (

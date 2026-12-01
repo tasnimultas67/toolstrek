@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import Base64Nexus from "@/app/(main)/tools-compo/tools/Base64Nexus";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/base64-encoder-decoder", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/base64-encoder-decoder" },
   title: "Base64 Nexus - Base64 Encoder & Decoder",
   description:
@@ -33,7 +34,7 @@ export const metadata = {
     description:
       "Free online Base64 Encoder & Decoder. Convert text or files to Base64, decode back, preview media in real-time, and analyze byte structure.",
   },
-};
+});
 
 const page = () => {
   return (

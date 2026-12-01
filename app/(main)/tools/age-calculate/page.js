@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import { AgeCal } from "@/app/(main)/tools-compo/AgeCal";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/age-calculate", {
   title: "Age Calculator — Find Your Exact Age in Years, Months & Days",
   description:
     "Calculate your exact age in years, months, weeks, and days instantly. Free online age calculator — enter your date of birth and get precise results.",
@@ -45,7 +46,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return <AgeCal />;

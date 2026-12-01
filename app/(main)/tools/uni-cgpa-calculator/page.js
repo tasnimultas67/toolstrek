@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import UniCGPACalculator from "@/app/(main)/tools-compo/tools/UniCGPACalculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/uni-cgpa-calculator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/uni-cgpa-calculator" },
   title: "University CGPA Calculator (Private & Public)",
   description:
@@ -46,7 +47,7 @@ export const metadata = {
       "Advanced GPA/CGPA calculation and target planning for all Bangladeshi universities.",
     images: ["/University-CGPA-Calculator-toolstrek.jpg"],
   },
-};
+});
 
 export default function Page() {
   return <UniCGPACalculator />;

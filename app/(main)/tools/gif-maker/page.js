@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import GifMaker from "@/app/(main)/tools-compo/tools/GifMaker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/gif-maker", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/gif-maker" },
   title: "GIF Maker - Create Animated GIFs Online | Free Tool",
   description:
@@ -31,7 +32,7 @@ export const metadata = {
     description:
       "Create animated GIFs from images instantly in your browser. No signup required.",
   },
-};
+});
 
 const page = () => {
   return <GifMaker />;

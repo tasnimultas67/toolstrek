@@ -1,16 +1,17 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import QuadraticEquation from "@/app/(main)/tools-compo/tools/quadratic-equation/QuadraticEquation";
 
 const pageUrl = "https://toolstrek.vercel.app/tools/quadratic-equation";
 const description = "Solve ax² + bx + c = 0 with exact rational or radical roots, discriminant analysis, vertex, axis of symmetry and a responsive live parabola graph with every step shown.";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/quadratic-equation", {
   title: "Quadratic Equation Solver with Graph and Steps",
   description,
   keywords: ["quadratic equation solver", "quadratic formula calculator", "solve ax2 bx c", "quadratic equation graph", "discriminant calculator", "parabola vertex calculator", "exact quadratic roots", "quadratic equation with steps", "ToolsTrek"],
   alternates: { canonical: "https://toolstrek.vercel.app/tools/quadratic-equation" },
   openGraph: { title: "Quadratic Equation Solver with Graph and Steps | ToolsTrek", description, url: pageUrl, siteName: "ToolsTrek", type: "website" },
   twitter: { card: "summary_large_image", title: "Quadratic Equation Solver | ToolsTrek", description },
-};
+});
 
 export default function QuadraticEquationPage() {
   return (

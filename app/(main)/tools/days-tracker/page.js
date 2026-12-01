@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import DaysTracker from "../../tools-compo/DaysTracker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/days-tracker", {
   title: "Days Tracker — Calculate End Date & Count Days Between Dates",
   keywords: ["days tracker", "date calculator", "count days", "days between dates", "deadline calculator", "ToolsTrek"],
   description: "Calculate end dates, count days between two dates, or track deadlines easily. Free online days tracker with instant results.",
@@ -22,7 +23,7 @@ export const metadata = {
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/days-tracker" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 const page = () => {
   return (

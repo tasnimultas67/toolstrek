@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import LetterheadMaker from "@/app/(main)/tools-compo/tools/letterhead-maker/LetterheadMaker";
 import { LETTERHEAD_FAQS } from "@/app/(main)/tools-compo/tools/_shared/business-identity/businessIdentityData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/letterhead-maker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/letterhead-maker", {
   title: "Letterhead Maker - Free Print-Ready Letterhead Designer",
   description:
     "Create a professional letterhead online. Four layouts, A4, US Letter, A5 and custom paper sizes, logo upload, brand colours and typefaces, bleed, safe areas, letter content and 300 DPI PNG/PDF export.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

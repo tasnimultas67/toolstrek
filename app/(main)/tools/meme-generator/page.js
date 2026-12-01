@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MemeGeneratorStudio from "@/app/(main)/tools-compo/tools/meme-generator/MemeGeneratorStudio";
 import { MEME_FAQS } from "@/app/(main)/tools-compo/tools/meme-generator/memeData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/meme-generator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/meme-generator", {
   title: "Meme Generator - Free Online Meme Maker with Custom Text",
   description:
     "Create memes online with a real canvas editor. Upload a photo or use a gradient background, add unlimited text layers, drag captions, style fonts, outlines and gradients, then export PNG, JPEG or WebP up to 3× resolution. No uploads.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

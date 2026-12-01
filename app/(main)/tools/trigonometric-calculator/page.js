@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import TrigonometricCalculator from "@/app/(main)/tools-compo/tools/trigonometric-calculator/TrigonometricCalculator";
 import { TRIG_FAQS } from "@/app/(main)/tools-compo/tools/trigonometric-calculator/trigData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/trigonometric-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/trigonometric-calculator", {
   title: "Trigonometric Function Calculator - Sin, Cos, Tan & Triangles",
   description:
     "Evaluate sine, cosine, tangent, cotangent, secant and cosecant in degrees, radians, gradians or turns. See exact values for special angles, use inverse trig and atan2, solve right triangles and explore the unit circle. Free and 100% client-side.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

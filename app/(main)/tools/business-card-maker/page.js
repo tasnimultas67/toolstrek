@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BusinessCardMaker from "@/app/(main)/tools-compo/tools/business-card-maker/BusinessCardMaker";
 import { CARD_FAQS } from "@/app/(main)/tools-compo/tools/_shared/business-identity/businessIdentityData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/business-card-maker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/business-card-maker", {
   title: "Business Card Maker - Free Print-Ready Card Designer",
   description:
     "Design a professional business card online. Five layouts, US, European, square, slim and custom sizes, logo upload, QR codes, card back, bleed, safe areas, sheet imposition and 300 DPI PNG/PDF export.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FunnelChartGenerator from "@/app/(main)/tools-compo/tools/funnel-chart-generator/FunnelChartGenerator";
 import { FUNNEL_FAQS } from "@/app/(main)/tools-compo/tools/funnel-chart-generator/funnelChartData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/funnel-chart-generator", {
   title: "Funnel Chart Generator | Free Online Funnel & Conversion Chart Maker",
   description:
     "Free online funnel chart generator and conversion chart maker. Import a CSV or Excel file, or type your stages, to instantly build customizable funnel charts with live preview, curated colour palettes, high-contrast labels, conversion and drop-off labels, adjustable shapes, labels, legends and one-click PNG or SVG export.",
@@ -46,7 +47,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/funnel-chart-generator",
   },
-};
+});
 
 const page = () => {
   return (

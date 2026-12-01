@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ImageToText from "@/app/(main)/tools-compo/tools/ImageToText";
 import React from "react";
 
 // ToolsTrek SEO Metadata for Image to Text (OCR)
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-to-text", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/image-to-text" },
   title: "Image to Text Converter | Free Online OCR",
   description:
@@ -30,7 +31,7 @@ export const metadata = {
     description:
       "Convert images to editable text in seconds with ToolsTrek's OCR tool.",
   },
-};
+});
 
 const page = () => {
   return (

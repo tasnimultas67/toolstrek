@@ -4,8 +4,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import ToolPageShell from "../ToolPageShell";
-import FavoriteButton from "@/components/FavoriteButton";
-import toolsData from "@/lib/toolsData.json";
 import {
   Hourglass,
   Clock,
@@ -585,32 +583,12 @@ export default function CountdownTimer({ defaultTab = "countdown" }) {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl pt-20 pb-16">
-      {/* ─── Breadcrumb & Favorite Header ─── */}
-      <header className="mb-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-              Productivity & Time
-            </span>
-            <span className="text-gray-400 text-sm">•</span>
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-              Drift-Free Precision Engine
-            </span>
-          </div>
-
-          {/* Quick Actions (Share, Fullscreen, Favorite) */}
-          <div className="flex items-center gap-2">
-            <FavoriteButton
-              tool={
-                toolsData.find((t) => t.link === "/tools/countdown-timer") || {
-                  title: "Countdown Timer & Days Until Calculator",
-                  link: "/tools/countdown-timer",
-                  description: "Professional, customizable live countdown timer and days until calculator.",
-                  icon: "Hourglass",
-                }
-              }
-            />
-
+      <header className="mb-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-4 dark:border-gray-800">
+          <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+            Drift-Free Precision Engine
+          </span>
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <button
               onClick={handleCopyShareLink}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-xs"
@@ -631,23 +609,8 @@ export default function CountdownTimer({ defaultTab = "countdown" }) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-3">
-              <span className="p-2.5 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 inline-flex">
-                <Hourglass className="w-8 h-8 animate-pulse" />
-              </span>
-              <span>Countdown Timer &amp; Days Until</span>
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl">
-              Professional, fully customizable live countdown clock and milestone calculator. Track holidays,
-              business days, launches, and personal events with timezone precision, alert chimes, confetti celebrations,
-              and calendar exports.
-            </p>
-          </div>
-
-          {/* Core Tab Navigation */}
-          <div className="flex items-center p-1.5 bg-gray-100 dark:bg-gray-800/80 rounded-2xl border border-gray-200 dark:border-gray-700 self-start md:self-auto">
+        {/* Core tab navigation */}
+        <div className="flex w-full items-center gap-1.5 overflow-x-auto rounded-2xl border border-gray-200 bg-gray-100 p-1.5 dark:border-gray-700 dark:bg-gray-800/80">
             <button
               onClick={() => setActiveTab("countdown")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === "countdown"
@@ -679,7 +642,6 @@ export default function CountdownTimer({ defaultTab = "countdown" }) {
               <span>Presets</span>
             </button>
           </div>
-        </div>
       </header>
 
       {/* ══════════════════════════════════════════════════════════════

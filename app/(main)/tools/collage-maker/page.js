@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import CollageMaker from "@/app/(main)/tools-compo/tools/CollageMaker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/collage-maker", {
   title: "Collage Maker - Combine Photos into Grids & Layouts Online",
   description:
     "Create beautiful photo collages in your browser. Grid, masonry and polaroid layouts with customizable spacing, corners, backgrounds and shadows. Drag to reorder. 100% client-side.",
@@ -19,7 +20,7 @@ export const metadata = {
     description: "Combine photos into beautiful collages in your browser.",
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/collage-maker" },
-};
+});
 
 const page = () => (
   <div>

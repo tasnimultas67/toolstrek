@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CoinFlipDice from "@/app/(main)/tools-compo/tools/coin-flip-dice/CoinFlipDice";
 import { COIN_DICE_FAQS } from "@/app/(main)/tools-compo/tools/coin-flip-dice/coinDiceData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/coin-flip-dice";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/coin-flip-dice", {
   title: "Coin Flip & Dice Roller - Free Secure Random Coin and Dice",
   description:
     "Flip custom coins and roll d4, d6, d8, d10, d12, d20, d100 or any number of sides. Add weights, roll pools with modifiers, use advantage or disadvantage, and keep a private history. Crypto-secure randomness with no ads or uploads.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

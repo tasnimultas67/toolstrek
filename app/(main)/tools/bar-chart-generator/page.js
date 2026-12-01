@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BarChartGenerator from "@/app/(main)/tools-compo/tools/bar-chart-generator/BarChartGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/bar-chart-generator", {
   title: "Bar Chart Generator | Free Online Bar & Column Chart Maker",
   description:
     "Free online bar chart generator and column chart maker. Import a CSV or Excel file, or type your data, to instantly build grouped or stacked bar charts with live preview, multiple data series, curated colour palettes, adjustable axes, gridlines, labels, legends and one-click PNG or SVG export.",
@@ -45,7 +46,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/bar-chart-generator",
   },
-};
+});
 
 const faqs = [
   {

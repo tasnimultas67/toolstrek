@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ResumeBuilderStudio from "@/app/(main)/tools-compo/tools/resume-builder/ResumeBuilderStudio";
 import { RESUME_FAQS } from "@/app/(main)/tools-compo/tools/resume-builder/resumeData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/resume-builder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/resume-builder", {
   title: "Resume / CV Builder - Free ATS-Friendly Resume Maker",
   description:
     "Build a professional resume or CV online with a live A4 or US Letter preview. Four templates, custom colours, reorderable sections, ATS-friendly text, job-advert keyword matching and clean PDF printing. Everything stays in your browser.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

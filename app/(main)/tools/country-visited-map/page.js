@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CountryVisitedMap from "@/app/(main)/tools-compo/tools/CountryVisitedMap";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/country-visited-map", {
   title: "Visited Countries Map - Track Countries You've Been To",
   description:
     "Mark every country you've visited on an interactive world map and see what % of the world you've explored. Build your travel map, track countries automatically, and share it with friends. 100% free, privacy-first, runs entirely in your browser.",
@@ -62,7 +63,7 @@ export const metadata = {
   formatDetection: {
     telephone: false,
   },
-};
+});
 
 const page = () => {
   return (

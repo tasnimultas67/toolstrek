@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import WheelSpinner from "@/app/(main)/tools-compo/tools/wheel-spinner/WheelSpinner";
 import { WHEEL_FAQS } from "@/app/(main)/tools-compo/tools/wheel-spinner/wheelData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/wheel-spinner";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/wheel-spinner", {
   title: "Wheel Spinner - Free Random Picker Wheel with Weighted Options",
   description:
     "Spin a customisable prize wheel with your own options, colours and weights. Cryptographically secure results, editable bulk lists, sound, confetti, elimination mode, local history and JSON or CSV export. Empty by default, private and free.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

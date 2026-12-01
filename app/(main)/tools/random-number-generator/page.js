@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import RandomNumberGenerator from "@/app/(main)/tools-compo/tools/RandomNumberGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/random-number-generator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/random-number-generator" },
   title: "Random Number Generator (RNG Studio)",
   description:
@@ -39,7 +40,7 @@ export const metadata = {
     description:
       "Fully customizable modern Random Number Generator with CSPRNG, seeded PRNG, RPG dice roller, Gaussian probability distribution, and live histogram.",
   },
-};
+});
 
 const page = () => {
   return (

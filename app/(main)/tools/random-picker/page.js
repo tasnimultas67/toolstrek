@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import RandomPicker from "@/app/(main)/tools-compo/tools/random-picker/RandomPicker";
 import { PICKER_FAQS } from "@/app/(main)/tools-compo/tools/random-picker/pickerData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/random-picker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/random-picker", {
   title: "Random Picker - Pick a Random Name, Number or Team",
   description:
     "Pick one winner, draw multiple names, shuffle a list, split people into balanced teams or generate unique random numbers. Weighted draws, duplicate filtering, secure randomness, local history and CSV exports. Your list starts empty.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import NATOPhoneticConverter from "@/app/(main)/tools-compo/tools/NATOPhoneticConverter";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/nato-phonetic-converter", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/nato-phonetic-converter" },
   title: "NATO Phonetic Alphabet Converter",
   description:
@@ -32,7 +33,7 @@ export const metadata = {
     description:
       "Convert any text to the NATO phonetic alphabet instantly. Real-time conversion with character breakdown and full reference chart.",
   },
-};
+});
 
 const page = () => {
   return (

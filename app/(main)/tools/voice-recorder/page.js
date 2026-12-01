@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import VoiceRecorderStudio from "@/app/(main)/tools-compo/tools/voice-recorder/VoiceRecorderStudio";
 import { VOICE_FAQS } from "@/app/(main)/tools-compo/tools/voice-recorder/voiceRecorderData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/voice-recorder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/voice-recorder", {
   title: "Voice Recorder, Mic Test & Camera Test - Free Online",
   description:
     "Record voice notes, test your microphone with a live dB meter and oscilloscope, and check your webcam with snapshots. Choose format, bitrate and audio processing, then download privately. No uploads, no account.",
@@ -40,7 +41,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

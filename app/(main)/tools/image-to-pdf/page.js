@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import ImageToPDF from "../../tools-compo/tools/ImageToPDF";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-to-pdf", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/image-to-pdf" },
   title: "Convert Image to PDF",
   description:
@@ -26,7 +27,7 @@ export const metadata = {
     title: "Image to PDF Converter | ToolsTrek",
     description: "Fast and free web-based image to PDF conversion.",
   },
-};
+});
 
 const page = () => {
   return (

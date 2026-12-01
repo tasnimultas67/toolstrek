@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import RegexTester from "@/app/(main)/tools-compo/tools/RegexTester";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/regex-tester", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/regex-tester" },
   title: "Regex Tester & Debugger - Online Regular Expression Tool",
   description:
@@ -37,7 +38,7 @@ export const metadata = {
     description:
       "Free online Regex Tester & Debugger. Real-time matching, substitution, AST explainer, and multi-language code generator.",
   },
-};
+});
 
 const page = () => {
   return (

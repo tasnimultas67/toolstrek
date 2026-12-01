@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ShoeClothingSizeConverter from "@/app/(main)/tools-compo/tools/shoe-clothing-size-converter/ShoeClothingSizeConverter";
 import { SIZE_FAQS } from "@/app/(main)/tools-compo/tools/shoe-clothing-size-converter/sizeConverterData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/shoe-clothing-size-converter";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/shoe-clothing-size-converter", {
   title: "Shoe & Clothing Size Converter - US, UK, EU, AU & JP",
   description:
     "Convert shoe and clothing sizes between US, UK, EU, AU, BR and JP systems, or find your size from a measurement. Custom brand charts, fit and width adjustments, CSV and JSON export, and no uploads.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

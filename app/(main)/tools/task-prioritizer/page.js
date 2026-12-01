@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 // app/(main)/tools/task-prioritizer/page.js
 import TaskPrioritizer from "@/app/(main)/tools-compo/tools/TaskPrioritizer";
 import React, { Suspense } from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/task-prioritizer", {
   title: "Task Prioritizer & Eisenhower Decision Matrix Studio",
   description:
     "Free online Task Prioritizer and Eisenhower Decision Matrix Studio. Organize tasks by urgency and importance (Do First, Schedule, Delegate, Eliminate), calculate Action Priority ROI, view Kanban boards, track deadlines, and export to CSV, JSON, PNG, or Markdown.",
@@ -40,7 +41,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/task-prioritizer"
   }
-};
+});
 
 export default function TaskPrioritizerPage() {
   return (

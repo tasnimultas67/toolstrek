@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PasswordEntropyCalculator from "@/app/(main)/tools-compo/tools/password-entropy-calculator/PasswordEntropyCalculator";
 import { PASSWORD_ENTROPY_FAQS } from "@/app/(main)/tools-compo/tools/password-entropy-calculator/entropyData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/password-entropy-calculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/password-entropy-calculator", {
   title: "Password Entropy Calculator - Bits, Strength & Crack Time",
   description:
     "Calculate real password entropy in bits, detect dictionary words, keyboard walks, repeats and dates, and compare crack times across online, bcrypt, GPU and nation-state attack models. Includes a passphrase planner and 100% offline processing.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

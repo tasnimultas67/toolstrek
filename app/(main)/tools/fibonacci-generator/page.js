@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FibonacciGenerator from "@/app/(main)/tools-compo/tools/fibonacci-generator/FibonacciGenerator";
 import { FIB_FAQS } from "@/app/(main)/tools-compo/tools/fibonacci-generator/fibonacciData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/fibonacci-generator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/fibonacci-generator", {
   title: "Fibonacci Generator - Exact Sequence, Nth Term & Number Checker",
   description:
     "Generate Fibonacci sequences with exact BigInt precision up to index 100,000. Choose custom seeds, index ranges, steps and negative indices, check whether a number is Fibonacci, and export as text, CSV or JSON.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

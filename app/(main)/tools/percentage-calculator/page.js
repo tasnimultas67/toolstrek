@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import PercentageCalculator from "@/app/(main)/tools-compo/tools/PercentageCalculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/percentage-calculator", {
   title: "Percentage Calculator - Percent Of, Change & Reverse %",
   description:
     "Free online percentage calculator with five modes: X% of Y, X is what percent of Y, percentage increase or decrease, add or subtract a percentage, and reverse percentage. See every formula, step-by-step working and copy the result instantly.",
@@ -39,7 +40,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/percentage-calculator",
   },
-};
+});
 
 const page = () => {
   return (

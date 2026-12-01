@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import CompressPDFTool from "../../tools-compo/tools/CompressPDFTool";
 
 // This object defines the SEO metadata for the page
-export const metadata = {
+export const metadata = withToolMetadata("/tools/compress-pdf", {
   title: "Compress PDF Online",
   description:
     "Easily compress your PDF files without losing quality. ToolsTrek provides a fast, secure, and free way to reduce PDF size online.",
@@ -21,7 +22,7 @@ export const metadata = {
     title: "Compress PDF Online | ToolsTrek",
     description: "Reduce PDF file size quickly and easily.",
   },
-};
+});
 
 const page = () => {
   return <CompressPDFTool />;

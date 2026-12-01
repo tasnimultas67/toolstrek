@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import JWTDecoder from "@/app/(main)/tools-compo/tools/JWTDecoder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/jwt-decoder", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/jwt-decoder" },
   title: "JWT Decoder & Debugger",
   description:
@@ -31,7 +32,7 @@ export const metadata = {
     description:
       "Decode, verify, and analyze JSON Web Tokens (JWT) online. Real-time header and payload claims inspection with signature verification.",
   },
-};
+});
 
 const page = () => {
   return (

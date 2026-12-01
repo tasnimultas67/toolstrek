@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PDFSplitPage from "@/app/(main)/tools-compo/tools/PDFSplitPage";
 import React from "react";
 
 // ToolsTrek SEO Metadata for PDF Splitter
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pdf-split", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/pdf-split" },
   title: "Split PDF Online | Fast & Secure",
   description:
@@ -36,7 +37,7 @@ export const metadata = {
     description:
       "Extract pages from your PDF documents for free using ToolsTrek.",
   },
-};
+});
 
 const page = () => {
   return <PDFSplitPage />;

@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import PasswordFunc from "./PasswordFunc";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/password-generator", {
   title: "Password Generator — Create Strong, Secure Passwords Instantly",
   keywords: ["password generator", "strong password", "random password", "secure password maker", "free password tool", "ToolsTrek"],
   description:
@@ -23,7 +24,7 @@ export const metadata = {
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/password-generator" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 const page = () => {
   return (

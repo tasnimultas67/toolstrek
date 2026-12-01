@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FuelCostCalculator from "@/app/(main)/tools-compo/tools/fuel-cost-calculator/FuelCostCalculator";
 import { FUEL_FAQS } from "@/app/(main)/tools-compo/tools/fuel-cost-calculator/fuelCostData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/fuel-cost-calculator", {
   title: "Fuel Cost & Road Trip Calculator - Trip Cost, MPG & Fuel Stops",
   description:
     "Calculate fuel cost for any road trip in metric or imperial units. Include round trips, real-world fuel economy, passengers, tolls, parking, accommodation, food, budget, fuel stops and CO₂, then copy a summary or download a CSV. Free and 100% private.",
@@ -44,7 +45,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

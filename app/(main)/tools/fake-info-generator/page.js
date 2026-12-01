@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FakeInfoGenerator from "@/app/(main)/tools-compo/tools/FakeInfoGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/fake-info-generator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/fake-info-generator" },
   title: "Fake Info Generator",
   description:
@@ -26,7 +27,7 @@ export const metadata = {
     description:
       "Generate random and realistic fake user data, personal info, and test data quickly for your development and testing needs with ToolsTrek.",
   },
-};
+});
 
 const page = () => {
   return (

@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import TextDiffChecker from "@/app/(main)/tools-compo/tools/TextDiffChecker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/text-diff", {
   title: "Text Diff Checker - Compare Two Texts Online",
   description:
     "Compare two texts online and highlight every added, removed and unchanged line, word or character. Switch between unified and split views, ignore case and whitespace, see similarity statistics, and copy or download a standard .diff patch. Free and 100% browser-based.",
@@ -42,7 +43,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/text-diff",
   },
-};
+});
 
 const page = () => {
   return (

@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CountdownTimer from "@/app/(main)/tools-compo/tools/CountdownTimer";
 import React, { Suspense } from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/days-until-calculator", {
   title: "Days Until Calculator — Exact Days, Business Days & Date Duration",
   description:
     "Free online Days Until Calculator. Calculate exact calendar days, working/business days, full weeks, and hours until any date. Features custom weekend modes, leap year calculations, and live milestone countdowns.",
@@ -35,7 +36,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/days-until-calculator"
   }
-};
+});
 
 export default function DaysUntilCalculatorPage() {
   return (

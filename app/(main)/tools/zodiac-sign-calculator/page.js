@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ZodiacSignCalculator from "@/app/(main)/tools-compo/tools/ZodiacSignCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/zodiac-sign-calculator", {
   title: "Zodiac Sign Calculator — Accurate Sun Sign, Vedic Rashi & Chinese Zodiac",
   description:
     "Calculate your exact Zodiac Sun Sign, Vedic Rashi, Chinese Zodiac animal, Decan sub-ruler, Cusp traits, and love compatibility with our free, professional Zodiac Sign Calculator.",
@@ -54,7 +55,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <ZodiacSignCalculator />;

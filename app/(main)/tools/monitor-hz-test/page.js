@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MonitorHzTest from "@/app/(main)/tools-compo/tools/MonitorHzTest";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/monitor-hz-test", {
   title: "Monitor Hz Test | Check Display Refresh Rate Online",
   description:
     "Free online monitor Hz test. Detect your display refresh rate using interactive flicker and motion tests. Supports 60Hz, 120Hz, 144Hz, 240Hz and custom frequencies. 100% private, runs entirely in your browser.",
@@ -35,7 +36,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/monitor-hz-test",
   },
-};
+});
 
 const page = () => {
   return (

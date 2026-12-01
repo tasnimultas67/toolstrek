@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DynamicTimeGreetingGenerator from "@/app/(main)/tools-compo/tools/DynamicTimeGreetingGenerator";
 import React, { Suspense } from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/dynamic-time-greeting-generator", {
   title: "Dynamic Time Greeting Generator — Target Timezone & Code Snippets",
   description:
     "Free online dynamic time-based greeting generator. Customize personalized morning, afternoon, evening, and night greetings by target timezone, 24-hour bracket rules, multilingual translations, visual themes, and export copy-pasteable React, JavaScript, HTML, and email template snippets.",
@@ -36,7 +37,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/dynamic-time-greeting-generator"
   }
-};
+});
 
 export default function DynamicTimeGreetingGeneratorPage() {
   return (

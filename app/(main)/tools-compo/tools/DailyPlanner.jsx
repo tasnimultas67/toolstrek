@@ -1717,7 +1717,7 @@ return (
         </div>
 
         {/* Action Tools (Templates, Audio, Export, Settings, Favorite) */}
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
           <button
             onClick={() => setIsTemplatesOpen(true)}
             className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"

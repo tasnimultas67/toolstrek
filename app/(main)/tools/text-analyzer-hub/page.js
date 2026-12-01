@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import TextAnalyzerHub from "@/app/(main)/tools-compo/tools/TextAnalyzerHub";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/text-analyzer-hub", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/text-analyzer-hub" },
   title: "All-in-One Text Analyzer Hub",
   description:
@@ -29,7 +30,7 @@ export const metadata = {
     url: "https://toolstrek.vercel.app/tools/text-analyzer-hub",
     type: "website",
   },
-};
+});
 
 const page = () => {
   return <TextAnalyzerHub />;

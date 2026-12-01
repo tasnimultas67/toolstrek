@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MatrixGenerator from "@/app/(main)/tools-compo/tools/matrix-generator/MatrixGenerator";
 import { MATRIX_GENERATOR_FAQS } from "@/app/(main)/tools-compo/tools/matrix-generator/matrixGeneratorData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/matrix-generator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/matrix-generator", {
   title: "Matrix Generator - Random, Symmetric, Triangular & Sparse Matrices",
   description:
     "Generate matrices up to 12 × 12 with 12 structures including random, identity, symmetric, skew-symmetric, upper and lower triangular, sparse, banded and Toeplitz. Edit cells, inspect determinant, rank, trace and inverse, and export as CSV, LaTeX, JSON, Python, MATLAB or Markdown.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

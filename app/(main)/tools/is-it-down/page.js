@@ -1,16 +1,17 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import IsItDown from "@/app/(main)/tools-compo/tools/is-it-down/IsItDown";
 
 const pageUrl = "https://toolstrek.vercel.app/tools/is-it-down";
 const description = "Check whether a website responds from your device and the ToolsTrek server region. Inspect HTTP status, response time, DNS resolution, redirects, TLS details, and repeated probes.";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/is-it-down", {
   title: "Is It Down? Website Availability Checker",
   description,
   keywords: ["is it down", "website down checker", "website availability checker", "site status checker", "website response time", "HTTP status checker", "check website uptime", "ToolsTrek"],
   alternates: { canonical: "https://toolstrek.vercel.app/tools/is-it-down" },
   openGraph: { title: "Is It Down? Website Availability Checker | ToolsTrek", description, url: pageUrl, siteName: "ToolsTrek", type: "website" },
   twitter: { card: "summary_large_image", title: "Is It Down? | ToolsTrek", description },
-};
+});
 
 export default function IsItDownPage() {
   return (

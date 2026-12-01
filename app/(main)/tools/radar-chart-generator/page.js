@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import RadarChartGenerator from "@/app/(main)/tools-compo/tools/radar-chart-generator/RadarChartGenerator";
 import { RADAR_FAQS } from "@/app/(main)/tools-compo/tools/radar-chart-generator/radarChartData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/radar-chart-generator", {
   title: "Radar Chart Generator | Free Online Spider & Polar Chart Maker",
   description:
     "Free online radar chart generator and spider chart maker. Import a CSV or Excel file, or type your data, to instantly build clean radial charts with multiple series, curated colour palettes, adjustable grid shape, scale, rotation, vertex points, labels and legends, plus one-click PNG or SVG export — 100% in your browser.",
@@ -46,7 +47,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/radar-chart-generator",
   },
-};
+});
 
 const page = () => {
   return (

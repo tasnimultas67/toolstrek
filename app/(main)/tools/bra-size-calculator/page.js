@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BraSizeCalculator from "@/app/(main)/tools-compo/tools/BraSizeCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/bra-size-calculator", {
   title: "Bra Size Calculator - Find Your Perfect Fit | Accurate Sizing Tool",
   description:
     "Calculate your exact, comfortable bra size using the gold-standard r/ABraThatFits 6-measurement algorithm or standard basic sizing. Supports US, UK, EU, AU, FR, and JP systems, sister sizes, breast shape adjustments, and trans-inclusive sizing.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <BraSizeCalculator />;

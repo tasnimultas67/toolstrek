@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DailyPlanner from "@/app/(main)/tools-compo/tools/DailyPlanner";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/daily-planner", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/daily-planner" },
   title: "Daily Planner & Time-Blocking Studio",
   description:
@@ -35,7 +36,7 @@ export const metadata = {
     description:
       "Supercharge your focus with an all-in-one daily planner: time-blocking, top 3 frog priorities, routines, Pomodoro ambient sounds, and printable sheets.",
   },
-};
+});
 
 export default function DailyPlannerPage() {
   return (

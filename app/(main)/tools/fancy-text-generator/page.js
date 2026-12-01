@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FancyTextGenerator from "@/app/(main)/tools-compo/tools/FancyTextGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/fancy-text-generator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/fancy-text-generator" },
   title: "Professional Fancy Text Generator",
   description:
@@ -32,7 +33,7 @@ export const metadata = {
     description:
       "Free online fancy text generator tool. Instantly convert plain text into stylized Unicode fonts, cursive script, bubble letters, double-struck, gothic calligraphy, and glitched Zalgo text.",
   },
-};
+});
 
 const page = () => {
   return (

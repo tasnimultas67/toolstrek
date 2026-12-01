@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import AvifConverter from "@/app/(main)/tools-compo/tools/AvifConverter";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/avif-converter", {
   title: "AVIF to JPG/PNG Converter — Free Online Image Converter",
   description:
     "Convert AVIF images to high-quality JPG or PNG formats instantly in your browser. Free, secure, no upload required — 100% client-side processing.",
@@ -31,7 +32,7 @@ export const metadata = {
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/avif-converter" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 const page = () => {
   return (

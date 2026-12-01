@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import JSONEditor from "@/app/(main)/tools-compo/tools/JSONEditor";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/json-editor", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/json-editor" },
   title: "Advanced JSON Editor & Visual Tree Viewer",
   description:
@@ -37,7 +38,7 @@ export const metadata = {
     description:
       "Free online advanced JSON editor, formatter, and viewer. Edit JSON as text or interactively using a visual tree. Beautify, minify, sort, query with JSONPath, compare with JSON Diff, validate schema, and convert JSON to XML, YAML, and CSV.",
   },
-};
+});
 
 const page = () => {
   return (

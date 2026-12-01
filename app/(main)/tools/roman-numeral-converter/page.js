@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import RomanNumeralConverter from "@/app/(main)/tools-compo/tools/RomanNumeralConverter";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/roman-numeral-converter", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/roman-numeral-converter" },
   title: "Roman Numeral Converter",
   description:
@@ -33,7 +34,7 @@ export const metadata = {
     description:
       "Convert standard and extended Roman numerals in both directions, with batch conversion, step-by-step breakdowns, and a full reference guide.",
   },
-};
+});
 
 const page = () => {
   return (

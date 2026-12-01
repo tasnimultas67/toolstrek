@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ConfigFileGenerator from "@/app/(main)/tools-compo/tools/config-file-generator/ConfigFileGenerator";
 import { CONFIG_FAQS } from "@/app/(main)/tools-compo/tools/config-file-generator/configGeneratorData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/config-file-generator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/config-file-generator", {
   title: "Config File Generator - .gitignore, robots.txt, Meta & .htaccess",
   description:
     "Generate .gitignore, robots.txt, meta tags and .htaccess files from selectable, explained options. Framework presets, crawl rules, Open Graph, security headers, caching and a combined ZIP download. Free and private.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

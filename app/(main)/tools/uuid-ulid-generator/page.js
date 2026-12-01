@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import UuidUlidGenerator from "@/app/(main)/tools-compo/tools/uuid-ulid-generator/UuidUlidGenerator";
 import { ID_FAQS } from "@/app/(main)/tools-compo/tools/uuid-ulid-generator/uuidUlidData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/uuid-ulid-generator", {
   title: "UUID / ULID Generator - Secure UUID v4, v7, v5 & ULID",
   description:
     "Generate cryptographically secure UUID v4, v7, v1 and v5 values, sortable ULIDs or custom NanoIDs. Format batches of up to 1,000, inspect any UUID or ULID, and copy or download as TXT, JSON or CSV. Free and 100% browser-based.",
@@ -44,7 +45,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

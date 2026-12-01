@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import ImageResizer from "@/app/(main)/tools-compo/tools/ImageResizer";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-resizer", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/image-resizer" },
   title: "Image Resizer - Resize Images Online | Free Photo Tool",
   description:
@@ -30,7 +31,7 @@ export const metadata = {
     title: "Image Resizer - Online Photo Tool | ToolsTrek",
     description: "Resize, compress, convert and crop images instantly in your browser.",
   },
-};
+});
 
 const page = () => {
   return <ImageResizer />;

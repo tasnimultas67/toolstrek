@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import DomainAgeChecker from "@/app/(main)/tools-compo/tools/DomainAgeChecker";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/domain-age-checker", {
   title: "Domain Age Checker | Check Domain Registration Date",
   description:
     "Free online domain age checker. Instantly check any domain name's age, registration date, last updated date, expiration date, registrar, status, nameservers, registrant organization, and country.",
@@ -33,7 +34,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/domain-age-checker",
   },
-};
+});
 
 const page = () => {
   return (

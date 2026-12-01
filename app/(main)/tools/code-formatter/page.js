@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CodeFormatter from "@/app/(main)/tools-compo/tools/CodeFormatter";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/code-formatter", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/code-formatter" },
   title: "Advanced Code Formatter & Beautifier",
   description:
@@ -35,7 +36,7 @@ export const metadata = {
     description:
       "Free online advanced code formatter and beautifier. Prettify and clean up JavaScript, TypeScript, HTML, CSS, JSON, XML, and SQL.",
   },
-};
+});
 
 const page = () => {
   return (

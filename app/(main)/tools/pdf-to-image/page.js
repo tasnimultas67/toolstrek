@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PdfToImage from "@/app/(main)/tools-compo/tools/PdfToImage";
 import React from "react";
 
 // ToolsTrek SEO Metadata for PDF to Image
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pdf-to-image", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/pdf-to-image" },
   title: "Convert PDF to Image | PDF to JPG & PNG",
   description:
@@ -29,7 +30,7 @@ export const metadata = {
     title: "PDF to Image Converter | ToolsTrek",
     description: "High-quality PDF to image conversion in your browser.",
   },
-};
+});
 
 const page = () => {
   return (

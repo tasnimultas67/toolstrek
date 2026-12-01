@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import HtmlEmailSignatureGenerator from "@/app/(main)/tools-compo/tools/html-email-signature-generator/HtmlEmailSignatureGenerator";
 import { SIGNATURE_FAQS } from "@/app/(main)/tools-compo/tools/html-email-signature-generator/signatureData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/html-email-signature-generator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/html-email-signature-generator", {
   title: "HTML Email Signature Generator - Professional Signature Maker",
   description:
     "Create a professional HTML email signature with a live preview. Customize templates, fonts, colours, photos, logos, social icons, CTA buttons and disclaimers, then copy rich HTML into Gmail, Outlook, Apple Mail or Office 365.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

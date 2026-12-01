@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import ImageCompressor from "@/app/(main)/tools-compo/tools/ImageCompressor";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-compressor", {
   title: "Image Compressor - Compress JPG, PNG & WebP Online",
   description:
     "Compress images online for free without uploading them. Reduce JPG, PNG, WebP and AVIF file sizes to an exact target, adjust quality and dimensions, batch-compress large photo queues without artificial caps, compare before and after previews, and download individually or as a ZIP. 100% browser-based.",
@@ -40,7 +41,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/image-compressor",
   },
-};
+});
 
 const page = () => {
   return (

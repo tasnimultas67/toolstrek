@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import SleepCalculator from "@/app/(main)/tools-compo/tools/sleep-calculator/SleepCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/sleep-calculator", {
   title: "Sleep Calculator - Best Bedtime & Wake-Up Time",
   description:
     "Free online Sleep Calculator. Find the perfect bedtime or wake-up time using 90-minute sleep cycles. Personalised for your age, time to fall asleep, chronotype, caffeine, screen time and other habits. Includes sleep stage breakdown, nap guide and downloadable PDF report.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <SleepCalculator />;

@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import SocialPreview from "./SocialPreview";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/social-preview", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/social-preview" },
   title: "Social Media URL Preview Generator & Editor",
   keywords: [
@@ -19,7 +20,7 @@ export const metadata = {
   ],
   description:
     "An advanced social media URL preview simulator and editor. Paste any link to parse metadata, or customize titles, descriptions, and images in real-time. View interactive card layouts for Facebook, X/Twitter, LinkedIn, Slack, Discord, and Google with advanced SEO audits and tag generation.",
-};
+});
 
 const page = () => {
   return (

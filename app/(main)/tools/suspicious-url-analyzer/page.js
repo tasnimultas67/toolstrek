@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import SuspiciousUrlAnalyzer from "@/app/(main)/tools-compo/tools/suspicious-url-analyzer/SuspiciousUrlAnalyzer";
 import { URL_FAQS } from "@/app/(main)/tools-compo/tools/suspicious-url-analyzer/urlRiskData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/suspicious-url-analyzer";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/suspicious-url-analyzer", {
   title: "Suspicious URL Analyzer - Check a Link for Phishing & Scam Risk",
   description:
     "Analyze any URL for phishing, look-alike domains, punycode, open redirects, dangerous file types and other scam signals. Get a live risk score, plain-language explanations, bulk scanning and custom detection rules — all locally in your browser.",
@@ -48,7 +49,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return (

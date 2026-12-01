@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import AgeOnOtherPlanets from "@/app/(main)/tools-compo/tools/age-on-other-planets/AgeOnOtherPlanets";
 import { PLANET_FAQS, PLANET_FEATURES } from "@/app/(main)/tools-compo/tools/age-on-other-planets/planetData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/age-on-other-planets", {
   title: "Age on Other Planets - How Old Am I on Mars, Jupiter & Beyond?",
   description:
     "Find out how old you are on every planet in the solar system. Enter your birth date to see your exact age on Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, plus your next planetary birthday, weight and jump heights, and a shareable report card. 100% free, private and in your browser.",
@@ -59,7 +60,7 @@ export const metadata = {
   formatDetection: {
     telephone: false,
   },
-};
+});
 
 const page = () => {
   return (

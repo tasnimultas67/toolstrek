@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import PDFUnlocker from "@/app/(main)/tools-compo/tools/PDFUnlocker";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pdf-unlocker", {
   title: "PDF Unlocker - Remove PDF Passwords & Restrictions",
   description:
     "Unlock password-protected PDFs online for free without uploading your document. Audit AES-256, AES-128 and RC4 encryption, page counts and print/copy/edit permissions, then remove passwords and restrictions with a lossless qpdf engine or rebuild protected pages as a compatibility fallback. Optional linearization, metadata scrubbing and annotation flattening. 100% browser-based.",
@@ -38,7 +39,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/pdf-unlocker",
   },
-};
+});
 
 const page = () => {
   return (

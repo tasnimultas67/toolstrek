@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import TipCalculator from "@/app/(main)/tools-compo/tools/TipCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/tip-calculator", {
   title: "Tip Calculator - Split Bills & Calculate Tips Instantly",
   description:
     "Free online Advanced Tip Calculator. Calculate tip amounts, split bills among multiple people, set custom tip percentages, apply service charge, round up amounts, and view your calculation history. Perfect for restaurants, delivery, and group dining.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <TipCalculator />;

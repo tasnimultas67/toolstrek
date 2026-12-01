@@ -180,7 +180,7 @@ export default function CustomDatePicker({
           onChange={handleInputChange}
           placeholder={placeholder}
           className={cn(
-            "w-full h-15 pl-13 pr-26 rounded-2xl border text-base font-bold transition-all outline-none",
+            "h-14 w-full rounded-2xl border pl-12 pr-16 text-sm font-bold transition-all outline-none sm:h-15 sm:pl-13 sm:pr-26 sm:text-base",
             "bg-gray-50/50 dark:bg-gray-800/40 border-gray-100 dark:border-gray-800/80 text-gray-800 dark:text-gray-100",
             "focus:bg-white dark:focus:bg-gray-900 focus:border-blue-500/80 dark:focus:border-blue-600/80 focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/10",
             isValidDate === true && "border-emerald-500/60 dark:border-emerald-500/40 focus:border-emerald-500",
@@ -202,7 +202,7 @@ export default function CustomDatePicker({
             <span className="text-rose-500 dark:text-rose-400 font-extrabold">✕ Invalid</span>
           )}
           {isValidDate === null && (
-            <span className="opacity-40 group-focus-within:opacity-85 transition-opacity">YYYY-MM-DD</span>
+            <span className="hidden opacity-40 transition-opacity group-focus-within:opacity-85 sm:inline">YYYY-MM-DD</span>
           )}
         </div>
 

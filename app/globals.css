@@ -40,6 +40,12 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: var(--radius-xl);
+  --radius-3xl: var(--radius-xl);
+  --radius-4xl: var(--radius-xl);
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
 }
 @theme {
   --color-brandColor: #0aa701;
@@ -51,6 +57,56 @@
 @theme {
   --font-playfairDisplay: var(--font-playfairDisplay), serif;
   --font-googleSansFlex: var(--font-googleSansFlex), serif;
+}
+
+/* Keep every visible UI font at or below semibold weight. */
+:where(
+  b,
+  strong,
+  [font-weight="700"],
+  [font-weight="750"],
+  [font-weight="800"],
+  [font-weight="900"],
+  [font-weight="1000"],
+  [font-weight="bold"],
+  [font-weight="bolder"],
+  [class~="font-[700]"],
+  [class~="font-[750]"],
+  [class~="font-[800]"],
+  [class~="font-[900]"],
+  [class~="font-[1000]"],
+  [style*="font-weight: 7"],
+  [style*="font-weight: 8"],
+  [style*="font-weight: 9"],
+  [style*="font-weight: 1000"],
+  [style*="font-weight: bold"],
+  [style*="font-weight: bolder"],
+  [style*="font-weight:7"],
+  [style*="font-weight:8"],
+  [style*="font-weight:9"],
+  [style*="font-weight:1000"],
+  [style*="font-weight:bold"],
+  [style*="font-weight:bolder"]
+) {
+  font-weight: 600 !important;
+}
+
+/* Also normalize oversized arbitrary Tailwind radii used by custom cards. */
+:where(
+  [class*="rounded-[0.95rem]"],
+  [class*="rounded-[1.3rem]"],
+  [class*="rounded-[1.35rem]"],
+  [class*="rounded-[1.5rem]"],
+  [class*="rounded-[1.55rem]"],
+  [class*="rounded-[1.6rem]"],
+  [class*="rounded-[1.75rem]"],
+  [class*="rounded-[2rem]"],
+  [class*="rounded-[2.5rem]"],
+  [class*="rounded-[2.75rem]"],
+  [class*="rounded-[3rem]"],
+  [class*="rounded-[15px]"]
+) {
+  border-radius: var(--radius-xl) !important;
 }
 
 @keyframes fadeIn {
@@ -120,7 +176,7 @@ html {
 .tool-page-shell {
   position: relative;
   overflow: clip;
-  padding: 7.5rem 0.1rem 2.75rem;
+  padding: clamp(6.25rem, 9vw, 7.5rem) 0.75rem 2.75rem;
   background:
     radial-gradient(
       circle at top left,
@@ -179,18 +235,393 @@ html {
 .tool-page-shell-inner {
   position: relative;
   width: 100%;
+  min-width: 0;
   margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .tool-page-shell {
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .tool-page-shell {
-    padding-inline: 0.2rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+.tools-route-context {
+  min-width: 0;
+  min-height: 60vh;
+  isolation: isolate;
+}
+
+.tools-route-context:not(:has(.tool-page-shell)) {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124, 0, 254, 0.12),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(52, 211, 153, 0.1),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 38%, #f8fafc 100%);
+}
+
+.dark .tools-route-context:not(:has(.tool-page-shell)) {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124, 0, 254, 0.08),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(16, 185, 129, 0.06),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #09090b 0%, #0c0c0e 38%, #09090b 100%);
+}
+
+.tools-route-content,
+.tools-route-content > * {
+  min-width: 0;
+}
+
+.tools-route-content > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.tools-route-content :where(img, svg, canvas, video, iframe) {
+  max-width: 100%;
+}
+
+.tools-route-content :where(input, select, textarea) {
+  max-width: 100%;
+}
+
+.tool-route-experience {
+  min-height: 60vh;
+  min-width: 0;
+  overflow: clip;
+  padding: clamp(6.5rem, 9vw, 7.5rem) 0.75rem 2.75rem;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124, 0, 254, 0.12),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(52, 211, 153, 0.1),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 38%, #f8fafc 100%);
+}
+
+.dark .tool-route-experience {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124, 0, 254, 0.08),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(16, 185, 129, 0.06),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #09090b 0%, #0c0c0e 38%, #09090b 100%);
+}
+
+.tool-route-frame {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.tool-route-toolbar {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tool-route-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 254, 0.8);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(
+    125deg,
+    rgba(250, 245, 255, 0.96),
+    #fff 48%,
+    rgba(238, 242, 255, 0.94)
+  );
+  box-shadow: 0 12px 32px rgba(30, 41, 59, 0.06);
+  color: #0f172a;
+}
+
+.dark .tool-route-hero {
+  border-color: rgba(88, 28, 135, 0.5);
+  background: linear-gradient(
+    125deg,
+    rgba(15, 23, 42, 0.98),
+    rgba(46, 16, 101, 0.32) 52%,
+    rgba(2, 6, 23, 0.98)
+  );
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  color: #fff;
+}
+
+.tool-route-hero-glow {
+  position: absolute;
+  z-index: -1;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.tool-route-hero-glow--top {
+  top: -11rem;
+  right: -4rem;
+  background: rgba(168, 85, 247, 0.14);
+}
+
+.tool-route-hero-glow--bottom {
+  bottom: -13rem;
+  left: 28%;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.tool-route-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.tool-route-hero-copy {
+  max-width: 54rem;
+  min-width: 0;
+}
+
+.tool-route-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #e9d5ff;
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  background: #f3e8ff;
+  color: #6b21a8;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+}
+
+.dark .tool-route-hero-badge {
+  border-color: #581c87;
+  background: rgba(88, 28, 135, 0.28);
+  color: #e9d5ff;
+}
+
+.tool-route-title {
+  color: #020617;
+  font-size: clamp(1.8rem, 3.8vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.dark .tool-route-title {
+  color: #fff;
+}
+
+.tool-route-description {
+  max-width: 48rem;
+  margin: 0.8rem 0 0;
+  color: #475569;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  line-height: 1.7;
+}
+
+.dark .tool-route-description {
+  color: #cbd5e1;
+}
+
+.tool-route-hero-icon {
+  display: none;
+  width: 4.25rem;
+  height: 4.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.8);
+  color: #7e22ce;
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.dark .tool-route-hero-icon {
+  border-color: #334155;
+  background: rgba(15, 23, 42, 0.8);
+  color: #d8b4fe;
+}
+
+.tool-route-inner {
+  min-width: 0;
+}
+
+.tool-route-inner .tool-page-shell {
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+
+.tool-route-inner .tool-page-shell-inner {
+  max-width: min(100%, 80rem) !important;
+}
+
+.tool-route-inner .tool-page-shell::before,
+.tool-route-inner .tool-page-shell::after {
+  display: none;
+}
+
+.tool-route-inner:not(:has(.studio-page-native-hero)) h1 {
+  display: none;
+}
+
+.tool-route-inner .tool-route-error h1 {
+  display: block;
+}
+
+.tool-route-inner
+  :is(div, section, article, aside)[class*="rounded-"][class~="bg-white"],
+.tool-route-inner
+  :is(div, section, article, aside)[class*="rounded-"][class~="bg-gray-50"],
+.tool-route-inner
+  :is(div, section, article, aside)[class*="rounded-"][class~="bg-slate-50"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(216, 180, 254, 0.42) !important;
+  box-shadow: 0 10px 28px rgba(30, 41, 59, 0.045);
+}
+
+.dark
+  .tool-route-inner
+  :is(div, section, article, aside)[class*="rounded-"][class~="bg-white"],
+.dark
+  .tool-route-inner
+  :is(div, section, article, aside)[class*="rounded-"][class~="bg-gray-50"],
+.dark
+  .tool-route-inner
+  :is(div, section, article, aside)[class*="rounded-"][class~="bg-slate-50"] {
+  background-color: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(139, 92, 246, 0.24) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.tool-route-inner button[class*="bg-blue-600"] {
+  background-color: #7c3aed !important;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.18);
+}
+
+.tool-route-inner button[class*="bg-blue-600"]:hover {
+  background-color: #6d28d9 !important;
+}
+
+.tool-route-inner :is(input, select, textarea) {
+  accent-color: #7c3aed;
+}
+
+.tool-route-inner :is(input, select, textarea):focus-visible,
+.tool-route-inner button:focus-visible {
+  outline-color: #8b5cf6;
+}
+
+.tool-route-inner [class~="text-gray-400"] {
+  color: #64748b !important;
+}
+
+.dark .tool-route-inner [class~="text-gray-400"] {
+  color: #94a3b8 !important;
+}
+
+.tool-route-experience:has(.studio-page-native-hero) .tool-route-hero,
+.tool-route-experience:has(.studio-page-native-hero)
+  .studio-page-native-toolbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tool-route-experience {
+    padding-inline: 1.25rem;
+  }
+
+  .tool-route-hero-icon {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tool-route-experience {
+    padding-inline: 0;
+  }
+
+  .tool-route-frame {
+    width: 95%;
+    max-width: none;
+  }
+
+  .tool-route-inner > * {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .tool-route-inner .tool-page-shell-inner {
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  .tools-route-content .tool-page-shell {
+    padding-inline: 0;
+  }
+
+  .tools-route-content .tool-page-shell-inner {
+    width: 95%;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .tool-route-hero-content {
+    align-items: flex-start;
+  }
+
+  .tool-route-hero-glow {
+    width: 12rem;
+    height: 12rem;
+    filter: blur(48px);
   }
 }
 
@@ -218,6 +649,26 @@ html {
 .tool-page-content video,
 .tool-page-content iframe {
   max-width: 100%;
+}
+
+.tool-page-content :where(input, select, textarea, button) {
+  max-width: 100%;
+}
+
+.tool-page-content :where(p, h1, h2, h3, h4, label, a) {
+  overflow-wrap: anywhere;
+}
+
+.tool-page-content :where(pre, code) {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .tool-page-shell::before,
+  .tool-page-shell::after {
+    filter: blur(48px);
+    opacity: 0.32;
+  }
 }
 
 :root {
@@ -373,7 +824,7 @@ html {
 
 .pricing-title {
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #2c3e50;
   margin-bottom: 10px;
   text-align: center;
@@ -381,7 +832,7 @@ html {
 
 .pricing-price {
   font-size: 1.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #4e73df;
   margin-bottom: 20px;
   text-align: center;
@@ -424,17 +875,17 @@ html {
 
 .icon-yes {
   color: #2ecc71;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .icon-no {
   color: #e74c3c;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .icon-limited {
   color: #f39c12;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .pricing-button {
@@ -576,7 +1027,7 @@ html {
     text-align: left;
     /* text-decoration: underline; */
     color: #e74c3c;
-    font-weight: bold;
+    font-weight: 600;
   }
 }
 

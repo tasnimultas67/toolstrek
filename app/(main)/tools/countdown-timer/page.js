@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CountdownTimer from "@/app/(main)/tools-compo/tools/CountdownTimer";
 import React, { Suspense } from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/countdown-timer", {
   title: "Countdown Timer & Days Until Calculator",
   description:
     "Free online Countdown Timer and Days Until Calculator. Track upcoming events, holidays, product launches, and milestones with timezone precision, business days calculation, full-screen mode, audio alerts, confetti celebrations, and calendar exports.",
@@ -40,7 +41,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/countdown-timer"
   }
-};
+});
 
 export default function CountdownTimerPage() {
   return (

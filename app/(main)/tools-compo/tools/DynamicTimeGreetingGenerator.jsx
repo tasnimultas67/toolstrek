@@ -42,8 +42,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import ToolPageShell from "../ToolPageShell";
-import FavoriteButton from "@/components/FavoriteButton";
-import toolsData from "@/lib/toolsData.json";
 import {
   POPULAR_TIMEZONES,
   DEFAULT_SLOTS,
@@ -63,7 +61,7 @@ export default function DynamicTimeGreetingGenerator() {
   const [timezoneSearch, setTimezoneSearch] = useState("");
   const [isTimezoneDropdownOpen, setIsTimezoneDropdownOpen] = useState(false);
   const [use24Hour, setUse24Hour] = useState(false);
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   // ─── Simulation Mode State ───
@@ -108,8 +106,9 @@ export default function DynamicTimeGreetingGenerator() {
 
   // ─── Initialize Device Timezone & Restore Saved State ───
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of persisted settings and device timezone from localStorage/Intl; must run post-mount to avoid an SSR hydration mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initialize browser-specific timezone, preferences, and clock after hydration to keep server and client markup identical
     setMounted(true);
+    setNow(new Date());
     try {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
       setDeviceTimezone(detected);
@@ -178,6 +177,20 @@ export default function DynamicTimeGreetingGenerator() {
 
   // ─── Compute Target Time Details ───
   const targetTimeInfo = useMemo(() => {
+    if (!now) {
+      return {
+        hour24: 12,
+        minute: 0,
+        second: 0,
+        totalMinutes: 720,
+        timeStr: "--:--:--",
+        dateStr: "Detecting current date…",
+        dayName: "",
+        offsetStr: "UTC",
+        relativeDiff: "Detecting local time",
+      };
+    }
+
     try {
       let dateToUse = now;
       if (isSimulating) {
@@ -242,7 +255,7 @@ export default function DynamicTimeGreetingGenerator() {
         relativeDiff = "Same as your device time";
       } else {
         try {
-          const targetOffsetMin = -new Date().toLocaleTimeString("en-US", { timeZone: targetTimezone, timeZoneName: "shortOffset" });
+
           // Simpler comparison using diff of formatted hours
           const devHour = now.getHours() + now.getMinutes() / 60;
           const tgtHour = hour24 + minute / 60;
@@ -343,15 +356,17 @@ export default function DynamicTimeGreetingGenerator() {
   );
 
   const activeGreeting = useMemo(() => {
+    if (!mounted) return "Preparing your greeting…";
     return interpolate(activeSlot.greeting);
-  }, [activeSlot, interpolate]);
+  }, [mounted, activeSlot, interpolate]);
 
   const activeSubtitle = useMemo(() => {
+    if (!mounted) return "Your live greeting will appear here.";
     if (variables.customSubtitle) {
       return interpolate(variables.customSubtitle);
     }
     return interpolate(activeSlot.subtitle);
-  }, [variables.customSubtitle, activeSlot, interpolate]);
+  }, [mounted, variables.customSubtitle, activeSlot, interpolate]);
 
   // ─── Get Slot Icon Component ───
   const getSlotIcon = (iconName, className = "w-5 h-5") => {
@@ -810,46 +825,16 @@ if __name__ == "__main__":
   return (
     <ToolPageShell>
       <div className="w-full space-y-8 animate-fadeIn text-slate-800 dark:text-slate-100">
-        {/* ─── HEADER & BREADCRUMBS ─── */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-purple-600 dark:text-purple-400 uppercase">
-              <span>Tools</span>
-              <span>/</span>
-              <span>Productivity & UX</span>
-              <span>/</span>
-              <span className="text-slate-500 dark:text-slate-400">Time Greeting Generator</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
-              <span className="p-2 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/25 inline-flex items-center justify-center">
-                <SunMedium className="w-6 h-6 animate-pulse" />
-              </span>
-              Dynamic Time Greeting Generator
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-              Create, preview, and generate personalized time-based greetings tailored to any target timezone, customized time brackets, multilingual phrases, and ready-to-deploy code snippets.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
-            <button
-              onClick={handleResetDefaults}
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-red-500 dark:hover:text-red-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer shadow-xs"
-              title="Reset all settings to default"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Reset Defaults</span>
-            </button>
-
-            <FavoriteButton
-              tool={
-                toolsData.find((t) => t.link === "/tools/dynamic-time-greeting-generator") || {
-                  link: "/tools/dynamic-time-greeting-generator",
-                  title: "Dynamic Time Greeting Generator"
-                }
-              }
-            />
-          </div>
+        <div className="flex flex-wrap items-center justify-end gap-2.5 border-b border-slate-200/80 pb-5 dark:border-slate-800/80">
+          <button
+            type="button"
+            onClick={handleResetDefaults}
+            className="flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-xs transition-all hover:bg-slate-50 hover:text-red-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-red-400"
+            title="Reset all settings to default"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Reset Defaults</span>
+          </button>
         </div>
 
         {/* ─── TARGET TIMEZONE & LIVE CLOCK CONTROL BAR ─── */}

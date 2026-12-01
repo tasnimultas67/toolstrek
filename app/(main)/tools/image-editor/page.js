@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import ImageEditor from "@/app/(main)/tools-compo/tools/ImageEditor";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-editor", {
   title: "Image Editor - Professional Photo Filters & Adjustments Online",
   description:
     "Edit images in your browser with brightness, contrast, saturation, hue, temperature, vignette, presets and more. Rotate, flip and export as PNG, JPEG or WebP. 100% client-side.",
@@ -19,7 +20,7 @@ export const metadata = {
     description: "Edit photos with filters and adjustments in your browser.",
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/image-editor" },
-};
+});
 
 const page = () => (
   <div>

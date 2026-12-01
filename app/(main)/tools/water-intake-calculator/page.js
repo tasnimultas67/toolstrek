@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import WaterIntakeCalculator from "@/app/(main)/tools-compo/tools/WaterIntakeCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/water-intake-calculator", {
   title: "Water Intake Calculator - Daily Hydration & Fluid Requirements",
   description:
     "Free online Water Intake Calculator. Calculate your daily fluid requirements based on body weight, age, activity level, climate, pregnancy/lactation, caffeine, and diet. Features metric & imperial units, hourly intake schedules, interactive logger, and PDF reports.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <WaterIntakeCalculator />;

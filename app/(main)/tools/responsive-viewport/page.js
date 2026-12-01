@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ResponsiveViewport from "@/app/(main)/tools-compo/tools/ResponsiveViewport";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/responsive-viewport", {
   title: "Responsive Viewport Tester | Preview Any Website on Any Device",
   description:
     "Test your website across 80+ real device viewports including iPhones, Android phones, tablets, laptops, desktops, TVs, and wearables. Check breakpoints, measure dimensions in px/em/rem/cm, inspect DPR, generate CSS media queries, and add custom device sizes. 100% free, runs in your browser.",
@@ -40,7 +41,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/responsive-viewport",
   },
-};
+});
 
 const page = () => {
   return (

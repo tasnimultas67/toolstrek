@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import BrailleDecoder from "@/app/(main)/tools-compo/tools/BrailleDecoder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/braille-decoder", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/braille-decoder" },
   title: "Braille Encoder & Decoder",
   description:
@@ -32,7 +33,7 @@ export const metadata = {
     description:
       "Convert text to Braille or decode Braille back to text. Supports Bengali Braille and English Grade 1 Braille.",
   },
-};
+});
 
 const page = () => {
   return (

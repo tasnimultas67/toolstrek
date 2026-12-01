@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import SavingsCalculator from "@/app/(main)/tools-compo/tools/savings-calculator/SavingsCalculator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/savings-calculator", {
   title: "Savings Calculator - Calculate Wealth Growth & Compound Interest",
   description:
     "Free online Savings Calculator with compound interest. Calculate how your investments grow over time. Explore advanced options like inflation adjustment, tax deduction, annual step-up contribution, and download professional PDF reports.",
@@ -43,7 +44,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-};
+});
 
 const page = () => {
   return <SavingsCalculator />;

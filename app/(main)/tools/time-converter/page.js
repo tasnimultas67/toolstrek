@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import TimeConverter from "@/app/(main)/tools-compo/TimeConverter";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/time-converter", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/time-converter" },
   title: "Time Converter - Convert Seconds, Minutes, Hours & More",
   description:
@@ -32,7 +33,7 @@ export const metadata = {
     description:
       "Free online time converter. Instantly convert between nanoseconds, milliseconds, seconds, minutes, hours, days, weeks, months, years, and more.",
   },
-};
+});
 
 export default function Page() {
   const jsonLd = {

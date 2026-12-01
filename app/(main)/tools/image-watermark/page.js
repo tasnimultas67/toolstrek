@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import ImageWatermark from "@/app/(main)/tools-compo/tools/ImageWatermark";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/image-watermark", {
   title: "Image Watermark - Add Text or Logo Watermarks Online",
   description:
     "Add custom text or logo watermarks to images instantly in your browser. Control opacity, font, color, position, rotation, tiling and blend modes. 100% client-side, no uploads.",
@@ -19,7 +20,7 @@ export const metadata = {
     description: "Add text or logo watermarks to images instantly in your browser.",
   },
   alternates: { canonical: "https://toolstrek.vercel.app/tools/image-watermark" },
-};
+});
 
 const page = () => (
   <div>

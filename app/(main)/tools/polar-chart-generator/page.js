@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PolarChartGenerator from "@/app/(main)/tools-compo/tools/polar-chart-generator/PolarChartGenerator";
 import { POLAR_FAQS } from "@/app/(main)/tools-compo/tools/polar-chart-generator/polarChartData";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/polar-chart-generator", {
   title: "Polar Chart Generator | Free Online Rose & Radial Bar Chart Maker",
   description:
     "Free online polar chart generator and rose chart maker. Import a CSV or Excel file, or type your data, to instantly build clean radial charts with area-accurate square-root scaling, polar area or radial bar shapes, a centre hole, adjustable rings, rotation, gaps, labels and legends, plus one-click PNG or SVG export — 100% in your browser.",
@@ -48,7 +49,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/polar-chart-generator",
   },
-};
+});
 
 const page = () => {
   return (

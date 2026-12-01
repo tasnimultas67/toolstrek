@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import CGPACalculator from "@/app/(main)/tools-compo/tools/CGPACalculator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/cgpa-calculator", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/cgpa-calculator" },
   title: "NU CGPA Calculator",
   description:
@@ -40,7 +41,7 @@ export const metadata = {
       "Fast and accurate CGPA calculation for National University students.",
     images: ["/NU-CGPA-Calculator-toolstrek.jpg"],
   },
-};
+});
 
 export default function Page() {
   return <CGPACalculator />;

@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import EmojiRemoverExtractor from "@/app/(main)/tools-compo/tools/EmojiRemoverExtractor";
 
 const CANONICAL = "https://toolstrek.vercel.app/tools/emoji-remover-extractor";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/emoji-remover-extractor", {
   alternates: { canonical: CANONICAL },
   title: "Emoji Remover & Extractor — Unicode-Aware Emoji Tool | ToolsTrek",
   description:
@@ -35,7 +36,7 @@ export const metadata = {
     description:
       "Remove, extract, or replace emoji with Unicode-aware handling for ZWJ sequences, flags, and skin tones. Runs in your browser.",
   },
-};
+});
 
 export default function EmojiRemoverExtractorPage() {
   return <EmojiRemoverExtractor />;

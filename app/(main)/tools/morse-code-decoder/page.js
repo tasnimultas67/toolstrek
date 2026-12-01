@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MorseCodeDecoder from "@/app/(main)/tools-compo/tools/MorseCodeDecoder";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/morse-code-decoder", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/morse-code-decoder" },
   title: "Morse Code Decoder & Encoder",
   description:
@@ -29,7 +30,7 @@ export const metadata = {
     description:
       "Free online Morse Code Decoder and Encoder. Instantly translate text to Morse code and Morse code to text with audio playback.",
   },
-};
+});
 
 const page = () => {
   return (

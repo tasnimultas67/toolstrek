@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import FaviconGenerator from "@/app/(main)/tools-compo/tools/FaviconGenerator";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/favicon-generator", {
   title: "Free Favicon Generator | Create Favicon Pack (PNG + ICO)",
   description:
     "Generate a professional favicon pack in seconds. Upload any image, apply rounded corners, background color, and padding — then download all standard sizes (16×16 to 512×512) as a ZIP. 100% client-side, no uploads.",
@@ -47,7 +48,7 @@ export const metadata = {
   authors: [{ name: "ToolsTrek" }],
   creator: "ToolsTrek",
   publisher: "ToolsTrek",
-};
+});
 
 export default function FaviconGeneratorPage() {
   return (

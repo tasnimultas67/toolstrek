@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ColorPaletteExtractor from "@/app/(main)/tools-compo/tools/ColorPaletteExtractor";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/color-palette-extractor", {
   title: "Color Palette Extractor | Extract Dominant Colors from Any Image",
   description:
     "Upload any image and instantly extract its dominant color palette. Pick exact pixel colors by clicking on the image, copy HEX, RGB & HSL values, and export palettes as JSON, CSS variables, or Tailwind config. Free, browser-only, no uploads.",
@@ -60,7 +61,7 @@ export const metadata = {
   authors: [{ name: "Tasnimul Haque & Oracle Byte" }],
   creator: "ToolsTrek",
   publisher: "ToolsTrek",
-};
+});
 
 const page = () => {
   return (

@@ -1,3 +1,4 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import SubtitleEditor from "@/app/(main)/tools-compo/tools/subtitle-editor/SubtitleEditor";
 import { SUBTITLE_FAQS } from "@/app/(main)/tools-compo/tools/subtitle-editor/subtitleData";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
@@ -6,7 +7,7 @@ import React from "react";
 const OG_IMAGE = "https://toolstrek.vercel.app/brand/toolstrek-social-card.png";
 const PAGE_URL = "https://toolstrek.vercel.app/tools/subtitle-editor";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/subtitle-editor", {
   title: "Subtitle Editor - Edit, Sync & Convert SRT / VTT Files",
   description:
     "Edit SRT and VTT subtitles online. Import a file, fix timing, shift or scale the timeline, correct frame-rate drift, replace text, validate reading speed, preview with a local video and export SRT, VTT, CSV or transcript.",
@@ -32,7 +33,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return (

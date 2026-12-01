@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import MediaFormatConverter from "@/app/(main)/tools-compo/tools/MediaFormatConverter";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/media-format-converter", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/media-format-converter" },
   title: "Media Format Converter",
   description:
@@ -27,7 +28,7 @@ export const metadata = {
     url: "https://toolstrek.vercel.app/tools/media-format-converter",
     type: "website",
   },
-};
+});
 
 const page = () => {
   return (

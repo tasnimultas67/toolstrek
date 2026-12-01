@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import GradientGenerator from "@/app/(main)/tools-compo/tools/GradientGenerator";
 import React from "react";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/gradient-generator", {
   title: "Gradient Generator | Create CSS & Tailwind Gradients",
   description:
     "Free online gradient generator. Create linear, radial, and conic gradients with color stops, custom angles, repeating styles, overlay blend modes, and high-res image exports (PNG/SVG).",
@@ -36,7 +37,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/gradient-generator",
   },
-};
+});
 
 const page = () => {
   return (

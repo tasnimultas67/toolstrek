@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import KanbanBoardOnline from "@/app/(main)/tools-compo/tools/KanbanBoardOnline";
 
 const CANONICAL = "https://toolstrek.vercel.app/tools/kanban-board-online";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/kanban-board-online", {
   alternates: { canonical: CANONICAL },
   title: "Kanban Board Online — Free Private Kanban Planner | ToolsTrek",
   description:
@@ -37,7 +38,7 @@ export const metadata = {
     description:
       "A free, private Kanban board with drag-and-drop cards, customizable workflows, WIP warnings, priorities, and Markdown export.",
   },
-};
+});
 
 export default function KanbanBoardOnlinePage() {
   return <KanbanBoardOnline />;

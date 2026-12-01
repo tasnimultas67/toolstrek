@@ -1,7 +1,8 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import React from "react";
 import BackgroundRemover from "@/app/(main)/tools-compo/tools/BackgroundRemover";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/background-remover", {
   title: "Background Remover - Transparent Cutouts in Your Browser",
   description:
     "Remove image backgrounds online for free without uploading your photos. Use an AI portrait model for people and pets or a precise colour key for products and screenshots, refine edges and despill colour fringes, then build transparent, solid, gradient, blurred or custom backdrops with padding, shadows, aspect-ratio presets and PNG, WebP or JPEG export. 100% browser-based.",
@@ -39,7 +40,7 @@ export const metadata = {
   alternates: {
     canonical: "https://toolstrek.vercel.app/tools/background-remover",
   },
-};
+});
 
 const page = () => {
   return (

@@ -1,11 +1,14 @@
 // app/(main)/tools-compo/tools/PomodoroTimer.jsx
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
-import Link from "next/link";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import ToolPageShell from "../ToolPageShell";
-import FavoriteButton from "@/components/FavoriteButton";
-import toolsData from "@/lib/toolsData.json";
 import {
   Timer,
   Play,
@@ -15,10 +18,8 @@ import {
   Plus,
   Trash2,
   Check,
-  CheckCircle2,
   Sparkles,
   Sliders,
-  SlidersHorizontal,
   Volume2,
   VolumeX,
   Bell,
@@ -30,33 +31,13 @@ import {
   ListTodo,
   Headphones,
   Flame,
-  Clock,
-  Calendar,
   Share2,
-  Copy,
-  Download,
-  HelpCircle,
   ChevronDown,
   ChevronUp,
-  Zap,
-  Info,
   ShieldCheck,
-  Coffee,
   Brain,
-  Layers,
-  ArrowRight,
-  Edit3,
-  Bookmark,
-  CheckSquare,
-  Square,
-  TrendingUp,
   FileSpreadsheet,
   FileJson,
-  Keyboard,
-  Award,
-  RefreshCw,
-  Sun,
-  Moon
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -70,7 +51,7 @@ import {
   soundEngine,
   POMODORO_GUIDE_STEPS,
   SCIENTIFIC_BENEFITS,
-  POMODORO_FAQS
+  POMODORO_FAQS,
 } from "./pomodoro-timer/pomodoroData";
 
 const STORAGE_KEY = "toolstrek_pomodoro_state_v1";
@@ -85,7 +66,8 @@ const getNotificationPermission = () => {
 export default function PomodoroTimer() {
   // ─── Settings & Preferences State ───
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [notificationPermission, setNotificationPermission] = useState("checking");
+  const [notificationPermission, setNotificationPermission] =
+    useState("checking");
 
   // ─── Timer State ───
   const [mode, setMode] = useState(TIMER_MODES.FOCUS);
@@ -127,7 +109,8 @@ export default function PomodoroTimer() {
 
   useEffect(() => {
     // Read permission after hydration so the server and first client render match.
-    const syncPermission = () => setNotificationPermission(getNotificationPermission());
+    const syncPermission = () =>
+      setNotificationPermission(getNotificationPermission());
     const timerId = window.setTimeout(syncPermission, 0);
     window.addEventListener("focus", syncPermission);
     return () => {
@@ -166,14 +149,18 @@ export default function PomodoroTimer() {
       if (saved) {
         const parsed = JSON.parse(saved);
         // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of persisted Pomodoro state from localStorage; must run post-mount to avoid an SSR hydration mismatch
-        if (parsed.settings) setSettings((prev) => ({ ...prev, ...parsed.settings }));
+        if (parsed.settings)
+          setSettings((prev) => ({ ...prev, ...parsed.settings }));
         if (parsed.tasks && Array.isArray(parsed.tasks)) setTasks(parsed.tasks);
         if (parsed.activeTaskId) setActiveTaskId(parsed.activeTaskId);
-        if (parsed.sessionHistory && Array.isArray(parsed.sessionHistory)) setSessionHistory(parsed.sessionHistory);
-        if (parsed.completedCycles !== undefined) setCompletedCycles(parsed.completedCycles);
+        if (parsed.sessionHistory && Array.isArray(parsed.sessionHistory))
+          setSessionHistory(parsed.sessionHistory);
+        if (parsed.completedCycles !== undefined)
+          setCompletedCycles(parsed.completedCycles);
         if (parsed.cycleIndex !== undefined) setCycleIndex(parsed.cycleIndex);
         if (parsed.streakDays !== undefined) setStreakDays(parsed.streakDays);
-        if (parsed.dailyFocusMinutes !== undefined) setDailyFocusMinutes(parsed.dailyFocusMinutes);
+        if (parsed.dailyFocusMinutes !== undefined)
+          setDailyFocusMinutes(parsed.dailyFocusMinutes);
       }
     } catch (e) {
       console.warn("Could not load saved Pomodoro state", e);
@@ -192,14 +179,23 @@ export default function PomodoroTimer() {
           cycleIndex,
           streakDays,
           dailyFocusMinutes,
-          ...overrides
+          ...overrides,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (e) {
         console.warn("Could not save Pomodoro state", e);
       }
     },
-    [settings, tasks, activeTaskId, sessionHistory, completedCycles, cycleIndex, streakDays, dailyFocusMinutes]
+    [
+      settings,
+      tasks,
+      activeTaskId,
+      sessionHistory,
+      completedCycles,
+      cycleIndex,
+      streakDays,
+      dailyFocusMinutes,
+    ],
   );
 
   // ─── Confetti Burst Animation ───
@@ -212,7 +208,14 @@ export default function PomodoroTimer() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ["#f43f5e", "#10b981", "#6366f1", "#f59e0b", "#8b5cf6", "#38bdf8"];
+    const colors = [
+      "#f43f5e",
+      "#10b981",
+      "#6366f1",
+      "#f59e0b",
+      "#8b5cf6",
+      "#38bdf8",
+    ];
     const particles = Array.from({ length: 60 }, () => ({
       x: canvas.width / 2,
       y: canvas.height / 3,
@@ -222,7 +225,7 @@ export default function PomodoroTimer() {
       color: colors[Math.floor(Math.random() * colors.length)],
       rotation: Math.random() * 360,
       vRot: (Math.random() - 0.5) * 10,
-      opacity: 1
+      opacity: 1,
     }));
 
     let animId;
@@ -259,72 +262,95 @@ export default function PomodoroTimer() {
   }, []);
 
   // ─── Request Desktop Notification Permission ───
-  const requestNotificationPermission = useCallback(async ({ showFeedback = false } = {}) => {
-    let permission = getNotificationPermission();
-    if (permission === "insecure" || permission === "unsupported") {
+  const requestNotificationPermission = useCallback(
+    async ({ showFeedback = false } = {}) => {
+      let permission = getNotificationPermission();
+      if (permission === "insecure" || permission === "unsupported") {
+        setNotificationPermission(permission);
+        if (showFeedback) {
+          toast.error(
+            permission === "insecure"
+              ? "Desktop notifications require a secure HTTPS connection."
+              : "This browser does not support desktop notifications.",
+          );
+        }
+        return false;
+      }
+
+      if (permission === "default") {
+        try {
+          permission = await window.Notification.requestPermission();
+        } catch (error) {
+          console.warn(
+            "Could not request desktop notification permission",
+            error,
+          );
+          permission = getNotificationPermission();
+        }
+      }
+
       setNotificationPermission(permission);
-      if (showFeedback) {
+      if (permission === "granted") {
+        if (showFeedback) toast.success("Desktop notifications are enabled.");
+        return true;
+      }
+
+      if (showFeedback && permission === "denied") {
         toast.error(
-          permission === "insecure"
-            ? "Desktop notifications require a secure HTTPS connection."
-            : "This browser does not support desktop notifications."
+          "Notifications are blocked for this site. Allow them in your browser’s site settings.",
         );
       }
       return false;
-    }
+    },
+    [],
+  );
 
-    if (permission === "default") {
+  const showDesktopNotification = useCallback(
+    (title, body) => {
+      if (!settings.desktopNotifications) return false;
+
+      const permission = getNotificationPermission();
+      setNotificationPermission(permission);
+      if (permission !== "granted") return false;
+
       try {
-        permission = await window.Notification.requestPermission();
+        const notification = new window.Notification(title, {
+          body,
+          icon: "/favicon.ico",
+          tag: "toolstrek-pomodoro-session",
+          renotify: true,
+        });
+        notification.onclick = () => {
+          window.focus();
+          notification.close();
+        };
+        return true;
       } catch (error) {
-        console.warn("Could not request desktop notification permission", error);
-        permission = getNotificationPermission();
+        console.error(
+          "Could not display the Pomodoro desktop notification",
+          error,
+        );
+        toast.error(
+          "The browser could not display the notification. Check this site’s and your system’s notification settings.",
+        );
+        return false;
       }
-    }
-
-    setNotificationPermission(permission);
-    if (permission === "granted") {
-      if (showFeedback) toast.success("Desktop notifications are enabled.");
-      return true;
-    }
-
-    if (showFeedback && permission === "denied") {
-      toast.error("Notifications are blocked for this site. Allow them in your browser’s site settings.");
-    }
-    return false;
-  }, []);
-
-  const showDesktopNotification = useCallback((title, body) => {
-    if (!settings.desktopNotifications) return false;
-
-    const permission = getNotificationPermission();
-    setNotificationPermission(permission);
-    if (permission !== "granted") return false;
-
-    try {
-      const notification = new window.Notification(title, {
-        body,
-        icon: "/favicon.ico",
-        tag: "toolstrek-pomodoro-session",
-        renotify: true
-      });
-      notification.onclick = () => {
-        window.focus();
-        notification.close();
-      };
-      return true;
-    } catch (error) {
-      console.error("Could not display the Pomodoro desktop notification", error);
-      toast.error("The browser could not display the notification. Check this site’s and your system’s notification settings.");
-      return false;
-    }
-  }, [settings.desktopNotifications]);
+    },
+    [settings.desktopNotifications],
+  );
 
   const handleTestNotification = useCallback(() => {
-    if (showDesktopNotification("Pomodoro notifications are working", "Your next completed focus session or break will notify you here.")) {
+    if (
+      showDesktopNotification(
+        "Pomodoro notifications are working",
+        "Your next completed focus session or break will notify you here.",
+      )
+    ) {
       toast.success("Test notification sent to your desktop.");
     } else {
-      toast.error("Could not send the test notification. Check this site’s and your system’s notification settings.");
+      toast.error(
+        "Could not send the test notification. Check this site’s and your system’s notification settings.",
+      );
     }
   }, [showDesktopNotification]);
 
@@ -348,7 +374,7 @@ export default function PomodoroTimer() {
         }, 150);
       }
     },
-    [settings.durations, settings.ambientOnlyDuringFocus]
+    [settings.durations, settings.ambientOnlyDuringFocus],
   );
 
   // ─── Handle Session Completion ───
@@ -364,7 +390,9 @@ export default function PomodoroTimer() {
     // 2. Browser Desktop Notification
     if (settings.desktopNotifications) {
       const isFocusComplete = mode === TIMER_MODES.FOCUS;
-      const title = isFocusComplete ? "🍅 Focus session complete" : "☕ Break finished";
+      const title = isFocusComplete
+        ? "🍅 Focus session complete"
+        : "☕ Break finished";
       const body = isFocusComplete
         ? activeTask?.title
           ? `Great work on “${activeTask.title}”. Time to take a break.`
@@ -381,7 +409,7 @@ export default function PomodoroTimer() {
       mode,
       durationMins,
       timestamp: now.toISOString(),
-      taskTitle: activeTask ? activeTask.title : "Unassigned Sprint"
+      taskTitle: activeTask ? activeTask.title : "Unassigned Sprint",
     };
 
     setSessionHistory((prev) => [newLogItem, ...prev.slice(0, 99)]);
@@ -389,7 +417,7 @@ export default function PomodoroTimer() {
     if (mode === TIMER_MODES.FOCUS) {
       triggerConfetti();
       toast.success("Focus Pomodoro Completed! Well done!", {
-        description: `Logged +${durationMins} minutes of pure concentration.`
+        description: `Logged +${durationMins} minutes of pure concentration.`,
       });
 
       const nextCycles = completedCycles + 1;
@@ -408,11 +436,11 @@ export default function PomodoroTimer() {
               }
               return {
                 ...t,
-                completedPomodoros: updatedCompleted
+                completedPomodoros: updatedCompleted,
               };
             }
             return t;
-          })
+          }),
         );
       }
 
@@ -428,7 +456,7 @@ export default function PomodoroTimer() {
 
       saveToStorage({
         completedCycles: nextCycles,
-        dailyFocusMinutes: dailyFocusMinutes + durationMins
+        dailyFocusMinutes: dailyFocusMinutes + durationMins,
       });
     } else {
       // Break Finished
@@ -447,7 +475,7 @@ export default function PomodoroTimer() {
     switchMode,
     triggerConfetti,
     saveToStorage,
-    showDesktopNotification
+    showDesktopNotification,
   ]);
 
   // Keep the latest timeLeft readable by the timer engine without adding it to deps
@@ -530,7 +558,17 @@ export default function PomodoroTimer() {
     return () => {
       clearInterval(intervalRef.current);
     };
-  }, [isRunning, handleSessionComplete, isMuted, settings.tickingSound, settings.tickingVolume, settings.ambientSound, settings.ambientVolume, settings.ambientOnlyDuringFocus, mode]);
+  }, [
+    isRunning,
+    handleSessionComplete,
+    isMuted,
+    settings.tickingSound,
+    settings.tickingVolume,
+    settings.ambientSound,
+    settings.ambientVolume,
+    settings.ambientOnlyDuringFocus,
+    mode,
+  ]);
 
   // Stop ambient sound when timer stops
   useEffect(() => {
@@ -547,20 +585,25 @@ export default function PomodoroTimer() {
     const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 
     const iconPrefix =
-      mode === TIMER_MODES.FOCUS ? "🍅" : mode === TIMER_MODES.SHORT_BREAK ? "☕" : "🌿";
+      mode === TIMER_MODES.FOCUS
+        ? "🍅"
+        : mode === TIMER_MODES.SHORT_BREAK
+          ? "☕"
+          : "🌿";
     const modeLabel =
       mode === TIMER_MODES.FOCUS
         ? activeTask
           ? activeTask.title.slice(0, 18)
           : "Focus"
         : mode === TIMER_MODES.SHORT_BREAK
-        ? "Short Break"
-        : "Long Break";
+          ? "Short Break"
+          : "Long Break";
 
     if (isRunning) {
       document.title = `(${formatted}) ${iconPrefix} ${modeLabel} • ToolsTrek Pomodoro`;
     } else {
-      document.title = "Pomodoro Timer — Productivity & Deep Work Studio | ToolsTrek";
+      document.title =
+        "Pomodoro Timer — Productivity & Deep Work Studio | ToolsTrek";
     }
   }, [timeLeft, isRunning, mode, activeTask]);
 
@@ -605,7 +648,9 @@ export default function PomodoroTimer() {
     if (timerEndTimestampRef.current) {
       timerEndTimestampRef.current += extraMinutes * 60 * 1000;
     }
-    toast.success(`Added +${extraMinutes} minute${extraMinutes > 1 ? "s" : ""} to timer.`);
+    toast.success(
+      `Added +${extraMinutes} minute${extraMinutes > 1 ? "s" : ""} to timer.`,
+    );
   };
 
   const handleApplyPreset = (preset) => {
@@ -615,9 +660,9 @@ export default function PomodoroTimer() {
         durations: {
           [TIMER_MODES.FOCUS]: preset.focus,
           [TIMER_MODES.SHORT_BREAK]: preset.shortBreak,
-          [TIMER_MODES.LONG_BREAK]: preset.longBreak
+          [TIMER_MODES.LONG_BREAK]: preset.longBreak,
         },
-        longBreakInterval: preset.interval
+        longBreakInterval: preset.interval,
       };
       saveToStorage({ settings: updated });
       return updated;
@@ -627,7 +672,9 @@ export default function PomodoroTimer() {
     clearInterval(intervalRef.current);
     setTimeLeft(preset.focus * 60);
     setMode(TIMER_MODES.FOCUS);
-    toast.success(`Applied "${preset.name}" preset (${preset.focus}/${preset.shortBreak}m).`);
+    toast.success(
+      `Applied "${preset.name}" preset (${preset.focus}/${preset.shortBreak}m).`,
+    );
   };
 
   // ─── Task Management Handlers ───
@@ -642,7 +689,7 @@ export default function PomodoroTimer() {
       estimatedPomodoros: Math.max(1, Number(newTaskEst) || 1),
       completedPomodoros: 0,
       isCompleted: false,
-      notes: ""
+      notes: "",
     };
 
     const updatedTasks = [newTask, ...tasks];
@@ -700,15 +747,18 @@ export default function PomodoroTimer() {
       return;
     }
 
-    const headers = "Session ID,Phase,Duration (Minutes),Timestamp,Task Title\n";
+    const headers =
+      "Session ID,Phase,Duration (Minutes),Timestamp,Task Title\n";
     const rows = sessionHistory
       .map(
         (s) =>
-          `"${s.id}","${s.mode}",${s.durationMins},"${s.timestamp}","${(s.taskTitle || "").replace(/"/g, '""')}"`
+          `"${s.id}","${s.mode}",${s.durationMins},"${s.timestamp}","${(s.taskTitle || "").replace(/"/g, '""')}"`,
       )
       .join("\n");
 
-    const blob = new Blob([headers + rows], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob([headers + rows], {
+      type: "text/csv;charset=utf-8;",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -725,10 +775,12 @@ export default function PomodoroTimer() {
       dailyFocusMinutes,
       streakDays,
       tasks,
-      sessionHistory
+      sessionHistory,
     };
 
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -771,7 +823,8 @@ export default function PomodoroTimer() {
   const strokeWidth = 8;
   const radius = 135;
   const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (progressPercent / 100) * circumference;
+  const strokeDashoffset =
+    circumference - (progressPercent / 100) * circumference;
 
   return (
     <ToolPageShell widthClassName="max-w-6xl">
@@ -781,65 +834,34 @@ export default function PomodoroTimer() {
         className="fixed inset-0 pointer-events-none z-50 w-full h-full"
       />
 
-      {/* ─── Top Header & Breadcrumbs ─── */}
-      <header className="mb-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center space-x-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-3"
-        >
-          <Link href="/" className="hover:text-gray-900 dark:hover:text-white transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <a href="/tools" className="hover:text-gray-900 dark:hover:text-white transition-colors">
-            Tools
-          </a>
-          <span>/</span>
-          <span className="text-gray-700 dark:text-gray-300 font-medium">Pomodoro Timer</span>
-        </nav>
-
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                <Timer className="w-3.5 h-3.5" />
-                Productivity & Focus
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                <Brain className="w-3.5 h-3.5" />
-                Timeboxing & Flow State
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
-                <ShieldCheck className="w-3 h-3 text-emerald-500" />
-                100% Client-Side Private
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              Pomodoro Timer & Deep Work Studio
-            </h1>
-            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1 max-w-2xl">
-              Eliminate distractions, conquer procrastination, and enter peak flow with high-precision
-              timeboxing, synthesized ambient focus audio, integrated task estimation, and daily streak analytics.
-            </p>
+      <header className="my-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+              <Timer className="w-3.5 h-3.5" />
+              Productivity & Focus
+            </span>
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+              <Brain className="w-3.5 h-3.5" />
+              Timeboxing & Flow State
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
+              <ShieldCheck className="w-3 h-3 text-emerald-500" />
+              100% Client-Side Private
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 self-start md:self-center">
-            <FavoriteButton
-              tool={
-                toolsData.find((t) => t.link === "/tools/pomodoro-timer") || {
-                  title: "Pomodoro Timer",
-                  link: "/tools/pomodoro-timer",
-                  description: "Professional Pomodoro focus timer with ambient soundscapes and task tracking.",
-                  icon: "Timer"
-                }
-              }
-            />
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             <button
               onClick={handleShare}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-xs"
               title="Share Pomodoro Timer"
             >
-              {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
+              {copiedLink ? (
+                <Check className="w-3.5 h-3.5 text-emerald-500" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
               <span>{copiedLink ? "Copied" : "Share"}</span>
             </button>
             <button
@@ -865,7 +887,7 @@ export default function PomodoroTimer() {
             />
 
             {/* Mode Switcher Pills */}
-            <div className="flex items-center justify-center gap-1.5 p-1.5 bg-gray-100 dark:bg-gray-800/80 rounded-2xl max-w-md mx-auto mb-6 border border-gray-200/50 dark:border-gray-700/50">
+            <div className="flex items-center justify-center gap-1.5 p-1.5 bg-gray-100 dark:bg-gray-800/80 rounded-2xl max-w-3xl mx-auto mb-6 border border-gray-200/50 dark:border-gray-700/50">
               <button
                 onClick={() => switchMode(TIMER_MODES.FOCUS)}
                 className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 ${
@@ -876,7 +898,9 @@ export default function PomodoroTimer() {
               >
                 <span>🍅</span>
                 <span>Focus</span>
-                <span className="text-[11px] opacity-75 font-mono">({settings.durations.focus}m)</span>
+                <span className="text-[11px] opacity-75 font-mono">
+                  ({settings.durations.focus}m)
+                </span>
               </button>
 
               <button
@@ -889,7 +913,9 @@ export default function PomodoroTimer() {
               >
                 <span>☕</span>
                 <span>Short Break</span>
-                <span className="text-[11px] opacity-75 font-mono">({settings.durations.shortBreak}m)</span>
+                <span className="text-[11px] opacity-75 font-mono">
+                  ({settings.durations.shortBreak}m)
+                </span>
               </button>
 
               <button
@@ -902,14 +928,19 @@ export default function PomodoroTimer() {
               >
                 <span>🌿</span>
                 <span>Long Break</span>
-                <span className="text-[11px] opacity-75 font-mono">({settings.durations.longBreak}m)</span>
+                <span className="text-[11px] opacity-75 font-mono">
+                  ({settings.durations.longBreak}m)
+                </span>
               </button>
             </div>
 
             {/* Circular Progress & Countdown Center */}
             <div className="relative flex flex-col items-center justify-center my-4">
               <div className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 300 300">
+                <svg
+                  className="w-full h-full transform -rotate-90"
+                  viewBox="0 0 300 300"
+                >
                   {/* Background Track */}
                   <circle
                     cx="150"
@@ -934,8 +965,8 @@ export default function PomodoroTimer() {
                       mode === TIMER_MODES.FOCUS
                         ? currentTheme.ringClass
                         : mode === TIMER_MODES.SHORT_BREAK
-                        ? "text-teal-500"
-                        : "text-indigo-500"
+                          ? "text-teal-500"
+                          : "text-indigo-500"
                     }`}
                   />
                 </svg>
@@ -944,20 +975,24 @@ export default function PomodoroTimer() {
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
                   {/* Cycle Dot Counter */}
                   <div className="flex items-center gap-1.5 mb-2 bg-gray-100/80 dark:bg-gray-800/80 px-3 py-1 rounded-full text-xs font-semibold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-                    <span>Round {cycleIndex} of {settings.longBreakInterval}</span>
+                    <span>
+                      Round {cycleIndex} of {settings.longBreakInterval}
+                    </span>
                     <div className="flex items-center gap-1 ml-1">
-                      {Array.from({ length: settings.longBreakInterval }).map((_, idx) => (
-                        <div
-                          key={idx}
-                          className={`w-2 h-2 rounded-full transition-colors ${
-                            idx < cycleIndex
-                              ? mode === TIMER_MODES.FOCUS
-                                ? "bg-rose-500"
-                                : "bg-teal-500"
-                              : "bg-gray-300 dark:bg-gray-600"
-                          }`}
-                        />
-                      ))}
+                      {Array.from({ length: settings.longBreakInterval }).map(
+                        (_, idx) => (
+                          <div
+                            key={idx}
+                            className={`w-2 h-2 rounded-full transition-colors ${
+                              idx < cycleIndex
+                                ? mode === TIMER_MODES.FOCUS
+                                  ? "bg-rose-500"
+                                  : "bg-teal-500"
+                                : "bg-gray-300 dark:bg-gray-600"
+                            }`}
+                          />
+                        ),
+                      )}
                     </div>
                   </div>
 
@@ -967,8 +1002,8 @@ export default function PomodoroTimer() {
                       mode === TIMER_MODES.FOCUS
                         ? "text-gray-900 dark:text-white"
                         : mode === TIMER_MODES.SHORT_BREAK
-                        ? "text-teal-600 dark:text-teal-400"
-                        : "text-indigo-600 dark:text-indigo-400"
+                          ? "text-teal-600 dark:text-teal-400"
+                          : "text-indigo-600 dark:text-indigo-400"
                     }`}
                   >
                     {formatTime(timeLeft)}
@@ -978,7 +1013,9 @@ export default function PomodoroTimer() {
                   <div className="mt-2 max-w-[200px] sm:max-w-[230px] truncate text-xs font-medium text-gray-500 dark:text-gray-400 flex items-center justify-center gap-1">
                     <TargetIcon className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="truncate">
-                      {activeTask ? activeTask.title : "No task selected (Free Flow)"}
+                      {activeTask
+                        ? activeTask.title
+                        : "No task selected (Free Flow)"}
                     </span>
                   </div>
 
@@ -1016,7 +1053,11 @@ export default function PomodoroTimer() {
                 }`}
                 title={isMuted ? "Unmute audio alerts" : "Mute audio alerts"}
               >
-                {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                {isMuted ? (
+                  <VolumeX className="w-3.5 h-3.5" />
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
@@ -1036,8 +1077,8 @@ export default function PomodoroTimer() {
                   mode === TIMER_MODES.FOCUS
                     ? `${currentTheme.btnPrimary} ${currentTheme.glow}`
                     : mode === TIMER_MODES.SHORT_BREAK
-                    ? "bg-teal-600 hover:bg-teal-700 text-white shadow-teal-500/25"
-                    : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/25"
+                      ? "bg-teal-600 hover:bg-teal-700 text-white shadow-teal-500/25"
+                      : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/25"
                 }`}
               >
                 {isRunning ? (
@@ -1268,12 +1309,15 @@ export default function PomodoroTimer() {
               <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
                 {filteredTasks.length === 0 ? (
                   <div className="text-center py-8 text-gray-400 text-xs">
-                    No tasks found. Click &apos;+&apos; to schedule your first sprint!
+                    No tasks found. Click &apos;+&apos; to schedule your first
+                    sprint!
                   </div>
                 ) : (
                   filteredTasks.map((task) => {
                     const isSelected = activeTaskId === task.id;
-                    const catObj = TASK_CATEGORIES.find((c) => c.id === task.category);
+                    const catObj = TASK_CATEGORIES.find(
+                      (c) => c.id === task.category,
+                    );
 
                     return (
                       <div
@@ -1299,7 +1343,9 @@ export default function PomodoroTimer() {
                                   : "border-gray-300 dark:border-gray-600 hover:border-rose-500"
                               }`}
                             >
-                              {task.isCompleted && <Check className="w-3 h-3 stroke-3" />}
+                              {task.isCompleted && (
+                                <Check className="w-3 h-3 stroke-3" />
+                              )}
                             </button>
 
                             <div className="flex-1 min-w-0">
@@ -1325,7 +1371,8 @@ export default function PomodoroTimer() {
                               {/* Pomodoro count progress badge */}
                               <div className="flex items-center gap-2 mt-1.5 text-[11px] text-gray-500 dark:text-gray-400">
                                 <span className="font-mono">
-                                  🍅 {task.completedPomodoros || 0} / {task.estimatedPomodoros}
+                                  🍅 {task.completedPomodoros || 0} /{" "}
+                                  {task.estimatedPomodoros}
                                 </span>
                                 <div className="w-16 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                                   <div
@@ -1333,8 +1380,10 @@ export default function PomodoroTimer() {
                                     style={{
                                       width: `${Math.min(
                                         100,
-                                        ((task.completedPomodoros || 0) / task.estimatedPomodoros) * 100
-                                      )}%`
+                                        ((task.completedPomodoros || 0) /
+                                          task.estimatedPomodoros) *
+                                          100,
+                                      )}%`,
                                     }}
                                   />
                                 </div>
@@ -1380,7 +1429,8 @@ export default function PomodoroTimer() {
                   <span>Synthesized Ambient Focus Audio</span>
                 </h3>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Client-side Web Audio API sound generator. 100% offline, zero lag.
+                  Client-side Web Audio API sound generator. 100% offline, zero
+                  lag.
                 </p>
               </div>
 
@@ -1388,12 +1438,36 @@ export default function PomodoroTimer() {
               <div className="space-y-2">
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   {[
-                    { id: "none", name: "None / Silent", desc: "No background audio" },
-                    { id: "brownNoise", name: "Brown Noise", desc: "Deep rumble focus mask" },
-                    { id: "pinkNoise", name: "Pink Noise", desc: "Balanced soothing slope" },
-                    { id: "whiteNoise", name: "White Noise", desc: "Crisp steady static" },
-                    { id: "rain", name: "Gentle Rain", desc: "Synthesized raindrops" },
-                    { id: "gamma40Hz", name: "40Hz Gamma Tone", desc: "Cognitive flow frequency" }
+                    {
+                      id: "none",
+                      name: "None / Silent",
+                      desc: "No background audio",
+                    },
+                    {
+                      id: "brownNoise",
+                      name: "Brown Noise",
+                      desc: "Deep rumble focus mask",
+                    },
+                    {
+                      id: "pinkNoise",
+                      name: "Pink Noise",
+                      desc: "Balanced soothing slope",
+                    },
+                    {
+                      id: "whiteNoise",
+                      name: "White Noise",
+                      desc: "Crisp steady static",
+                    },
+                    {
+                      id: "rain",
+                      name: "Gentle Rain",
+                      desc: "Synthesized raindrops",
+                    },
+                    {
+                      id: "gamma40Hz",
+                      name: "40Hz Gamma Tone",
+                      desc: "Cognitive flow frequency",
+                    },
                   ].map((amb) => {
                     const isSelected = settings.ambientSound === amb.id;
                     return (
@@ -1406,7 +1480,10 @@ export default function PomodoroTimer() {
                             return updated;
                           });
                           if (isRunning) {
-                            soundEngine.startAmbient(amb.id, settings.ambientVolume);
+                            soundEngine.startAmbient(
+                              amb.id,
+                              settings.ambientVolume,
+                            );
                           }
                         }}
                         className={`p-2.5 rounded-xl border text-left transition-all ${
@@ -1425,10 +1502,16 @@ export default function PomodoroTimer() {
                 {/* Ambient Volume Slider */}
                 <div className="pt-2">
                   <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
-                    <span>Ambient Volume: {Math.round(settings.ambientVolume * 100)}%</span>
+                    <span>
+                      Ambient Volume: {Math.round(settings.ambientVolume * 100)}
+                      %
+                    </span>
                     <button
                       onClick={() => {
-                        soundEngine.startAmbient(settings.ambientSound, settings.ambientVolume);
+                        soundEngine.startAmbient(
+                          settings.ambientSound,
+                          settings.ambientVolume,
+                        );
                         setTimeout(() => soundEngine.stopAmbient(), 2500);
                         toast.info("Playing 2.5s sample...");
                       }}
@@ -1450,7 +1533,8 @@ export default function PomodoroTimer() {
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (isRunning) soundEngine.startAmbient(settings.ambientSound, vol);
+                      if (isRunning)
+                        soundEngine.startAmbient(settings.ambientSound, vol);
                     }}
                     className="w-full accent-indigo-600 cursor-pointer"
                   />
@@ -1464,12 +1548,17 @@ export default function PomodoroTimer() {
                     <h4 className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                       Session Completion Alarm
                     </h4>
-                    <p className="text-[11px] text-gray-400">Chime sounded when timer reaches 00:00</p>
+                    <p className="text-[11px] text-gray-400">
+                      Chime sounded when timer reaches 00:00
+                    </p>
                   </div>
 
                   <button
                     onClick={() => {
-                      soundEngine.playAlarm(settings.alarmSound, settings.alarmVolume);
+                      soundEngine.playAlarm(
+                        settings.alarmSound,
+                        settings.alarmVolume,
+                      );
                       toast.info("Testing alarm chime...");
                     }}
                     className="text-xs text-rose-600 dark:text-rose-400 font-semibold hover:underline"
@@ -1491,7 +1580,9 @@ export default function PomodoroTimer() {
                   }}
                   className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-xs font-medium text-gray-900 dark:text-white"
                 >
-                  <option value="zenBowl">Zen Tibetan Singing Bowl (Harmonic)</option>
+                  <option value="zenBowl">
+                    Zen Tibetan Singing Bowl (Harmonic)
+                  </option>
                   <option value="bell">Digital Modern Bell</option>
                   <option value="marimba">Melodic Marimba (3-Tone)</option>
                   <option value="digital">Digital Double Beep</option>
@@ -1504,7 +1595,9 @@ export default function PomodoroTimer() {
               {/* Ticking Sound */}
               <div className="pt-3 border-t border-gray-100 dark:border-gray-800 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-gray-700 dark:text-gray-300">Countdown Ticking:</span>
+                  <span className="font-semibold text-gray-700 dark:text-gray-300">
+                    Countdown Ticking:
+                  </span>
                   <select
                     value={settings.tickingSound}
                     onChange={(e) => {
@@ -1514,7 +1607,8 @@ export default function PomodoroTimer() {
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (tick !== "none") soundEngine.playTick(tick, settings.tickingVolume);
+                      if (tick !== "none")
+                        soundEngine.playTick(tick, settings.tickingVolume);
                     }}
                     className="text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-2 py-1 text-gray-700 dark:text-gray-300"
                   >
@@ -1563,21 +1657,28 @@ export default function PomodoroTimer() {
               {/* Metric Stat Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div className="p-3 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-500/20 text-center">
-                  <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">Pomodoros</span>
+                  <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                    Pomodoros
+                  </span>
                   <div className="text-xl font-bold text-rose-700 dark:text-rose-300 font-mono mt-0.5">
                     {completedCycles} 🍅
                   </div>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-500/20 text-center">
-                  <span className="text-[11px] font-medium text-teal-600 dark:text-teal-400">Focused</span>
+                  <span className="text-[11px] font-medium text-teal-600 dark:text-teal-400">
+                    Focused
+                  </span>
                   <div className="text-xl font-bold text-teal-700 dark:text-teal-300 font-mono mt-0.5">
-                    {Math.floor(dailyFocusMinutes / 60)}h {dailyFocusMinutes % 60}m
+                    {Math.floor(dailyFocusMinutes / 60)}h{" "}
+                    {dailyFocusMinutes % 60}m
                   </div>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-500/20 text-center">
-                  <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">Daily Streak</span>
+                  <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                    Daily Streak
+                  </span>
                   <div className="text-xl font-bold text-amber-700 dark:text-amber-300 font-mono mt-0.5 flex items-center justify-center gap-1">
                     <Flame className="w-4 h-4 fill-amber-500 text-amber-500" />
                     <span>{streakDays}d</span>
@@ -1585,7 +1686,9 @@ export default function PomodoroTimer() {
                 </div>
 
                 <div className="p-3 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-500/20 text-center">
-                  <span className="text-[11px] font-medium text-purple-600 dark:text-purple-400">Done Tasks</span>
+                  <span className="text-[11px] font-medium text-purple-600 dark:text-purple-400">
+                    Done Tasks
+                  </span>
                   <div className="text-xl font-bold text-purple-700 dark:text-purple-300 font-mono mt-0.5">
                     {tasks.filter((t) => t.isCompleted).length}
                   </div>
@@ -1596,17 +1699,21 @@ export default function PomodoroTimer() {
               <div className="p-3 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-gray-700 dark:text-gray-300">
-                    Daily Goal: {completedCycles} / {settings.targetDailyPomodoros} Pomodoros
+                    Daily Goal: {completedCycles} /{" "}
+                    {settings.targetDailyPomodoros} Pomodoros
                   </span>
                   <span className="font-mono text-gray-500">
-                    {Math.round((completedCycles / settings.targetDailyPomodoros) * 100)}%
+                    {Math.round(
+                      (completedCycles / settings.targetDailyPomodoros) * 100,
+                    )}
+                    %
                   </span>
                 </div>
                 <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-linear-to-r from-rose-500 to-amber-500 rounded-full transition-all"
                     style={{
-                      width: `${Math.min(100, (completedCycles / settings.targetDailyPomodoros) * 100)}%`
+                      width: `${Math.min(100, (completedCycles / settings.targetDailyPomodoros) * 100)}%`,
                     }}
                   />
                 </div>
@@ -1629,13 +1736,19 @@ export default function PomodoroTimer() {
                         className="p-2 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs"
                       >
                         <div className="flex items-center gap-2 truncate">
-                          <span>{log.mode === TIMER_MODES.FOCUS ? "🍅" : "☕"}</span>
+                          <span>
+                            {log.mode === TIMER_MODES.FOCUS ? "🍅" : "☕"}
+                          </span>
                           <span className="truncate font-medium text-gray-800 dark:text-gray-200">
                             {log.taskTitle}
                           </span>
                         </div>
                         <div className="text-right shrink-0 font-mono text-[11px] text-gray-400">
-                          +{log.durationMins}m • {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          +{log.durationMins}m •{" "}
+                          {new Date(log.timestamp).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
                         </div>
                       </div>
                     ))
@@ -1674,12 +1787,13 @@ export default function PomodoroTimer() {
                       setSettings((prev) => {
                         const updated = {
                           ...prev,
-                          durations: { ...prev.durations, focus: val }
+                          durations: { ...prev.durations, focus: val },
                         };
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (mode === TIMER_MODES.FOCUS && !isRunning) setTimeLeft(val * 60);
+                      if (mode === TIMER_MODES.FOCUS && !isRunning)
+                        setTimeLeft(val * 60);
                     }}
                     className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-xs font-mono font-bold"
                   />
@@ -1699,12 +1813,13 @@ export default function PomodoroTimer() {
                       setSettings((prev) => {
                         const updated = {
                           ...prev,
-                          durations: { ...prev.durations, shortBreak: val }
+                          durations: { ...prev.durations, shortBreak: val },
                         };
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (mode === TIMER_MODES.SHORT_BREAK && !isRunning) setTimeLeft(val * 60);
+                      if (mode === TIMER_MODES.SHORT_BREAK && !isRunning)
+                        setTimeLeft(val * 60);
                     }}
                     className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-xs font-mono font-bold"
                   />
@@ -1724,12 +1839,13 @@ export default function PomodoroTimer() {
                       setSettings((prev) => {
                         const updated = {
                           ...prev,
-                          durations: { ...prev.durations, longBreak: val }
+                          durations: { ...prev.durations, longBreak: val },
                         };
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (mode === TIMER_MODES.LONG_BREAK && !isRunning) setTimeLeft(val * 60);
+                      if (mode === TIMER_MODES.LONG_BREAK && !isRunning)
+                        setTimeLeft(val * 60);
                     }}
                     className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-xs font-mono font-bold"
                   />
@@ -1764,7 +1880,9 @@ export default function PomodoroTimer() {
               {/* Automation Toggles */}
               <div className="pt-3 border-t border-gray-100 dark:border-gray-800 space-y-2.5 text-xs">
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-gray-700 dark:text-gray-300">Auto-start Breaks</span>
+                  <span className="text-gray-700 dark:text-gray-300">
+                    Auto-start Breaks
+                  </span>
                   <input
                     type="checkbox"
                     checked={settings.autoStartBreaks}
@@ -1781,7 +1899,9 @@ export default function PomodoroTimer() {
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-gray-700 dark:text-gray-300">Auto-start Pomodoros</span>
+                  <span className="text-gray-700 dark:text-gray-300">
+                    Auto-start Pomodoros
+                  </span>
                   <input
                     type="checkbox"
                     checked={settings.autoStartPomodoros}
@@ -1798,7 +1918,9 @@ export default function PomodoroTimer() {
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-gray-700 dark:text-gray-300">Desktop Web Notifications</span>
+                  <span className="text-gray-700 dark:text-gray-300">
+                    Desktop Web Notifications
+                  </span>
                   <input
                     type="checkbox"
                     checked={settings.desktopNotifications}
@@ -1809,12 +1931,19 @@ export default function PomodoroTimer() {
                         saveToStorage({ settings: updated });
                         return updated;
                       });
-                      if (val) void requestNotificationPermission({ showFeedback: true });
+                      if (val)
+                        void requestNotificationPermission({
+                          showFeedback: true,
+                        });
                     }}
                     className="accent-rose-600 rounded-sm w-4 h-4 cursor-pointer"
                   />
                 </label>
-                <div className="rounded-xl border border-gray-200 bg-white/70 p-3 dark:border-gray-700 dark:bg-gray-900/50" role="status" aria-live="polite">
+                <div
+                  className="rounded-xl border border-gray-200 bg-white/70 p-3 dark:border-gray-700 dark:bg-gray-900/50"
+                  role="status"
+                  aria-live="polite"
+                >
                   <div className="flex items-start gap-2">
                     {notificationPermission === "granted" ? (
                       <Bell className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -1823,12 +1952,18 @@ export default function PomodoroTimer() {
                     )}
                     <div className="min-w-0">
                       <p className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">
-                        {notificationPermission === "granted" && "Browser permission is allowed"}
-                        {notificationPermission === "checking" && "Checking browser notification permission…"}
-                        {notificationPermission === "default" && "Browser permission has not been granted yet"}
-                        {notificationPermission === "denied" && "Notifications are blocked for this site"}
-                        {notificationPermission === "unsupported" && "This browser does not support desktop notifications"}
-                        {notificationPermission === "insecure" && "Desktop notifications need a secure HTTPS connection"}
+                        {notificationPermission === "granted" &&
+                          "Browser permission is allowed"}
+                        {notificationPermission === "checking" &&
+                          "Checking browser notification permission…"}
+                        {notificationPermission === "default" &&
+                          "Browser permission has not been granted yet"}
+                        {notificationPermission === "denied" &&
+                          "Notifications are blocked for this site"}
+                        {notificationPermission === "unsupported" &&
+                          "This browser does not support desktop notifications"}
+                        {notificationPermission === "insecure" &&
+                          "Desktop notifications need a secure HTTPS connection"}
                       </p>
                       <p className="mt-1 text-[10px] leading-relaxed text-gray-500 dark:text-gray-400">
                         {notificationPermission === "denied"
@@ -1837,24 +1972,30 @@ export default function PomodoroTimer() {
                       </p>
                     </div>
                   </div>
-                  {settings.desktopNotifications && notificationPermission === "default" && (
-                    <button
-                      type="button"
-                      onClick={() => void requestNotificationPermission({ showFeedback: true })}
-                      className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-700 transition hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-950/50"
-                    >
-                      Enable desktop notifications
-                    </button>
-                  )}
-                  {settings.desktopNotifications && notificationPermission === "granted" && (
-                    <button
-                      type="button"
-                      onClick={handleTestNotification}
-                      className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-700 transition hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-950/50"
-                    >
-                      Send test notification
-                    </button>
-                  )}
+                  {settings.desktopNotifications &&
+                    notificationPermission === "default" && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void requestNotificationPermission({
+                            showFeedback: true,
+                          })
+                        }
+                        className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-700 transition hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                      >
+                        Enable desktop notifications
+                      </button>
+                    )}
+                  {settings.desktopNotifications &&
+                    notificationPermission === "granted" && (
+                      <button
+                        type="button"
+                        onClick={handleTestNotification}
+                        className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-700 transition hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                      >
+                        Send test notification
+                      </button>
+                    )}
                 </div>
               </div>
 
@@ -1881,7 +2022,10 @@ export default function PomodoroTimer() {
                           : "border-gray-200 dark:border-gray-700 hover:border-gray-400"
                       }`}
                     >
-                      <div className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: th.color }} />
+                      <div
+                        className="w-3.5 h-3.5 rounded-full"
+                        style={{ backgroundColor: th.color }}
+                      />
                       <span className="truncate font-medium">{th.name}</span>
                     </button>
                   ))}
@@ -1916,7 +2060,11 @@ export default function PomodoroTimer() {
                 className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
                 title={isMuted ? "Unmute" : "Mute"}
               >
-                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                {isMuted ? (
+                  <VolumeX className="w-4 h-4" />
+                ) : (
+                  <Volume2 className="w-4 h-4" />
+                )}
               </button>
               <button
                 onClick={() => setIsZenMode(false)}
@@ -1934,8 +2082,8 @@ export default function PomodoroTimer() {
               {mode === TIMER_MODES.FOCUS
                 ? "Deep Work Interval"
                 : mode === TIMER_MODES.SHORT_BREAK
-                ? "Restorative Short Break"
-                : "Mind Reboot Long Break"}
+                  ? "Restorative Short Break"
+                  : "Mind Reboot Long Break"}
             </div>
 
             <div className="text-7xl sm:text-9xl font-black font-mono tracking-tight select-none drop-shadow-2xl text-white">
@@ -1944,7 +2092,8 @@ export default function PomodoroTimer() {
 
             {activeTask && (
               <div className="max-w-md mx-auto text-sm sm:text-base font-medium text-gray-300 bg-white/5 border border-white/10 px-4 py-2 rounded-2xl">
-                Active Objective: <span className="text-white font-bold">{activeTask.title}</span>
+                Active Objective:{" "}
+                <span className="text-white font-bold">{activeTask.title}</span>
               </div>
             )}
 
@@ -2007,8 +2156,9 @@ export default function PomodoroTimer() {
             The Science of the Pomodoro Technique
           </h2>
           <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
-            Why breaking demanding intellectual tasks into 25-minute sprints protects executive
-            decision-making, eliminates mental friction, and accelerates output.
+            Why breaking demanding intellectual tasks into 25-minute sprints
+            protects executive decision-making, eliminates mental friction, and
+            accelerates output.
           </p>
         </div>
 
@@ -2023,8 +2173,12 @@ export default function PomodoroTimer() {
                 <span className="text-2xl font-black text-rose-500/80 font-mono block mb-2">
                   {s.step}
                 </span>
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1.5">{s.title}</h3>
-                <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{s.desc}</p>
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1.5">
+                  {s.title}
+                </h3>
+                <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                  {s.desc}
+                </p>
               </div>
             </div>
           ))}
@@ -2062,7 +2216,8 @@ export default function PomodoroTimer() {
               Frequently Asked Questions (FAQ)
             </h3>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Everything you need to know about timeboxing, audio synthesis, and privacy.
+              Everything you need to know about timeboxing, audio synthesis, and
+              privacy.
             </p>
           </div>
 

@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import { TodoTool } from "@/app/(main)/tools-compo/TodoTool";
 
-export const metadata = {
+export const metadata = withToolMetadata("/tools/todo-tool", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/todo-tool" },
   title: "Todo Tool — Task Manager",
   description:
@@ -16,7 +17,7 @@ export const metadata = {
     "subtasks",
     "priorities",
   ],
-};
+});
 
 export default function Page() {
   return <TodoTool />;

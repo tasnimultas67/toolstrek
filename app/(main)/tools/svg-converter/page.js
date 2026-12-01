@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import SvgConverter from "@/app/(main)/tools-compo/tools/SvgConverter";
 import React from "react";
 
 // Metadata for SEO
-export const metadata = {
+export const metadata = withToolMetadata("/tools/svg-converter", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/svg-converter" },
   title: "SVG to PNG/JPG/WebP Converter",
   description:
@@ -17,7 +18,7 @@ export const metadata = {
     "online tools",
     "ToolsTrek",
   ],
-};
+});
 
 const page = () => {
   return (

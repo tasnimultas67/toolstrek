@@ -1,6 +1,7 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import ShortenerForm from "@/app/(main)/tools-compo/ShortenerForm";
 import React from "react";
-export const metadata = {
+export const metadata = withToolMetadata("/tools/link-shortner", {
   title: "Free URL Shortener — Shorten Any Link Instantly",
   description:
     "Shorten long URLs into clean, shareable short links for free. No sign-up required. Perfect for social media, emails, and marketing campaigns.",
@@ -44,7 +45,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 const page = () => {
   return <ShortenerForm />;

@@ -1,8 +1,9 @@
+import { withToolMetadata } from "@/lib/toolMetadata";
 import PDFReorderPages from "@/app/(main)/tools-compo/tools/PDFReorderPages";
 import React from "react";
 
 // ToolsTrek SEO Metadata for PDF Reorder
-export const metadata = {
+export const metadata = withToolMetadata("/tools/pdf-reorder", {
   alternates: { canonical: "https://toolstrek.vercel.app/tools/pdf-reorder" },
   title: "Rearrange PDF Pages Online | Organize PDF",
   description:
@@ -30,7 +31,7 @@ export const metadata = {
     description:
       "The simplest way to rearrange your PDF documents online for free.",
   },
-};
+});
 
 const page = () => {
   return (
