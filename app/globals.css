@@ -269,7 +269,8 @@ html {
       rgba(52, 211, 153, 0.1),
       transparent 24%
     ),
-    linear-gradient(180deg, #f8fafc 0%, #ffffff 38%, #f8fafc 100%);
+    linear-gradient(180deg, #f6f6f6 0%, #f6f6f6 38%, #f6f6f6 100%);
+  background-color: #f6f6f6;
 }
 
 .dark .tools-route-context:not(:has(.tool-page-shell)) {
@@ -285,6 +286,7 @@ html {
       transparent 24%
     ),
     linear-gradient(180deg, #09090b 0%, #0c0c0e 38%, #09090b 100%);
+  background-color: #09090b;
 }
 
 .tools-route-content,
@@ -337,6 +339,22 @@ html {
       transparent 24%
     ),
     linear-gradient(180deg, #09090b 0%, #0c0c0e 38%, #09090b 100%);
+}
+
+/* Let active in-app presentation modes cover both the site nav and shared tool chrome. */
+.tool-route-experience:has([data-tool-fullscreen-mode="true"]) {
+  position: relative;
+  z-index: 60;
+}
+
+.tool-route-experience:has([data-tool-fullscreen-mode="true"])
+  :is(.tool-route-toolbar, .tool-route-hero) {
+  display: none !important;
+}
+
+body:has([data-tool-fullscreen-mode="true"]) .site-header-shell {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .tool-route-frame {
@@ -413,13 +431,13 @@ html {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
-.tool-route-hero-copy {
+/* .tool-route-hero-copy {
   max-width: 54rem;
   min-width: 0;
-}
+} */
 
 .tool-route-hero-badge {
   display: inline-flex;
@@ -508,11 +526,82 @@ html {
   display: none;
 }
 
-.tool-route-inner:not(:has(.studio-page-native-hero)) h1 {
+.tool-route-inner h1 {
   display: none;
 }
 
+.tool-route-inner h1 + p {
+  display: none;
+}
+
+/* Remove the legacy breadcrumb group when shared tool navigation is active. */
+.tool-route-inner .tool-route-local-breadcrumb-marker {
+  display: none !important;
+}
+
+.tool-route-inner
+  :is(div, nav):has(> .tool-route-local-breadcrumb-marker)
+  :not(:has(button, a[href], input, select, textarea)) {
+  display: none;
+}
+
+/* Remove title-only legacy header cards while keeping their workspace actions. */
+.tool-route-inner
+  :is(header, section, div):has(> h1 + p)
+  :not(:has(> :not(h1, p)))
+  :not(.prose)
+  :not(.prose *)
+  :not(:has(.prose))
+  :not(.resume-page)
+  :not(.resume-page *)
+  :not(:has(.resume-page))
+  :not(.calendar-preview-wrapper)
+  :not(.calendar-preview-wrapper *)
+  :not(:has(.calendar-preview-wrapper))
+  :not(.tool-route-error)
+  :not(.tool-route-error *)
+  :not(:has(.tool-route-error))
+  :not([data-tool-fullscreen-mode="true"])
+  :not([data-tool-fullscreen-mode="true"] *)
+  :not(:has([data-tool-fullscreen-mode="true"]))
+  :not(:has(button, a[href], input, select, textarea)) {
+  display: none;
+}
+
+.tool-route-inner .resume-page header,
+.tool-route-inner .calendar-preview-wrapper header {
+  display: block !important;
+}
+
+/* Preserve headings and copy rendered as user content or generated output. */
+.tool-route-inner .prose h1,
+.tool-route-inner .resume-page h1,
+.tool-route-inner .calendar-preview-wrapper h1 {
+  display: block;
+}
+
+.tool-route-inner .prose h1 + p,
+.tool-route-inner .resume-page h1 + p,
+.tool-route-inner .calendar-preview-wrapper h1 + p {
+  display: block;
+}
+
+.tool-route-experience:has([data-tool-fullscreen-mode="true"])
+  .tool-route-inner
+  h1,
+.tool-route-experience:has([data-tool-fullscreen-mode="true"])
+  .tool-route-inner
+  h1
+  + p,
+.tool-route-inner .daily-planner-root h1 {
+  display: block;
+}
+
 .tool-route-inner .tool-route-error h1 {
+  display: block;
+}
+
+.tool-route-inner .tool-route-error h1 + p {
   display: block;
 }
 
@@ -565,12 +654,6 @@ html {
 
 .dark .tool-route-inner [class~="text-gray-400"] {
   color: #94a3b8 !important;
-}
-
-.tool-route-experience:has(.studio-page-native-hero) .tool-route-hero,
-.tool-route-experience:has(.studio-page-native-hero)
-  .studio-page-native-toolbar {
-  display: none;
 }
 
 @media (min-width: 640px) {

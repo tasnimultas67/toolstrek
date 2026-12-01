@@ -15,7 +15,9 @@ export default function BackButton({ className, force = false }) {
     }
   };
 
-  if (hasSharedChrome && !force) return null;
+  if (hasSharedChrome && !force) {
+    return <span className="tool-route-local-breadcrumb-marker" aria-hidden="true" />;
+  }
 
   return (
     <button

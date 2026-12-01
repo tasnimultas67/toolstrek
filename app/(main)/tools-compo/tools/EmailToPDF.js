@@ -1219,34 +1219,17 @@ export default function EmailToPDF() {
     <ToolPageShell widthClassName="max-w-7xl px-4 pt-20 pb-10">
       <div className="flex flex-col gap-6 font-sans min-h-[calc(100vh-140px)]">
         
-        {/* Title Block */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-gray-200/50 dark:border-gray-800/50 p-6 rounded-2xl shadow-sm">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-brandColor/10 dark:bg-brandColor/20 text-brandColor rounded-xl">
-                <Mail className="h-6 w-6 animate-pulse" />
-              </div>
-              <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
-                  Email to PDF Converter
-                </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                  Convert EML files to custom sized document PDFs safely. Use <strong>Download Selectable PDF</strong> for selectable text.
-                </p>
-              </div>
-            </div>
+        {/* Keep document actions beside the active email workspace. */}
+        {emlData && (
+          <div className="flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-gray-200/70 bg-white/40 p-3 shadow-sm backdrop-blur-md dark:border-gray-800/70 dark:bg-gray-900/40">
+            <Button variant="outline" onClick={handleClear} className="gap-2 dark:hover:bg-gray-800">
+              <Trash2 className="h-4 w-4" /> Reset
+            </Button>
+            <Button onClick={generateSelectablePdf} disabled={loading} className="bg-brandColor hover:bg-brandColorHover text-white gap-2 font-bold shadow-md">
+              <FileText className="h-4 w-4" /> {loading ? "Generatingâ€¦" : "Download PDF"}
+            </Button>
           </div>
-          {emlData && (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" onClick={handleClear} className="gap-2 dark:hover:bg-gray-800">
-                <Trash2 className="h-4 w-4" /> Reset
-              </Button>
-              <Button onClick={generateSelectablePdf} disabled={loading} className="bg-brandColor hover:bg-brandColorHover text-white gap-2 font-bold shadow-md">
-                <FileText className="h-4 w-4" /> {loading ? "Generatingâ€¦" : "Download PDF"}
-              </Button>
-            </div>
-          )}
-        </div>
+        )}
 
         {/* Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -1297,11 +1280,11 @@ export default function EmailToPDF() {
               <div className="flex-1 flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden shadow-sm min-h-[500px]">
                 
                 {/* Email Client Tabs */}
-                <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 px-4 py-2 bg-gray-50 dark:bg-gray-950/50">
-                  <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 dark:border-gray-800 px-4 py-2 bg-gray-50 dark:bg-gray-950/50">
+                  <div className="flex flex-wrap items-center gap-1">
                     <button
                       onClick={() => setActiveTab("preview")}
-                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
+                      className={`px-2 py-2 text-xs sm:px-4 sm:text-sm rounded-lg font-semibold transition ${
                         activeTab === "preview"
                           ? "bg-brandColor/10 dark:bg-brandColor/20 text-brandColor"
                           : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
@@ -1313,7 +1296,7 @@ export default function EmailToPDF() {
                     </button>
                     <button
                       onClick={() => setActiveTab("details")}
-                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
+                      className={`px-2 py-2 text-xs sm:px-4 sm:text-sm rounded-lg font-semibold transition ${
                         activeTab === "details"
                           ? "bg-brandColor/10 dark:bg-brandColor/20 text-brandColor"
                           : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
@@ -1325,7 +1308,7 @@ export default function EmailToPDF() {
                     </button>
                     <button
                       onClick={() => setActiveTab("attachments")}
-                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition relative ${
+                      className={`px-2 py-2 text-xs sm:px-4 sm:text-sm rounded-lg font-semibold transition relative ${
                         activeTab === "attachments"
                           ? "bg-brandColor/10 dark:bg-brandColor/20 text-brandColor"
                           : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
@@ -1343,7 +1326,7 @@ export default function EmailToPDF() {
                   </div>
                   
                   {/* File Metadata Info */}
-                  <div className="hidden md:flex items-center gap-2 text-xs text-gray-400">
+                  <div className="flex items-center gap-2 text-xs text-gray-400">
                     <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
                     Parsed Local EML
                   </div>

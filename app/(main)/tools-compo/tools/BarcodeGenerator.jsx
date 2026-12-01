@@ -168,7 +168,8 @@ function normalizeValue(rawValue, format, autoFix) {
     if (!/^[0-9A-Z\-. $/+%]+$/.test(value)) {
       return {
         value,
-        error: "Code 39 supports uppercase letters, numbers, spaces and - . $ / + % only.",
+        error:
+          "Code 39 supports uppercase letters, numbers, spaces and - . $ / + % only.",
       };
     }
     return { value, repaired: value !== rawValue.trim() };
@@ -178,13 +179,15 @@ function normalizeValue(rawValue, format, autoFix) {
     if (!/^[\x20-\x7E]+$/.test(value)) {
       return {
         value,
-        error: "Code 128 supports printable ASCII characters. Remove emoji or accented symbols.",
+        error:
+          "Code 128 supports printable ASCII characters. Remove emoji or accented symbols.",
       };
     }
     if (value.length > 80) {
       return {
         value,
-        error: "Keep Code 128 values at 80 characters or fewer so the bars stay scannable.",
+        error:
+          "Keep Code 128 values at 80 characters or fewer so the bars stay scannable.",
       };
     }
     return { value };
@@ -194,7 +197,8 @@ function normalizeValue(rawValue, format, autoFix) {
     if (!/^[A-D][0-9\-$:/.+]+[A-D]$/i.test(value)) {
       return {
         value,
-        error: "Codabar must start and end with A, B, C or D, for example A123456789B.",
+        error:
+          "Codabar must start and end with A, B, C or D, for example A123456789B.",
       };
     }
     return { value: value.toUpperCase() };
@@ -204,8 +208,14 @@ function normalizeValue(rawValue, format, autoFix) {
     if (!/^\d+$/.test(value)) {
       return { value, error: `${formatMeta.label} accepts digits only.` };
     }
-    if (format === "pharmacode" && (Number(value) < 3 || Number(value) > 131070)) {
-      return { value, error: "Pharmacode values must be between 3 and 131070." };
+    if (
+      format === "pharmacode" &&
+      (Number(value) < 3 || Number(value) > 131070)
+    ) {
+      return {
+        value,
+        error: "Pharmacode values must be between 3 and 131070.",
+      };
     }
     return { value };
   }
@@ -363,12 +373,16 @@ function getContrastRatio(foreground, background) {
   const parse = (hex) => {
     const normalized = String(hex).replace("#", "");
     if (!/^[0-9a-f]{6}$/i.test(normalized)) return [0, 0, 0];
-    return [0, 2, 4].map((index) => parseInt(normalized.slice(index, index + 2), 16));
+    return [0, 2, 4].map((index) =>
+      parseInt(normalized.slice(index, index + 2), 16),
+    );
   };
   const luminance = (hex) => {
     const channels = parse(hex).map((channel) => {
       const value = channel / 255;
-      return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      return value <= 0.03928
+        ? value / 12.92
+        : ((value + 0.055) / 1.055) ** 2.4;
     });
     return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
   };
@@ -384,9 +398,12 @@ function formatMm(value) {
 function buildAudit(svg, options, format, value, normalized, scanResult) {
   const { width: svgWidth, height: svgHeight } = getSvgSize(svg);
   const printWidth = clamp(Number(options.printWidth) || 55, 10, 300);
-  const quietModules = (Number(options.margin) || 0) / (Number(options.width) || 1);
-  const quietMm = (Number(options.margin) || 0) / (svgWidth || 1) * printWidth;
-  const barWidthMm = (Number(options.width) || 1) / (svgWidth || 1) * printWidth;
+  const quietModules =
+    (Number(options.margin) || 0) / (Number(options.width) || 1);
+  const quietMm =
+    ((Number(options.margin) || 0) / (svgWidth || 1)) * printWidth;
+  const barWidthMm =
+    ((Number(options.width) || 1) / (svgWidth || 1)) * printWidth;
   const heightMm = (svgHeight / (svgWidth || 1)) * printWidth;
   const bg = options.transparent ? "#ffffff" : options.background;
   const contrast = getContrastRatio(options.lineColor, bg);
@@ -404,7 +421,9 @@ function buildAudit(svg, options, format, value, normalized, scanResult) {
   if (contrast >= 4.5) {
     passes.push(`Contrast ratio is ${contrast.toFixed(1)}:1.`);
   } else {
-    warnings.push(`Contrast is ${contrast.toFixed(1)}:1. Use a darker bar colour or lighter background.`);
+    warnings.push(
+      `Contrast is ${contrast.toFixed(1)}:1. Use a darker bar colour or lighter background.`,
+    );
   }
 
   if (barWidthMm >= 0.24) {
@@ -418,11 +437,15 @@ function buildAudit(svg, options, format, value, normalized, scanResult) {
   if (heightMm >= 12) {
     passes.push(`Printed height is about ${heightMm.toFixed(1)} mm.`);
   } else {
-    warnings.push(`Printed height is ${heightMm.toFixed(1)} mm. Aim for at least 12 mm.`);
+    warnings.push(
+      `Printed height is ${heightMm.toFixed(1)} mm. Aim for at least 12 mm.`,
+    );
   }
 
   if (options.transparent) {
-    warnings.push("Transparent background: place the barcode on a light, plain surface.");
+    warnings.push(
+      "Transparent background: place the barcode on a light, plain surface.",
+    );
   } else {
     passes.push("Solid background included for scanner contrast.");
   }
@@ -432,7 +455,9 @@ function buildAudit(svg, options, format, value, normalized, scanResult) {
   }
 
   if (scanResult?.ok) {
-    passes.push(`Scan test passed: ${scanResult.format || "barcode"} decoded as ${scanResult.text}.`);
+    passes.push(
+      `Scan test passed: ${scanResult.format || "barcode"} decoded as ${scanResult.text}.`,
+    );
   } else if (scanResult && !scanResult.ok) {
     warnings.push(scanResult.message);
   }
@@ -488,7 +513,10 @@ function parseBatch(text) {
     .filter((line) => line.trim() && !line.trim().startsWith("#"));
 
   if (!lines.length) {
-    return { items: [], error: "Add at least one barcode value or upload a CSV file." };
+    return {
+      items: [],
+      error: "Add at least one barcode value or upload a CSV file.",
+    };
   }
 
   const rows = lines.map(parseCsvLine);
@@ -506,7 +534,10 @@ function parseBatch(text) {
     .filter((item) => item.value);
 
   if (!items.length) {
-    return { items: [], error: "No barcode values found. Use value,label on each line." };
+    return {
+      items: [],
+      error: "No barcode values found. Use value,label on each line.",
+    };
   }
 
   return { items, error: null };
@@ -557,14 +588,7 @@ export default function BarcodeGenerator() {
   const audit = useMemo(
     () =>
       barcodeSvg
-        ? buildAudit(
-            barcodeSvg,
-            options,
-            format,
-            value,
-            normalized,
-            scanResult,
-          )
+        ? buildAudit(barcodeSvg, options, format, value, normalized, scanResult)
         : null,
     [barcodeSvg, options, format, value, normalized, scanResult],
   );
@@ -623,8 +647,14 @@ export default function BarcodeGenerator() {
     const { width, height } = getSvgSize(cloned);
     const printWidth = clamp(Number(options.printWidth) || 55, 10, 300);
     cloned.setAttribute("width", printWidth);
-    cloned.setAttribute("height", Number(((height / width) * printWidth).toFixed(2)));
-    cloned.setAttribute("viewBox", cloned.getAttribute("viewBox") || `0 0 ${width} ${height}`);
+    cloned.setAttribute(
+      "height",
+      Number(((height / width) * printWidth).toFixed(2)),
+    );
+    cloned.setAttribute(
+      "viewBox",
+      cloned.getAttribute("viewBox") || `0 0 ${width} ${height}`,
+    );
     if (options.rotation) {
       cloned.setAttribute(
         "style",
@@ -656,7 +686,9 @@ export default function BarcodeGenerator() {
       toast.success(`PNG downloaded at ${options.dpi} DPI.`);
     } catch (exportError) {
       console.error("Barcode PNG export failed:", exportError);
-      toast.error("Could not render the PNG. Try a smaller print width or another format.");
+      toast.error(
+        "Could not render the PNG. Try a smaller print width or another format.",
+      );
     }
   };
 
@@ -684,7 +716,9 @@ export default function BarcodeGenerator() {
       toast.success("JPEG downloaded with a white background.");
     } catch (exportError) {
       console.error("Barcode JPEG export failed:", exportError);
-      toast.error("Could not render the JPEG. Try again with a solid background.");
+      toast.error(
+        "Could not render the JPEG. Try again with a solid background.",
+      );
     }
   };
 
@@ -754,7 +788,9 @@ export default function BarcodeGenerator() {
         message:
           "The automated scan test could not read this preview. Increase bar width, height, quiet zone or contrast, then try again.",
       });
-      toast.error("Scan test failed. The preview may be too small or low-contrast.");
+      toast.error(
+        "Scan test failed. The preview may be too small or low-contrast.",
+      );
     } finally {
       setVerifying(false);
     }
@@ -779,7 +815,11 @@ export default function BarcodeGenerator() {
     try {
       for (let index = 0; index < parsed.items.length; index += 1) {
         const item = parsed.items[index];
-        const normalizedItem = normalizeValue(item.value, format, options.autoFix);
+        const normalizedItem = normalizeValue(
+          item.value,
+          format,
+          options.autoFix,
+        );
         if (normalizedItem.error) {
           errors.push(`${item.value}: ${normalizedItem.error}`);
           continue;
@@ -795,7 +835,9 @@ export default function BarcodeGenerator() {
             index,
           });
         } catch {
-          errors.push(`${item.value}: could not render this barcode in ${format}.`);
+          errors.push(
+            `${item.value}: could not render this barcode in ${format}.`,
+          );
         }
       }
 
@@ -806,7 +848,9 @@ export default function BarcodeGenerator() {
           `Generated ${validItems.length} barcode${validItems.length === 1 ? "" : "s"}${errors.length ? `; ${errors.length} skipped` : ""}.`,
         );
       } else {
-        toast.error("No barcodes could be generated. Check the values and format.");
+        toast.error(
+          "No barcodes could be generated. Check the values and format.",
+        );
       }
     } finally {
       setBatchGenerating(false);
@@ -826,7 +870,9 @@ export default function BarcodeGenerator() {
       setBatchText(text);
       setBatchItems([]);
       setBatchErrors([]);
-      toast.success(`${file.name} loaded. Review the values, then generate labels.`);
+      toast.success(
+        `${file.name} loaded. Review the values, then generate labels.`,
+      );
     } catch {
       toast.error("Could not read that CSV file. Try saving it as UTF-8 text.");
     }
@@ -854,7 +900,9 @@ export default function BarcodeGenerator() {
         }
         usedNames.add(filename);
         zip.file(filename, dataUrlToUint8(item.dataUrl));
-        manifest.push(`"${item.value.replace(/"/g, '""')}","${item.label.replace(/"/g, '""')}",${filename}`);
+        manifest.push(
+          `"${item.value.replace(/"/g, '""')}","${item.label.replace(/"/g, '""')}",${filename}`,
+        );
       }
 
       zip.file("barcodes.csv", `${manifest.join("\n")}\n`);
@@ -864,10 +912,14 @@ export default function BarcodeGenerator() {
         compressionOptions: { level: 6 },
       });
       downloadBlob(archive, "toolstrek-barcode-labels.zip");
-      toast.success(`ZIP downloaded with ${batchItems.length} PNG barcode${batchItems.length === 1 ? "" : "s"}.`);
+      toast.success(
+        `ZIP downloaded with ${batchItems.length} PNG barcode${batchItems.length === 1 ? "" : "s"}.`,
+      );
     } catch (exportError) {
       console.error("Batch ZIP export failed:", exportError);
-      toast.error("Could not create the ZIP archive. Try fewer labels or download the PDF sheet.");
+      toast.error(
+        "Could not create the ZIP archive. Try fewer labels or download the PDF sheet.",
+      );
     } finally {
       setBatchExporting("");
     }
@@ -881,15 +933,23 @@ export default function BarcodeGenerator() {
     setBatchExporting("pdf");
     try {
       const { jsPDF } = await import("jspdf");
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4",
+      });
       const pageWidth = 210;
       const pageHeight = 297;
       const margin = 10;
       const columns = clamp(Number(options.batchColumns) || 3, 1, 4);
       const gap = 4;
-      const labelWidth = (pageWidth - margin * 2 - gap * (columns - 1)) / columns;
+      const labelWidth =
+        (pageWidth - margin * 2 - gap * (columns - 1)) / columns;
       const labelHeight = clamp(Number(options.labelHeight) || 34, 22, 70);
-      const rows = Math.max(1, Math.floor((pageHeight - margin * 2 + gap) / (labelHeight + gap)));
+      const rows = Math.max(
+        1,
+        Math.floor((pageHeight - margin * 2 + gap) / (labelHeight + gap)),
+      );
       const perPage = columns * rows;
 
       batchItems.forEach((item, index) => {
@@ -908,29 +968,56 @@ export default function BarcodeGenerator() {
 
         const image = new Image();
         image.src = item.dataUrl;
-        const imageRatio = image.naturalWidth ? image.naturalHeight / image.naturalWidth : 0.36;
+        const imageRatio = image.naturalWidth
+          ? image.naturalHeight / image.naturalWidth
+          : 0.36;
         const maxImageHeight = labelHeight - 10;
-        const imageWidth = Math.min(labelWidth - padding * 2, maxImageHeight / imageRatio);
+        const imageWidth = Math.min(
+          labelWidth - padding * 2,
+          maxImageHeight / imageRatio,
+        );
         const imageHeight = imageWidth * imageRatio;
         const imageX = x + (labelWidth - imageWidth) / 2;
-        const imageY = y + padding + Math.max(0, (maxImageHeight - imageHeight) / 2);
-        doc.addImage(item.dataUrl, "PNG", imageX, imageY, imageWidth, imageHeight, undefined, "FAST");
+        const imageY =
+          y + padding + Math.max(0, (maxImageHeight - imageHeight) / 2);
+        doc.addImage(
+          item.dataUrl,
+          "PNG",
+          imageX,
+          imageY,
+          imageWidth,
+          imageHeight,
+          undefined,
+          "FAST",
+        );
 
         doc.setFont("helvetica", "bold");
         doc.setFontSize(6.5);
         doc.setTextColor(55, 65, 81);
         const caption = item.label || item.value;
-        const captionLines = doc.splitTextToSize(caption, labelWidth - padding * 2);
-        doc.text(captionLines.slice(0, 1), x + labelWidth / 2, y + labelHeight - 3.2, {
-          align: "center",
-        });
+        const captionLines = doc.splitTextToSize(
+          caption,
+          labelWidth - padding * 2,
+        );
+        doc.text(
+          captionLines.slice(0, 1),
+          x + labelWidth / 2,
+          y + labelHeight - 3.2,
+          {
+            align: "center",
+          },
+        );
       });
 
       doc.save("toolstrek-barcode-label-sheet.pdf");
-      toast.success(`PDF label sheet downloaded — ${batchItems.length} labels on ${doc.getNumberOfPages()} page${doc.getNumberOfPages() === 1 ? "" : "s"}.`);
+      toast.success(
+        `PDF label sheet downloaded — ${batchItems.length} labels on ${doc.getNumberOfPages()} page${doc.getNumberOfPages() === 1 ? "" : "s"}.`,
+      );
     } catch (exportError) {
       console.error("Batch PDF export failed:", exportError);
-      toast.error("Could not create the PDF label sheet. Try the ZIP export instead.");
+      toast.error(
+        "Could not create the PDF label sheet. Try the ZIP export instead.",
+      );
     } finally {
       setBatchExporting("");
     }
@@ -945,42 +1032,6 @@ export default function BarcodeGenerator() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">
-            Developer &amp; Design Tools
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 sm:inline-flex dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            100% local processing
-          </span>
-          <FavoriteButton
-            tool={TOOL_META}
-            className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-          />
-        </div>
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-violet-700 sm:text-sm dark:bg-violet-950/40 dark:text-violet-300">
-          <Barcode className="h-3.5 w-3.5" />
-          Free Barcode Generator
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Barcodes that are{" "}
-          <span className="text-violet-600 dark:text-violet-400">ready to scan and print.</span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Create retail, logistics and inventory barcodes in nine formats. Repair check
-          digits, audit quiet zones and contrast, verify with a real scanner, then export
-          PNG, SVG, JPEG, PDF labels or a batch label sheet — all in your browser.
-        </p>
-      </div>
-
       <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
         <div className="inline-flex rounded-xl border border-gray-200 bg-white p-1 shadow-sm dark:border-gray-800 dark:bg-gray-900">
           <button
@@ -1032,7 +1083,10 @@ export default function BarcodeGenerator() {
 
           <fieldset className="m-0 min-w-0 space-y-5 border-0 p-5">
             <div>
-              <label htmlFor="barcode-format" className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300">
+              <label
+                htmlFor="barcode-format"
+                className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+              >
                 Barcode format
               </label>
               <select
@@ -1055,7 +1109,10 @@ export default function BarcodeGenerator() {
             {mode === "single" ? (
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <label htmlFor="barcode-value" className="text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300">
+                  <label
+                    htmlFor="barcode-value"
+                    className="text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+                  >
                     Value to encode
                   </label>
                   <button
@@ -1086,7 +1143,8 @@ export default function BarcodeGenerator() {
                 ) : normalized.repaired ? (
                   <p className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    Check digit repaired: use {normalized.value} to scan correctly.
+                    Check digit repaired: use {normalized.value} to scan
+                    correctly.
                   </p>
                 ) : (
                   <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
@@ -1097,7 +1155,10 @@ export default function BarcodeGenerator() {
             ) : (
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <label htmlFor="batch-values" className="text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300">
+                  <label
+                    htmlFor="batch-values"
+                    className="text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+                  >
                     Batch values (value,label)
                   </label>
                   <label className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-violet-600 hover:text-violet-700 dark:text-violet-300">
@@ -1125,7 +1186,9 @@ export default function BarcodeGenerator() {
                   placeholder={BATCH_SAMPLE}
                 />
                 <p className="mt-1.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                  One barcode per line. The first column is the barcode value; the second is an optional label. A header row is detected automatically.
+                  One barcode per line. The first column is the barcode value;
+                  the second is an optional label. A header row is detected
+                  automatically.
                 </p>
                 <button
                   type="button"
@@ -1133,8 +1196,14 @@ export default function BarcodeGenerator() {
                   disabled={batchGenerating}
                   className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {batchGenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                  {batchGenerating ? "Generating labels…" : "Generate batch labels"}
+                  {batchGenerating ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4" />
+                  )}
+                  {batchGenerating
+                    ? "Generating labels…"
+                    : "Generate batch labels"}
                 </button>
               </div>
             )}
@@ -1145,43 +1214,68 @@ export default function BarcodeGenerator() {
               </span>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Bar width</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Bar width
+                  </span>
                   <input
                     type="number"
                     min="1"
                     max="8"
                     value={options.width}
-                    onChange={(event) => updateOption("width", clamp(Number(event.target.value), 1, 8))}
+                    onChange={(event) =>
+                      updateOption(
+                        "width",
+                        clamp(Number(event.target.value), 1, 8),
+                      )
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Height (px)</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Height (px)
+                  </span>
                   <input
                     type="number"
                     min="30"
                     max="240"
                     value={options.height}
-                    onChange={(event) => updateOption("height", clamp(Number(event.target.value), 30, 240))}
+                    onChange={(event) =>
+                      updateOption(
+                        "height",
+                        clamp(Number(event.target.value), 30, 240),
+                      )
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Quiet zone</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Quiet zone
+                  </span>
                   <input
                     type="number"
                     min="0"
                     max="60"
                     value={options.margin}
-                    onChange={(event) => updateOption("margin", clamp(Number(event.target.value), 0, 60))}
+                    onChange={(event) =>
+                      updateOption(
+                        "margin",
+                        clamp(Number(event.target.value), 0, 60),
+                      )
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Rotation</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Rotation
+                  </span>
                   <select
                     value={options.rotation}
-                    onChange={(event) => updateOption("rotation", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateOption("rotation", Number(event.target.value))
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   >
                     <option value="0">None</option>
@@ -1191,22 +1285,30 @@ export default function BarcodeGenerator() {
                   </select>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Bar colour</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Bar colour
+                  </span>
                   <input
                     type="color"
                     value={options.lineColor}
-                    onChange={(event) => updateOption("lineColor", event.target.value)}
+                    onChange={(event) =>
+                      updateOption("lineColor", event.target.value)
+                    }
                     className="h-9 w-full cursor-pointer rounded-lg border border-gray-300 bg-white p-1 dark:border-gray-700 dark:bg-gray-950"
                     aria-label="Barcode bar colour"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Background</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Background
+                  </span>
                   <input
                     type="color"
                     value={options.background}
                     disabled={options.transparent}
-                    onChange={(event) => updateOption("background", event.target.value)}
+                    onChange={(event) =>
+                      updateOption("background", event.target.value)
+                    }
                     className="h-9 w-full cursor-pointer rounded-lg border border-gray-300 bg-white p-1 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:bg-gray-950"
                     aria-label="Barcode background colour"
                   />
@@ -1216,7 +1318,9 @@ export default function BarcodeGenerator() {
                 <input
                   type="checkbox"
                   checked={options.transparent}
-                  onChange={(event) => updateOption("transparent", event.target.checked)}
+                  onChange={(event) =>
+                    updateOption("transparent", event.target.checked)
+                  }
                   className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
                 />
                 Transparent background
@@ -1226,7 +1330,9 @@ export default function BarcodeGenerator() {
             <details className="group border-t border-gray-100 pt-4 dark:border-gray-800">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                 Typography &amp; print
-                <span className="text-violet-500 transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-violet-500 transition-transform group-open:rotate-180">
+                  ⌄
+                </span>
               </summary>
               <div className="mt-4 space-y-3">
                 <label className="flex items-center justify-between gap-2 text-xs font-medium text-gray-600 dark:text-gray-300">
@@ -1234,38 +1340,58 @@ export default function BarcodeGenerator() {
                   <input
                     type="checkbox"
                     checked={options.displayValue}
-                    onChange={(event) => updateOption("displayValue", event.target.checked)}
+                    onChange={(event) =>
+                      updateOption("displayValue", event.target.checked)
+                    }
                     className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
                   />
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Font size</span>
+                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                      Font size
+                    </span>
                     <input
                       type="number"
                       min="8"
                       max="48"
                       value={options.fontSize}
-                      onChange={(event) => updateOption("fontSize", clamp(Number(event.target.value), 8, 48))}
+                      onChange={(event) =>
+                        updateOption(
+                          "fontSize",
+                          clamp(Number(event.target.value), 8, 48),
+                        )
+                      }
                       className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Text gap</span>
+                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                      Text gap
+                    </span>
                     <input
                       type="number"
                       min="0"
                       max="20"
                       value={options.textMargin}
-                      onChange={(event) => updateOption("textMargin", clamp(Number(event.target.value), 0, 20))}
+                      onChange={(event) =>
+                        updateOption(
+                          "textMargin",
+                          clamp(Number(event.target.value), 0, 20),
+                        )
+                      }
                       className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Text align</span>
+                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                      Text align
+                    </span>
                     <select
                       value={options.textAlign}
-                      onChange={(event) => updateOption("textAlign", event.target.value)}
+                      onChange={(event) =>
+                        updateOption("textAlign", event.target.value)
+                      }
                       className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     >
                       <option value="left">Left</option>
@@ -1274,10 +1400,14 @@ export default function BarcodeGenerator() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Text position</span>
+                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                      Text position
+                    </span>
                     <select
                       value={options.textPosition}
-                      onChange={(event) => updateOption("textPosition", event.target.value)}
+                      onChange={(event) =>
+                        updateOption("textPosition", event.target.value)
+                      }
                       className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     >
                       <option value="bottom">Below bars</option>
@@ -1287,24 +1417,37 @@ export default function BarcodeGenerator() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Print width</span>
+                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                      Print width
+                    </span>
                     <div className="relative">
                       <input
                         type="number"
                         min="10"
                         max="300"
                         value={options.printWidth}
-                        onChange={(event) => updateOption("printWidth", clamp(Number(event.target.value), 10, 300))}
+                        onChange={(event) =>
+                          updateOption(
+                            "printWidth",
+                            clamp(Number(event.target.value), 10, 300),
+                          )
+                        }
                         className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 pr-8 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                       />
-                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-gray-400">mm</span>
+                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-gray-400">
+                        mm
+                      </span>
                     </div>
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">Print DPI</span>
+                    <span className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                      Print DPI
+                    </span>
                     <select
                       value={options.dpi}
-                      onChange={(event) => updateOption("dpi", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateOption("dpi", Number(event.target.value))
+                      }
                       className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     >
                       <option value="203">203 DPI</option>
@@ -1317,7 +1460,9 @@ export default function BarcodeGenerator() {
                   <input
                     type="checkbox"
                     checked={options.autoFix}
-                    onChange={(event) => updateOption("autoFix", event.target.checked)}
+                    onChange={(event) =>
+                      updateOption("autoFix", event.target.checked)
+                    }
                     className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
                   />
                   Auto-repair GS1 check digits
@@ -1334,10 +1479,16 @@ export default function BarcodeGenerator() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gray-50/70 px-4 py-3 sm:px-5 dark:border-gray-800 dark:bg-gray-950/40">
                   <div className="flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
-                      <span className={`absolute inline-flex h-full w-full rounded-full ${normalized.error ? "bg-red-400" : "bg-emerald-400"} opacity-75`} />
-                      <span className={`relative inline-flex h-2 w-2 rounded-full ${normalized.error ? "bg-red-500" : "bg-emerald-500"}`} />
+                      <span
+                        className={`absolute inline-flex h-full w-full rounded-full ${normalized.error ? "bg-red-400" : "bg-emerald-400"} opacity-75`}
+                      />
+                      <span
+                        className={`relative inline-flex h-2 w-2 rounded-full ${normalized.error ? "bg-red-500" : "bg-emerald-500"}`}
+                      />
                     </span>
-                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">Live preview</h2>
+                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                      Live preview
+                    </h2>
                     <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                       {formatMeta.label}
                     </span>
@@ -1354,8 +1505,12 @@ export default function BarcodeGenerator() {
                     <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-red-200 bg-red-50/50 p-6 text-center dark:border-red-900/50 dark:bg-red-950/20">
                       <AlertCircle className="h-8 w-8 text-red-500" />
                       <div>
-                        <p className="text-sm font-bold text-red-700 dark:text-red-300">Barcode needs attention</p>
-                        <p className="mt-1 max-w-md text-xs leading-relaxed text-red-600 dark:text-red-400">{normalized.error}</p>
+                        <p className="text-sm font-bold text-red-700 dark:text-red-300">
+                          Barcode needs attention
+                        </p>
+                        <p className="mt-1 max-w-md text-xs leading-relaxed text-red-600 dark:text-red-400">
+                          {normalized.error}
+                        </p>
                       </div>
                     </div>
                   ) : (
@@ -1376,7 +1531,11 @@ export default function BarcodeGenerator() {
                         disabled={Boolean(normalized.error) || verifying}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-bold text-violet-700 transition-all hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm dark:border-violet-900/60 dark:bg-violet-950/30 dark:text-violet-300 dark:hover:bg-violet-950/50"
                       >
-                        {verifying ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4" />}
+                        {verifying ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <ScanLine className="h-4 w-4" />
+                        )}
                         {verifying ? "Scanning…" : "Verify scan"}
                       </button>
                       {scanResult?.ok ? (
@@ -1387,17 +1546,33 @@ export default function BarcodeGenerator() {
                       ) : null}
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <button type="button" onClick={exportPng} className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-violet-700 sm:text-sm">
+                      <button
+                        type="button"
+                        onClick={exportPng}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-violet-700 sm:text-sm"
+                      >
                         <Download className="h-4 w-4" />
                         PNG
                       </button>
-                      <button type="button" onClick={exportSvg} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800">
+                      <button
+                        type="button"
+                        onClick={exportSvg}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+                      >
                         SVG
                       </button>
-                      <button type="button" onClick={exportJpeg} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800">
+                      <button
+                        type="button"
+                        onClick={exportJpeg}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+                      >
                         JPEG
                       </button>
-                      <button type="button" onClick={exportSinglePdf} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800">
+                      <button
+                        type="button"
+                        onClick={exportSinglePdf}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+                      >
                         <Printer className="h-4 w-4" />
                         PDF label
                       </button>
@@ -1415,14 +1590,22 @@ export default function BarcodeGenerator() {
                 <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
                   <div className="flex items-center gap-2">
                     <ScanLine className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">Scan safety audit</h2>
+                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                      Scan safety audit
+                    </h2>
                   </div>
                   {audit ? (
                     <>
                       <div className="mt-3 flex items-end gap-2">
-                        <span className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">{audit.score}</span>
-                        <span className="pb-1 text-xs font-semibold text-gray-400">/ 100</span>
-                        <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${audit.warnings.length ? "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"}`}>
+                        <span className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                          {audit.score}
+                        </span>
+                        <span className="pb-1 text-xs font-semibold text-gray-400">
+                          / 100
+                        </span>
+                        <span
+                          className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${audit.warnings.length ? "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"}`}
+                        >
                           {audit.warnings.length ? "Review" : "Print ready"}
                         </span>
                       </div>
@@ -1434,26 +1617,45 @@ export default function BarcodeGenerator() {
                       </div>
                       <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
                         <div className="rounded-lg bg-gray-50 p-2.5 dark:bg-gray-950">
-                          <dt className="text-gray-500 dark:text-gray-400">Quiet zone</dt>
-                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">{audit.quietModules.toFixed(0)} modules</dd>
+                          <dt className="text-gray-500 dark:text-gray-400">
+                            Quiet zone
+                          </dt>
+                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">
+                            {audit.quietModules.toFixed(0)} modules
+                          </dd>
                         </div>
                         <div className="rounded-lg bg-gray-50 p-2.5 dark:bg-gray-950">
-                          <dt className="text-gray-500 dark:text-gray-400">Bar width</dt>
-                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">{audit.barWidthMm.toFixed(2)} mm</dd>
+                          <dt className="text-gray-500 dark:text-gray-400">
+                            Bar width
+                          </dt>
+                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">
+                            {audit.barWidthMm.toFixed(2)} mm
+                          </dd>
                         </div>
                         <div className="rounded-lg bg-gray-50 p-2.5 dark:bg-gray-950">
-                          <dt className="text-gray-500 dark:text-gray-400">Print height</dt>
-                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">{audit.heightMm.toFixed(1)} mm</dd>
+                          <dt className="text-gray-500 dark:text-gray-400">
+                            Print height
+                          </dt>
+                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">
+                            {audit.heightMm.toFixed(1)} mm
+                          </dd>
                         </div>
                         <div className="rounded-lg bg-gray-50 p-2.5 dark:bg-gray-950">
-                          <dt className="text-gray-500 dark:text-gray-400">Contrast</dt>
-                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">{audit.contrast.toFixed(1)}:1</dd>
+                          <dt className="text-gray-500 dark:text-gray-400">
+                            Contrast
+                          </dt>
+                          <dd className="mt-0.5 font-bold text-gray-900 dark:text-white">
+                            {audit.contrast.toFixed(1)}:1
+                          </dd>
                         </div>
                       </dl>
                       {audit.warnings.length ? (
                         <ul className="mt-3 space-y-1.5">
                           {audit.warnings.slice(0, 3).map((warning) => (
-                            <li key={warning} className="flex items-start gap-1.5 text-xs leading-relaxed text-amber-700 dark:text-amber-300">
+                            <li
+                              key={warning}
+                              className="flex items-start gap-1.5 text-xs leading-relaxed text-amber-700 dark:text-amber-300"
+                            >
                               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                               {warning}
                             </li>
@@ -1462,42 +1664,59 @@ export default function BarcodeGenerator() {
                       ) : (
                         <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-emerald-700 dark:text-emerald-300">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                          Quiet zone, contrast, bar width and print height all pass. This barcode is ready for print.
+                          Quiet zone, contrast, bar width and print height all
+                          pass. This barcode is ready for print.
                         </p>
                       )}
                     </>
                   ) : (
-                    <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">Fix the value to see the print audit.</p>
+                    <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                      Fix the value to see the print audit.
+                    </p>
                   )}
                 </div>
 
                 <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-violet-600 dark:text-violet-400" />
-                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">Why this barcode works</h2>
+                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                      Why this barcode works
+                    </h2>
                   </div>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                      {formatMeta.label} is generated locally from your value{normalized.repaired ? " with a repaired check digit" : ""}.
+                      {formatMeta.label} is generated locally from your value
+                      {normalized.repaired
+                        ? " with a repaired check digit"
+                        : ""}
+                      .
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                      {normalized.value ? `Encoded value: ${normalized.value}` : "Enter a value to encode."}
+                      {normalized.value
+                        ? `Encoded value: ${normalized.value}`
+                        : "Enter a value to encode."}
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                      Exports are rasterised at {options.dpi} DPI and sized for a {formatMm(options.printWidth)} label.
+                      Exports are rasterised at {options.dpi} DPI and sized for
+                      a {formatMm(options.printWidth)} label.
                     </li>
                     <li className="flex items-start gap-2">
                       <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                      Your data never leaves this browser; no barcode value is uploaded.
+                      Your data never leaves this browser; no barcode value is
+                      uploaded.
                     </li>
                   </ul>
                   <div className="mt-4 rounded-xl border border-violet-100 bg-violet-50/70 p-3 dark:border-violet-900/40 dark:bg-violet-950/20">
-                    <p className="text-xs font-semibold text-violet-800 dark:text-violet-200">Pro tip</p>
+                    <p className="text-xs font-semibold text-violet-800 dark:text-violet-200">
+                      Pro tip
+                    </p>
                     <p className="mt-1 text-xs leading-relaxed text-violet-700 dark:text-violet-300">
-                      Print a test label at 100% scale and scan it with your actual scanner before ordering a full batch. Screen previews are not a substitute for a physical print check.
+                      Print a test label at 100% scale and scan it with your
+                      actual scanner before ordering a full batch. Screen
+                      previews are not a substitute for a physical print check.
                     </p>
                   </div>
                 </div>
@@ -1508,7 +1727,9 @@ export default function BarcodeGenerator() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gray-50/70 px-4 py-3 sm:px-5 dark:border-gray-800 dark:bg-gray-950/40">
                 <div className="flex items-center gap-2">
                   <FileSpreadsheet className="h-4 w-4 text-violet-600 dark:text-violet-400" />
-                  <h2 className="text-sm font-bold text-gray-900 dark:text-white">Batch label studio</h2>
+                  <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                    Batch label studio
+                  </h2>
                   <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                     {batchItems.length} ready
                   </span>
@@ -1518,7 +1739,9 @@ export default function BarcodeGenerator() {
                     <span>Columns</span>
                     <select
                       value={options.batchColumns || 3}
-                      onChange={(event) => updateOption("batchColumns", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateOption("batchColumns", Number(event.target.value))
+                      }
                       className="rounded-lg border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-700 outline-none focus:border-violet-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
                       aria-label="PDF label columns"
                     >
@@ -1533,7 +1756,11 @@ export default function BarcodeGenerator() {
                     disabled={!batchItems.length || Boolean(batchExporting)}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-2 text-xs font-bold text-white transition-all hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {batchExporting === "zip" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileArchive className="h-3.5 w-3.5" />}
+                    {batchExporting === "zip" ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <FileArchive className="h-3.5 w-3.5" />
+                    )}
                     ZIP
                   </button>
                   <button
@@ -1542,7 +1769,11 @@ export default function BarcodeGenerator() {
                     disabled={!batchItems.length || Boolean(batchExporting)}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                   >
-                    {batchExporting === "pdf" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileText className="h-3.5 w-3.5" />}
+                    {batchExporting === "pdf" ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <FileText className="h-3.5 w-3.5" />
+                    )}
                     PDF sheet
                   </button>
                 </div>
@@ -1553,22 +1784,36 @@ export default function BarcodeGenerator() {
                   <>
                     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                       {batchItems.slice(0, 24).map((item, index) => (
-                        <div key={`${item.value}-${index}`} className="rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-950">
+                        <div
+                          key={`${item.value}-${index}`}
+                          className="rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-950"
+                        >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="truncate font-mono text-[11px] font-semibold text-gray-700 dark:text-gray-300">{item.value}</span>
-                            <span className="shrink-0 rounded bg-violet-50 px-1.5 py-0.5 text-[9px] font-bold text-violet-700 dark:bg-violet-950/40 dark:text-violet-300">{formatMeta.label}</span>
+                            <span className="truncate font-mono text-[11px] font-semibold text-gray-700 dark:text-gray-300">
+                              {item.value}
+                            </span>
+                            <span className="shrink-0 rounded bg-violet-50 px-1.5 py-0.5 text-[9px] font-bold text-violet-700 dark:bg-violet-950/40 dark:text-violet-300">
+                              {formatMeta.label}
+                            </span>
                           </div>
                           <div className="mt-2 flex min-h-24 items-center justify-center rounded-lg bg-white p-2">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={item.dataUrl} alt={`Barcode for ${item.value}`} className="max-h-24 max-w-full object-contain" />
+                            <img
+                              src={item.dataUrl}
+                              alt={`Barcode for ${item.value}`}
+                              className="max-h-24 max-w-full object-contain"
+                            />
                           </div>
-                          <p className="mt-2 truncate text-xs text-gray-500 dark:text-gray-400">{item.label || item.value}</p>
+                          <p className="mt-2 truncate text-xs text-gray-500 dark:text-gray-400">
+                            {item.label || item.value}
+                          </p>
                         </div>
                       ))}
                     </div>
                     {batchItems.length > 24 ? (
                       <p className="mt-3 text-center text-xs text-gray-500 dark:text-gray-400">
-                        Showing the first 24 previews. All {batchItems.length} labels are included in the ZIP and PDF exports.
+                        Showing the first 24 previews. All {batchItems.length}{" "}
+                        labels are included in the ZIP and PDF exports.
                       </p>
                     ) : null}
                   </>
@@ -1578,9 +1823,13 @@ export default function BarcodeGenerator() {
                       <FileSpreadsheet className="h-7 w-7" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-gray-900 dark:text-white">Your label sheet starts here</p>
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">
+                        Your label sheet starts here
+                      </p>
                       <p className="mt-1 max-w-md text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                        Paste values in the left panel or upload a CSV, then generate previews. Each label gets its own PNG inside the ZIP, plus a printable A4 PDF sheet.
+                        Paste values in the left panel or upload a CSV, then
+                        generate previews. Each label gets its own PNG inside
+                        the ZIP, plus a printable A4 PDF sheet.
                       </p>
                     </div>
                   </div>
@@ -1590,11 +1839,17 @@ export default function BarcodeGenerator() {
                   <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3 dark:border-amber-900/50 dark:bg-amber-950/20">
                     <p className="flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-200">
                       <AlertCircle className="h-3.5 w-3.5" />
-                      {batchErrors.length} value{batchErrors.length === 1 ? "" : "s"} skipped
+                      {batchErrors.length} value
+                      {batchErrors.length === 1 ? "" : "s"} skipped
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {batchErrors.slice(0, 6).map((itemError) => (
-                        <li key={itemError} className="text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">• {itemError}</li>
+                        <li
+                          key={itemError}
+                          className="text-[11px] leading-relaxed text-amber-700 dark:text-amber-300"
+                        >
+                          • {itemError}
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -1603,7 +1858,8 @@ export default function BarcodeGenerator() {
                 <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Printer className="h-3.5 w-3.5" />
-                    {options.batchColumns || 3} columns · {(options.labelHeight || 34)} mm labels
+                    {options.batchColumns || 3} columns ·{" "}
+                    {options.labelHeight || 34} mm labels
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
@@ -1617,7 +1873,8 @@ export default function BarcodeGenerator() {
       </div>
 
       <p className="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
-        Barcode output uses JsBarcode. Scan verification uses ZXing in your browser. Always test a physical print before a production run.
+        Barcode output uses JsBarcode. Scan verification uses ZXing in your
+        browser. Always test a physical print before a production run.
       </p>
     </ToolPageShell>
   );
@@ -1627,7 +1884,8 @@ function loadImage(src) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("Could not load the rendered barcode image."));
+    image.onerror = () =>
+      reject(new Error("Could not load the rendered barcode image."));
     image.src = src;
   });
 }

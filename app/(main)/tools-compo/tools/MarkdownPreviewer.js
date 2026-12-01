@@ -13,7 +13,7 @@ import ToolPageShell from "../ToolPageShell";
 
 export default function MarkdownPreviewer() {
   const [markdown, setMarkdown] = useState(
-    "# Welcome to ToolsTrek\n\nPaste your GitHub README here to see it render perfectly.\n\n<center>\n  <h3>This supports HTML tags too!</h3>\n</center>\n\n```javascript\nconsole.log('Syntax highlighting works!');\n```",
+    "# Project README\n\nAdd a short project overview here to preview how it renders.\n\n<center>\n  <h3>This supports HTML tags too!</h3>\n</center>\n\n```javascript\nconsole.log('Syntax highlighting works!');\n```",
   );
   const [copied, setCopied] = useState(false);
   const [view, setView] = useState("split"); // 'split' | 'edit' | 'preview'
@@ -40,7 +40,7 @@ export default function MarkdownPreviewer() {
         {/* Action Bar */}
         <div className="flex flex-wrap items-center justify-between bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-2 mb-4 rounded-xl shadow-sm dark:shadow-gray-900/30 gap-2">
           <div className="flex items-center gap-2 px-2">
-            <div className="hidden sm:flex bg-gray-100 dark:bg-gray-700 p-1 rounded-lg mr-2">
+            <div className="flex flex-wrap bg-gray-100 dark:bg-gray-700 p-1 rounded-lg mr-2">
               <button
                 onClick={() => setView("edit")}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition ${
@@ -94,7 +94,7 @@ export default function MarkdownPreviewer() {
               variant="outline"
               size="sm"
               onClick={downloadFile}
-              className="hidden md:flex items-center gap-2 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:border-gray-500"
+              className="inline-flex items-center gap-2 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:border-gray-500"
             >
               <Download size={14} /> Export .md
             </Button>

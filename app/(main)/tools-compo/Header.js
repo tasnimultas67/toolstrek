@@ -144,7 +144,10 @@ export default function Header() {
   };
 
   return (
-    <div className="sticky top-2 z-50 w-full" suppressHydrationWarning>
+    <div
+      className="site-header-shell sticky top-2 z-50 w-full"
+      suppressHydrationWarning
+    >
       <div
         className="absolute top-0 left-0 right-0 border border-gray-900/10 dark:border-white/10 bg-white/60 dark:bg-white/10 backdrop-blur-xl rounded-lg w-[95%] mx-auto px-2 py-2"
         suppressHydrationWarning

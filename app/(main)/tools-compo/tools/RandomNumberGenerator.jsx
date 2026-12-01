@@ -2517,6 +2517,7 @@ export default function RandomNumberGenerator() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              data-tool-fullscreen-mode="true"
               className="fixed inset-0 z-50 bg-gray-950/90 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-white"
             >
               <button

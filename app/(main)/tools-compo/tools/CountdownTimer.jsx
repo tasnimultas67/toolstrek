@@ -1467,7 +1467,7 @@ export default function CountdownTimer({ defaultTab = "countdown" }) {
           FULLSCREEN ZEN / PRESENTATION PROJECTION MODE MODAL
       ══════════════════════════════════════════════════════════════ */}
       {isFullscreen && (
-        <div className="fixed inset-0 z-[99999] bg-slate-950 text-white flex flex-col justify-between p-6 sm:p-12 animate-in fade-in duration-200">
+        <div data-tool-fullscreen-mode="true" className="fixed inset-0 z-[99999] bg-slate-950 text-white flex flex-col justify-between p-6 sm:p-12 animate-in fade-in duration-200">
           {/* Top Bar */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

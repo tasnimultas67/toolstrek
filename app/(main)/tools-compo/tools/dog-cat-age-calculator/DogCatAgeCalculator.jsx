@@ -35,7 +35,13 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
-import { ComparisonTable, FactList, LifeStageGuide, MilestoneTable, StatGrid } from "./PetViews";
+import {
+  ComparisonTable,
+  FactList,
+  LifeStageGuide,
+  MilestoneTable,
+  StatGrid,
+} from "./PetViews";
 import {
   CAT_LIFESTYLE_OPTIONS,
   CAT_LIFESTYLES,
@@ -155,7 +161,7 @@ function SectionCard({ title, icon: Icon, children, className }) {
     <section
       className={cn(
         "rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/70",
-        className
+        className,
       )}
     >
       {title ? (
@@ -194,7 +200,9 @@ function Field({ label, hint, error, htmlFor, children }) {
           <span>{error}</span>
         </p>
       ) : hint ? (
-        <p className="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">{hint}</p>
+        <p className="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+          {hint}
+        </p>
       ) : null}
     </div>
   );
@@ -221,7 +229,7 @@ function SegmentedControl({ options, value, onChange, ariaLabel }) {
               "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all",
               active
                 ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
-                : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
             )}
           >
             {Icon ? <Icon className="size-3.5" /> : null}
@@ -245,7 +253,7 @@ function ChipButton({ active, onClick, children, title, className }) {
         active
           ? "border-amber-300 bg-amber-50 text-amber-700 shadow-sm dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200"
           : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white",
-        className
+        className,
       )}
     >
       {children}
@@ -264,10 +272,17 @@ function ToggleRow({ id, label, hint, checked, onCheckedChange }) {
           {label}
         </Label>
         {hint ? (
-          <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">{hint}</p>
+          <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">
+            {hint}
+          </p>
         ) : null}
       </div>
-      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} className="mt-0.5" />
+      <Switch
+        id={id}
+        checked={checked}
+        onCheckedChange={onCheckedChange}
+        className="mt-0.5"
+      />
     </div>
   );
 }
@@ -282,7 +297,12 @@ function ProgressRing({ percent, stageLabel, caption }) {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="relative">
-        <svg width="176" height="176" viewBox="0 0 176 176" className="-rotate-90">
+        <svg
+          width="176"
+          height="176"
+          viewBox="0 0 176 176"
+          className="-rotate-90"
+        >
           <circle
             cx="88"
             cy="88"
@@ -305,7 +325,9 @@ function ProgressRing({ percent, stageLabel, caption }) {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-black text-white">{Math.round(clamped * 100)}%</span>
+          <span className="text-3xl font-black text-white">
+            {Math.round(clamped * 100)}%
+          </span>
           <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
             life lived
           </span>
@@ -332,8 +354,9 @@ function EmptyState({ onPreset }) {
           How old is your dog or cat in human years?
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-          Add a birthday to see the human-age equivalent, life stage, expected lifespan, next
-          birthday, milestone dates and playful lifetime statistics — for dogs and cats alike.
+          Add a birthday to see the human-age equivalent, life stage, expected
+          lifespan, next birthday, milestone dates and playful lifetime
+          statistics — for dogs and cats alike.
         </p>
         <div className="mt-6">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -353,7 +376,8 @@ function EmptyState({ onPreset }) {
 }
 
 function ResultHero({ report, name, decimals, showStats }) {
-  const label = name?.trim() || (report.type === PET_TYPES.DOG ? "Your dog" : "Your cat");
+  const label =
+    name?.trim() || (report.type === PET_TYPES.DOG ? "Your dog" : "Your cat");
   const typeLabel =
     report.type === PET_TYPES.DOG
       ? `${report.size.label.toLowerCase()} dog`
@@ -372,12 +396,16 @@ function ResultHero({ report, name, decimals, showStats }) {
             <PawPrint className="size-3" />
             Pet age report
           </span>
-          <p className="mt-4 text-sm font-medium text-white/85">{label} is about</p>
+          <p className="mt-4 text-sm font-medium text-white/85">
+            {label} is about
+          </p>
           <div className="mt-1 flex flex-wrap items-end gap-x-3 gap-y-1">
             <span className="text-5xl font-black tracking-tight sm:text-6xl">
               {formatNumber(report.human.years, decimals)}
             </span>
-            <span className="pb-2 text-lg font-bold text-white/90">human years old</span>
+            <span className="pb-2 text-lg font-bold text-white/90">
+              human years old
+            </span>
           </div>
           <p className="mt-2 text-sm text-white/80">
             {formatYearsMonths(report.petAge)} as a {typeLabel} ·{" "}
@@ -408,10 +436,13 @@ function ResultHero({ report, name, decimals, showStats }) {
               {formatNumber(report.lifespan.max, 1)} yrs
               {!report.pastTypical ? (
                 <span className="font-medium text-white/60">
-                  · ~{formatNumber(report.remainingYears, 1)} yrs typical remaining
+                  · ~{formatNumber(report.remainingYears, 1)} yrs typical
+                  remaining
                 </span>
               ) : (
-                <span className="font-medium text-white/60">· already beyond the typical range</span>
+                <span className="font-medium text-white/60">
+                  · already beyond the typical range
+                </span>
               )}
             </span>
             {report.together ? (
@@ -423,7 +454,8 @@ function ResultHero({ report, name, decimals, showStats }) {
             {report.method !== METHODS.CLASSIC ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-semibold">
                 <Sparkles className="size-3.5 text-amber-100" />
-                Classic 7× rule would say {formatNumber(report.humanClassic, decimals)} yrs
+                Classic 7× rule would say{" "}
+                {formatNumber(report.humanClassic, decimals)} yrs
               </span>
             ) : null}
           </div>
@@ -435,7 +467,7 @@ function ResultHero({ report, name, decimals, showStats }) {
             stageLabel={report.stage.label}
             caption={`${formatNumber(report.lifespan.min, 1)}–${formatNumber(
               report.lifespan.max,
-              1
+              1,
             )} yr typical lifespan`}
           />
         </div>
@@ -458,7 +490,8 @@ function FaqSection({ openFaq, setOpenFaq }) {
           Frequently asked questions
         </h2>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          How dog and cat ages, life stages and lifespan estimates are calculated.
+          How dog and cat ages, life stages and lifespan estimates are
+          calculated.
         </p>
       </div>
 
@@ -482,7 +515,7 @@ function FaqSection({ openFaq, setOpenFaq }) {
                 <ChevronDown
                   className={cn(
                     "size-4 shrink-0 text-slate-400 transition-transform duration-300",
-                    open && "rotate-180"
+                    open && "rotate-180",
                   )}
                 />
               </button>
@@ -588,10 +621,17 @@ export default function DogCatAgeCalculator() {
         : "";
 
     const urlName = params.get("n");
-    const nextName = String(urlName ?? stored.name ?? "").slice(0, MAX_NAME_LENGTH);
+    const nextName = String(urlName ?? stored.name ?? "").slice(
+      0,
+      MAX_NAME_LENGTH,
+    );
 
     const nextUnits =
-      params.get("u") === "i" ? UNITS.IMPERIAL : stored.units === UNITS.IMPERIAL ? UNITS.IMPERIAL : UNITS.METRIC;
+      params.get("u") === "i"
+        ? UNITS.IMPERIAL
+        : stored.units === UNITS.IMPERIAL
+          ? UNITS.IMPERIAL
+          : UNITS.METRIC;
 
     const nextDecimals = params.has("d")
       ? clampInt(params.get("d"), DEFAULT_DECIMALS, 0, 2)
@@ -631,14 +671,17 @@ export default function DogCatAgeCalculator() {
       const parsedKg = Number.parseFloat(params.get("w"));
       if (Number.isFinite(parsedKg) && parsedKg > 0) {
         nextWeightInput = String(
-          round1(nextUnits === UNITS.IMPERIAL ? parsedKg * KG_TO_LB : parsedKg)
+          round1(nextUnits === UNITS.IMPERIAL ? parsedKg * KG_TO_LB : parsedKg),
         );
       }
     }
 
-    const nextShowFacts = params.get("ff") !== "0" && stored.showFacts !== false;
-    const nextShowCompare = params.get("cmp") !== "0" && stored.showCompare !== false;
-    const nextShowStats = params.get("st") !== "0" && stored.showStats !== false;
+    const nextShowFacts =
+      params.get("ff") !== "0" && stored.showFacts !== false;
+    const nextShowCompare =
+      params.get("cmp") !== "0" && stored.showCompare !== false;
+    const nextShowStats =
+      params.get("st") !== "0" && stored.showStats !== false;
 
     setType(nextType);
     setDogSize(nextSize);
@@ -662,7 +705,9 @@ export default function DogCatAgeCalculator() {
     if (urlDob && !parseISODate(urlDob)) {
       toast.error("That share link's birthday isn't a valid date.");
     } else if (urlDob) {
-      toast.success("Shared pet report loaded — tweak anything to make it yours.");
+      toast.success(
+        "Shared pet report loaded — tweak anything to make it yours.",
+      );
     }
   }, []);
 
@@ -689,7 +734,7 @@ export default function DogCatAgeCalculator() {
           showFacts,
           showCompare,
           showStats,
-        })
+        }),
       );
     } catch {
       // Storage can be unavailable in private mode — the tool still works.
@@ -718,7 +763,8 @@ export default function DogCatAgeCalculator() {
   const parsedWeight = Number.parseFloat(weightInput);
   const weightKg = useMemo(() => {
     if (!Number.isFinite(parsedWeight) || parsedWeight <= 0) return null;
-    const kg = units === UNITS.IMPERIAL ? parsedWeight * LB_TO_KG : parsedWeight;
+    const kg =
+      units === UNITS.IMPERIAL ? parsedWeight * LB_TO_KG : parsedWeight;
     if (kg < 0.3 || kg > MAX_WEIGHT_KG) return null;
     return kg;
   }, [parsedWeight, units]);
@@ -736,7 +782,7 @@ export default function DogCatAgeCalculator() {
 
   const suggestedSize = useMemo(
     () => (type === PET_TYPES.DOG ? classifyDogSize(weightKg) : null),
-    [type, weightKg]
+    [type, weightKg],
   );
 
   const validation = useMemo(
@@ -748,13 +794,18 @@ export default function DogCatAgeCalculator() {
         customFactor,
         lifespanOverride,
       }),
-    [dob, asOf, method, customFactor, lifespanOverride]
+    [dob, asOf, method, customFactor, lifespanOverride],
   );
 
   const hasInput = Boolean(dob);
-  const dobError = hasInput && !validation.ok && validation.field === "dob" ? validation.message : "";
-  const asOfError = !validation.ok && validation.field === "asOf" ? validation.message : "";
-  const factorError = !validation.ok && validation.field === "factor" ? validation.message : "";
+  const dobError =
+    hasInput && !validation.ok && validation.field === "dob"
+      ? validation.message
+      : "";
+  const asOfError =
+    !validation.ok && validation.field === "asOf" ? validation.message : "";
+  const factorError =
+    !validation.ok && validation.field === "factor" ? validation.message : "";
   const lifespanError =
     !validation.ok && validation.field === "lifespan" ? validation.message : "";
 
@@ -788,11 +839,13 @@ export default function DogCatAgeCalculator() {
 
   const isReady = Boolean(report?.ok);
   const selectedSize =
-    DOG_SIZE_OPTIONS.find((option) => option.id === dogSize) || DOG_SIZE_OPTIONS[1];
+    DOG_SIZE_OPTIONS.find((option) => option.id === dogSize) ||
+    DOG_SIZE_OPTIONS[1];
   const selectedLifestyle =
     CAT_LIFESTYLE_OPTIONS.find((option) => option.id === catLifestyle) ||
     CAT_LIFESTYLE_OPTIONS[0];
-  const defaultLifespan = type === PET_TYPES.DOG ? selectedSize.lifespan : selectedLifestyle.lifespan;
+  const defaultLifespan =
+    type === PET_TYPES.DOG ? selectedSize.lifespan : selectedLifestyle.lifespan;
   const weightUnitLabel = units === UNITS.IMPERIAL ? "lb" : "kg";
 
   // ── Handlers ──
@@ -822,7 +875,9 @@ export default function DogCatAgeCalculator() {
     const parsedGotcha = parseISODate(gotcha);
     if (parsedGotcha && parsedGotcha < estimate) setGotcha("");
     setAgePanelOpen(false);
-    toast.success("Estimated birthday applied — fine-tune the exact date any time.");
+    toast.success(
+      "Estimated birthday applied — fine-tune the exact date any time.",
+    );
   };
 
   const handleUnitsChange = (nextUnit) => {
@@ -830,7 +885,9 @@ export default function DogCatAgeCalculator() {
     setUnits(nextUnit);
     if (Number.isFinite(parsedWeight) && parsedWeight > 0) {
       const converted =
-        nextUnit === UNITS.IMPERIAL ? parsedWeight * KG_TO_LB : parsedWeight * LB_TO_KG;
+        nextUnit === UNITS.IMPERIAL
+          ? parsedWeight * KG_TO_LB
+          : parsedWeight * LB_TO_KG;
       setWeightInput(String(round1(converted)));
     }
   };
@@ -864,7 +921,9 @@ export default function DogCatAgeCalculator() {
 
   const handleCopySummary = async () => {
     if (!isReady) return;
-    const copied = await copyText(buildShareText(report, { name, units, decimals }));
+    const copied = await copyText(
+      buildShareText(report, { name, units, decimals }),
+    );
     if (copied) toast.success("Pet age summary copied to the clipboard.");
     else toast.error("Copying failed — your browser blocked clipboard access.");
   };
@@ -898,7 +957,11 @@ export default function DogCatAgeCalculator() {
     if (!isReady) return;
     try {
       const filename = `toolstrek-pet-age-${toISODate(report.asOf)}.csv`;
-      downloadText(filename, buildCSV(report, { name, units, decimals }), "text/csv;charset=utf-8");
+      downloadText(
+        filename,
+        buildCSV(report, { name, units, decimals }),
+        "text/csv;charset=utf-8",
+      );
       toast.success(`CSV saved as ${filename}`);
     } catch {
       toast.error("The CSV could not be downloaded in this browser.");
@@ -909,7 +972,11 @@ export default function DogCatAgeCalculator() {
     if (!isReady) return;
     try {
       const filename = `toolstrek-pet-age-${toISODate(report.asOf)}.json`;
-      downloadText(filename, buildJSON(report, { name, units, decimals }), "application/json");
+      downloadText(
+        filename,
+        buildJSON(report, { name, units, decimals }),
+        "application/json",
+      );
       toast.success(`JSON saved as ${filename}`);
     } catch {
       toast.error("The JSON file could not be downloaded in this browser.");
@@ -930,28 +997,6 @@ export default function DogCatAgeCalculator() {
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       <div className="mx-auto w-full max-w-7xl">
-        {/* Tool header */}
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
-              <PawPrint className="size-3" />
-              Fun · Pet calculator
-            </span>
-            <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              Dog &amp; Cat Age Calculator
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              Convert your dog or cat&apos;s real age into human years with the size-aware chart, then
-              explore their life stage, typical lifespan, next birthday, milestone dates and fun
-              lifetime statistics. Fully customisable — with share links, a branded PNG card, CSV
-              and JSON export, all 100% in your browser.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <FavoriteButton tool={TOOL_META} />
-          </div>
-        </header>
-
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           {/* ── Settings column ── */}
           <aside className="min-w-0 space-y-6 lg:col-span-4">
@@ -1007,7 +1052,7 @@ export default function DogCatAgeCalculator() {
                               "rounded-2xl border px-3 py-2.5 text-left transition-all",
                               active
                                 ? "border-amber-300 bg-amber-50 shadow-sm dark:border-amber-500/40 dark:bg-amber-500/10"
-                                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-slate-600"
+                                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-slate-600",
                             )}
                           >
                             <span
@@ -1015,13 +1060,15 @@ export default function DogCatAgeCalculator() {
                                 "block text-xs font-bold",
                                 active
                                   ? "text-amber-700 dark:text-amber-300"
-                                  : "text-slate-700 dark:text-slate-200"
+                                  : "text-slate-700 dark:text-slate-200",
                               )}
                             >
                               {size.label}
                             </span>
                             <span className="block text-[10px] font-medium text-slate-400 dark:text-slate-500">
-                              {units === UNITS.IMPERIAL ? size.rangeImperial : size.range}
+                              {units === UNITS.IMPERIAL
+                                ? size.rangeImperial
+                                : size.range}
                             </span>
                           </button>
                         );
@@ -1047,8 +1094,12 @@ export default function DogCatAgeCalculator() {
                           min="0"
                           step="0.1"
                           value={weightInput}
-                          onChange={(event) => setWeightInput(event.target.value)}
-                          placeholder={units === UNITS.IMPERIAL ? "e.g. 40" : "e.g. 18"}
+                          onChange={(event) =>
+                            setWeightInput(event.target.value)
+                          }
+                          placeholder={
+                            units === UNITS.IMPERIAL ? "e.g. 40" : "e.g. 18"
+                          }
                           className="h-10 flex-1"
                         />
                         <span className="flex h-10 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-500 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
@@ -1061,9 +1112,12 @@ export default function DogCatAgeCalculator() {
                       <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2.5 dark:border-amber-500/30 dark:bg-amber-500/10">
                         <Sparkles className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
                         <p className="flex-1 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
-                          At {formatWeight(weightKg, units)}, your dog usually counts as a{" "}
+                          At {formatWeight(weightKg, units)}, your dog usually
+                          counts as a{" "}
                           <strong>
-                            {DOG_SIZE_OPTIONS.find((option) => option.id === suggestedSize)?.label.toLowerCase()}
+                            {DOG_SIZE_OPTIONS.find(
+                              (option) => option.id === suggestedSize,
+                            )?.label.toLowerCase()}
                           </strong>{" "}
                           breed.
                         </p>
@@ -1095,7 +1149,7 @@ export default function DogCatAgeCalculator() {
                               "w-full rounded-2xl border px-3.5 py-2.5 text-left transition-all",
                               active
                                 ? "border-amber-300 bg-amber-50 shadow-sm dark:border-amber-500/40 dark:bg-amber-500/10"
-                                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-slate-600"
+                                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-slate-600",
                             )}
                           >
                             <span
@@ -1103,7 +1157,7 @@ export default function DogCatAgeCalculator() {
                                 "block text-xs font-bold",
                                 active
                                   ? "text-amber-700 dark:text-amber-300"
-                                  : "text-slate-700 dark:text-slate-200"
+                                  : "text-slate-700 dark:text-slate-200",
                               )}
                             >
                               {lifestyle.label}
@@ -1122,7 +1176,11 @@ export default function DogCatAgeCalculator() {
                   label="Birthday"
                   htmlFor="pet-dob"
                   error={dobError}
-                  hint={!dobError ? "Everything is calculated from this date, in your local calendar." : undefined}
+                  hint={
+                    !dobError
+                      ? "Everything is calculated from this date, in your local calendar."
+                      : undefined
+                  }
                 >
                   <Input
                     id="pet-dob"
@@ -1145,14 +1203,17 @@ export default function DogCatAgeCalculator() {
                     <Sparkles className="size-3" />
                     Not sure of the exact date? Estimate from age
                     <ChevronDown
-                      className={cn("size-3 transition-transform", agePanelOpen && "rotate-180")}
+                      className={cn(
+                        "size-3 transition-transform",
+                        agePanelOpen && "rotate-180",
+                      )}
                     />
                   </button>
                   {agePanelOpen ? (
                     <div className="mt-2.5 space-y-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-slate-950/40">
                       <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                        We&apos;ll work backwards from your &ldquo;as of&rdquo; date to build an
-                        approximate birthday.
+                        We&apos;ll work backwards from your &ldquo;as of&rdquo;
+                        date to build an approximate birthday.
                       </p>
                       <div className="grid grid-cols-2 gap-2">
                         <Field label="Years" htmlFor="pet-age-years">
@@ -1162,7 +1223,9 @@ export default function DogCatAgeCalculator() {
                             min="0"
                             max="40"
                             value={ageYears}
-                            onChange={(event) => setAgeYears(event.target.value)}
+                            onChange={(event) =>
+                              setAgeYears(event.target.value)
+                            }
                             className="h-10"
                           />
                         </Field>
@@ -1173,7 +1236,9 @@ export default function DogCatAgeCalculator() {
                             min="0"
                             max="11"
                             value={ageMonths}
-                            onChange={(event) => setAgeMonths(event.target.value)}
+                            onChange={(event) =>
+                              setAgeMonths(event.target.value)
+                            }
                             className="h-10"
                           />
                         </Field>
@@ -1261,13 +1326,18 @@ export default function DogCatAgeCalculator() {
                         active={method === option.id}
                         onClick={() => setMethod(option.id)}
                       >
-                        {method === option.id ? <Check className="size-3" /> : null}
+                        {method === option.id ? (
+                          <Check className="size-3" />
+                        ) : null}
                         {option.label}
                       </ChipButton>
                     ))}
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
-                    {METHOD_OPTIONS.find((option) => option.id === method)?.hint}
+                    {
+                      METHOD_OPTIONS.find((option) => option.id === method)
+                        ?.hint
+                    }
                   </p>
                 </div>
 
@@ -1276,7 +1346,11 @@ export default function DogCatAgeCalculator() {
                     label="Human years per pet year"
                     htmlFor="pet-factor"
                     error={factorError}
-                    hint={!factorError ? "Between 0.5 and 15 — the classic rule uses 7." : undefined}
+                    hint={
+                      !factorError
+                        ? "Between 0.5 and 15 — the classic rule uses 7."
+                        : undefined
+                    }
                   >
                     <Input
                       id="pet-factor"
@@ -1302,10 +1376,10 @@ export default function DogCatAgeCalculator() {
                         ? "Your estimate drives the life-lived percentage, remaining years and comparison."
                         : `Typical for a ${type === PET_TYPES.DOG ? selectedSize.label.toLowerCase() + " dog" : selectedLifestyle.label.toLowerCase() + " cat"}: ${formatNumber(
                             defaultLifespan.min,
-                            1
+                            1,
                           )}–${formatNumber(defaultLifespan.max, 1)} years (about ${formatNumber(
                             defaultLifespan.avg,
-                            1
+                            1,
                           )}).`
                       : undefined
                   }
@@ -1319,7 +1393,9 @@ export default function DogCatAgeCalculator() {
                       step="0.5"
                       value={lifespanOverride}
                       aria-invalid={Boolean(lifespanError)}
-                      onChange={(event) => setLifespanOverride(event.target.value)}
+                      onChange={(event) =>
+                        setLifespanOverride(event.target.value)
+                      }
                       placeholder={String(defaultLifespan.avg)}
                       className="h-10 flex-1"
                     />
@@ -1346,8 +1422,16 @@ export default function DogCatAgeCalculator() {
                     value={units}
                     onChange={handleUnitsChange}
                     options={[
-                      { value: UNITS.METRIC, label: "Metric (kg)", icon: Ruler },
-                      { value: UNITS.IMPERIAL, label: "Imperial (lb)", icon: Ruler },
+                      {
+                        value: UNITS.METRIC,
+                        label: "Metric (kg)",
+                        icon: Ruler,
+                      },
+                      {
+                        value: UNITS.IMPERIAL,
+                        label: "Imperial (lb)",
+                        icon: Ruler,
+                      },
                     ]}
                   />
                 </div>
@@ -1399,7 +1483,12 @@ export default function DogCatAgeCalculator() {
                     <ShieldCheck className="size-3.5 text-emerald-500" />
                     Runs 100% in your browser
                   </p>
-                  <Button type="button" variant="outline" size="sm" onClick={handleReset}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleReset}
+                  >
                     <RefreshCw className="size-3.5" />
                     Reset
                   </Button>
@@ -1411,7 +1500,12 @@ export default function DogCatAgeCalculator() {
           {/* ── Results column ── */}
           <div className="min-w-0 space-y-8 lg:col-span-8">
             {isReady ? (
-              <ResultHero report={report} name={name} decimals={decimals} showStats={showStats} />
+              <ResultHero
+                report={report}
+                name={name}
+                decimals={decimals}
+                showStats={showStats}
+              />
             ) : hasInput ? (
               <div className="flex items-start gap-3 rounded-3xl border border-rose-200 bg-rose-50/80 p-5 dark:border-rose-500/30 dark:bg-rose-500/10">
                 <AlertCircle className="mt-0.5 size-5 shrink-0 text-rose-500" />
@@ -1420,7 +1514,9 @@ export default function DogCatAgeCalculator() {
                     That date needs a second look
                   </h2>
                   <p className="mt-1 text-sm text-rose-600/90 dark:text-rose-200/80">
-                    {validation.ok ? "Something looks off." : validation.message}
+                    {validation.ok
+                      ? "Something looks off."
+                      : validation.message}
                   </p>
                 </div>
               </div>
@@ -1439,24 +1535,44 @@ export default function DogCatAgeCalculator() {
                       </h2>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         {formatYearsMonths(report.petAge)} old ·{" "}
-                        {formatNumber(report.human.years, decimals)} human years via{" "}
-                        {report.human.methodLabel}
+                        {formatNumber(report.human.years, decimals)} human years
+                        via {report.human.methodLabel}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Button type="button" variant="outline" size="sm" onClick={handleCopySummary}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleCopySummary}
+                      >
                         <Copy className="size-3.5" />
                         Copy summary
                       </Button>
-                      <Button type="button" variant="outline" size="sm" onClick={handleCopyLink}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleCopyLink}
+                      >
                         <Link2 className="size-3.5" />
                         Share link
                       </Button>
-                      <Button type="button" variant="outline" size="sm" onClick={handleDownloadCSV}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleDownloadCSV}
+                      >
                         <FileSpreadsheet className="size-3.5" />
                         CSV
                       </Button>
-                      <Button type="button" variant="outline" size="sm" onClick={handleDownloadJSON}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleDownloadJSON}
+                      >
                         <FileJson className="size-3.5" />
                         JSON
                       </Button>
@@ -1491,7 +1607,7 @@ export default function DogCatAgeCalculator() {
                           "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
                           tab === "stages"
                             ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
-                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
                         )}
                       >
                         <Footprints className="size-3.5" />
@@ -1506,7 +1622,7 @@ export default function DogCatAgeCalculator() {
                           "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
                           tab === "milestones"
                             ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
-                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
                         )}
                       >
                         <Cake className="size-3.5" />
@@ -1539,10 +1655,11 @@ export default function DogCatAgeCalculator() {
 
                 <p className="flex items-start gap-2 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-[11px] leading-relaxed text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
                   <Info className="mt-0.5 size-3.5 shrink-0 text-sky-500" />
-                  Pet-age charts are approximations based on published veterinary guidance, and every
-                  pet is an individual. Lifespan ranges describe typical healthy pets, and heartbeat,
-                  breath and sleep figures are friendly estimates — talk to your vet for health
-                  decisions.
+                  Pet-age charts are approximations based on published
+                  veterinary guidance, and every pet is an individual. Lifespan
+                  ranges describe typical healthy pets, and heartbeat, breath
+                  and sleep figures are friendly estimates — talk to your vet
+                  for health decisions.
                 </p>
               </>
             ) : hasInput ? null : (

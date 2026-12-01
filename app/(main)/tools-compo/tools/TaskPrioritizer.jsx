@@ -537,7 +537,10 @@ export default function TaskPrioritizer() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className={`space-y-6 ${isZenMode ? "fixed inset-0 z-50 bg-white dark:bg-slate-950 p-6 overflow-y-auto" : ""}`}>
+      <div
+        data-tool-fullscreen-mode={isZenMode ? "true" : undefined}
+        className={`space-y-6 ${isZenMode ? "fixed inset-0 z-50 bg-white dark:bg-slate-950 p-6 overflow-y-auto" : ""}`}
+      >
         {/* ─── Top Header & Controls ─── */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
           <div className="space-y-1">

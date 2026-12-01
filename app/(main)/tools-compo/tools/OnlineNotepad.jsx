@@ -938,7 +938,10 @@ export default function OnlineNotepad() {
         </div>
       )}
 
-      <div className={`flex flex-col gap-5 ${isZenMode ? "fixed inset-0 z-40 bg-gray-950 p-4 sm:p-8 overflow-y-auto" : ""}`}>
+      <div
+        data-tool-fullscreen-mode={isZenMode ? "true" : undefined}
+        className={`flex flex-col gap-5 ${isZenMode ? "fixed inset-0 z-40 bg-gray-950 p-4 sm:p-8 overflow-y-auto" : ""}`}
+      >
         {/* ── TOP HEADER & BADGE (Hidden in Zen Mode) ── */}
         {!isZenMode && (
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 dark:border-gray-800 pb-5">

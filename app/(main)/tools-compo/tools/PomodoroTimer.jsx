@@ -2040,6 +2040,7 @@ export default function PomodoroTimer() {
       {isZenMode && (
         <div
           ref={zenContainerRef}
+          data-tool-fullscreen-mode="true"
           className="fixed inset-0 z-50 bg-gray-950 text-white flex flex-col items-center justify-between p-6 sm:p-12 animate-fadeIn"
         >
           {/* Zen Top Bar */}

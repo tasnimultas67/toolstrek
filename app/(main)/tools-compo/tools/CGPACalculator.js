@@ -44,48 +44,47 @@ function getOptions(source) {
 
 function ResultTable({ rows, compact = false }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-155 border-collapse border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm">
-        <thead className="bg-gray-100 dark:bg-gray-700">
+    <table className="w-full min-w-[42rem] border-collapse bg-white text-sm dark:bg-slate-900">
+      <caption className="sr-only">CGPA result subject and credit breakdown</caption>
+      <thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800">
           <tr>
-            <th className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-left font-semibold text-gray-900 dark:text-gray-100">
-              বিষয়
+            <th scope="col" className="border-b border-slate-200 px-4 py-3 text-left font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">
+              Subject
             </th>
-            <th className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-center font-semibold text-gray-900 dark:text-gray-100">
-              গ্রেড
+            <th scope="col" className="border-b border-slate-200 px-4 py-3 text-center font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">
+              Grade
             </th>
-            <th className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-center font-semibold text-gray-900 dark:text-gray-100">
-              প্রাপ্ত পয়েন্ট
+            <th scope="col" className="border-b border-slate-200 px-4 py-3 text-center font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">
+              Grade point
             </th>
-            <th className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-center font-semibold text-gray-900 dark:text-gray-100">
-              মোট পয়েন্ট
+            <th scope="col" className="border-b border-slate-200 px-4 py-3 text-center font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">
+              Credits
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
           {rows.map((row) => (
-            <tr key={row.key}>
+            <tr key={row.key} className="odd:bg-white even:bg-slate-50/70 dark:odd:bg-slate-900 dark:even:bg-slate-800/40">
               <td
-                className={`border border-gray-300 dark:border-gray-600 px-3 py-2 text-gray-800 dark:text-gray-200 ${
-                  compact ? "text-xs" : ""
+                className={`px-4 py-3 text-slate-700 dark:text-slate-200 ${
+                  compact ? "text-sm" : ""
                 }`}
               >
                 {row.name} ({row.code})
               </td>
-              <td className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-center text-gray-900 dark:text-gray-100">
+              <td className="px-4 py-3 text-center font-semibold text-slate-900 dark:text-slate-100">
                 {row.grade}
               </td>
-              <td className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-center text-gray-900 dark:text-gray-100">
+              <td className="px-4 py-3 text-center tabular-nums text-slate-700 dark:text-slate-200">
                 {row.point}
               </td>
-              <td className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-center text-gray-900 dark:text-gray-100">
+              <td className="px-4 py-3 text-center tabular-nums text-slate-700 dark:text-slate-200">
                 {row.credit}
               </td>
             </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+    </table>
   );
 }
 
@@ -113,7 +112,8 @@ function GradeSelect({ value, onChange }) {
       // Estimate full height: search box (~44px) + each item (~36px) + padding (~8px)
       const estimatedHeight = 44 + filteredGrades.length * 36 + 8;
       const spaceBelow = window.innerHeight - rect.bottom;
-      const showAbove = spaceBelow < estimatedHeight && rect.top > estimatedHeight;
+      const showAbove =
+        spaceBelow < estimatedHeight && rect.top > estimatedHeight;
 
       setDropdownStyle({
         position: "fixed",
@@ -320,26 +320,79 @@ function FieldSelect({
   );
 }
 
-function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-  const words = String(text).split(" ");
+function canvasTextLines(ctx, text, maxWidth) {
+  const words = String(text ?? "").trim().split(/\s+/u).filter(Boolean);
   const lines = [];
   let line = "";
 
+  const splitLongWord = (word) => {
+    const graphemes =
+      typeof Intl.Segmenter === "function"
+        ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(word), (part) => part.segment)
+        : Array.from(word);
+    let chunk = "";
+
+    graphemes.forEach((grapheme) => {
+      const candidate = `${chunk}${grapheme}`;
+      if (chunk && ctx.measureText(candidate).width > maxWidth) {
+        lines.push(chunk);
+        chunk = grapheme;
+      } else {
+        chunk = candidate;
+      }
+    });
+
+    return chunk;
+  };
+
   words.forEach((word) => {
-    const testLine = line ? `${line} ${word}` : word;
-    if (ctx.measureText(testLine).width > maxWidth && line) {
-      lines.push(line);
-      line = word;
+    const candidate = line ? `${line} ${word}` : word;
+    if (ctx.measureText(candidate).width <= maxWidth) {
+      line = candidate;
+      return;
+    }
+
+    if (line) lines.push(line);
+    line = "";
+
+    if (ctx.measureText(word).width > maxWidth) {
+      line = splitLongWord(word);
     } else {
-      line = testLine;
+      line = word;
     }
   });
 
   if (line) lines.push(line);
+  return lines;
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+  const lines = canvasTextLines(ctx, text, maxWidth);
   lines.forEach((lineText, index) =>
     ctx.fillText(lineText, x, y + index * lineHeight),
   );
-  return lines.length * lineHeight;
+  return lines;
+}
+
+function traceRoundedRect(ctx, x, y, width, height, radius) {
+  const r = Math.max(0, Math.min(radius, width / 2, height / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + width - r, y);
+  ctx.arcTo(x + width, y, x + width, y + r, r);
+  ctx.lineTo(x + width, y + height - r);
+  ctx.arcTo(x + width, y + height, x + width - r, y + height, r);
+  ctx.lineTo(x + r, y + height);
+  ctx.arcTo(x, y + height, x, y + height - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+function fillRoundedRect(ctx, x, y, width, height, radius, color) {
+  traceRoundedRect(ctx, x, y, width, height, radius);
+  ctx.fillStyle = color;
+  ctx.fill();
 }
 
 export default function CGPACalculator() {
@@ -352,6 +405,8 @@ export default function CGPACalculator() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
+  const resultCloseButtonRef = useRef(null);
 
   const departmentOptions = useMemo(
     () => getOptions(subjectData[program]),
@@ -415,6 +470,31 @@ export default function CGPACalculator() {
     return [...coreRows, ...optionalRows];
   }, [coreGrades, coreSubjects, optionalGrades, optionalSubjects]);
 
+  const totalCredits = useMemo(
+    () => resultRows.reduce((total, row) => total + Number(row.credit || 0), 0),
+    [resultRows],
+  );
+
+  useEffect(() => {
+    if (!result) return;
+
+    const previousActiveElement = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setResult(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    resultCloseButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      previousActiveElement?.focus?.();
+    };
+  }, [result]);
+
   const resetAfterProgram = (nextProgram) => {
     setProgram(nextProgram);
     setDepartment("");
@@ -461,6 +541,7 @@ export default function CGPACalculator() {
   const calculateCgpa = () => {
     setResult(null);
     setError("");
+    setDownloadError("");
 
     if (!studentName.trim()) {
       setError("আপনার নাম লিখুন।");
@@ -517,145 +598,301 @@ export default function CGPACalculator() {
     if (!result) return;
 
     setIsDownloading(true);
+    setDownloadError("");
 
     try {
-      await document.fonts?.ready;
-      const width = 1200;
-      const tableWidth = 1040;
-      const rowHeight = 58;
-      const tableHeight = 56 + resultRows.length * rowHeight;
-      const height = Math.max(760, 430 + tableHeight);
+      const width = 1280;
       const canvas = document.createElement("canvas");
       canvas.width = width;
-      canvas.height = height;
+      canvas.height = 1;
 
-      const ctx = canvas.getContext("2d");
+      let ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas is unavailable in this browser.");
+
       const calculatorShell = document.querySelector(".cgpa-calculator-shell");
       const canvasFont =
         calculatorShell && window.getComputedStyle(calculatorShell).fontFamily
           ? window.getComputedStyle(calculatorShell).fontFamily
           : "Arial, sans-serif";
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, width, height);
+      const font = (weight, size) => `${weight} ${size}px ${canvasFont}`;
+      if (document.fonts) {
+        await document.fonts.ready;
+        await Promise.all([
+          document.fonts.load(font(400, 20)),
+          document.fonts.load(font(500, 18)),
+          document.fonts.load(font(600, 42)),
+        ]);
+      }
 
-      ctx.fillStyle = "rgba(124, 0, 254, 0.08)";
-      ctx.beginPath();
-      ctx.arc(width / 2, height / 2, 150, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#111827";
-      ctx.font = `700 44px ${canvasFont}`;
-      ctx.fillText("ToolsTrek", width / 2, 78);
-      ctx.font = `700 34px ${canvasFont}`;
-      ctx.fillText("Your Result", width / 2, 128);
-
-      ctx.font = `500 24px ${canvasFont}`;
-      ctx.fillStyle = "#4b5563";
-      ctx.fillText(`${program} - ${department} (${year})`, width / 2, 168);
-
-      ctx.font = `700 24px ${canvasFont}`;
-      ctx.fillStyle = "#111827";
-      ctx.fillText(`Name: ${studentName.trim()}`, width / 2, 202);
-
-      ctx.font = `700 34px ${canvasFont}`;
-      ctx.fillStyle = parseFloat(result) > 3 ? "#059669" : "#2563eb";
-      ctx.fillText(`CGPA: ${result}`, width / 2, 248);
-
-      const startX = (width - tableWidth) / 2;
-      let currentY = 300;
-      const columns = [500, 150, 200, 190];
-      const headers = ["বিষয়", "গ্রেড", "প্রাপ্ত পয়েন্ট", "মোট পয়েন্ট"];
-
-      ctx.textAlign = "left";
-      ctx.strokeStyle = "#d1d5db";
-      ctx.lineWidth = 1;
-      ctx.fillStyle = "#f3f4f6";
-      ctx.fillRect(startX, currentY, tableWidth, 56);
-      ctx.strokeRect(startX, currentY, tableWidth, 56);
-
-      let x = startX;
-      ctx.fillStyle = "#111827";
-      ctx.font = `700 20px ${canvasFont}`;
-      headers.forEach((header, index) => {
-        ctx.strokeRect(x, currentY, columns[index], 56);
-        ctx.fillText(header, x + 18, currentY + 36);
-        x += columns[index];
-      });
-      currentY += 56;
-
-      ctx.font = `400 18px ${canvasFont}`;
-      resultRows.forEach((row) => {
-        x = startX;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(startX, currentY, tableWidth, rowHeight);
-        ctx.strokeStyle = "#d1d5db";
-        columns.forEach((colWidth) => {
-          ctx.strokeRect(x, currentY, colWidth, rowHeight);
-          x += colWidth;
-        });
-
-        ctx.fillStyle = "#1f2937";
-        wrapCanvasText(
+      const tableX = 88;
+      const tableWidth = 1104;
+      const columns = [540, 146, 210, 208];
+      const tableHeaderHeight = 64;
+      const rowMetrics = resultRows.map((row) => {
+        ctx.font = font(400, 20);
+        const lines = canvasTextLines(
           ctx,
           `${row.name} (${row.code})`,
-          startX + 18,
-          currentY + 24,
-          columns[0] - 34,
-          20,
+          columns[0] - 40,
         );
 
-        ctx.textAlign = "center";
-        ctx.fillText(
-          row.grade,
-          startX + columns[0] + columns[1] / 2,
-          currentY + 36,
-        );
-        ctx.fillText(
-          row.point,
-          startX + columns[0] + columns[1] + columns[2] / 2,
-          currentY + 36,
-        );
-        ctx.fillText(
-          String(row.credit),
-          startX + columns[0] + columns[1] + columns[2] + columns[3] / 2,
-          currentY + 36,
-        );
+        return {
+          row,
+          lines,
+          height: Math.max(72, lines.length * 26 + 32),
+        };
+      });
+
+      const infoItems = [
+        { label: "STUDENT", value: studentName.trim() || "Student" },
+        { label: "PROGRAM", value: program },
+        { label: "DEPARTMENT & YEAR", value: `${department} · ${year}` },
+      ];
+      ctx.font = font(500, 18);
+      const infoLines = infoItems.map((item) =>
+        canvasTextLines(ctx, item.value, 320),
+      );
+      const infoY = 278;
+      const infoHeight = Math.max(
+        96,
+        ...infoLines.map((lines) => lines.length * 24 + 54),
+      );
+      const sectionTitleY = infoY + infoHeight + 48;
+      const tableY = sectionTitleY + 30;
+      const tableBottom =
+        tableY +
+        tableHeaderHeight +
+        rowMetrics.reduce((height, item) => height + item.height, 0);
+      const hasCongratulations = parseFloat(result) > 3;
+      const congratulationsY = tableBottom + 38;
+      const footerY = tableBottom + (hasCongratulations ? 94 : 38);
+      const height = Math.max(820, footerY + 116);
+
+      canvas.height = height;
+      ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas is unavailable in this browser.");
+
+      const cardX = 48;
+      const cardY = 36;
+      const cardWidth = width - cardX * 2;
+      const cardHeight = height - cardY * 2;
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "#f4f3ff");
+      gradient.addColorStop(0.5, "#f8fafc");
+      gradient.addColorStop(1, "#ecfdf5");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+      fillRoundedRect(ctx, cardX, cardY, cardWidth, cardHeight, 28, "#ffffff");
+
+      const accent = ctx.createLinearGradient(cardX, 0, cardX + cardWidth, 0);
+      accent.addColorStop(0, "#7c3aed");
+      accent.addColorStop(0.55, "#4f46e5");
+      accent.addColorStop(1, "#059669");
+      fillRoundedRect(ctx, cardX + 28, cardY + 18, cardWidth - 56, 7, 4, accent);
+
+      fillRoundedRect(ctx, 88, 76, 48, 48, 14, "#6d28d9");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = font(600, 26);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("T", 112, 101);
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = font(600, 25);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillText("ToolsTrek", 150, 105);
+      ctx.font = font(400, 15);
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("ACADEMIC RESULT REPORT", 150, 127);
+
+      const generatedDate = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+      }).format(new Date());
+      ctx.textAlign = "right";
+      ctx.font = font(500, 15);
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("Generated", 1192, 91);
+      ctx.font = font(600, 17);
+      ctx.fillStyle = "#334155";
+      ctx.fillText(generatedDate, 1192, 116);
+
+      ctx.textAlign = "left";
+      ctx.font = font(600, 12);
+      ctx.fillStyle = "#6d28d9";
+      ctx.fillText("NATIONAL UNIVERSITY BANGLADESH", 88, 166);
+      ctx.font = font(600, 40);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillText("CGPA Result", 88, 212);
+      ctx.font = font(400, 18);
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("A clear summary of your selected academic record", 88, 240);
+
+      const scoreGradient = ctx.createLinearGradient(852, 150, 1192, 260);
+      scoreGradient.addColorStop(0, "#059669");
+      scoreGradient.addColorStop(1, "#0f766e");
+      fillRoundedRect(ctx, 852, 150, 340, 112, 20, scoreGradient);
+      ctx.textAlign = "left";
+      ctx.font = font(600, 13);
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.fillText("FINAL CGPA", 878, 181);
+      ctx.font = font(600, 48);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(result, 878, 235);
+      ctx.font = font(500, 17);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillText("out of 4.00", 1010, 233);
+
+      const infoGap = 16;
+      const infoWidth = (tableWidth - infoGap * 2) / 3;
+      infoItems.forEach((item, index) => {
+        const x = tableX + index * (infoWidth + infoGap);
+        fillRoundedRect(ctx, x, infoY, infoWidth, infoHeight, 16, "#f8fafc");
+        traceRoundedRect(ctx, x, infoY, infoWidth, infoHeight, 16);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
         ctx.textAlign = "left";
+        ctx.font = font(600, 12);
+        ctx.fillStyle = "#64748b";
+        ctx.fillText(item.label, x + 18, infoY + 27);
+        ctx.font = font(500, 18);
+        ctx.fillStyle = "#0f172a";
+        wrapCanvasText(
+          ctx,
+          item.value,
+          x + 18,
+          infoY + 56,
+          infoWidth - 36,
+          24,
+        );
+      });
+
+      ctx.font = font(600, 22);
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "left";
+      ctx.fillText("Subject breakdown", tableX, sectionTitleY);
+      ctx.font = font(500, 15);
+      ctx.fillStyle = "#64748b";
+      ctx.textAlign = "right";
+      ctx.fillText(
+        `${resultRows.length} subjects · ${totalCredits} credits`,
+        tableX + tableWidth,
+        sectionTitleY,
+      );
+
+      fillRoundedRect(ctx, tableX, tableY, tableWidth, tableHeaderHeight, 12, "#f1f5f9");
+      traceRoundedRect(ctx, tableX, tableY, tableWidth, tableHeaderHeight, 12);
+      ctx.strokeStyle = "#dbe3ef";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const headers = ["Subject / বিষয়", "Grade / গ্রেড", "Grade point", "Credits"];
+      let x = tableX;
+      ctx.font = font(600, 16);
+      ctx.fillStyle = "#475569";
+      headers.forEach((header, index) => {
+        const isSubject = index === 0;
+        ctx.textAlign = isSubject ? "left" : "center";
+        ctx.fillText(
+          header,
+          isSubject ? x + 18 : x + columns[index] / 2,
+          tableY + 39,
+        );
+        x += columns[index];
+      });
+
+      let currentY = tableY + tableHeaderHeight;
+      rowMetrics.forEach(({ row, lines, height: rowHeight }, index) => {
+        ctx.fillStyle = index % 2 === 0 ? "#ffffff" : "#f8fafc";
+        ctx.fillRect(tableX, currentY, tableWidth, rowHeight);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(tableX, currentY + rowHeight);
+        ctx.lineTo(tableX + tableWidth, currentY + rowHeight);
+        ctx.stroke();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.textAlign = "left";
+        const firstLineY =
+          currentY + (rowHeight - lines.length * 26) / 2 + 20;
+        lines.forEach((line, lineIndex) => {
+          ctx.fillText(line, tableX + 18, firstLineY + lineIndex * 26);
+        });
+
+        const values = [row.grade, row.point, String(row.credit)];
+        let valueX = tableX + columns[0];
+        values.forEach((value, valueIndex) => {
+          const columnIndex = valueIndex + 1;
+          ctx.textAlign = "center";
+          ctx.font = valueIndex === 0 ? font(600, 18) : font(500, 18);
+          ctx.fillStyle = valueIndex === 0 ? "#0f172a" : "#475569";
+          ctx.fillText(
+            value,
+            valueX + columns[columnIndex] / 2,
+            currentY + rowHeight / 2 + 7,
+          );
+          valueX += columns[columnIndex];
+        });
+
         currentY += rowHeight;
       });
 
-      if (parseFloat(result) > 3) {
+      if (hasCongratulations) {
+        fillRoundedRect(
+          ctx,
+          tableX,
+          tableBottom + 18,
+          tableWidth,
+          52,
+          14,
+          "#ecfdf5",
+        );
         ctx.textAlign = "center";
-        ctx.fillStyle = "#059669";
-        ctx.font = `700 22px ${canvasFont}`;
+        ctx.font = font(600, 18);
+        ctx.fillStyle = "#047857";
         ctx.fillText(
-          "--- Congratulations on your Outstanding Result! ---",
+          "Congratulations on your outstanding result!",
           width / 2,
-          currentY + 44,
+          congratulationsY,
         );
       }
 
-      const footerY = height - 130;
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#2563eb";
-      ctx.font = `500 18px ${canvasFont}`;
-      ctx.fillText(
-        `Result Calculated by ToolsTrek CGPA Calculator | ${new Date().toLocaleDateString()}`,
-        width / 2,
-        footerY + 14,
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.moveTo(tableX, footerY - 18);
+      ctx.lineTo(tableX + tableWidth, footerY - 18);
+      ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.font = font(500, 14);
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("Generated by ToolsTrek CGPA Calculator", tableX, footerY + 8);
+      ctx.textAlign = "right";
+      ctx.fillText(`Copyright © ${COPYRIGHT_NAME}`, tableX + tableWidth, footerY + 8);
+
+      const blob = await new Promise((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
       );
-      ctx.fillText(`Copyright © ${COPYRIGHT_NAME}`, width / 2, footerY + 44);
+      if (!blob) throw new Error("The result image could not be encoded.");
 
       const link = document.createElement("a");
-      link.href = canvas.toDataURL("image/png");
+      const objectUrl = URL.createObjectURL(blob);
+      link.href = objectUrl;
       const safeName = studentName
         .trim()
         .replace(/[\\/:*?"<>|]+/g, "-")
         .replace(/\s+/g, "-")
         .replace(/^-|-$/g, "");
       link.download = `CGPA-Result-${safeName || "Student"}-${result}.png`;
+      document.body.appendChild(link);
       link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch (downloadError) {
+      console.error("Unable to generate the CGPA result image:", downloadError);
+      setDownloadError("The image could not be generated. Please try again.");
     } finally {
       setIsDownloading(false);
     }
@@ -663,19 +900,10 @@ export default function CGPACalculator() {
 
   return (
     <div
-      className={`${hindSiliguri.className} cgpa-calculator-shell min-h-screen bg-[#f9fafb] dark:bg-gray-900 px-2 pb-10 pt-20 text-gray-900 dark:text-gray-100`}
+      className={`${hindSiliguri.className} cgpa-calculator-shell min-h-screen pb-10 text-gray-900 dark:text-gray-100`}
     >
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-6 text-center">
-          <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-md bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400">
-            <GraduationCap className="h-7 w-7" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 sm:text-3xl">
-            জাতীয় বিশ্ববিদ্যালয় CGPA ক্যালকুলেটর
-          </h1>
-        </div>
-
-        <section className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/90 p-4 shadow-sm sm:p-6">
+      <div className="mx-auto ">
+        <section className="rounded-lg border border-gray-200 dark:border-gray-700 bg-[#f9fafb] dark:bg-gray-900 p-4 shadow-sm sm:p-6">
           <label className="mb-4 block">
             <span className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
               নাম
@@ -734,7 +962,7 @@ export default function CGPACalculator() {
                       প্রাপ্ত পয়েন্ট
                     </th>
                     <th className="border border-gray-300 dark:border-gray-600 px-4 py-2 text-center text-gray-900 dark:text-gray-100">
-                      মোট পয়েন্ট
+                      ক্রেডিট
                     </th>
                   </tr>
                 </thead>
@@ -823,7 +1051,7 @@ export default function CGPACalculator() {
           </div>
         </section>
 
-        <section className="mx-auto mt-10 max-w-2xl">
+        <section className="mx-auto mt-10">
           <h2 className="mb-4 text-center text-xl font-semibold text-gray-900 dark:text-gray-100">
             National University Bangladesh Grading System
           </h2>
@@ -863,85 +1091,165 @@ export default function CGPACalculator() {
       </div>
 
       {result && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70 px-3 py-6 animate-in fade-in duration-200">
-          <div className="max-h-full w-full max-w-4xl overflow-y-auto rounded-lg bg-white dark:bg-gray-800 p-4 shadow-2xl sm:p-6 animate-in slide-in-from-bottom-4 duration-300">
-            <div className="mb-4 flex items-center justify-end">
+        <div
+          data-tool-fullscreen-mode="true"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/70 p-3 backdrop-blur-sm animate-in fade-in duration-200 sm:p-6"
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cgpa-result-title"
+            aria-describedby="cgpa-result-description"
+            className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/70 bg-white shadow-2xl shadow-slate-950/30 animate-in slide-in-from-bottom-4 duration-300 dark:border-slate-700 dark:bg-slate-950 sm:max-h-[calc(100dvh-3rem)]"
+          >
+            <div className="h-1.5 shrink-0 bg-gradient-to-r from-purple-600 via-indigo-500 to-emerald-500" />
+
+            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-4 py-4 dark:border-slate-800 sm:px-7 sm:py-5">
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-800 dark:border-purple-900/70 dark:bg-purple-950/50 dark:text-purple-200">
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                  National University report
+                </span>
+                <h2
+                  id="cgpa-result-title"
+                  className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl"
+                >
+                  Your CGPA result
+                </h2>
+                <p
+                  id="cgpa-result-description"
+                  className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300"
+                >
+                  Review your subject grades and download a polished result image.
+                </p>
+              </div>
               <button
+                ref={resultCloseButtonRef}
                 type="button"
                 onClick={() => setResult(null)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 transition-all duration-200 hover:bg-gray-200 dark:hover:bg-gray-600 hover:scale-110 active:scale-90"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 aria-label="Close result"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
-            </div>
+            </header>
 
-            <div className="relative text-center">
-              <div className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brandColor/10 dark:bg-brandColor/5" />
-              <div className="relative">
-                <h2 className="text-2xl font-bold leading-tight text-gray-900 dark:text-gray-100">
-                  ToolsTrek
-                </h2>
-                <h3 className="mt-2 text-xl font-semibold text-gray-900 dark:text-gray-100">
-                  Your Result
-                </h3>
-                <p className="mt-2 text-lg text-gray-500 dark:text-gray-400">
-                  {program} - {department} ({year})
-                </p>
-                <p className="mt-2 text-lg font-semibold text-gray-900 dark:text-gray-100">
-                  Name: {studentName.trim()}
-                </p>
-                <p
-                  className={`mt-2 text-2xl font-bold ${
-                    parseFloat(result) > 3
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-blue-600 dark:text-blue-400"
-                  }`}
-                >
-                  CGPA: {result}
-                </p>
-
-                <div className="mt-5">
-                  <ResultTable rows={resultRows} compact />
-                </div>
-
-                {parseFloat(result) > 3 && (
-                  <p className="mt-4 text-base font-semibold text-emerald-600 dark:text-emerald-400">
-                    --- Congratulations on your Outstanding Result! ---
-                  </p>
-                )}
-
-                <div className="mt-6 flex items-center justify-center">
-                  <div className="text-center text-sm text-blue-600 dark:text-blue-400">
-                    <p>
-                      Result Calculated by ToolsTrek CGPA Calculator |{" "}
-                      {new Date().toLocaleDateString()}
+            <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4 sm:p-7">
+              <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                      Student
                     </p>
-                    <p>Copyright © {COPYRIGHT_NAME}</p>
+                    <p className="mt-2 break-words text-base font-semibold text-slate-900 dark:text-white">
+                      {studentName.trim()}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                      Program
+                    </p>
+                    <p className="mt-2 break-words text-base font-semibold text-slate-900 dark:text-white">
+                      {program}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                      Department and year
+                    </p>
+                    <p className="mt-2 break-words text-base font-semibold text-slate-900 dark:text-white">
+                      {department} <span className="text-slate-400">·</span> {year}
+                    </p>
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={downloadResult}
-                    disabled={isDownloading}
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-emerald-700 dark:hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-200/50 dark:hover:shadow-emerald-900/30 disabled:cursor-wait disabled:bg-emerald-300 dark:disabled:bg-emerald-700 transform hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    <Download className="h-4 w-4" />
-                    {isDownloading ? "Generating..." : "Download Result"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setResult(null)}
-                    className="rounded-md bg-gray-600 dark:bg-gray-500 px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-gray-700 dark:hover:bg-gray-600 hover:shadow-lg hover:shadow-gray-200/50 dark:hover:shadow-gray-900/30 transform hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    Close
-                  </button>
+                <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 p-5 text-white shadow-lg shadow-emerald-950/15">
+                  <div
+                    className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10 blur-2xl"
+                    aria-hidden="true"
+                  />
+                  <div className="relative">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
+                      Final CGPA
+                    </p>
+                    <p className="mt-3 flex items-baseline gap-2">
+                      <span className="text-5xl font-semibold leading-none tracking-tight tabular-nums sm:text-6xl">
+                        {result}
+                      </span>
+                      <span className="text-sm font-medium text-white/80">/ 4.00</span>
+                    </p>
+                    <p className="mt-4 text-xs leading-5 text-white/80">
+                      Weighted average across {resultRows.length} subjects and {totalCredits} credits
+                    </p>
+                  </div>
                 </div>
               </div>
+
+              {parseFloat(result) > 3 && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-200">
+                  Congratulations on your outstanding result.
+                </div>
+              )}
+
+              <section aria-labelledby="cgpa-subject-breakdown-title">
+                <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <h3
+                      id="cgpa-subject-breakdown-title"
+                      className="text-lg font-semibold text-slate-950 dark:text-white"
+                    >
+                      Subject breakdown
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                      Grades, grade points, and course credits used in this calculation.
+                    </p>
+                  </div>
+                  <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    {resultRows.length} subjects <span aria-hidden="true">·</span> {totalCredits} credits
+                  </span>
+                </div>
+                <div className="max-h-[min(42vh,28rem)] overflow-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                  <ResultTable rows={resultRows} compact />
+                </div>
+              </section>
+
+              {downloadError && (
+                <p
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-200"
+                  role="alert"
+                >
+                  {downloadError}
+                </p>
+              )}
             </div>
-          </div>
+
+            <footer className="flex shrink-0 flex-col-reverse gap-3 border-t border-slate-200 px-4 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+                <span className="block">
+                  Result calculated by ToolsTrek · Copyright © {COPYRIGHT_NAME}
+                </span>
+                <span className="block">{new Date().toLocaleDateString()}</span>
+              </p>
+              <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setResult(null)}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={downloadResult}
+                  disabled={isDownloading}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 disabled:cursor-wait disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  {isDownloading ? "Preparing image…" : "Download result image"}
+                </button>
+              </div>
+            </footer>
+          </section>
         </div>
       )}
     </div>
