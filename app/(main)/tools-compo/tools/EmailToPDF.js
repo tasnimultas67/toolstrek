@@ -1216,7 +1216,7 @@ export default function EmailToPDF() {
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-4 pt-20 pb-10">
+    <ToolPageShell widthClassName="max-w-7xl pt-20 pb-10">
       <div className="flex flex-col gap-6 font-sans min-h-[calc(100vh-140px)]">
         
         {/* Keep document actions beside the active email workspace. */}

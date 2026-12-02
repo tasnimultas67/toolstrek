@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import ToolPageShell from "../ToolPageShell";
 import {
   NotebookPen,
@@ -53,7 +59,7 @@ import {
   Keyboard,
   StickyNote,
   Sliders,
-  CheckCheck
+  CheckCheck,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -126,7 +132,8 @@ const THEMES = {
     id: "clean",
     name: "Crisp Clean",
     editorClass: "bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100",
-    gutterClass: "bg-gray-50 dark:bg-gray-950 text-gray-400 dark:text-gray-600 border-r border-gray-200 dark:border-gray-800",
+    gutterClass:
+      "bg-gray-50 dark:bg-gray-950 text-gray-400 dark:text-gray-600 border-r border-gray-200 dark:border-gray-800",
     borderClass: "border-gray-200 dark:border-gray-800",
     accent: "text-brandColor",
     badge: "bg-brandColor/10 text-brandColor",
@@ -183,7 +190,11 @@ const FONTS = [
   { id: "sans", name: "Modern Sans (Inter)", style: "font-sans" },
   { id: "serif", name: "Editorial Serif (Playfair)", style: "font-serif" },
   { id: "mono", name: "Developer Mono (Geist / Fira)", style: "font-mono" },
-  { id: "legible", name: "High-Legibility (System UI)", style: "font-sans tracking-wide" },
+  {
+    id: "legible",
+    name: "High-Legibility (System UI)",
+    style: "font-sans tracking-wide",
+  },
   { id: "script", name: "Casual Script", style: "font-serif italic" },
 ];
 
@@ -216,7 +227,8 @@ export default function OnlineNotepad() {
   }, [notes, activeNoteId]);
 
   // A locked note shows the PIN prompt until it is unlocked for this visit.
-  const isLockedView = Boolean(activeNote?.isLocked) && unlockedNoteId !== activeNoteId;
+  const isLockedView =
+    Boolean(activeNote?.isLocked) && unlockedNoteId !== activeNoteId;
 
   // Save status indicator
   const [saveStatus, setSaveStatus] = useState("Saved");
@@ -334,8 +346,8 @@ export default function OnlineNotepad() {
       prev.map((n) =>
         n.id === activeNoteId
           ? { ...n, content: newContent, updatedAt: Date.now() }
-          : n
-      )
+          : n,
+      ),
     );
 
     if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
@@ -350,8 +362,8 @@ export default function OnlineNotepad() {
       prev.map((n) =>
         n.id === activeNoteId
           ? { ...n, title: newTitle, updatedAt: Date.now() }
-          : n
-      )
+          : n,
+      ),
     );
   };
 
@@ -389,7 +401,9 @@ export default function OnlineNotepad() {
 
   const handleDeleteNote = (idToDelete) => {
     if (notes.length <= 1) {
-      toast.error("Cannot delete the only note. You can clear its content instead.");
+      toast.error(
+        "Cannot delete the only note. You can clear its content instead.",
+      );
       return;
     }
     const remaining = notes.filter((n) => n.id !== idToDelete);
@@ -410,7 +424,11 @@ export default function OnlineNotepad() {
     const lineCount = text ? text.split("\n").length : 1;
     const paragraphCount = text.trim() ? text.trim().split(/\n+/).length : 0;
     const sentenceMatches = text.match(/[^.!?]+[.!?]+(\s|$)/g);
-    const sentenceCount = sentenceMatches ? sentenceMatches.length : (wordCount > 0 ? 1 : 0);
+    const sentenceCount = sentenceMatches
+      ? sentenceMatches.length
+      : wordCount > 0
+        ? 1
+        : 0;
 
     // Reading time: avg 200 wpm
     const readingMinutes = Math.ceil(wordCount / 200);
@@ -418,7 +436,8 @@ export default function OnlineNotepad() {
 
     // Speaking time: avg 130 wpm
     const speakingMinutes = Math.ceil(wordCount / 130);
-    const speakingTimeStr = wordCount < 40 ? "< 1 min" : `${speakingMinutes} min`;
+    const speakingTimeStr =
+      wordCount < 40 ? "< 1 min" : `${speakingMinutes} min`;
 
     // Flesch Reading Ease Approximation
     let fleschScore = 0;
@@ -428,11 +447,16 @@ export default function OnlineNotepad() {
       const syllableCount = rawWords.reduce((acc, word) => {
         const w = word.toLowerCase().replace(/[^a-z]/g, "");
         if (w.length <= 3) return acc + 1;
-        const syl = w.replace(/(?:[^laeiouy]|ed|es|e)$/, "").match(/[aeiouy]{1,2}/g);
+        const syl = w
+          .replace(/(?:[^laeiouy]|ed|es|e)$/, "")
+          .match(/[aeiouy]{1,2}/g);
         return acc + (syl ? syl.length : 1);
       }, 0);
 
-      const score = 206.835 - 1.015 * (wordCount / sentenceCount) - 84.6 * (syllableCount / wordCount);
+      const score =
+        206.835 -
+        1.015 * (wordCount / sentenceCount) -
+        84.6 * (syllableCount / wordCount);
       fleschScore = Math.max(0, Math.min(100, Math.round(score)));
 
       if (fleschScore >= 80) readabilityLabel = "Very Easy (5th Grade)";
@@ -476,7 +500,13 @@ export default function OnlineNotepad() {
     } catch (_) {
       return 0;
     }
-  }, [findQuery, activeNote.content, findCaseSensitive, findWholeWord, findRegex]);
+  }, [
+    findQuery,
+    activeNote.content,
+    findCaseSensitive,
+    findWholeWord,
+    findRegex,
+  ]);
 
   const handleReplaceAll = () => {
     if (!findQuery) {
@@ -496,7 +526,9 @@ export default function OnlineNotepad() {
       const regex = new RegExp(pattern, flags);
       const updated = (activeNote.content || "").replace(regex, replaceQuery);
       handleContentChange(updated);
-      toast.success(`Replaced ${matchCount} match${matchCount === 1 ? "" : "es"}`);
+      toast.success(
+        `Replaced ${matchCount} match${matchCount === 1 ? "" : "es"}`,
+      );
     } catch (err) {
       toast.error("Invalid search pattern");
     }
@@ -516,10 +548,15 @@ export default function OnlineNotepad() {
         transformed = text.toLowerCase();
         break;
       case "title":
-        transformed = text.replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase());
+        transformed = text.replace(
+          /\w\S*/g,
+          (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase(),
+        );
         break;
       case "sentence":
-        transformed = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase());
+        transformed = text
+          .toLowerCase()
+          .replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase());
         break;
       case "trim":
         transformed = text
@@ -573,7 +610,7 @@ export default function OnlineNotepad() {
 
     if (!SpeechRecognition) {
       toast.error(
-        "Speech Recognition is not supported in this browser. Please use Google Chrome or Microsoft Edge."
+        "Speech Recognition is not supported in this browser. Please use Google Chrome or Microsoft Edge.",
       );
       return;
     }
@@ -594,13 +631,15 @@ export default function OnlineNotepad() {
     // Proactively verify / prompt for microphone permission
     try {
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+        });
         stream.getTracks().forEach((track) => track.stop());
       }
     } catch (permErr) {
       console.warn("Microphone access error:", permErr);
       toast.error(
-        "Microphone access denied. Please allow microphone permission in your browser address bar."
+        "Microphone access denied. Please allow microphone permission in your browser address bar.",
       );
       return;
     }
@@ -659,7 +698,7 @@ export default function OnlineNotepad() {
                 };
               }
               return n;
-            })
+            }),
           );
           setSaveStatus("Saved");
         }
@@ -675,7 +714,9 @@ export default function OnlineNotepad() {
           isListeningRef.current = false;
           setIsListening(false);
           setInterimSpeech("");
-          toast.error("Microphone permission denied. Please allow access in browser settings.");
+          toast.error(
+            "Microphone permission denied. Please allow access in browser settings.",
+          );
           return;
         }
         if (e.error === "aborted") {
@@ -759,15 +800,15 @@ export default function OnlineNotepad() {
       // Remove PIN
       setNotes((prev) =>
         prev.map((n) =>
-          n.id === activeNoteId ? { ...n, isLocked: false, pinCode: "" } : n
-        )
+          n.id === activeNoteId ? { ...n, isLocked: false, pinCode: "" } : n,
+        ),
       );
       toast.success("PIN protection removed");
     } else {
       setNotes((prev) =>
         prev.map((n) =>
-          n.id === activeNoteId ? { ...n, isLocked: true, pinCode: newPin } : n
-        )
+          n.id === activeNoteId ? { ...n, isLocked: true, pinCode: newPin } : n,
+        ),
       );
       // Re-lock the current note now that it is protected
       setUnlockedNoteId(null);
@@ -802,13 +843,21 @@ export default function OnlineNotepad() {
 
   const exportTxt = () => {
     const filename = `${activeNote.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "notepad"}.txt`;
-    downloadFile(filename, activeNote.content || "", "text/plain;charset=utf-8");
+    downloadFile(
+      filename,
+      activeNote.content || "",
+      "text/plain;charset=utf-8",
+    );
     toast.success("Exported as Plain Text (.txt)");
   };
 
   const exportMarkdown = () => {
     const filename = `${activeNote.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "notepad"}.md`;
-    downloadFile(filename, activeNote.content || "", "text/markdown;charset=utf-8");
+    downloadFile(
+      filename,
+      activeNote.content || "",
+      "text/markdown;charset=utf-8",
+    );
     toast.success("Exported as Markdown (.md)");
   };
 
@@ -858,7 +907,11 @@ export default function OnlineNotepad() {
   const exportPdf = async () => {
     try {
       const { jsPDF } = await import("jspdf");
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4",
+      });
       const margin = 20;
       const pageWidth = doc.internal.pageSize.getWidth();
       const maxLineWidth = pageWidth - margin * 2;
@@ -884,7 +937,10 @@ export default function OnlineNotepad() {
       doc.setFontSize(11);
       doc.setTextColor(30, 41, 59);
 
-      const splitLines = doc.splitTextToSize(activeNote.content || "", maxLineWidth);
+      const splitLines = doc.splitTextToSize(
+        activeNote.content || "",
+        maxLineWidth,
+      );
       let cursorY = 46;
       const lineHeightMm = 6.2;
       const pageHeight = doc.internal.pageSize.getHeight();
@@ -903,7 +959,11 @@ export default function OnlineNotepad() {
         doc.setPage(p);
         doc.setFontSize(8);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Page ${p} of ${totalPages}`, pageWidth - margin - 20, pageHeight - 10);
+        doc.text(
+          `Page ${p} of ${totalPages}`,
+          pageWidth - margin - 20,
+          pageHeight - 10,
+        );
       }
 
       const filename = `${activeNote.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "note"}.pdf`;
@@ -923,11 +983,13 @@ export default function OnlineNotepad() {
   const currentFont = FONTS.find((f) => f.id === fontFamily) || FONTS[0];
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-2 sm:px-4 pt-16 sm:pt-20 pb-12">
+    <ToolPageShell widthClassName="max-w-7xl px-2 sm:px-0 pt-16 sm:pt-20 pb-12">
       {/* ── Zen Mode Fullscreen Floating Exit ── */}
       {isZenMode && (
         <div className="fixed top-4 right-4 z-50 flex items-center gap-2 bg-gray-900/90 backdrop-blur-md px-3 py-2 rounded-xl text-white shadow-2xl border border-gray-700">
-          <span className="text-xs font-semibold text-gray-300">Zen Focus Mode</span>
+          <span className="text-xs font-semibold text-gray-300">
+            Zen Focus Mode
+          </span>
           <button
             onClick={() => setIsZenMode(false)}
             className="p-1.5 hover:bg-gray-800 rounded-lg text-gray-300 hover:text-white transition-colors cursor-pointer"
@@ -945,26 +1007,14 @@ export default function OnlineNotepad() {
         {/* ── TOP HEADER & BADGE (Hidden in Zen Mode) ── */}
         {!isZenMode && (
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 dark:border-gray-800 pb-5">
-            <div>
-              <div className="flex items-center gap-2.5 mb-1.5">
-                <div className="p-2 rounded-xl bg-brandColor/10 text-brandColor dark:bg-brandColor/20">
-                  <NotebookPen className="w-6 h-6" />
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-                  Online Notepad & Scratchpad Studio
-                </h1>
-              </div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                100% private in-browser writing studio with live Markdown, multi-note tabs, typewriter acoustics, and multi-format exports.
-              </p>
-            </div>
-
             {/* Quick Status Bar & Actions */}
             <div className="flex items-center flex-wrap gap-2">
               <span className="text-xs font-medium px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    saveStatus === "Saved" ? "bg-emerald-500" : "bg-amber-500 animate-pulse"
+                    saveStatus === "Saved"
+                      ? "bg-emerald-500"
+                      : "bg-amber-500 animate-pulse"
                   }`}
                 />
                 {saveStatus}
@@ -1054,7 +1104,9 @@ export default function OnlineNotepad() {
                   <label className="font-semibold text-gray-700 dark:text-gray-300">
                     Font Size
                   </label>
-                  <span className="font-mono text-brandColor font-bold">{fontSize}px</span>
+                  <span className="font-mono text-brandColor font-bold">
+                    {fontSize}px
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -1267,8 +1319,12 @@ export default function OnlineNotepad() {
                         : "bg-gray-50 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 border border-transparent hover:border-gray-200 dark:hover:border-gray-700"
                     }`}
                   >
-                    {note.isLocked && <Lock className="w-3 h-3 text-amber-300" />}
-                    <span className="max-w-[120px] truncate">{note.title || "Untitled"}</span>
+                    {note.isLocked && (
+                      <Lock className="w-3 h-3 text-amber-300" />
+                    )}
+                    <span className="max-w-[120px] truncate">
+                      {note.title || "Untitled"}
+                    </span>
                     {notes.length > 1 && (
                       <button
                         onClick={(e) => {
@@ -1276,7 +1332,9 @@ export default function OnlineNotepad() {
                           handleDeleteNote(note.id);
                         }}
                         className={`p-0.5 rounded-md hover:bg-black/20 transition-colors ${
-                          isActive ? "text-white/80 hover:text-white" : "text-gray-400 hover:text-red-500"
+                          isActive
+                            ? "text-white/80 hover:text-white"
+                            : "text-gray-400 hover:text-red-500"
                         }`}
                         title="Delete this tab"
                       >
@@ -1310,9 +1368,17 @@ export default function OnlineNotepad() {
                     ? "bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400"
                     : "border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:border-brandColor/40"
                 }`}
-                title={activeNote.isLocked ? "Manage Note PIN Security" : "Set Passcode / PIN Protection"}
+                title={
+                  activeNote.isLocked
+                    ? "Manage Note PIN Security"
+                    : "Set Passcode / PIN Protection"
+                }
               >
-                {activeNote.isLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                {activeNote.isLocked ? (
+                  <Lock className="w-3.5 h-3.5" />
+                ) : (
+                  <Unlock className="w-3.5 h-3.5" />
+                )}
               </button>
 
               {/* Find & Replace Toggle */}
@@ -1470,10 +1536,20 @@ export default function OnlineNotepad() {
                   ? "bg-red-500 text-white animate-pulse shadow-md shadow-red-500/30"
                   : "border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:border-red-400"
               }`}
-              title={isListening ? "Stop Voice Typing" : "Start Voice Dictation (Microphone)"}
+              title={
+                isListening
+                  ? "Stop Voice Typing"
+                  : "Start Voice Dictation (Microphone)"
+              }
             >
-              {isListening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-red-500" />}
-              <span className="hidden sm:inline">{isListening ? "Listening..." : "Dictate"}</span>
+              {isListening ? (
+                <MicOff className="w-3.5 h-3.5" />
+              ) : (
+                <Mic className="w-3.5 h-3.5 text-red-500" />
+              )}
+              <span className="hidden sm:inline">
+                {isListening ? "Listening..." : "Dictate"}
+              </span>
             </button>
 
             {/* Text-to-Speech (Audio Voice Reader) */}
@@ -1484,10 +1560,20 @@ export default function OnlineNotepad() {
                   ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30"
                   : "border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:border-emerald-400"
               }`}
-              title={isSpeaking ? "Pause Audio Narration" : "Read Aloud (Text-to-Speech)"}
+              title={
+                isSpeaking
+                  ? "Pause Audio Narration"
+                  : "Read Aloud (Text-to-Speech)"
+              }
             >
-              {isSpeaking ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-500" />}
-              <span className="hidden sm:inline">{isSpeaking ? "Stop" : "Listen"}</span>
+              {isSpeaking ? (
+                <Square className="w-3.5 h-3.5" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5 text-emerald-500" />
+              )}
+              <span className="hidden sm:inline">
+                {isSpeaking ? "Stop" : "Listen"}
+              </span>
             </button>
 
             {/* Text Transformation Dropdown Menu */}
@@ -1651,10 +1737,14 @@ export default function OnlineNotepad() {
                 This Note is Protected with a PIN
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-md">
-                Enter your secret PIN passcode to decrypt and unlock this private note session.
+                Enter your secret PIN passcode to decrypt and unlock this
+                private note session.
               </p>
 
-              <form onSubmit={handleUnlockWithPin} className="flex flex-col items-center gap-3 w-full max-w-xs mt-2">
+              <form
+                onSubmit={handleUnlockWithPin}
+                className="flex flex-col items-center gap-3 w-full max-w-xs mt-2"
+              >
                 <input
                   type="password"
                   autoFocus
@@ -1667,7 +1757,9 @@ export default function OnlineNotepad() {
                   className="w-full px-4 py-3 rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-center font-mono text-lg tracking-widest outline-none focus:border-brandColor text-gray-900 dark:text-white shadow-inner"
                 />
                 {pinPromptError && (
-                  <span className="text-xs text-red-500 font-semibold">{pinPromptError}</span>
+                  <span className="text-xs text-red-500 font-semibold">
+                    {pinPromptError}
+                  </span>
                 )}
                 <button
                   type="submit"
@@ -1688,7 +1780,9 @@ export default function OnlineNotepad() {
               {(viewMode === "edit" || viewMode === "split") && (
                 <div
                   className={`flex flex-col relative ${
-                    viewMode === "split" ? "w-full lg:w-1/2 border-b lg:border-b-0 lg:border-r" : "w-full"
+                    viewMode === "split"
+                      ? "w-full lg:w-1/2 border-b lg:border-b-0 lg:border-r"
+                      : "w-full"
                   } ${currentTheme.borderClass}`}
                 >
                   {/* Active Voice Dictation Live Banner */}
@@ -1699,9 +1793,12 @@ export default function OnlineNotepad() {
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
                         </span>
-                        <span className="font-bold uppercase tracking-wider text-[11px] shrink-0">Listening...</span>
+                        <span className="font-bold uppercase tracking-wider text-[11px] shrink-0">
+                          Listening...
+                        </span>
                         <span className="text-gray-600 dark:text-gray-300 italic font-mono truncate max-w-md">
-                          {interimSpeech || "Speak clearly into your microphone..."}
+                          {interimSpeech ||
+                            "Speak clearly into your microphone..."}
                         </span>
                       </div>
                       <button
@@ -1724,9 +1821,11 @@ export default function OnlineNotepad() {
                           lineHeight: lineHeight,
                         }}
                       >
-                        {Array.from({ length: textStats.lineCount }).map((_, idx) => (
-                          <div key={idx}>{idx + 1}</div>
-                        ))}
+                        {Array.from({ length: textStats.lineCount }).map(
+                          (_, idx) => (
+                            <div key={idx}>{idx + 1}</div>
+                          ),
+                        )}
                       </div>
                     )}
 
@@ -1765,7 +1864,9 @@ export default function OnlineNotepad() {
                       <Sparkles className="w-3.5 h-3.5" />
                       Live Markdown Preview
                     </span>
-                    <span className="text-[11px] text-gray-400 font-mono">GitHub Flavored (GFM)</span>
+                    <span className="text-[11px] text-gray-400 font-mono">
+                      GitHub Flavored (GFM)
+                    </span>
                   </div>
 
                   {activeNote.content?.trim() ? (
@@ -1789,7 +1890,9 @@ export default function OnlineNotepad() {
                   ) : (
                     <div className="flex flex-col items-center justify-center py-20 text-gray-400 dark:text-gray-600 gap-2">
                       <Eye className="w-10 h-10 opacity-30" />
-                      <p className="text-sm font-medium italic">Nothing to preview yet. Start typing on the left!</p>
+                      <p className="text-sm font-medium italic">
+                        Nothing to preview yet. Start typing on the left!
+                      </p>
                     </div>
                   )}
                 </div>
@@ -1805,24 +1908,42 @@ export default function OnlineNotepad() {
             <div className="flex items-center flex-wrap gap-4 sm:gap-6">
               <div>
                 <span className="text-gray-400 font-medium mr-1.5">Words:</span>
-                <span className="font-bold text-gray-900 dark:text-white font-mono">{textStats.wordCount}</span>
+                <span className="font-bold text-gray-900 dark:text-white font-mono">
+                  {textStats.wordCount}
+                </span>
               </div>
               <div>
-                <span className="text-gray-400 font-medium mr-1.5">Characters:</span>
-                <span className="font-bold text-gray-900 dark:text-white font-mono">{textStats.charCount}</span>
-                <span className="text-[10px] text-gray-400 ml-1">({textStats.charNoSpaces} no spaces)</span>
+                <span className="text-gray-400 font-medium mr-1.5">
+                  Characters:
+                </span>
+                <span className="font-bold text-gray-900 dark:text-white font-mono">
+                  {textStats.charCount}
+                </span>
+                <span className="text-[10px] text-gray-400 ml-1">
+                  ({textStats.charNoSpaces} no spaces)
+                </span>
               </div>
               <div>
                 <span className="text-gray-400 font-medium mr-1.5">Lines:</span>
-                <span className="font-bold text-gray-900 dark:text-white font-mono">{textStats.lineCount}</span>
+                <span className="font-bold text-gray-900 dark:text-white font-mono">
+                  {textStats.lineCount}
+                </span>
               </div>
               <div>
-                <span className="text-gray-400 font-medium mr-1.5">Paragraphs:</span>
-                <span className="font-bold text-gray-900 dark:text-white font-mono">{textStats.paragraphCount}</span>
+                <span className="text-gray-400 font-medium mr-1.5">
+                  Paragraphs:
+                </span>
+                <span className="font-bold text-gray-900 dark:text-white font-mono">
+                  {textStats.paragraphCount}
+                </span>
               </div>
               <div>
-                <span className="text-gray-400 font-medium mr-1.5">Sentences:</span>
-                <span className="font-bold text-gray-900 dark:text-white font-mono">{textStats.sentenceCount}</span>
+                <span className="text-gray-400 font-medium mr-1.5">
+                  Sentences:
+                </span>
+                <span className="font-bold text-gray-900 dark:text-white font-mono">
+                  {textStats.sentenceCount}
+                </span>
               </div>
             </div>
 
@@ -1831,20 +1952,28 @@ export default function OnlineNotepad() {
               <div className="flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-brandColor" />
                 <span className="text-gray-400">Reading:</span>
-                <span className="font-bold text-gray-900 dark:text-white">{textStats.readingTimeStr}</span>
+                <span className="font-bold text-gray-900 dark:text-white">
+                  {textStats.readingTimeStr}
+                </span>
               </div>
 
               <div className="flex items-center gap-1.5">
                 <Volume2 className="w-3.5 h-3.5 text-emerald-500" />
                 <span className="text-gray-400">Speaking:</span>
-                <span className="font-bold text-gray-900 dark:text-white">{textStats.speakingTimeStr}</span>
+                <span className="font-bold text-gray-900 dark:text-white">
+                  {textStats.speakingTimeStr}
+                </span>
               </div>
 
               {textStats.fleschScore > 0 && (
                 <div className="flex items-center gap-1.5 pl-2 border-l border-gray-200 dark:border-gray-800">
                   <span className="text-gray-400">Flesch Ease:</span>
-                  <span className="font-bold text-brandColor font-mono">{textStats.fleschScore}/100</span>
-                  <span className="text-[10px] text-gray-500 hidden md:inline">({textStats.readabilityLabel})</span>
+                  <span className="font-bold text-brandColor font-mono">
+                    {textStats.fleschScore}/100
+                  </span>
+                  <span className="text-[10px] text-gray-500 hidden md:inline">
+                    ({textStats.readabilityLabel})
+                  </span>
                 </div>
               )}
             </div>
@@ -1858,7 +1987,9 @@ export default function OnlineNotepad() {
               <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                 <div className="flex items-center gap-2 text-brandColor">
                   <Key className="w-5 h-5" />
-                  <h3 className="font-bold text-gray-900 dark:text-white">Note Security PIN</h3>
+                  <h3 className="font-bold text-gray-900 dark:text-white">
+                    Note Security PIN
+                  </h3>
                 </div>
                 <button
                   onClick={() => setIsPinModalOpen(false)}
@@ -1869,7 +2000,8 @@ export default function OnlineNotepad() {
               </div>
 
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Protect this note with a client-side PIN. When locked, the note cannot be read without entering the passcode.
+                Protect this note with a client-side PIN. When locked, the note
+                cannot be read without entering the passcode.
               </p>
 
               <div className="space-y-2">
@@ -1920,7 +2052,8 @@ export default function OnlineNotepad() {
               Engineered for Modern, Distraction-Free Note-Taking
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-6">
-              A complete suite of in-browser productivity capabilities built for developers, writers, students, and professionals.
+              A complete suite of in-browser productivity capabilities built for
+              developers, writers, students, and professionals.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -1932,7 +2065,9 @@ export default function OnlineNotepad() {
                   100% In-Browser Privacy
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  No database uploads, tracking pixels, or accounts required. Your notes stay strictly inside your device&apos;s local storage and volatile memory.
+                  No database uploads, tracking pixels, or accounts required.
+                  Your notes stay strictly inside your device&apos;s local
+                  storage and volatile memory.
                 </p>
               </div>
 
@@ -1944,7 +2079,9 @@ export default function OnlineNotepad() {
                   Live Markdown Split Engine
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Write standard GitHub-flavored Markdown and watch it format live with support for tables, blockquotes, code blocks, task lists, and images.
+                  Write standard GitHub-flavored Markdown and watch it format
+                  live with support for tables, blockquotes, code blocks, task
+                  lists, and images.
                 </p>
               </div>
 
@@ -1956,7 +2093,9 @@ export default function OnlineNotepad() {
                   Multi-Format Exporter
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Export directly to formatted PDF documents, Markdown (.md), clean Plain Text (.txt), self-contained HTML pages, or structured JSON in one click.
+                  Export directly to formatted PDF documents, Markdown (.md),
+                  clean Plain Text (.txt), self-contained HTML pages, or
+                  structured JSON in one click.
                 </p>
               </div>
             </div>
@@ -1974,9 +2113,12 @@ export default function OnlineNotepad() {
                 <span className="w-6 h-6 rounded-full bg-brandColor text-white font-bold flex items-center justify-center text-xs">
                   1
                 </span>
-                <h4 className="font-bold text-gray-900 dark:text-white">Create & Organize Tabs</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white">
+                  Create & Organize Tabs
+                </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Click the &quot;+&quot; icon to add new tabs for distinct subjects, meeting notes, code snippets, or daily tasks.
+                  Click the &quot;+&quot; icon to add new tabs for distinct
+                  subjects, meeting notes, code snippets, or daily tasks.
                 </p>
               </div>
 
@@ -1984,9 +2126,12 @@ export default function OnlineNotepad() {
                 <span className="w-6 h-6 rounded-full bg-brandColor text-white font-bold flex items-center justify-center text-xs">
                   2
                 </span>
-                <h4 className="font-bold text-gray-900 dark:text-white">Customize Your Look</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white">
+                  Customize Your Look
+                </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Open Customize to choose your preferred typography, legible font sizes (14px–32px), themes, and line spacing.
+                  Open Customize to choose your preferred typography, legible
+                  font sizes (14px–32px), themes, and line spacing.
                 </p>
               </div>
 
@@ -1994,9 +2139,12 @@ export default function OnlineNotepad() {
                 <span className="w-6 h-6 rounded-full bg-brandColor text-white font-bold flex items-center justify-center text-xs">
                   3
                 </span>
-                <h4 className="font-bold text-gray-900 dark:text-white">Dictate & Synthesize</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white">
+                  Dictate & Synthesize
+                </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Use voice dictation to speak your ideas hands-free, or toggle typewriter sounds for an authentic acoustic writing feel.
+                  Use voice dictation to speak your ideas hands-free, or toggle
+                  typewriter sounds for an authentic acoustic writing feel.
                 </p>
               </div>
 
@@ -2004,9 +2152,12 @@ export default function OnlineNotepad() {
                 <span className="w-6 h-6 rounded-full bg-brandColor text-white font-bold flex items-center justify-center text-xs">
                   4
                 </span>
-                <h4 className="font-bold text-gray-900 dark:text-white">Export & Secure</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white">
+                  Export & Secure
+                </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Lock private notes with a PIN code, and export finalized drafts to PDF, Markdown, HTML, or TXT whenever needed.
+                  Lock private notes with a PIN code, and export finalized
+                  drafts to PDF, Markdown, HTML, or TXT whenever needed.
                 </p>
               </div>
             </div>
@@ -2025,7 +2176,9 @@ export default function OnlineNotepad() {
                   Meeting Minutes & Standup Agendas
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Capture rapid minutes during client calls or daily team standups without heavy desktop applications. Keep task checklists aligned in real time.
+                  Capture rapid minutes during client calls or daily team
+                  standups without heavy desktop applications. Keep task
+                  checklists aligned in real time.
                 </p>
               </div>
 
@@ -2035,7 +2188,9 @@ export default function OnlineNotepad() {
                   Developer Scratchpad & Code Snippets
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Paste API payloads, JSON snippets, regex strings, and SQL fragments. Use monospaced font options and line numbers for clean inspection.
+                  Paste API payloads, JSON snippets, regex strings, and SQL
+                  fragments. Use monospaced font options and line numbers for
+                  clean inspection.
                 </p>
               </div>
 
@@ -2045,7 +2200,9 @@ export default function OnlineNotepad() {
                   Blog Posts & Essay Drafting
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Draft articles in distraction-free Zen mode, monitor Flesch Reading Ease scores, track word targets, and export ready-to-publish Markdown files.
+                  Draft articles in distraction-free Zen mode, monitor Flesch
+                  Reading Ease scores, track word targets, and export
+                  ready-to-publish Markdown files.
                 </p>
               </div>
 
@@ -2055,7 +2212,9 @@ export default function OnlineNotepad() {
                   Confidential Thoughts & Personal Journal
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Keep daily reflections and sensitive notes protected with a client-side PIN. No external server ever inspects or indexes your private writing.
+                  Keep daily reflections and sensitive notes protected with a
+                  client-side PIN. No external server ever inspects or indexes
+                  your private writing.
                 </p>
               </div>
             </div>
@@ -2074,7 +2233,9 @@ export default function OnlineNotepad() {
                   Where are my notes stored, and can anyone see them?
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Your notes are saved exclusively in your browser&apos;s HTML5 localStorage. No notes, drafts, or scratchpads are ever sent to our servers. Only you have access on this device.
+                  Your notes are saved exclusively in your browser&apos;s HTML5
+                  localStorage. No notes, drafts, or scratchpads are ever sent
+                  to our servers. Only you have access on this device.
                 </p>
               </div>
 
@@ -2083,7 +2244,9 @@ export default function OnlineNotepad() {
                   Does this notepad work completely offline?
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Yes! Once this web page is loaded, the entire editor, Markdown parser, word counter, typewriter sound synthesizer, and export engine function without needing an active internet connection.
+                  Yes! Once this web page is loaded, the entire editor, Markdown
+                  parser, word counter, typewriter sound synthesizer, and export
+                  engine function without needing an active internet connection.
                 </p>
               </div>
 
@@ -2092,7 +2255,9 @@ export default function OnlineNotepad() {
                   How does the PIN passcode lock work?
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  When you lock a note with a PIN, the editor content is concealed behind a secure keypad barrier. You can unlock it anytime by entering your chosen PIN.
+                  When you lock a note with a PIN, the editor content is
+                  concealed behind a secure keypad barrier. You can unlock it
+                  anytime by entering your chosen PIN.
                 </p>
               </div>
 
@@ -2101,7 +2266,9 @@ export default function OnlineNotepad() {
                   What formats can I export my notes into?
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  You can export to Plain Text (.txt), Markdown (.md), formatted PDF (.pdf with headers and page counts), standalone HTML (.html), JSON (.json), or send directly to your printer.
+                  You can export to Plain Text (.txt), Markdown (.md), formatted
+                  PDF (.pdf with headers and page counts), standalone HTML
+                  (.html), JSON (.json), or send directly to your printer.
                 </p>
               </div>
             </div>

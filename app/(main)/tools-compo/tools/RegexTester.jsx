@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import {
   Sparkles,
   Play,
@@ -43,7 +49,7 @@ import {
   Terminal,
   FileJson,
   Braces,
-  Bookmark
+  Bookmark,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 import { cn } from "@/lib/utils";
@@ -55,66 +61,92 @@ const DEMO_PRESETS = [
     id: "email",
     title: "Email & Domain Extractor",
     icon: "Mail",
-    description: "Extracts username, domain, and TLD with named capture groups.",
-    pattern: "(?<user>[a-zA-Z0-9._%+-]+)@(?<domain>[a-zA-Z0-9.-]+\\.(?<tld>[a-zA-Z]{2,}))",
+    description:
+      "Extracts username, domain, and TLD with named capture groups.",
+    pattern:
+      "(?<user>[a-zA-Z0-9._%+-]+)@(?<domain>[a-zA-Z0-9.-]+\\.(?<tld>[a-zA-Z]{2,}))",
     flags: { g: true, i: true, m: true, s: false, u: false, y: false, d: true },
     testString: `Contact our support team at support@toolstrek.vercel.app for general queries.
 For enterprise billing, reach out to billing.dept@enterprise-corp.org or sales@cloud-matrix.io.
 Dev inquiries: alex.dev_99@subdomain.example.co.uk or admin@localhost (not matched).
 Legacy backup contacts: old-contact@webmail.net and test.user+filter@gmail.com.`,
     substitution: "[$<user> at $<domain>]",
-    splitLimit: 0
+    splitLimit: 0,
   },
   {
     id: "server-log",
     title: "Web Server Access Logs",
     icon: "Terminal",
-    description: "Parses IP addresses, timestamps, HTTP methods, paths, status codes & bytes.",
-    pattern: "(?<ip>\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\s+-\\s+\\[(?<time>[^\\]]+)\\]\\s+\"(?<method>GET|POST|PUT|DELETE|PATCH)\\s+(?<path>\\S+)\\s+HTTP/\\d\\.\\d\"\\s+(?<status>\\d{3})\\s+(?<bytes>\\d+)",
-    flags: { g: true, i: false, m: true, s: false, u: false, y: false, d: true },
+    description:
+      "Parses IP addresses, timestamps, HTTP methods, paths, status codes & bytes.",
+    pattern:
+      '(?<ip>\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\s+-\\s+\\[(?<time>[^\\]]+)\\]\\s+"(?<method>GET|POST|PUT|DELETE|PATCH)\\s+(?<path>\\S+)\\s+HTTP/\\d\\.\\d"\\s+(?<status>\\d{3})\\s+(?<bytes>\\d+)',
+    flags: {
+      g: true,
+      i: false,
+      m: true,
+      s: false,
+      u: false,
+      y: false,
+      d: true,
+    },
     testString: `192.168.1.105 - [27/Aug/2026:14:32:10 +0000] "GET /api/v1/users?page=2 HTTP/1.1" 200 4821
 10.0.0.42 - [27/Aug/2026:14:32:11 +0000] "POST /api/v1/auth/login HTTP/1.1" 201 1024
 172.16.254.1 - [27/Aug/2026:14:32:15 +0000] "GET /static/css/main.bundle.css HTTP/1.1" 304 0
 192.168.1.18 - [27/Aug/2026:14:32:18 +0000] "DELETE /api/v1/records/894 HTTP/1.1" 403 256
 203.0.113.195 - [27/Aug/2026:14:32:22 +0000] "GET /non-existent-page HTTP/1.1" 404 1520`,
     substitution: "[$<method>] $<path> -> Status: $<status> (Client: $<ip>)",
-    splitLimit: 0
+    splitLimit: 0,
   },
   {
     id: "url",
     title: "URL & Query Parameter Parser",
     icon: "ExternalLink",
-    description: "Extracts protocol, hostname, path, query parameters, and URL fragments.",
-    pattern: "(?<protocol>https?):\\/\\/(?<domain>[a-zA-Z0-9.-]+)(?<path>\\/[^\\s?#]*)?(?:\\?(?<query>[^\\s#]*))?(?:#(?<hash>\\S*))?",
+    description:
+      "Extracts protocol, hostname, path, query parameters, and URL fragments.",
+    pattern:
+      "(?<protocol>https?):\\/\\/(?<domain>[a-zA-Z0-9.-]+)(?<path>\\/[^\\s?#]*)?(?:\\?(?<query>[^\\s#]*))?(?:#(?<hash>\\S*))?",
     flags: { g: true, i: true, m: true, s: false, u: false, y: false, d: true },
     testString: `Visit our main portal at https://toolstrek.vercel.app/tools/regex-tester?theme=dark&mode=full#demo
 API documentation: https://api.toolstrek.vercel.app/v2/docs/authentication?lang=js&strict=true
 External partner service: http://legacy-cdn.internal-network.org:8080/assets/logo.svg
 Short URL: https://bit.ly/3xY89zQ`,
     substitution: "Host: $<domain> | Query: $<query>",
-    splitLimit: 0
+    splitLimit: 0,
   },
   {
     id: "iso-date",
     title: "ISO 8601 Timestamps & Dates",
     icon: "Clock",
-    description: "Captures YYYY-MM-DD dates and optional HH:MM:SS timestamps with timezones.",
-    pattern: "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})(?:T(?<hour>\\d{2}):(?<minute>\\d{2}):(?<second>\\d{2})(?:\\.(?<ms>\\d{3}))?(?<tz>Z|[+-]\\d{2}:?\\d{2})?)?",
-    flags: { g: true, i: false, m: true, s: false, u: false, y: false, d: true },
+    description:
+      "Captures YYYY-MM-DD dates and optional HH:MM:SS timestamps with timezones.",
+    pattern:
+      "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})(?:T(?<hour>\\d{2}):(?<minute>\\d{2}):(?<second>\\d{2})(?:\\.(?<ms>\\d{3}))?(?<tz>Z|[+-]\\d{2}:?\\d{2})?)?",
+    flags: {
+      g: true,
+      i: false,
+      m: true,
+      s: false,
+      u: false,
+      y: false,
+      d: true,
+    },
     testString: `Events schedule:
 - Sprint Planning: 2026-08-27T09:30:00Z
 - Release Deadline: 2026-09-15
 - Server Maintenance: 2026-10-01T23:00:00.500+06:00
 - Historical Record: 1999-12-31T23:59:59Z`,
     substitution: "$<day>/$<month>/$<year> (Time: $<hour>:$<minute>)",
-    splitLimit: 0
+    splitLimit: 0,
   },
   {
     id: "html-tag",
     title: "HTML / JSX Tag Stripper",
     icon: "FileCode",
-    description: "Matches HTML elements with their tag name, attributes, and inner content.",
-    pattern: "<(?<tag>[a-zA-Z0-9]+)(?<attrs>[^>]*)>(?<content>[\\s\\S]*?)<\\/\\k<tag>>",
+    description:
+      "Matches HTML elements with their tag name, attributes, and inner content.",
+    pattern:
+      "<(?<tag>[a-zA-Z0-9]+)(?<attrs>[^>]*)>(?<content>[\\s\\S]*?)<\\/\\k<tag>>",
     flags: { g: true, i: true, m: true, s: false, u: false, y: false, d: true },
     testString: `<div class="card p-4 shadow-lg">
   <h1 id="title" style="color: blue;">Welcome to ToolsTrek</h1>
@@ -122,13 +154,14 @@ Short URL: https://bit.ly/3xY89zQ`,
   <button onClick={handleClick}>Click Here</button>
 </div>`,
     substitution: "[$<tag>] -> $<content>",
-    splitLimit: 0
+    splitLimit: 0,
   },
   {
     id: "hex-colors",
     title: "Hex Color Extractor",
     icon: "Palette",
-    description: "Matches 3, 6, and 8-digit hexadecimal color values (#RGB, #RRGGBB, #RRGGBBAA).",
+    description:
+      "Matches 3, 6, and 8-digit hexadecimal color values (#RGB, #RRGGBB, #RRGGBBAA).",
     pattern: "#(?<hex>[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b",
     flags: { g: true, i: true, m: true, s: false, u: false, y: false, d: true },
     testString: `/* Theme Palette */
@@ -143,23 +176,32 @@ Short URL: https://bit.ly/3xY89zQ`,
   --invalid: #12345z (ignored)
 }`,
     substitution: "rgba(from #$<hex>)",
-    splitLimit: 0
+    splitLimit: 0,
   },
   {
     id: "card-mask",
     title: "Credit Card & Phone Masker",
     icon: "ShieldCheck",
     description: "Matches 16-digit card patterns and formats or masks them.",
-    pattern: "(?<bin>\\d{4})[ -]?(?<mid1>\\d{4})[ -]?(?<mid2>\\d{4})[ -]?(?<last4>\\d{4})",
-    flags: { g: true, i: false, m: true, s: false, u: false, y: false, d: true },
+    pattern:
+      "(?<bin>\\d{4})[ -]?(?<mid1>\\d{4})[ -]?(?<mid2>\\d{4})[ -]?(?<last4>\\d{4})",
+    flags: {
+      g: true,
+      i: false,
+      m: true,
+      s: false,
+      u: false,
+      y: false,
+      d: true,
+    },
     testString: `Sample transactions for testing:
 Visa Card: 4532 8901 2345 6789
 MasterCard: 5412-7512-3412-3456
 Corporate Card: 4000123456789010
 Amex: 3782 822463 10005 (not matched due to 15 digits)`,
     substitution: "$<bin>-****-****-$<last4>",
-    splitLimit: 0
-  }
+    splitLimit: 0,
+  },
 ];
 
 // ─── Theme Accent Styles ──────────────────────────────────────────────────────
@@ -167,78 +209,93 @@ const THEMES = [
   {
     id: "violet",
     name: "Violet Glow",
-    badgeClass: "bg-purple-500/20 text-purple-600 dark:text-purple-300 border-purple-500/30",
-    matchBg: "bg-purple-500/25 dark:bg-purple-500/35 border-purple-500/50 text-purple-900 dark:text-purple-100",
-    matchAltBg: "bg-indigo-500/25 dark:bg-indigo-500/35 border-indigo-500/50 text-indigo-900 dark:text-indigo-100",
+    badgeClass:
+      "bg-purple-500/20 text-purple-600 dark:text-purple-300 border-purple-500/30",
+    matchBg:
+      "bg-purple-500/25 dark:bg-purple-500/35 border-purple-500/50 text-purple-900 dark:text-purple-100",
+    matchAltBg:
+      "bg-indigo-500/25 dark:bg-indigo-500/35 border-indigo-500/50 text-indigo-900 dark:text-indigo-100",
     groupColors: [
       "bg-blue-500/30 border-blue-500/60 text-blue-900 dark:text-blue-200",
       "bg-emerald-500/30 border-emerald-500/60 text-emerald-900 dark:text-emerald-200",
       "bg-amber-500/30 border-amber-500/60 text-amber-900 dark:text-amber-200",
       "bg-pink-500/30 border-pink-500/60 text-pink-900 dark:text-pink-200",
-      "bg-cyan-500/30 border-cyan-500/60 text-cyan-900 dark:text-cyan-200"
+      "bg-cyan-500/30 border-cyan-500/60 text-cyan-900 dark:text-cyan-200",
     ],
-    ringClass: "focus:ring-purple-500/50"
+    ringClass: "focus:ring-purple-500/50",
   },
   {
     id: "cyan",
     name: "Cyber Cyan",
-    badgeClass: "bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 border-cyan-500/30",
-    matchBg: "bg-cyan-500/25 dark:bg-cyan-500/35 border-cyan-500/50 text-cyan-900 dark:text-cyan-100",
-    matchAltBg: "bg-teal-500/25 dark:bg-teal-500/35 border-teal-500/50 text-teal-900 dark:text-teal-100",
+    badgeClass:
+      "bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 border-cyan-500/30",
+    matchBg:
+      "bg-cyan-500/25 dark:bg-cyan-500/35 border-cyan-500/50 text-cyan-900 dark:text-cyan-100",
+    matchAltBg:
+      "bg-teal-500/25 dark:bg-teal-500/35 border-teal-500/50 text-teal-900 dark:text-teal-100",
     groupColors: [
       "bg-sky-500/30 border-sky-500/60 text-sky-900 dark:text-sky-200",
       "bg-emerald-500/30 border-emerald-500/60 text-emerald-900 dark:text-emerald-200",
       "bg-violet-500/30 border-violet-500/60 text-violet-900 dark:text-violet-200",
       "bg-amber-500/30 border-amber-500/60 text-amber-900 dark:text-amber-200",
-      "bg-fuchsia-500/30 border-fuchsia-500/60 text-fuchsia-900 dark:text-fuchsia-200"
+      "bg-fuchsia-500/30 border-fuchsia-500/60 text-fuchsia-900 dark:text-fuchsia-200",
     ],
-    ringClass: "focus:ring-cyan-500/50"
+    ringClass: "focus:ring-cyan-500/50",
   },
   {
     id: "emerald",
     name: "Emerald Matrix",
-    badgeClass: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/30",
-    matchBg: "bg-emerald-500/25 dark:bg-emerald-500/35 border-emerald-500/50 text-emerald-900 dark:text-emerald-100",
-    matchAltBg: "bg-lime-500/25 dark:bg-lime-500/35 border-lime-500/50 text-lime-900 dark:text-lime-100",
+    badgeClass:
+      "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/30",
+    matchBg:
+      "bg-emerald-500/25 dark:bg-emerald-500/35 border-emerald-500/50 text-emerald-900 dark:text-emerald-100",
+    matchAltBg:
+      "bg-lime-500/25 dark:bg-lime-500/35 border-lime-500/50 text-lime-900 dark:text-lime-100",
     groupColors: [
       "bg-teal-500/30 border-teal-500/60 text-teal-900 dark:text-teal-200",
       "bg-blue-500/30 border-blue-500/60 text-blue-900 dark:text-blue-200",
       "bg-amber-500/30 border-amber-500/60 text-amber-900 dark:text-amber-200",
       "bg-purple-500/30 border-purple-500/60 text-purple-900 dark:text-purple-200",
-      "bg-rose-500/30 border-rose-500/60 text-rose-900 dark:text-rose-200"
+      "bg-rose-500/30 border-rose-500/60 text-rose-900 dark:text-rose-200",
     ],
-    ringClass: "focus:ring-emerald-500/50"
+    ringClass: "focus:ring-emerald-500/50",
   },
   {
     id: "amber",
     name: "Sunset Amber",
-    badgeClass: "bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/30",
-    matchBg: "bg-amber-500/25 dark:bg-amber-500/35 border-amber-500/50 text-amber-900 dark:text-amber-100",
-    matchAltBg: "bg-orange-500/25 dark:bg-orange-500/35 border-orange-500/50 text-orange-900 dark:text-orange-100",
+    badgeClass:
+      "bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/30",
+    matchBg:
+      "bg-amber-500/25 dark:bg-amber-500/35 border-amber-500/50 text-amber-900 dark:text-amber-100",
+    matchAltBg:
+      "bg-orange-500/25 dark:bg-orange-500/35 border-orange-500/50 text-orange-900 dark:text-orange-100",
     groupColors: [
       "bg-rose-500/30 border-rose-500/60 text-rose-900 dark:text-rose-200",
       "bg-yellow-500/30 border-yellow-500/60 text-yellow-900 dark:text-yellow-200",
       "bg-cyan-500/30 border-cyan-500/60 text-cyan-900 dark:text-cyan-200",
       "bg-emerald-500/30 border-emerald-500/60 text-emerald-900 dark:text-emerald-200",
-      "bg-purple-500/30 border-purple-500/60 text-purple-900 dark:text-purple-200"
+      "bg-purple-500/30 border-purple-500/60 text-purple-900 dark:text-purple-200",
     ],
-    ringClass: "focus:ring-amber-500/50"
+    ringClass: "focus:ring-amber-500/50",
   },
   {
     id: "rose",
     name: "Rose Quartz",
-    badgeClass: "bg-rose-500/20 text-rose-600 dark:text-rose-300 border-rose-500/30",
-    matchBg: "bg-rose-500/25 dark:bg-rose-500/35 border-rose-500/50 text-rose-900 dark:text-rose-100",
-    matchAltBg: "bg-pink-500/25 dark:bg-pink-500/35 border-pink-500/50 text-pink-900 dark:text-pink-100",
+    badgeClass:
+      "bg-rose-500/20 text-rose-600 dark:text-rose-300 border-rose-500/30",
+    matchBg:
+      "bg-rose-500/25 dark:bg-rose-500/35 border-rose-500/50 text-rose-900 dark:text-rose-100",
+    matchAltBg:
+      "bg-pink-500/25 dark:bg-pink-500/35 border-pink-500/50 text-pink-900 dark:text-pink-100",
     groupColors: [
       "bg-violet-500/30 border-violet-500/60 text-violet-900 dark:text-violet-200",
       "bg-sky-500/30 border-sky-500/60 text-sky-900 dark:text-sky-200",
       "bg-amber-500/30 border-amber-500/60 text-amber-900 dark:text-amber-200",
       "bg-emerald-500/30 border-emerald-500/60 text-emerald-900 dark:text-emerald-200",
-      "bg-indigo-500/30 border-indigo-500/60 text-indigo-900 dark:text-indigo-200"
+      "bg-indigo-500/30 border-indigo-500/60 text-indigo-900 dark:text-indigo-200",
     ],
-    ringClass: "focus:ring-rose-500/50"
-  }
+    ringClass: "focus:ring-rose-500/50",
+  },
 ];
 
 // ─── Regex Cheatsheet Library ────────────────────────────────────────────────
@@ -246,63 +303,203 @@ const CHEATSHEET_CATEGORIES = [
   {
     name: "Character Classes",
     items: [
-      { token: "\\d", label: "Digit [0-9]", desc: "Matches any single decimal digit (0-9)" },
-      { token: "\\D", label: "Non-digit", desc: "Matches any character that is NOT a decimal digit" },
-      { token: "\\w", label: "Word character", desc: "Matches letters, digits, and underscores [a-zA-Z0-9_]" },
-      { token: "\\W", label: "Non-word character", desc: "Matches anything other than a word character" },
-      { token: "\\s", label: "Whitespace", desc: "Matches space, tab, newline, carriage return, form feed" },
-      { token: "\\S", label: "Non-whitespace", desc: "Matches any non-whitespace character" },
-      { token: ".", label: "Any character", desc: "Matches any character except newlines (unless dotAll flag 's' is set)" },
-      { token: "[abc]", label: "Character set", desc: "Matches any character inside the brackets (a, b, or c)" },
-      { token: "[^abc]", label: "Negated set", desc: "Matches any character NOT listed inside the brackets" },
-      { token: "[a-z]", label: "Character range", desc: "Matches any character from 'a' through 'z' in alphabetical order" }
-    ]
+      {
+        token: "\\d",
+        label: "Digit [0-9]",
+        desc: "Matches any single decimal digit (0-9)",
+      },
+      {
+        token: "\\D",
+        label: "Non-digit",
+        desc: "Matches any character that is NOT a decimal digit",
+      },
+      {
+        token: "\\w",
+        label: "Word character",
+        desc: "Matches letters, digits, and underscores [a-zA-Z0-9_]",
+      },
+      {
+        token: "\\W",
+        label: "Non-word character",
+        desc: "Matches anything other than a word character",
+      },
+      {
+        token: "\\s",
+        label: "Whitespace",
+        desc: "Matches space, tab, newline, carriage return, form feed",
+      },
+      {
+        token: "\\S",
+        label: "Non-whitespace",
+        desc: "Matches any non-whitespace character",
+      },
+      {
+        token: ".",
+        label: "Any character",
+        desc: "Matches any character except newlines (unless dotAll flag 's' is set)",
+      },
+      {
+        token: "[abc]",
+        label: "Character set",
+        desc: "Matches any character inside the brackets (a, b, or c)",
+      },
+      {
+        token: "[^abc]",
+        label: "Negated set",
+        desc: "Matches any character NOT listed inside the brackets",
+      },
+      {
+        token: "[a-z]",
+        label: "Character range",
+        desc: "Matches any character from 'a' through 'z' in alphabetical order",
+      },
+    ],
   },
   {
     name: "Anchors & Boundaries",
     items: [
-      { token: "^", label: "Start of string / line", desc: "Matches beginning of input (or start of line with 'm' flag)" },
-      { token: "$", label: "End of string / line", desc: "Matches end of input (or end of line with 'm' flag)" },
-      { token: "\\b", label: "Word boundary", desc: "Matches position where word character meets non-word character" },
-      { token: "\\B", label: "Non-word boundary", desc: "Matches any position that is NOT a word boundary" }
-    ]
+      {
+        token: "^",
+        label: "Start of string / line",
+        desc: "Matches beginning of input (or start of line with 'm' flag)",
+      },
+      {
+        token: "$",
+        label: "End of string / line",
+        desc: "Matches end of input (or end of line with 'm' flag)",
+      },
+      {
+        token: "\\b",
+        label: "Word boundary",
+        desc: "Matches position where word character meets non-word character",
+      },
+      {
+        token: "\\B",
+        label: "Non-word boundary",
+        desc: "Matches any position that is NOT a word boundary",
+      },
+    ],
   },
   {
     name: "Quantifiers",
     items: [
-      { token: "*", label: "0 or more", desc: "Matches preceding element zero or more times (greedy)" },
-      { token: "+", label: "1 or more", desc: "Matches preceding element one or more times (greedy)" },
-      { token: "?", label: "0 or 1 (optional)", desc: "Matches preceding element zero or one time (optional)" },
-      { token: "{n}", label: "Exactly n times", desc: "Matches preceding element exactly n times" },
-      { token: "{n,}", label: "At least n times", desc: "Matches preceding element n or more times" },
-      { token: "{n,m}", label: "Between n and m times", desc: "Matches preceding element between n and m times inclusive" },
-      { token: "*?", label: "Lazy 0 or more", desc: "Matches as few characters as possible (non-greedy)" },
-      { token: "+?", label: "Lazy 1 or more", desc: "Matches at least one character, but fewest possible" }
-    ]
+      {
+        token: "*",
+        label: "0 or more",
+        desc: "Matches preceding element zero or more times (greedy)",
+      },
+      {
+        token: "+",
+        label: "1 or more",
+        desc: "Matches preceding element one or more times (greedy)",
+      },
+      {
+        token: "?",
+        label: "0 or 1 (optional)",
+        desc: "Matches preceding element zero or one time (optional)",
+      },
+      {
+        token: "{n}",
+        label: "Exactly n times",
+        desc: "Matches preceding element exactly n times",
+      },
+      {
+        token: "{n,}",
+        label: "At least n times",
+        desc: "Matches preceding element n or more times",
+      },
+      {
+        token: "{n,m}",
+        label: "Between n and m times",
+        desc: "Matches preceding element between n and m times inclusive",
+      },
+      {
+        token: "*?",
+        label: "Lazy 0 or more",
+        desc: "Matches as few characters as possible (non-greedy)",
+      },
+      {
+        token: "+?",
+        label: "Lazy 1 or more",
+        desc: "Matches at least one character, but fewest possible",
+      },
+    ],
   },
   {
     name: "Groups & Lookarounds",
     items: [
-      { token: "(abc)", label: "Capturing group", desc: "Groups expressions together and remembers the match as $1, $2..." },
-      { token: "(?<name>abc)", label: "Named group", desc: "Captures match into a named group accessible via $<name>" },
-      { token: "(?:abc)", label: "Non-capturing group", desc: "Groups expressions without storing match in backreferences" },
-      { token: "(?=abc)", label: "Positive lookahead", desc: "Asserts that 'abc' immediately follows, without including it in match" },
-      { token: "(?!abc)", label: "Negative lookahead", desc: "Asserts that 'abc' does NOT immediately follow" },
-      { token: "(?<=abc)", label: "Positive lookbehind", desc: "Asserts that 'abc' immediately precedes" },
-      { token: "(?<!abc)", label: "Negative lookbehind", desc: "Asserts that 'abc' does NOT immediately precede" },
-      { token: "a|b", label: "Alternation (OR)", desc: "Matches either expression 'a' or expression 'b'" }
-    ]
+      {
+        token: "(abc)",
+        label: "Capturing group",
+        desc: "Groups expressions together and remembers the match as $1, $2...",
+      },
+      {
+        token: "(?<name>abc)",
+        label: "Named group",
+        desc: "Captures match into a named group accessible via $<name>",
+      },
+      {
+        token: "(?:abc)",
+        label: "Non-capturing group",
+        desc: "Groups expressions without storing match in backreferences",
+      },
+      {
+        token: "(?=abc)",
+        label: "Positive lookahead",
+        desc: "Asserts that 'abc' immediately follows, without including it in match",
+      },
+      {
+        token: "(?!abc)",
+        label: "Negative lookahead",
+        desc: "Asserts that 'abc' does NOT immediately follow",
+      },
+      {
+        token: "(?<=abc)",
+        label: "Positive lookbehind",
+        desc: "Asserts that 'abc' immediately precedes",
+      },
+      {
+        token: "(?<!abc)",
+        label: "Negative lookbehind",
+        desc: "Asserts that 'abc' does NOT immediately precede",
+      },
+      {
+        token: "a|b",
+        label: "Alternation (OR)",
+        desc: "Matches either expression 'a' or expression 'b'",
+      },
+    ],
   },
   {
     name: "Escapes & Special",
     items: [
-      { token: "\\n", label: "Newline", desc: "Line feed character (ASCII 10)" },
-      { token: "\\t", label: "Tab", desc: "Horizontal tab character (ASCII 9)" },
-      { token: "\\r", label: "Carriage return", desc: "Carriage return (ASCII 13)" },
-      { token: "\\\\", label: "Backslash literal", desc: "Escapes backslash character" },
-      { token: "\\/", label: "Slash literal", desc: "Escapes forward slash character" }
-    ]
-  }
+      {
+        token: "\\n",
+        label: "Newline",
+        desc: "Line feed character (ASCII 10)",
+      },
+      {
+        token: "\\t",
+        label: "Tab",
+        desc: "Horizontal tab character (ASCII 9)",
+      },
+      {
+        token: "\\r",
+        label: "Carriage return",
+        desc: "Carriage return (ASCII 13)",
+      },
+      {
+        token: "\\\\",
+        label: "Backslash literal",
+        desc: "Escapes backslash character",
+      },
+      {
+        token: "\\/",
+        label: "Slash literal",
+        desc: "Escapes forward slash character",
+      },
+    ],
+  },
 ];
 
 // Common production-ready patterns for quick-load
@@ -311,74 +508,81 @@ const COMMON_RECIPES = [
     name: "Email (RFC 5322)",
     pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
     flags: "i",
-    desc: "Validates standard email address format."
+    desc: "Validates standard email address format.",
   },
   {
     name: "URL (HTTP/HTTPS)",
-    pattern: "https?:\\/\\/(?:www\\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_+.~#?&/=]*)",
+    pattern:
+      "https?:\\/\\/(?:www\\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_+.~#?&/=]*)",
     flags: "gi",
-    desc: "Matches standard HTTP and HTTPS web URLs."
+    desc: "Matches standard HTTP and HTTPS web URLs.",
   },
   {
     name: "IPv4 Address",
-    pattern: "\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b",
+    pattern:
+      "\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b",
     flags: "g",
-    desc: "Matches valid IPv4 addresses from 0.0.0.0 to 255.255.255.255."
+    desc: "Matches valid IPv4 addresses from 0.0.0.0 to 255.255.255.255.",
   },
   {
     name: "IPv6 Address",
-    pattern: "(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4}:){1,7}:|(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}",
+    pattern:
+      "(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4}:){1,7}:|(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}",
     flags: "gi",
-    desc: "Matches full or abbreviated IPv6 hexadecimal addresses."
+    desc: "Matches full or abbreviated IPv6 hexadecimal addresses.",
   },
   {
     name: "UUID v4",
-    pattern: "\\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\\b",
+    pattern:
+      "\\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\\b",
     flags: "gi",
-    desc: "Matches canonical Universally Unique Identifier version 4."
+    desc: "Matches canonical Universally Unique Identifier version 4.",
   },
   {
     name: "Strong Password",
-    pattern: "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+    pattern:
+      "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
     flags: "",
-    desc: "Min 8 chars, at least 1 uppercase, 1 lowercase, 1 digit, 1 special symbol."
+    desc: "Min 8 chars, at least 1 uppercase, 1 lowercase, 1 digit, 1 special symbol.",
   },
   {
     name: "Phone Number (International)",
-    pattern: "\\+?[1-9]\\d{1,14}(?:\\s*\\([0-9]{1,4}\\))?(?:\\s*[-.\\s]?[0-9]{1,4}){1,5}",
+    pattern:
+      "\\+?[1-9]\\d{1,14}(?:\\s*\\([0-9]{1,4}\\))?(?:\\s*[-.\\s]?[0-9]{1,4}){1,5}",
     flags: "g",
-    desc: "Matches E.164 and international telephone numbers."
+    desc: "Matches E.164 and international telephone numbers.",
   },
   {
     name: "Semantic Versioning (SemVer)",
-    pattern: "^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+    pattern:
+      "^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
     flags: "",
-    desc: "Matches SemVer 2.0.0 strings e.g. v1.2.3-beta.1+build.104"
+    desc: "Matches SemVer 2.0.0 strings e.g. v1.2.3-beta.1+build.104",
   },
   {
     name: "Slug / URL Identifier",
     pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$",
     flags: "",
-    desc: "Matches kebab-case clean URL slugs."
+    desc: "Matches kebab-case clean URL slugs.",
   },
   {
     name: "HTML / XML Tag",
     pattern: "<\\/?([a-zA-Z0-9]+)(?:\\s+[^>]*)?>",
     flags: "gi",
-    desc: "Matches opening and closing HTML tags."
+    desc: "Matches opening and closing HTML tags.",
   },
   {
     name: "JWT (JSON Web Token)",
     pattern: "^[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+\\.?[A-Za-z0-9-_.+/=]*$",
     flags: "",
-    desc: "Validates format of header.payload.signature JWT strings."
+    desc: "Validates format of header.payload.signature JWT strings.",
   },
   {
     name: "Hex Color Code",
     pattern: "^#([0-9a-fA-F]{3,8})$",
     flags: "i",
-    desc: "Matches CSS hex color codes."
-  }
+    desc: "Matches CSS hex color codes.",
+  },
 ];
 
 // ─── AST Token Explainer Engine ──────────────────────────────────────────────
@@ -395,19 +599,21 @@ function explainRegexAST(pattern, flagsStr) {
     u: "Unicode: Full Unicode code point support",
     y: "Sticky: Matches only from the index indicated by lastIndex",
     d: "Has Indices: Generates substring start and end indices",
-    v: "Unicode Sets: Advanced Unicode set operations"
+    v: "Unicode Sets: Advanced Unicode set operations",
   };
 
   if (flagsStr) {
-    const activeFlags = flagsStr.split("").filter((f, i, arr) => arr.indexOf(f) === i);
-    activeFlags.forEach(f => {
+    const activeFlags = flagsStr
+      .split("")
+      .filter((f, i, arr) => arr.indexOf(f) === i);
+    activeFlags.forEach((f) => {
       if (flagDescriptions[f]) {
         explanations.push({
           type: "flag",
           token: `Flag: ${f}`,
           title: `Flag '${f}'`,
           desc: flagDescriptions[f],
-          category: "Configuration"
+          category: "Configuration",
         });
       }
     });
@@ -428,7 +634,7 @@ function explainRegexAST(pattern, flagsStr) {
         token: "^",
         title: "Beginning of String / Line",
         desc: "Matches the position at the start of the string (or start of a line if 'm' multiline flag is enabled).",
-        category: "Anchor"
+        category: "Anchor",
       });
       i++;
       continue;
@@ -440,7 +646,7 @@ function explainRegexAST(pattern, flagsStr) {
         token: "$",
         title: "End of String / Line",
         desc: "Matches the position at the end of the string (or end of a line if 'm' multiline flag is enabled).",
-        category: "Anchor"
+        category: "Anchor",
       });
       i++;
       continue;
@@ -455,23 +661,56 @@ function explainRegexAST(pattern, flagsStr) {
           token: "\\",
           title: "Dangling Escape",
           desc: "Backslash at the end of pattern has no escaped character.",
-          category: "Syntax Error"
+          category: "Syntax Error",
         });
         break;
       }
 
       const escapeTokens = {
-        d: { title: "Digit [0-9]", desc: "Matches any single ASCII decimal digit (0-9)." },
-        D: { title: "Non-Digit", desc: "Matches any character that is NOT a decimal digit." },
-        w: { title: "Word Character", desc: "Matches any ASCII letter, digit, or underscore [a-zA-Z0-9_]." },
-        W: { title: "Non-Word Character", desc: "Matches any character that is NOT a letter, digit, or underscore." },
-        s: { title: "Whitespace Character", desc: "Matches space, tab, newline, carriage return, or form feed." },
-        S: { title: "Non-Whitespace Character", desc: "Matches any character that is NOT whitespace." },
-        b: { title: "Word Boundary", desc: "Matches a position where a word character meets a non-word character or string boundary." },
-        B: { title: "Non-Word Boundary", desc: "Matches any position that is NOT a word boundary." },
-        n: { title: "Newline Character", desc: "Matches ASCII Line Feed (LF, \\n, 0x0A)." },
-        r: { title: "Carriage Return", desc: "Matches ASCII Carriage Return (CR, \\r, 0x0D)." },
-        t: { title: "Tab Character", desc: "Matches horizontal tab (\\t, 0x09)." }
+        d: {
+          title: "Digit [0-9]",
+          desc: "Matches any single ASCII decimal digit (0-9).",
+        },
+        D: {
+          title: "Non-Digit",
+          desc: "Matches any character that is NOT a decimal digit.",
+        },
+        w: {
+          title: "Word Character",
+          desc: "Matches any ASCII letter, digit, or underscore [a-zA-Z0-9_].",
+        },
+        W: {
+          title: "Non-Word Character",
+          desc: "Matches any character that is NOT a letter, digit, or underscore.",
+        },
+        s: {
+          title: "Whitespace Character",
+          desc: "Matches space, tab, newline, carriage return, or form feed.",
+        },
+        S: {
+          title: "Non-Whitespace Character",
+          desc: "Matches any character that is NOT whitespace.",
+        },
+        b: {
+          title: "Word Boundary",
+          desc: "Matches a position where a word character meets a non-word character or string boundary.",
+        },
+        B: {
+          title: "Non-Word Boundary",
+          desc: "Matches any position that is NOT a word boundary.",
+        },
+        n: {
+          title: "Newline Character",
+          desc: "Matches ASCII Line Feed (LF, \\n, 0x0A).",
+        },
+        r: {
+          title: "Carriage Return",
+          desc: "Matches ASCII Carriage Return (CR, \\r, 0x0D).",
+        },
+        t: {
+          title: "Tab Character",
+          desc: "Matches horizontal tab (\\t, 0x09).",
+        },
       };
 
       if (escapeTokens[nextChar]) {
@@ -480,7 +719,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: `\\${nextChar}`,
           title: escapeTokens[nextChar].title,
           desc: escapeTokens[nextChar].desc,
-          category: "Character Escape"
+          category: "Character Escape",
         });
       } else if (nextChar === "k" && pattern[i + 2] === "<") {
         // Named backreference \k<name>
@@ -492,7 +731,7 @@ function explainRegexAST(pattern, flagsStr) {
             token: `\\k<${name}>`,
             title: `Named Backreference: '${name}'`,
             desc: `Matches the exact text captured by the named group '${name}'.`,
-            category: "Backreference"
+            category: "Backreference",
           });
           i = closeIdx + 1;
           continue;
@@ -504,7 +743,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: `\\${nextChar}`,
           title: `Numbered Backreference: Group #${nextChar}`,
           desc: `Matches the exact text captured by capturing group #${nextChar}.`,
-          category: "Backreference"
+          category: "Backreference",
         });
       } else {
         explanations.push({
@@ -512,7 +751,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: `\\${nextChar}`,
           title: `Escaped Literal: '${nextChar}'`,
           desc: `Matches the literal character '${nextChar}'.`,
-          category: "Literal"
+          category: "Literal",
         });
       }
       i += 2;
@@ -531,7 +770,7 @@ function explainRegexAST(pattern, flagsStr) {
             token: `(?<${groupName}>...)`,
             title: `Named Capture Group: '${groupName}'`,
             desc: `Creates a named capturing group '${groupName}' accessible in results and substitutions.`,
-            category: "Grouping"
+            category: "Grouping",
           });
           i = closeIdx + 1;
           continue;
@@ -542,7 +781,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: "(?:...)",
           title: "Non-Capturing Group",
           desc: "Groups sub-expressions without saving the matched substring in numbered backreferences.",
-          category: "Grouping"
+          category: "Grouping",
         });
         i += 3;
         continue;
@@ -552,7 +791,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: "(?=...)",
           title: "Positive Lookahead",
           desc: "Asserts that the sub-expression matches what immediately follows, without consuming characters.",
-          category: "Lookaround"
+          category: "Lookaround",
         });
         i += 3;
         continue;
@@ -562,7 +801,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: "(?!...)",
           title: "Negative Lookahead",
           desc: "Asserts that the sub-expression does NOT match what immediately follows.",
-          category: "Lookaround"
+          category: "Lookaround",
         });
         i += 3;
         continue;
@@ -572,7 +811,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: "(?<=...)",
           title: "Positive Lookbehind",
           desc: "Asserts that the sub-expression matches what immediately precedes the current position.",
-          category: "Lookaround"
+          category: "Lookaround",
         });
         i += 4;
         continue;
@@ -582,7 +821,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: "(?<!...)",
           title: "Negative Lookbehind",
           desc: "Asserts that the sub-expression does NOT match what immediately precedes.",
-          category: "Lookaround"
+          category: "Lookaround",
         });
         i += 4;
         continue;
@@ -593,7 +832,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: "(...)",
           title: `Capturing Group #${groupCounter}`,
           desc: `Groups sub-expressions and captures the matched text into backreference $${groupCounter}.`,
-          category: "Grouping"
+          category: "Grouping",
         });
         i++;
         continue;
@@ -620,7 +859,7 @@ function explainRegexAST(pattern, flagsStr) {
           desc: isNegated
             ? `Matches any character EXCEPT those specified in ${setContent}.`
             : `Matches any single character listed inside ${setContent}.`,
-          category: "Character Class"
+          category: "Character Class",
         });
         i = closeIdx + 1;
         continue;
@@ -633,11 +872,13 @@ function explainRegexAST(pattern, flagsStr) {
       explanations.push({
         type: "quantifier",
         token: isLazy ? "*?" : "*",
-        title: isLazy ? "0 or More Times (Lazy / Non-Greedy)" : "0 or More Times (Greedy)",
+        title: isLazy
+          ? "0 or More Times (Lazy / Non-Greedy)"
+          : "0 or More Times (Greedy)",
         desc: isLazy
           ? "Matches the preceding item zero or more times, matching as few characters as possible."
           : "Matches the preceding item zero or more times, matching as many characters as possible.",
-        category: "Quantifier"
+        category: "Quantifier",
       });
       i += isLazy ? 2 : 1;
       continue;
@@ -648,11 +889,13 @@ function explainRegexAST(pattern, flagsStr) {
       explanations.push({
         type: "quantifier",
         token: isLazy ? "+?" : "+",
-        title: isLazy ? "1 or More Times (Lazy / Non-Greedy)" : "1 or More Times (Greedy)",
+        title: isLazy
+          ? "1 or More Times (Lazy / Non-Greedy)"
+          : "1 or More Times (Greedy)",
         desc: isLazy
           ? "Matches the preceding item one or more times, matching as few characters as possible."
           : "Matches the preceding item one or more times, matching as many characters as possible.",
-        category: "Quantifier"
+        category: "Quantifier",
       });
       i += isLazy ? 2 : 1;
       continue;
@@ -664,7 +907,7 @@ function explainRegexAST(pattern, flagsStr) {
         token: "?",
         title: "Optional (0 or 1 Time)",
         desc: "Matches the preceding item zero or one time.",
-        category: "Quantifier"
+        category: "Quantifier",
       });
       i++;
       continue;
@@ -680,7 +923,7 @@ function explainRegexAST(pattern, flagsStr) {
           token: isLazy ? `${rangeStr}?` : rangeStr,
           title: `Custom Quantifier: ${rangeStr}`,
           desc: `Matches the preceding item within repetitions specified by ${rangeStr}${isLazy ? " (lazy mode)" : ""}.`,
-          category: "Quantifier"
+          category: "Quantifier",
         });
         i = closeIdx + 1 + (isLazy ? 1 : 0);
         continue;
@@ -694,7 +937,7 @@ function explainRegexAST(pattern, flagsStr) {
         token: "|",
         title: "Alternation (OR)",
         desc: "Matches either the expression on the left or the expression on the right.",
-        category: "Logic"
+        category: "Logic",
       });
       i++;
       continue;
@@ -707,7 +950,7 @@ function explainRegexAST(pattern, flagsStr) {
         token: ".",
         title: "Any Character (Wildcard)",
         desc: "Matches any character (except line breaks, unless 's' dotAll flag is set).",
-        category: "Character Class"
+        category: "Character Class",
       });
       i++;
       continue;
@@ -716,10 +959,7 @@ function explainRegexAST(pattern, flagsStr) {
     // Collect consecutive plain literal characters
     let literalBuf = char;
     i++;
-    while (
-      i < len &&
-      !"^$\\()[]{}*+?|.".includes(pattern[i])
-    ) {
+    while (i < len && !"^$\\()[]{}*+?|.".includes(pattern[i])) {
       literalBuf += pattern[i];
       i++;
     }
@@ -729,7 +969,7 @@ function explainRegexAST(pattern, flagsStr) {
       token: literalBuf,
       title: `Literal: "${literalBuf}"`,
       desc: `Matches the exact literal text "${literalBuf}".`,
-      category: "Literal"
+      category: "Literal",
     });
   }
 
@@ -738,7 +978,9 @@ function explainRegexAST(pattern, flagsStr) {
 
 // ─── Code Snippet Generator Engine ──────────────────────────────────────────
 function generateRegexCode(language, pattern, flags, testString, substitution) {
-  const safePattern = (pattern || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  const safePattern = (pattern || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"');
   const safeRawPattern = pattern || "";
   const flagsStr = Object.entries(flags)
     .filter(([_, val]) => val)
@@ -965,7 +1207,7 @@ const EMPTY_EVALUATION_RESULT = {
   totalMatches: 0,
   totalGroups: 0,
   execTimeMs: 0,
-  timeout: false
+  timeout: false,
 };
 
 export default function RegexTester() {
@@ -977,13 +1219,13 @@ export default function RegexTester() {
 
   // ─── Flag States ────────────────────────────────────────────────────────────
   const [flags, setFlags] = useState({
-    g: true,  // global
+    g: true, // global
     i: false, // ignoreCase
-    m: true,  // multiline
+    m: true, // multiline
     s: false, // dotAll
     u: false, // unicode
     y: false, // sticky
-    d: false  // hasIndices
+    d: false, // hasIndices
   });
 
   // ─── UI & Mode States ───────────────────────────────────────────────────────
@@ -1002,7 +1244,9 @@ export default function RegexTester() {
 
   // Advanced Replace Option: Custom JavaScript Function
   const [useJsReplace, setUseJsReplace] = useState(false);
-  const [jsReplaceCode, setJsReplaceCode] = useState("return match.toUpperCase();");
+  const [jsReplaceCode, setJsReplaceCode] = useState(
+    "return match.toUpperCase();",
+  );
 
   // Filter for matches list
   const [matchSearchFilter, setMatchSearchFilter] = useState("");
@@ -1040,7 +1284,7 @@ export default function RegexTester() {
                 s: !!parsed.f.s,
                 u: !!parsed.f.u,
                 y: !!parsed.f.y,
-                d: !!parsed.f.d
+                d: !!parsed.f.d,
               });
             }
             toast.success("Loaded shared Regex workspace!");
@@ -1061,9 +1305,9 @@ export default function RegexTester() {
   }, [flags]);
 
   const toggleFlag = (flagKey) => {
-    setFlags(prev => ({
+    setFlags((prev) => ({
       ...prev,
-      [flagKey]: !prev[flagKey]
+      [flagKey]: !prev[flagKey],
     }));
   };
 
@@ -1080,7 +1324,7 @@ export default function RegexTester() {
         totalMatches: 0,
         totalGroups: 0,
         execTimeMs: 0,
-        timeout: false
+        timeout: false,
       };
     }
 
@@ -1096,7 +1340,7 @@ export default function RegexTester() {
         totalMatches: 0,
         totalGroups: 0,
         execTimeMs: 0,
-        timeout: false
+        timeout: false,
       };
     }
 
@@ -1109,7 +1353,7 @@ export default function RegexTester() {
         totalMatches: 0,
         totalGroups: 0,
         execTimeMs: 0,
-        timeout: false
+        timeout: false,
       };
     }
 
@@ -1140,16 +1384,16 @@ export default function RegexTester() {
             groups.push({
               index: g,
               value: match[g] !== undefined ? match[g] : null,
-              name: null
+              name: null,
             });
           }
 
           // Extract named groups if present
           const namedGroups = match.groups ? { ...match.groups } : null;
           if (namedGroups) {
-            Object.keys(namedGroups).forEach(name => {
+            Object.keys(namedGroups).forEach((name) => {
               const val = namedGroups[name];
-              const existing = groups.find(grp => grp.value === val);
+              const existing = groups.find((grp) => grp.value === val);
               if (existing) {
                 existing.name = name;
               }
@@ -1175,7 +1419,7 @@ export default function RegexTester() {
             groups,
             namedGroups,
             line: lineNum,
-            col: colNum
+            col: colNum,
           });
 
           // Prevent zero-length infinite loop
@@ -1184,7 +1428,10 @@ export default function RegexTester() {
           }
 
           // Safety guard against massive loops or timeout
-          if (iterations >= maxIterations || performance.now() - startTime > 100) {
+          if (
+            iterations >= maxIterations ||
+            performance.now() - startTime > 100
+          ) {
             if (performance.now() - startTime > 100) timeout = true;
             break;
           }
@@ -1203,15 +1450,15 @@ export default function RegexTester() {
             groups.push({
               index: g,
               value: match[g] !== undefined ? match[g] : null,
-              name: null
+              name: null,
             });
           }
 
           const namedGroups = match.groups ? { ...match.groups } : null;
           if (namedGroups) {
-            Object.keys(namedGroups).forEach(name => {
+            Object.keys(namedGroups).forEach((name) => {
               const val = namedGroups[name];
-              const existing = groups.find(grp => grp.value === val);
+              const existing = groups.find((grp) => grp.value === val);
               if (existing) {
                 existing.name = name;
               }
@@ -1234,7 +1481,7 @@ export default function RegexTester() {
             groups,
             namedGroups,
             line: lineNum,
-            col: colNum
+            col: colNum,
           });
         }
       }
@@ -1247,7 +1494,7 @@ export default function RegexTester() {
         totalMatches: 0,
         totalGroups: 0,
         execTimeMs: 0,
-        timeout: false
+        timeout: false,
       };
     }
 
@@ -1261,11 +1508,13 @@ export default function RegexTester() {
       totalMatches: matches.length,
       totalGroups: groupCountMax,
       execTimeMs,
-      timeout
+      timeout,
     };
   }, [pattern, flagsString, testString, maxMatchesLimit, flags.g]);
 
-  const [evaluationResult, setEvaluationResult] = useState(EMPTY_EVALUATION_RESULT);
+  const [evaluationResult, setEvaluationResult] = useState(
+    EMPTY_EVALUATION_RESULT,
+  );
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -1291,42 +1540,59 @@ export default function RegexTester() {
           "offset",
           "string",
           "groups",
-          jsReplaceCode
+          jsReplaceCode,
         );
 
-        const replaced = testString.replace(evaluationResult.regex, (...args) => {
-          replaceCount++;
-          try {
-            return customFn(...args);
-          } catch (e) {
-            return args[0]; // fallback
-          }
-        });
+        const replaced = testString.replace(
+          evaluationResult.regex,
+          (...args) => {
+            replaceCount++;
+            try {
+              return customFn(...args);
+            } catch (e) {
+              return args[0]; // fallback
+            }
+          },
+        );
 
         return { text: replaced, count: replaceCount, error: null };
       } else {
         // Standard token replacement
         let replaceCount = 0;
-        const replaced = testString.replace(evaluationResult.regex, (...args) => {
-          replaceCount++;
-          // Standard JS replacement handling
-          return substitution.replace(/\$([$&`']|\d+|\{([^}]+)\}|<([^>]+)>)/g, (orig, token, bracketName, angleName) => {
-            const name = bracketName || angleName;
-            if (name) {
-              const groupsObj = args[args.length - 1];
-              return (groupsObj && groupsObj[name] !== undefined) ? groupsObj[name] : orig;
-            }
-            if (token === "$") return "$";
-            if (token === "&") return args[0];
-            if (token === "`") return args[args.length - 2] ? testString.slice(0, args[args.length - 2]) : "";
-            if (token === "'") return testString.slice((args[args.length - 2] || 0) + args[0].length);
-            const num = parseInt(token, 10);
-            if (!isNaN(num) && num > 0 && num < args.length - 2) {
-              return args[num] !== undefined ? args[num] : "";
-            }
-            return orig;
-          });
-        });
+        const replaced = testString.replace(
+          evaluationResult.regex,
+          (...args) => {
+            replaceCount++;
+            // Standard JS replacement handling
+            return substitution.replace(
+              /\$([$&`']|\d+|\{([^}]+)\}|<([^>]+)>)/g,
+              (orig, token, bracketName, angleName) => {
+                const name = bracketName || angleName;
+                if (name) {
+                  const groupsObj = args[args.length - 1];
+                  return groupsObj && groupsObj[name] !== undefined
+                    ? groupsObj[name]
+                    : orig;
+                }
+                if (token === "$") return "$";
+                if (token === "&") return args[0];
+                if (token === "`")
+                  return args[args.length - 2]
+                    ? testString.slice(0, args[args.length - 2])
+                    : "";
+                if (token === "'")
+                  return testString.slice(
+                    (args[args.length - 2] || 0) + args[0].length,
+                  );
+                const num = parseInt(token, 10);
+                if (!isNaN(num) && num > 0 && num < args.length - 2) {
+                  return args[num] !== undefined ? args[num] : "";
+                }
+                return orig;
+              },
+            );
+          },
+        );
 
         return { text: replaced, count: replaceCount, error: null };
       }
@@ -1342,9 +1608,10 @@ export default function RegexTester() {
     }
 
     try {
-      const parts = splitLimit > 0
-        ? testString.split(evaluationResult.regex, splitLimit)
-        : testString.split(evaluationResult.regex);
+      const parts =
+        splitLimit > 0
+          ? testString.split(evaluationResult.regex, splitLimit)
+          : testString.split(evaluationResult.regex);
       return parts;
     } catch (e) {
       return [];
@@ -1358,7 +1625,7 @@ export default function RegexTester() {
 
   // Current Theme colors
   const themeObj = useMemo(() => {
-    return THEMES.find(t => t.id === selectedTheme) || THEMES[0];
+    return THEMES.find((t) => t.id === selectedTheme) || THEMES[0];
   }, [selectedTheme]);
 
   // ─── Synchronized Scroll Handling ───────────────────────────────────────────
@@ -1412,7 +1679,7 @@ export default function RegexTester() {
         p: pattern,
         t: testString,
         s: substitution,
-        f: flags
+        f: flags,
       };
       const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
       const url = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
@@ -1439,7 +1706,9 @@ export default function RegexTester() {
       const content = event.target?.result;
       if (typeof content === "string") {
         setTestString(content);
-        toast.success(`Loaded file: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
+        toast.success(
+          `Loaded file: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`,
+        );
       }
     };
     reader.readAsText(file);
@@ -1461,8 +1730,17 @@ export default function RegexTester() {
       mimeType = "application/json";
       extension = "json";
     } else if (format === "csv") {
-      const headers = ["Index", "Match", "Start", "End", "Length", "Line", "Col", "Groups"];
-      const rows = evaluationResult.matches.map(m => [
+      const headers = [
+        "Index",
+        "Match",
+        "Start",
+        "End",
+        "Length",
+        "Line",
+        "Col",
+        "Groups",
+      ];
+      const rows = evaluationResult.matches.map((m) => [
         m.id,
         `"${m.match.replace(/"/g, '""')}"`,
         m.start,
@@ -1470,13 +1748,16 @@ export default function RegexTester() {
         m.length,
         m.line,
         m.col,
-        `"${m.groups.map(g => (g.name ? `${g.name}: ` : "") + (g.value || "")).join("; ").replace(/"/g, '""')}"`
+        `"${m.groups
+          .map((g) => (g.name ? `${g.name}: ` : "") + (g.value || ""))
+          .join("; ")
+          .replace(/"/g, '""')}"`,
       ]);
-      content = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      content = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
       mimeType = "text/csv";
       extension = "csv";
     } else {
-      content = evaluationResult.matches.map(m => m.match).join("\n");
+      content = evaluationResult.matches.map((m) => m.match).join("\n");
       mimeType = "text/plain";
       extension = "txt";
     }
@@ -1488,7 +1769,9 @@ export default function RegexTester() {
     a.download = `regex-matches-${Date.now()}.${extension}`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success(`Exported ${evaluationResult.matches.length} matches as .${extension}!`);
+    toast.success(
+      `Exported ${evaluationResult.matches.length} matches as .${extension}!`,
+    );
   };
 
   // ─── Render Highlighted Overlay Text ────────────────────────────────────────
@@ -1496,7 +1779,8 @@ export default function RegexTester() {
     if (!testString) {
       return (
         <span className="text-muted-foreground/40 italic">
-          Test string is empty. Type or paste your sample text above, or click &quot;Load Demo Data&quot; to test.
+          Test string is empty. Type or paste your sample text above, or click
+          &quot;Load Demo Data&quot; to test.
         </span>
       );
     }
@@ -1520,9 +1804,17 @@ export default function RegexTester() {
       if (m.start > lastIndex) {
         const unmatchedText = testString.substring(lastIndex, m.start);
         chunks.push(
-          <span key={`unmatch-${lastIndex}`} className={invertMatch ? themeObj.matchBg : ""}>
-            {showWhitespace ? unmatchedText.replace(/ /g, "·").replace(/\t/g, "⇥\t").replace(/\n/g, "↵\n") : unmatchedText}
-          </span>
+          <span
+            key={`unmatch-${lastIndex}`}
+            className={invertMatch ? themeObj.matchBg : ""}
+          >
+            {showWhitespace
+              ? unmatchedText
+                  .replace(/ /g, "·")
+                  .replace(/\t/g, "⇥\t")
+                  .replace(/\n/g, "↵\n")
+              : unmatchedText}
+          </span>,
         );
       }
 
@@ -1538,13 +1830,23 @@ export default function RegexTester() {
           onMouseLeave={() => setHoveredMatchIdx(null)}
           className={cn(
             "rounded-sm px-0.5 transition-all duration-150 relative inline font-mono",
-            invertMatch ? "bg-transparent text-foreground" : (isAlt ? themeObj.matchAltBg : themeObj.matchBg),
-            isHovered && "ring-2 ring-brandColor ring-offset-1 font-semibold z-10"
+            invertMatch
+              ? "bg-transparent text-foreground"
+              : isAlt
+                ? themeObj.matchAltBg
+                : themeObj.matchBg,
+            isHovered &&
+              "ring-2 ring-brandColor ring-offset-1 font-semibold z-10",
           )}
           title={`Match #${m.id} at [${m.start}, ${m.end}]`}
         >
-          {showWhitespace ? matchText.replace(/ /g, "·").replace(/\t/g, "⇥\t").replace(/\n/g, "↵\n") : matchText}
-        </mark>
+          {showWhitespace
+            ? matchText
+                .replace(/ /g, "·")
+                .replace(/\t/g, "⇥\t")
+                .replace(/\n/g, "↵\n")
+            : matchText}
+        </mark>,
       );
 
       lastIndex = m.end;
@@ -1554,9 +1856,17 @@ export default function RegexTester() {
     if (lastIndex < testString.length) {
       const tailText = testString.substring(lastIndex);
       chunks.push(
-        <span key={`unmatch-tail`} className={invertMatch ? themeObj.matchBg : ""}>
-          {showWhitespace ? tailText.replace(/ /g, "·").replace(/\t/g, "⇥\t").replace(/\n/g, "↵\n") : tailText}
-        </span>
+        <span
+          key={`unmatch-tail`}
+          className={invertMatch ? themeObj.matchBg : ""}
+        >
+          {showWhitespace
+            ? tailText
+                .replace(/ /g, "·")
+                .replace(/\t/g, "⇥\t")
+                .replace(/\n/g, "↵\n")
+            : tailText}
+        </span>,
       );
     }
 
@@ -1567,36 +1877,23 @@ export default function RegexTester() {
   const filteredMatches = useMemo(() => {
     if (!matchSearchFilter.trim()) return evaluationResult.matches;
     const q = matchSearchFilter.toLowerCase();
-    return evaluationResult.matches.filter(m =>
-      m.match.toLowerCase().includes(q) ||
-      m.groups.some(g => g.value && g.value.toLowerCase().includes(q)) ||
-      (m.namedGroups && Object.entries(m.namedGroups).some(([k, v]) => k.toLowerCase().includes(q) || (v && v.toLowerCase().includes(q))))
+    return evaluationResult.matches.filter(
+      (m) =>
+        m.match.toLowerCase().includes(q) ||
+        m.groups.some((g) => g.value && g.value.toLowerCase().includes(q)) ||
+        (m.namedGroups &&
+          Object.entries(m.namedGroups).some(
+            ([k, v]) =>
+              k.toLowerCase().includes(q) || (v && v.toLowerCase().includes(q)),
+          )),
     );
   }, [evaluationResult.matches, matchSearchFilter]);
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       <div className="flex flex-col gap-6 w-full text-foreground pb-12">
-
         {/* ─── Hero Header & Toolbar ────────────────────────────────────── */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-6">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-brandColor/10 text-brandColor dark:bg-brandColor/20 border border-brandColor/20">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                Regex Tester & Debugger
-              </h1>
-              <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-brandColor/10 text-brandColor border border-brandColor/20 hidden sm:inline-flex items-center gap-1">
-                <Sparkles className="w-3 h-3" /> ECMAScript & PCRE
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground mt-1.5 max-w-2xl">
-              Professional, real-time regular expression tester with interactive match inspection, syntax explanation, instant substitutions, multi-language code generation, and zero initial demo data.
-            </p>
-          </div>
-
           {/* Action Toolbar */}
           <div className="flex items-center flex-wrap gap-2">
             {/* Demo Data Button with Dropdown Menu */}
@@ -1609,7 +1906,12 @@ export default function RegexTester() {
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Load Demo Data</span>
-                <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", showDemoMenu && "rotate-180")} />
+                <ChevronDown
+                  className={cn(
+                    "w-3.5 h-3.5 transition-transform",
+                    showDemoMenu && "rotate-180",
+                  )}
+                />
               </button>
 
               {/* Demo Presets Dropdown */}
@@ -1629,7 +1931,7 @@ export default function RegexTester() {
                       </span>
                     </div>
                     <div className="max-h-80 overflow-y-auto divide-y divide-border/30 py-1">
-                      {DEMO_PRESETS.map(preset => (
+                      {DEMO_PRESETS.map((preset) => (
                         <button
                           key={preset.id}
                           onClick={() => loadPreset(preset)}
@@ -1646,7 +1948,11 @@ export default function RegexTester() {
                               {preset.description}
                             </p>
                             <code className="text-[10px] text-muted-foreground/80 font-mono block truncate mt-1 bg-muted px-1.5 py-0.5 rounded border border-border/40">
-                              /{preset.pattern}/{Object.entries(preset.flags).filter(([_, v]) => v).map(([k]) => k).join("")}
+                              /{preset.pattern}/
+                              {Object.entries(preset.flags)
+                                .filter(([_, v]) => v)
+                                .map(([k]) => k)
+                                .join("")}
                             </code>
                           </div>
                         </button>
@@ -1692,13 +1998,23 @@ export default function RegexTester() {
         {/* ─── Main Pattern Input Box & Flags Strip ───────────────────────── */}
         <div className="flex flex-col gap-3 p-4 sm:p-5 rounded-2xl bg-card border border-border shadow-sm backdrop-blur-md">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label htmlFor="regex-pattern-input" className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+            <label
+              htmlFor="regex-pattern-input"
+              className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5"
+            >
               <Search className="w-3.5 h-3.5 text-brandColor" />
               <span>Regular Expression Pattern</span>
             </label>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span>Execution Time:</span>
-              <span className={cn("font-mono font-bold", evaluationResult.execTimeMs > 10 ? "text-amber-500" : "text-emerald-500")}>
+              <span
+                className={cn(
+                  "font-mono font-bold",
+                  evaluationResult.execTimeMs > 10
+                    ? "text-amber-500"
+                    : "text-emerald-500",
+                )}
+              >
                 {evaluationResult.execTimeMs} ms
               </span>
             </div>
@@ -1706,7 +2022,9 @@ export default function RegexTester() {
 
           {/* Regex Input Bar */}
           <div className="relative flex items-center rounded-xl bg-background border border-border/80 focus-within:border-brandColor focus-within:ring-2 focus-within:ring-brandColor/20 transition-all font-mono text-sm sm:text-base">
-            <span className="pl-3.5 pr-1 text-muted-foreground/60 select-none font-bold text-lg">/</span>
+            <span className="pl-3.5 pr-1 text-muted-foreground/60 select-none font-bold text-lg">
+              /
+            </span>
             <input
               id="regex-pattern-input"
               type="text"
@@ -1717,7 +2035,9 @@ export default function RegexTester() {
               spellCheck={false}
               autoComplete="off"
             />
-            <span className="px-1 text-muted-foreground/60 select-none font-bold text-lg">/</span>
+            <span className="px-1 text-muted-foreground/60 select-none font-bold text-lg">
+              /
+            </span>
             <span className="pr-3.5 font-bold text-brandColor select-none tracking-widest text-sm">
               {flagsString || "—"}
             </span>
@@ -1739,7 +2059,11 @@ export default function RegexTester() {
             <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs animate-fadeIn">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold">Catastrophic Backtracking Guard:</span> Execution paused after 100ms to prevent browser freeze. Consider optimizing your quantifiers (e.g. avoid nested greedy loops).
+                <span className="font-bold">
+                  Catastrophic Backtracking Guard:
+                </span>{" "}
+                Execution paused after 100ms to prevent browser freeze. Consider
+                optimizing your quantifiers (e.g. avoid nested greedy loops).
               </div>
             </div>
           )}
@@ -1747,15 +2071,45 @@ export default function RegexTester() {
           {/* Interactive Flags Modifier Strip */}
           <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-border/40">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-semibold text-muted-foreground mr-1">Flags:</span>
+              <span className="text-xs font-semibold text-muted-foreground mr-1">
+                Flags:
+              </span>
               {[
-                { key: "g", label: "global", desc: "g - Global match (all occurrences)" },
-                { key: "i", label: "ignore case", desc: "i - Case-insensitive match" },
-                { key: "m", label: "multiline", desc: "m - Multiline mode (^ and $ match line bounds)" },
-                { key: "s", label: "dotAll", desc: "s - Dot matches newlines (\\n)" },
-                { key: "u", label: "unicode", desc: "u - Full Unicode pattern support" },
-                { key: "y", label: "sticky", desc: "y - Match only from lastIndex" },
-                { key: "d", label: "hasIndices", desc: "d - Generate substring match indices" }
+                {
+                  key: "g",
+                  label: "global",
+                  desc: "g - Global match (all occurrences)",
+                },
+                {
+                  key: "i",
+                  label: "ignore case",
+                  desc: "i - Case-insensitive match",
+                },
+                {
+                  key: "m",
+                  label: "multiline",
+                  desc: "m - Multiline mode (^ and $ match line bounds)",
+                },
+                {
+                  key: "s",
+                  label: "dotAll",
+                  desc: "s - Dot matches newlines (\\n)",
+                },
+                {
+                  key: "u",
+                  label: "unicode",
+                  desc: "u - Full Unicode pattern support",
+                },
+                {
+                  key: "y",
+                  label: "sticky",
+                  desc: "y - Match only from lastIndex",
+                },
+                {
+                  key: "d",
+                  label: "hasIndices",
+                  desc: "d - Generate substring match indices",
+                },
               ].map(({ key, label, desc }) => (
                 <button
                   key={key}
@@ -1764,12 +2118,14 @@ export default function RegexTester() {
                     "px-2.5 py-1 rounded-lg text-xs font-mono font-semibold transition-all border cursor-pointer",
                     flags[key]
                       ? "bg-brandColor text-white border-brandColor shadow-sm shadow-brandColor/20"
-                      : "bg-muted/50 text-muted-foreground border-border hover:bg-muted hover:text-foreground"
+                      : "bg-muted/50 text-muted-foreground border-border hover:bg-muted hover:text-foreground",
                   )}
                   title={desc}
                 >
                   <span className="font-bold uppercase">{key}</span>
-                  <span className="ml-1 text-[10px] font-normal opacity-80 hidden sm:inline">{label}</span>
+                  <span className="ml-1 text-[10px] font-normal opacity-80 hidden sm:inline">
+                    {label}
+                  </span>
                 </button>
               ))}
             </div>
@@ -1777,11 +2133,15 @@ export default function RegexTester() {
             {/* Quick Stats Pill */}
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
               <div className="flex items-center gap-1 font-mono">
-                <span className="font-bold text-foreground">{evaluationResult.totalMatches}</span>
+                <span className="font-bold text-foreground">
+                  {evaluationResult.totalMatches}
+                </span>
                 <span>matches</span>
               </div>
               <div className="flex items-center gap-1 font-mono">
-                <span className="font-bold text-foreground">{evaluationResult.totalGroups}</span>
+                <span className="font-bold text-foreground">
+                  {evaluationResult.totalGroups}
+                </span>
                 <span>groups</span>
               </div>
             </div>
@@ -1791,13 +2151,37 @@ export default function RegexTester() {
         {/* ─── Mode Selector Tabs ─────────────────────────────────────────── */}
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-card border border-border/80 overflow-x-auto">
           {[
-            { id: "match", label: "Match & Test", icon: Eye, count: evaluationResult.totalMatches },
-            { id: "replace", label: "Replace / Substitute", icon: ArrowRightLeft, count: substitutionResult.count },
-            { id: "split", label: "Split String", icon: Scissors, count: splitResult.length },
-            { id: "explain", label: "Regex Explainer (AST)", icon: HelpCircle, count: astExplanations.length },
-            { id: "codegen", label: "Code Generator (10 Languages)", icon: FileCode },
-            { id: "cheatsheet", label: "Cheatsheet & Library", icon: BookOpen }
-          ].map(tab => {
+            {
+              id: "match",
+              label: "Match & Test",
+              icon: Eye,
+              count: evaluationResult.totalMatches,
+            },
+            {
+              id: "replace",
+              label: "Replace / Substitute",
+              icon: ArrowRightLeft,
+              count: substitutionResult.count,
+            },
+            {
+              id: "split",
+              label: "Split String",
+              icon: Scissors,
+              count: splitResult.length,
+            },
+            {
+              id: "explain",
+              label: "Regex Explainer (AST)",
+              icon: HelpCircle,
+              count: astExplanations.length,
+            },
+            {
+              id: "codegen",
+              label: "Code Generator (10 Languages)",
+              icon: FileCode,
+            },
+            { id: "cheatsheet", label: "Cheatsheet & Library", icon: BookOpen },
+          ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
@@ -1808,16 +2192,20 @@ export default function RegexTester() {
                   "flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer",
                   isActive
                     ? "bg-brandColor text-white shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
                 )}
               >
                 <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
                 {tab.count !== undefined && tab.count > 0 && (
-                  <span className={cn(
-                    "px-1.5 py-0.2 rounded-full text-[10px] font-mono",
-                    isActive ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
-                  )}>
+                  <span
+                    className={cn(
+                      "px-1.5 py-0.2 rounded-full text-[10px] font-mono",
+                      isActive
+                        ? "bg-white/20 text-white"
+                        : "bg-muted text-muted-foreground",
+                    )}
+                  >
                     {tab.count}
                   </span>
                 )}
@@ -1829,11 +2217,9 @@ export default function RegexTester() {
         {/* ─── TAB CONTENT 1: MATCH & TEST ────────────────────────────────── */}
         {activeTab === "match" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
             {/* Left Column: Synchronized Highlighting Textarea & Controls (8 cols) */}
             <div className="lg:col-span-7 flex flex-col gap-4">
               <div className="flex flex-col rounded-2xl bg-card border border-border shadow-sm overflow-hidden">
-
                 {/* Editor Header Bar & Customization Controls */}
                 <div className="flex items-center justify-between flex-wrap gap-2 px-4 py-2.5 bg-muted/30 border-b border-border">
                   <div className="flex items-center gap-2">
@@ -1842,7 +2228,8 @@ export default function RegexTester() {
                       <span>Test String</span>
                     </span>
                     <span className="text-[11px] font-mono text-muted-foreground">
-                      ({testString.length} chars, {testString ? testString.split("\n").length : 0} lines)
+                      ({testString.length} chars,{" "}
+                      {testString ? testString.split("\n").length : 0} lines)
                     </span>
                   </div>
 
@@ -1853,7 +2240,9 @@ export default function RegexTester() {
                       onClick={() => setShowWhitespace(!showWhitespace)}
                       className={cn(
                         "px-2 py-1 rounded text-[11px] font-medium border transition-colors cursor-pointer",
-                        showWhitespace ? "bg-brandColor/15 border-brandColor text-brandColor" : "border-border/60 hover:bg-muted text-muted-foreground"
+                        showWhitespace
+                          ? "bg-brandColor/15 border-brandColor text-brandColor"
+                          : "border-border/60 hover:bg-muted text-muted-foreground",
                       )}
                       title="Show invisible whitespace characters (spaces, tabs, newlines)"
                     >
@@ -1865,7 +2254,9 @@ export default function RegexTester() {
                       onClick={() => setInvertMatch(!invertMatch)}
                       className={cn(
                         "px-2 py-1 rounded text-[11px] font-medium border transition-colors cursor-pointer",
-                        invertMatch ? "bg-brandColor/15 border-brandColor text-brandColor" : "border-border/60 hover:bg-muted text-muted-foreground"
+                        invertMatch
+                          ? "bg-brandColor/15 border-brandColor text-brandColor"
+                          : "border-border/60 hover:bg-muted text-muted-foreground",
                       )}
                       title="Invert highlight to show non-matching portions"
                     >
@@ -1877,7 +2268,9 @@ export default function RegexTester() {
                       onClick={() => setWordWrap(!wordWrap)}
                       className={cn(
                         "px-2 py-1 rounded text-[11px] font-medium border transition-colors cursor-pointer",
-                        wordWrap ? "bg-brandColor/15 border-brandColor text-brandColor" : "border-border/60 hover:bg-muted text-muted-foreground"
+                        wordWrap
+                          ? "bg-brandColor/15 border-brandColor text-brandColor"
+                          : "border-border/60 hover:bg-muted text-muted-foreground",
                       )}
                       title="Toggle Word Wrap"
                     >
@@ -1891,8 +2284,10 @@ export default function RegexTester() {
                       className="px-2 py-1 rounded text-[11px] bg-background border border-border/60 text-foreground outline-none font-medium cursor-pointer"
                       title="Select Highlight Accent Colorway"
                     >
-                      {THEMES.map(th => (
-                        <option key={th.id} value={th.id}>{th.name}</option>
+                      {THEMES.map((th) => (
+                        <option key={th.id} value={th.id}>
+                          {th.name}
+                        </option>
                       ))}
                     </select>
 
@@ -1931,9 +2326,11 @@ export default function RegexTester() {
                   {/* Optional Line Numbers Gutter */}
                   {showLineNumbers && (
                     <div className="select-none py-3 px-2 bg-muted/20 border-r border-border/50 text-right text-[11px] font-mono text-muted-foreground/50 shrink-0 min-w-[2.5rem] overflow-hidden">
-                      {(testString ? testString.split("\n") : [""]).map((_, idx) => (
-                        <div key={`line-${idx + 1}`}>{idx + 1}</div>
-                      ))}
+                      {(testString ? testString.split("\n") : [""]).map(
+                        (_, idx) => (
+                          <div key={`line-${idx + 1}`}>{idx + 1}</div>
+                        ),
+                      )}
                     </div>
                   )}
 
@@ -1945,8 +2342,10 @@ export default function RegexTester() {
                       aria-hidden="true"
                       className={cn(
                         "absolute inset-0 p-3 font-mono pointer-events-none overflow-auto select-none whitespace-pre",
-                        wordWrap ? "whitespace-pre-wrap break-words" : "whitespace-pre",
-                        fontSize
+                        wordWrap
+                          ? "whitespace-pre-wrap break-words"
+                          : "whitespace-pre",
+                        fontSize,
                       )}
                       style={{ margin: 0 }}
                     >
@@ -1962,8 +2361,10 @@ export default function RegexTester() {
                       placeholder="Type or paste your test string here, or click 'Load Demo Data' button to test with realistic scenarios..."
                       className={cn(
                         "absolute inset-0 w-full h-full p-3 font-mono bg-transparent text-transparent caret-foreground outline-none resize-none overflow-auto",
-                        wordWrap ? "whitespace-pre-wrap break-words" : "whitespace-pre",
-                        fontSize
+                        wordWrap
+                          ? "whitespace-pre-wrap break-words"
+                          : "whitespace-pre",
+                        fontSize,
                       )}
                       spellCheck={false}
                     />
@@ -2003,14 +2404,18 @@ export default function RegexTester() {
             {/* Right Column: Matches Inspector & Capture Groups Tree (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-4">
               <div className="flex flex-col rounded-2xl bg-card border border-border shadow-sm p-4 h-full min-h-[380px]">
-
                 {/* Header with Search Filter & Export */}
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-border/60">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                       Match Inspector
                     </span>
-                    <span className={cn("px-2 py-0.5 rounded-full text-xs font-mono font-bold", themeObj.badgeClass)}>
+                    <span
+                      className={cn(
+                        "px-2 py-0.5 rounded-full text-xs font-mono font-bold",
+                        themeObj.badgeClass,
+                      )}
+                    >
                       {evaluationResult.totalMatches} found
                     </span>
                   </div>
@@ -2055,7 +2460,9 @@ export default function RegexTester() {
                   {evaluationResult.matches.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12 text-center text-muted-foreground/60">
                       <Search className="w-8 h-8 stroke-[1.5] mb-2 opacity-50" />
-                      <p className="text-xs font-medium text-foreground">No matches found</p>
+                      <p className="text-xs font-medium text-foreground">
+                        No matches found
+                      </p>
                       <p className="text-[11px] max-w-xs mt-1">
                         {!pattern
                           ? "Enter a regular expression pattern and test string, or load demo data."
@@ -2081,23 +2488,33 @@ export default function RegexTester() {
                           onMouseLeave={() => setHoveredMatchIdx(null)}
                           className={cn(
                             "py-2.5 px-2 rounded-xl transition-all",
-                            isHovered ? "bg-muted/80" : "hover:bg-muted/40"
+                            isHovered ? "bg-muted/80" : "hover:bg-muted/40",
                           )}
                         >
                           {/* Top Row: Match index, span, copy button */}
                           <div className="flex items-center justify-between gap-2">
                             <button
-                              onClick={() => setExpandedMatchIndex(isExpanded ? null : idx)}
+                              onClick={() =>
+                                setExpandedMatchIndex(isExpanded ? null : idx)
+                              }
                               className="flex items-center gap-2 text-left flex-1 min-w-0 cursor-pointer"
                             >
-                              <span className={cn(
-                                "w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono font-bold shrink-0",
-                                idx % 2 === 1 ? "bg-indigo-500/20 text-indigo-400" : "bg-brandColor/20 text-brandColor"
-                              )}>
+                              <span
+                                className={cn(
+                                  "w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono font-bold shrink-0",
+                                  idx % 2 === 1
+                                    ? "bg-indigo-500/20 text-indigo-400"
+                                    : "bg-brandColor/20 text-brandColor",
+                                )}
+                              >
                                 #{m.id}
                               </span>
                               <span className="text-xs font-mono font-semibold text-foreground truncate">
-                                {m.match || <span className="italic opacity-50">Empty Match</span>}
+                                {m.match || (
+                                  <span className="italic opacity-50">
+                                    Empty Match
+                                  </span>
+                                )}
                               </span>
                             </button>
 
@@ -2116,10 +2533,16 @@ export default function RegexTester() {
                                 <Copy className="w-3 h-3" />
                               </button>
                               <button
-                                onClick={() => setExpandedMatchIndex(isExpanded ? null : idx)}
+                                onClick={() =>
+                                  setExpandedMatchIndex(isExpanded ? null : idx)
+                                }
                                 className="p-1 text-muted-foreground hover:text-foreground cursor-pointer"
                               >
-                                {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                                {isExpanded ? (
+                                  <ChevronUp className="w-3.5 h-3.5" />
+                                ) : (
+                                  <ChevronDown className="w-3.5 h-3.5" />
+                                )}
                               </button>
                             </div>
                           </div>
@@ -2128,7 +2551,8 @@ export default function RegexTester() {
                           {isExpanded && (
                             <div className="mt-2.5 pl-7 pr-2 flex flex-col gap-1.5 text-xs animate-fadeIn">
                               <div className="text-[10px] font-mono text-muted-foreground">
-                                Line {m.line}, Column {m.col} • Length: {m.length}
+                                Line {m.line}, Column {m.col} • Length:{" "}
+                                {m.length}
                               </div>
 
                               {m.groups.length > 0 ? (
@@ -2136,21 +2560,36 @@ export default function RegexTester() {
                                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                                     Captured Groups ({m.groups.length}):
                                   </span>
-                                  {m.groups.map(grp => (
-                                    <div key={`grp-${grp.index}`} className="flex items-center justify-between gap-2 py-0.5">
+                                  {m.groups.map((grp) => (
+                                    <div
+                                      key={`grp-${grp.index}`}
+                                      className="flex items-center justify-between gap-2 py-0.5"
+                                    >
                                       <div className="flex items-center gap-1.5 truncate">
                                         <span className="px-1.5 py-0.2 rounded bg-muted text-[10px] font-mono font-bold text-muted-foreground">
-                                          {grp.name ? `$${grp.index} (${grp.name})` : `$${grp.index}`}
+                                          {grp.name
+                                            ? `$${grp.index} (${grp.name})`
+                                            : `$${grp.index}`}
                                         </span>
                                         <span className="font-mono text-foreground truncate">
-                                          {grp.value !== null ? grp.value : <span className="opacity-40 italic">undefined</span>}
+                                          {grp.value !== null ? (
+                                            grp.value
+                                          ) : (
+                                            <span className="opacity-40 italic">
+                                              undefined
+                                            </span>
+                                          )}
                                         </span>
                                       </div>
                                       {grp.value && (
                                         <button
                                           onClick={() => {
-                                            navigator.clipboard.writeText(grp.value);
-                                            toast.success(`Copied group ${grp.name || `$${grp.index}`}`);
+                                            navigator.clipboard.writeText(
+                                              grp.value,
+                                            );
+                                            toast.success(
+                                              `Copied group ${grp.name || `$${grp.index}`}`,
+                                            );
                                           }}
                                           className="p-0.5 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
                                           title="Copy group value"
@@ -2178,13 +2617,18 @@ export default function RegexTester() {
                 {evaluationResult.matches.length > 0 && (
                   <div className="pt-3 mt-2 border-t border-border/60 flex items-center justify-between text-xs">
                     <span className="text-muted-foreground text-[11px]">
-                      Showing {filteredMatches.length} of {evaluationResult.totalMatches} matches
+                      Showing {filteredMatches.length} of{" "}
+                      {evaluationResult.totalMatches} matches
                     </span>
                     <button
                       onClick={() => {
-                        const allMatches = evaluationResult.matches.map(m => m.match).join("\n");
+                        const allMatches = evaluationResult.matches
+                          .map((m) => m.match)
+                          .join("\n");
                         navigator.clipboard.writeText(allMatches);
-                        toast.success(`Copied all ${evaluationResult.totalMatches} matches!`);
+                        toast.success(
+                          `Copied all ${evaluationResult.totalMatches} matches!`,
+                        );
                       }}
                       className="font-semibold text-brandColor hover:underline flex items-center gap-1 cursor-pointer"
                     >
@@ -2209,18 +2653,23 @@ export default function RegexTester() {
                     <span>Substitution Pattern Configuration</span>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Substitute regex matches with formatted tokens ($1, $2, $&amp;, $`, $&apos;, $&lt;name&gt;) or custom JS function.
+                    Substitute regex matches with formatted tokens ($1, $2,
+                    $&amp;, $`, $&apos;, $&lt;name&gt;) or custom JS function.
                   </p>
                 </div>
 
                 {/* Toggle Custom JS Replacer */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">Custom JS Function:</span>
+                  <span className="text-xs text-muted-foreground">
+                    Custom JS Function:
+                  </span>
                   <button
                     onClick={() => setUseJsReplace(!useJsReplace)}
                     className={cn(
                       "px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
-                      useJsReplace ? "bg-brandColor text-white border-brandColor" : "bg-muted text-muted-foreground border-border hover:text-foreground"
+                      useJsReplace
+                        ? "bg-brandColor text-white border-brandColor"
+                        : "bg-muted text-muted-foreground border-border hover:text-foreground",
                     )}
                   >
                     {useJsReplace ? "Enabled" : "Disabled"}
@@ -2232,7 +2681,9 @@ export default function RegexTester() {
                 /* Standard Substitution Pattern Input */
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-2 rounded-xl bg-background border border-border px-3 py-2 font-mono text-sm focus-within:border-brandColor focus-within:ring-2 focus-within:ring-brandColor/20 transition-all">
-                    <span className="text-muted-foreground text-xs select-none">Pattern:</span>
+                    <span className="text-muted-foreground text-xs select-none">
+                      Pattern:
+                    </span>
                     <input
                       type="text"
                       value={substitution}
@@ -2252,11 +2703,13 @@ export default function RegexTester() {
                       { token: "$<name>", desc: "Named capture group" },
                       { token: "$`", desc: "Text before match" },
                       { token: "$'", desc: "Text after match" },
-                      { token: "$$", desc: "Literal dollar sign" }
-                    ].map(t => (
+                      { token: "$$", desc: "Literal dollar sign" },
+                    ].map((t) => (
                       <button
                         key={t.token}
-                        onClick={() => setSubstitution(prev => prev + t.token)}
+                        onClick={() =>
+                          setSubstitution((prev) => prev + t.token)
+                        }
                         className="px-2 py-0.5 rounded bg-muted hover:bg-brandColor/15 hover:text-brandColor border border-border/50 transition-colors font-mono cursor-pointer"
                         title={t.desc}
                       >
@@ -2270,7 +2723,8 @@ export default function RegexTester() {
                 <div className="flex flex-col gap-2">
                   <div className="p-3 rounded-xl bg-background border border-border font-mono text-xs">
                     <div className="text-muted-foreground/70 select-none pb-1">
-                      function (match, p1, p2, p3, offset, string, groups) &#123;
+                      function (match, p1, p2, p3, offset, string, groups)
+                      &#123;
                     </div>
                     <textarea
                       value={jsReplaceCode}
@@ -2279,7 +2733,9 @@ export default function RegexTester() {
                       className="w-full bg-transparent outline-none text-foreground font-mono resize-y py-1 pl-4"
                       placeholder="return match.toUpperCase();"
                     />
-                    <div className="text-muted-foreground/70 select-none pt-1">&#125;</div>
+                    <div className="text-muted-foreground/70 select-none pt-1">
+                      &#125;
+                    </div>
                   </div>
                 </div>
               )}
@@ -2291,10 +2747,14 @@ export default function RegexTester() {
               <div className="flex flex-col rounded-2xl bg-card border border-border shadow-sm p-4">
                 <div className="flex items-center justify-between pb-3 border-b border-border/50 text-xs font-bold text-muted-foreground uppercase tracking-wider">
                   <span>Original Text</span>
-                  <span className="font-mono text-muted-foreground font-normal">{testString.length} chars</span>
+                  <span className="font-mono text-muted-foreground font-normal">
+                    {testString.length} chars
+                  </span>
                 </div>
                 <div className="mt-3 p-3 rounded-xl bg-muted/20 border border-border/40 font-mono text-xs text-muted-foreground whitespace-pre-wrap overflow-auto max-h-[350px]">
-                  {testString || <span className="opacity-40 italic">Empty test string</span>}
+                  {testString || (
+                    <span className="opacity-40 italic">Empty test string</span>
+                  )}
                 </div>
               </div>
 
@@ -2319,7 +2779,9 @@ export default function RegexTester() {
                   </button>
                 </div>
                 <div className="mt-3 p-3 rounded-xl bg-background border border-border font-mono text-xs text-foreground whitespace-pre-wrap overflow-auto max-h-[350px]">
-                  {substitutionResult.text || <span className="opacity-40 italic">No output</span>}
+                  {substitutionResult.text || (
+                    <span className="opacity-40 italic">No output</span>
+                  )}
                 </div>
               </div>
             </div>
@@ -2337,23 +2799,32 @@ export default function RegexTester() {
                     <span>Split String by Regular Expression Delimiter</span>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Splits the test string wherever the regex matches occurs into an array of substrings.
+                    Splits the test string wherever the regex matches occurs
+                    into an array of substrings.
                   </p>
                 </div>
 
                 {/* Split Limit Config */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">Split Limit:</span>
+                  <span className="text-xs text-muted-foreground">
+                    Split Limit:
+                  </span>
                   <input
                     type="number"
                     min="0"
                     max="1000"
                     value={splitLimit}
-                    onChange={(e) => setSplitLimit(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    onChange={(e) =>
+                      setSplitLimit(
+                        Math.max(0, parseInt(e.target.value, 10) || 0),
+                      )
+                    }
                     className="w-20 px-2.5 py-1 rounded-lg bg-background border border-border text-xs font-mono text-foreground outline-none"
                     title="0 = unlimited splits"
                   />
-                  <span className="text-[11px] text-muted-foreground/60">(0 = unlimited)</span>
+                  <span className="text-[11px] text-muted-foreground/60">
+                    (0 = unlimited)
+                  </span>
                 </div>
               </div>
             </div>
@@ -2366,7 +2837,9 @@ export default function RegexTester() {
                 </div>
                 <button
                   onClick={() => {
-                    navigator.clipboard.writeText(JSON.stringify(splitResult, null, 2));
+                    navigator.clipboard.writeText(
+                      JSON.stringify(splitResult, null, 2),
+                    );
                     toast.success("Copied split array as JSON!");
                   }}
                   className="font-semibold text-brandColor hover:underline flex items-center gap-1 cursor-pointer"
@@ -2388,11 +2861,17 @@ export default function RegexTester() {
                       className="p-3 rounded-xl bg-background border border-border/70 flex flex-col gap-1 hover:border-brandColor/50 transition-colors"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono text-muted-foreground">
-                        <span className="font-bold text-brandColor">Index [{idx}]</span>
+                        <span className="font-bold text-brandColor">
+                          Index [{idx}]
+                        </span>
                         <span>{chunk.length} chars</span>
                       </div>
                       <div className="text-xs font-mono text-foreground whitespace-pre-wrap break-words">
-                        {chunk || <span className="opacity-40 italic">Empty string</span>}
+                        {chunk || (
+                          <span className="opacity-40 italic">
+                            Empty string
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))
@@ -2413,7 +2892,8 @@ export default function RegexTester() {
                     <span>Plain English Regex Breakdown</span>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Interactive syntax breakdown explaining every token, quantifier, group, anchor, and flag in your pattern.
+                    Interactive syntax breakdown explaining every token,
+                    quantifier, group, anchor, and flag in your pattern.
                   </p>
                 </div>
                 <div className="text-xs font-mono text-brandColor font-semibold">
@@ -2425,7 +2905,8 @@ export default function RegexTester() {
               <div className="flex flex-col gap-3 mt-4">
                 {astExplanations.length === 0 ? (
                   <div className="py-12 text-center text-xs text-muted-foreground italic">
-                    Type a regular expression in the top bar to inspect its plain English syntax breakdown.
+                    Type a regular expression in the top bar to inspect its
+                    plain English syntax breakdown.
                   </div>
                 ) : (
                   astExplanations.map((item, idx) => (
@@ -2438,7 +2919,9 @@ export default function RegexTester() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-foreground">{item.title}</span>
+                          <span className="text-xs font-bold text-foreground">
+                            {item.title}
+                          </span>
                           <span className="px-2 py-0.2 rounded text-[10px] bg-muted text-muted-foreground font-medium">
                             {item.category}
                           </span>
@@ -2466,14 +2949,21 @@ export default function RegexTester() {
                     <span>Multi-Language Code Generator</span>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Export your regex with proper escaping and match execution logic in 10 programming languages.
+                    Export your regex with proper escaping and match execution
+                    logic in 10 programming languages.
                   </p>
                 </div>
 
                 {/* Copy Snippet Button */}
                 <button
                   onClick={() => {
-                    const snippet = generateRegexCode(codeLang, pattern, flags, testString, substitution);
+                    const snippet = generateRegexCode(
+                      codeLang,
+                      pattern,
+                      flags,
+                      testString,
+                      substitution,
+                    );
                     navigator.clipboard.writeText(snippet);
                     toast.success(`Copied ${codeLang.toUpperCase()} snippet!`);
                   }}
@@ -2496,8 +2986,8 @@ export default function RegexTester() {
                   { id: "rust", label: "Rust" },
                   { id: "ruby", label: "Ruby" },
                   { id: "swift", label: "Swift" },
-                  { id: "bash", label: "Bash / Ripgrep" }
-                ].map(lang => (
+                  { id: "bash", label: "Bash / Ripgrep" },
+                ].map((lang) => (
                   <button
                     key={lang.id}
                     onClick={() => setCodeLang(lang.id)}
@@ -2505,7 +2995,7 @@ export default function RegexTester() {
                       "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer",
                       codeLang === lang.id
                         ? "bg-brandColor/15 text-brandColor border border-brandColor/40 font-bold"
-                        : "bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted"
+                        : "bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted",
                     )}
                   >
                     {lang.label}
@@ -2515,7 +3005,15 @@ export default function RegexTester() {
 
               {/* Code Snippet Box */}
               <div className="relative rounded-xl bg-zinc-950 p-4 font-mono text-xs text-zinc-100 overflow-x-auto border border-zinc-800 leading-relaxed max-h-[480px]">
-                <pre>{generateRegexCode(codeLang, pattern, flags, testString, substitution)}</pre>
+                <pre>
+                  {generateRegexCode(
+                    codeLang,
+                    pattern,
+                    flags,
+                    testString,
+                    substitution,
+                  )}
+                </pre>
               </div>
             </div>
           </div>
@@ -2524,7 +3022,6 @@ export default function RegexTester() {
         {/* ─── TAB CONTENT 6: CHEATSHEET & LIBRARY ────────────────────────── */}
         {activeTab === "cheatsheet" && (
           <div className="flex flex-col gap-6">
-
             {/* Ready-to-Use Common Recipes */}
             <div className="p-5 rounded-2xl bg-card border border-border shadow-sm flex flex-col gap-4">
               <div>
@@ -2572,7 +3069,7 @@ export default function RegexTester() {
                             s: recipe.flags.includes("s"),
                             u: recipe.flags.includes("u"),
                             y: recipe.flags.includes("y"),
-                            d: recipe.flags.includes("d")
+                            d: recipe.flags.includes("d"),
                           };
                           setFlags(newFlags);
                           setActiveTab("match");
@@ -2596,18 +3093,19 @@ export default function RegexTester() {
                   <span>Regular Expression Syntax Quick Reference</span>
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Click the &quot;+ Insert&quot; button on any token to append it to your active regex pattern.
+                  Click the &quot;+ Insert&quot; button on any token to append
+                  it to your active regex pattern.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {CHEATSHEET_CATEGORIES.map(cat => (
+                {CHEATSHEET_CATEGORIES.map((cat) => (
                   <div key={cat.name} className="flex flex-col gap-2">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-brandColor">
                       {cat.name}
                     </h4>
                     <div className="divide-y divide-border/40 bg-background rounded-xl border border-border/70 overflow-hidden">
-                      {cat.items.map(item => (
+                      {cat.items.map((item) => (
                         <div
                           key={item.token}
                           className="px-3 py-2 flex items-center justify-between gap-3 hover:bg-muted/40 transition-colors"
@@ -2617,15 +3115,21 @@ export default function RegexTester() {
                               {item.token}
                             </code>
                             <div className="min-w-0">
-                              <div className="text-xs font-semibold text-foreground truncate">{item.label}</div>
-                              <div className="text-[11px] text-muted-foreground line-clamp-1">{item.desc}</div>
+                              <div className="text-xs font-semibold text-foreground truncate">
+                                {item.label}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground line-clamp-1">
+                                {item.desc}
+                              </div>
                             </div>
                           </div>
 
                           <button
                             onClick={() => {
-                              setPattern(prev => prev + item.token);
-                              toast.success(`Inserted ${item.token} into pattern`);
+                              setPattern((prev) => prev + item.token);
+                              toast.success(
+                                `Inserted ${item.token} into pattern`,
+                              );
                             }}
                             className="text-[11px] font-semibold text-brandColor hover:underline shrink-0 px-1.5 py-0.5 cursor-pointer"
                           >
@@ -2648,40 +3152,51 @@ export default function RegexTester() {
               About the ToolsTrek Regex Tester & Debugger
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-              Regular expressions (regex) are powerful formal patterns used for pattern matching, validation, text parsing, data extraction, and search-and-replace routines across software engineering.
+              Regular expressions (regex) are powerful formal patterns used for
+              pattern matching, validation, text parsing, data extraction, and
+              search-and-replace routines across software engineering.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div className="p-4 rounded-xl bg-background border border-border/60 flex flex-col gap-1.5">
               <span className="font-bold text-foreground text-sm flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-brandColor" /> Zero Demo Data by Default
+                <Sparkles className="w-4 h-4 text-brandColor" /> Zero Demo Data
+                by Default
               </span>
               <p className="text-muted-foreground leading-relaxed">
-                All input fields start completely clean so you can paste your own data immediately without clearing out pre-filled placeholders. Load realistic demo presets on-demand whenever needed.
+                All input fields start completely clean so you can paste your
+                own data immediately without clearing out pre-filled
+                placeholders. Load realistic demo presets on-demand whenever
+                needed.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-background border border-border/60 flex flex-col gap-1.5">
               <span className="font-bold text-foreground text-sm flex items-center gap-1.5">
-                <Zap className="w-4 h-4 text-brandColor" /> Sub-Millisecond Execution
+                <Zap className="w-4 h-4 text-brandColor" /> Sub-Millisecond
+                Execution
               </span>
               <p className="text-muted-foreground leading-relaxed">
-                Calculates regex evaluations instantly with built-in catastrophic backtracking protection, microsecond benchmarking, and dual-layer synchronized syntax highlighting.
+                Calculates regex evaluations instantly with built-in
+                catastrophic backtracking protection, microsecond benchmarking,
+                and dual-layer synchronized syntax highlighting.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-background border border-border/60 flex flex-col gap-1.5">
               <span className="font-bold text-foreground text-sm flex items-center gap-1.5">
-                <Code2 className="w-4 h-4 text-brandColor" /> 10-Language Code Export
+                <Code2 className="w-4 h-4 text-brandColor" /> 10-Language Code
+                Export
               </span>
               <p className="text-muted-foreground leading-relaxed">
-                Ready-to-run snippets in JavaScript/TypeScript, Python, PHP, Java, C#, Go, Rust, Ruby, Swift, and Bash with proper backslash escaping and capture group handlers.
+                Ready-to-run snippets in JavaScript/TypeScript, Python, PHP,
+                Java, C#, Go, Rust, Ruby, Swift, and Bash with proper backslash
+                escaping and capture group handlers.
               </p>
             </div>
           </div>
         </div>
-
       </div>
     </ToolPageShell>
   );

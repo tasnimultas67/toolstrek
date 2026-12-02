@@ -1,6 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useTransition, useId, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useTransition,
+  useId,
+  useMemo,
+  useCallback,
+} from "react";
 import {
   Copy,
   Check,
@@ -39,7 +47,7 @@ import {
   ArrowRight,
   Filter,
   Eye,
-  EyeOff
+  EyeOff,
 } from "lucide-react";
 import { toast } from "sonner";
 import ToolPageShell from "../ToolPageShell";
@@ -60,28 +68,36 @@ import {
   sha384Async,
   sha3_256,
   keccak256,
-  ripemd160
+  ripemd160,
 } from "@/lib/cryptoEngine";
 
 // ─── Preset Sample Data ────────────────────────────────────────────────────────
 const SAMPLE_INPUTS = [
-  { label: "Simple Text", value: "The quick brown fox jumps over the lazy dog" },
+  {
+    label: "Simple Text",
+    value: "The quick brown fox jumps over the lazy dog",
+  },
   {
     label: "JSON Payload",
-    value: JSON.stringify({ userId: 10482, event: "user_login", timestamp: "2026-08-25T12:00:00Z" }, null, 2)
+    value: JSON.stringify(
+      { userId: 10482, event: "user_login", timestamp: "2026-08-25T12:00:00Z" },
+      null,
+      2,
+    ),
   },
   {
     label: "SQL Query",
-    value: "SELECT id, username, email FROM users WHERE active = 1 ORDER BY created_at DESC LIMIT 50;"
+    value:
+      "SELECT id, username, email FROM users WHERE active = 1 ORDER BY created_at DESC LIMIT 50;",
   },
   {
     label: "Ethereum Smart Contract",
-    value: "transfer(address to, uint256 amount)"
+    value: "transfer(address to, uint256 amount)",
   },
   {
     label: "Random 64-Byte Hex",
-    value: "4f8b2c1e9a3d7f0b5c8e2a1d9f4b7e0c3a6d9f2e5b8a1c4d7f0e3b6a9c2d5f8e"
-  }
+    value: "4f8b2c1e9a3d7f0b5c8e2a1d9f4b7e0c3a6d9f2e5b8a1c4d7f0e3b6a9c2d5f8e",
+  },
 ];
 
 export default function HashGenerator() {
@@ -112,7 +128,9 @@ export default function HashGenerator() {
   const [isPBKDF2, setIsPBKDF2] = useState(false);
 
   // ─── Text Mode State ────────────────────────────────────────────────────────
-  const [inputText, setInputText] = useState("The quick brown fox jumps over the lazy dog");
+  const [inputText, setInputText] = useState(
+    "The quick brown fox jumps over the lazy dog",
+  );
   const [currentHashBytes, setCurrentHashBytes] = useState(null);
   const [isComputing, setIsComputing] = useState(false);
   const [autoCalculate, setAutoCalculate] = useState(true);
@@ -130,7 +148,9 @@ export default function HashGenerator() {
   const [fileSpeed, setFileSpeed] = useState("");
 
   // ─── Batch Mode State ───────────────────────────────────────────────────────
-  const [batchInput, setBatchInput] = useState("admin\npassword123\ntoolstrek-auth\nsecret_token_99\nuser@example.com");
+  const [batchInput, setBatchInput] = useState(
+    "admin\npassword123\ntoolstrek-auth\nsecret_token_99\nuser@example.com",
+  );
   const [batchResults, setBatchResults] = useState([]);
   const [batchFilter, setBatchFilter] = useState("");
   const [batchTrim, setBatchTrim] = useState(true);
@@ -142,7 +162,9 @@ export default function HashGenerator() {
   const [verifierCaseInsensitive, setVerifierCaseInsensitive] = useState(true);
 
   // ─── Identifier State ───────────────────────────────────────────────────────
-  const [mysteryHash, setMysteryHash] = useState("5d41402abc4b2a76b9719d911017c592");
+  const [mysteryHash, setMysteryHash] = useState(
+    "5d41402abc4b2a76b9719d911017c592",
+  );
   // Derived from mysteryHash during render (no effect needed)
   const identifiedTypes = useMemo(
     () => (mysteryHash ? identifyHashType(mysteryHash) : []),
@@ -189,9 +211,14 @@ export default function HashGenerator() {
         id: Date.now().toString(),
         hash: hashStr,
         algorithm: alg,
-        input: inputVal.length > 80 ? inputVal.substring(0, 80) + "..." : inputVal,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-        isFavorite: isFav
+        input:
+          inputVal.length > 80 ? inputVal.substring(0, 80) + "..." : inputVal,
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+        isFavorite: isFav,
       };
       const updated = [newItem, ...filtered].slice(0, 30);
       try {
@@ -205,7 +232,9 @@ export default function HashGenerator() {
 
   const toggleFavorite = (id) => {
     setHistory((prev) => {
-      const updated = prev.map((item) => (item.id === id ? { ...item, isFavorite: !item.isFavorite } : item));
+      const updated = prev.map((item) =>
+        item.id === id ? { ...item, isFavorite: !item.isFavorite } : item,
+      );
       try {
         localStorage.setItem("toolstrek_hash_history", JSON.stringify(updated));
       } catch {
@@ -239,29 +268,80 @@ export default function HashGenerator() {
         saltPosition,
         isHmac,
         hmacKey,
-        iterations: isPBKDF2 ? iterations : (iterations > 1 ? iterations : 1),
+        iterations: isPBKDF2 ? iterations : iterations > 1 ? iterations : 1,
         isPBKDF2,
-        pbkdf2KeyLength: 32
+        pbkdf2KeyLength: 32,
       });
       setCurrentHashBytes(bytes);
 
       // Compute multi matrix hashes asynchronously if active
-      if (showMultiMatrix && !isHmac && !isPBKDF2 && iterations === 1 && !salt) {
+      if (
+        showMultiMatrix &&
+        !isHmac &&
+        !isPBKDF2 &&
+        iterations === 1 &&
+        !salt
+      ) {
         const matrixObj = {};
-        matrixObj["sha256"] = formatHashOutput(sha256(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        matrixObj["md5"] = formatHashOutput(md5(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        matrixObj["sha1"] = formatHashOutput(sha1(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        matrixObj["sha3_256"] = formatHashOutput(sha3_256(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        matrixObj["keccak256"] = formatHashOutput(keccak256(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        matrixObj["ripemd160"] = formatHashOutput(ripemd160(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        matrixObj["crc32"] = formatHashOutput(crc32(inputBytes), { casing, format: outputFormat, delimiter, chunkSize });
-        
+        matrixObj["sha256"] = formatHashOutput(sha256(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+        matrixObj["md5"] = formatHashOutput(md5(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+        matrixObj["sha1"] = formatHashOutput(sha1(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+        matrixObj["sha3_256"] = formatHashOutput(sha3_256(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+        matrixObj["keccak256"] = formatHashOutput(keccak256(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+        matrixObj["ripemd160"] = formatHashOutput(ripemd160(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+        matrixObj["crc32"] = formatHashOutput(crc32(inputBytes), {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
+
         // sha512
         const s512 = await sha512Async(inputBytes);
-        matrixObj["sha512"] = formatHashOutput(s512, { casing, format: outputFormat, delimiter, chunkSize });
+        matrixObj["sha512"] = formatHashOutput(s512, {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
 
         const s384 = await sha384Async(inputBytes);
-        matrixObj["sha384"] = formatHashOutput(s384, { casing, format: outputFormat, delimiter, chunkSize });
+        matrixObj["sha384"] = formatHashOutput(s384, {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
 
         setMultiHashes(matrixObj);
       }
@@ -271,7 +351,22 @@ export default function HashGenerator() {
     } finally {
       setIsComputing(false);
     }
-  }, [inputText, inputEncoding, algorithm, salt, saltPosition, isHmac, hmacKey, isPBKDF2, iterations, showMultiMatrix, casing, outputFormat, delimiter, chunkSize]);
+  }, [
+    inputText,
+    inputEncoding,
+    algorithm,
+    salt,
+    saltPosition,
+    isHmac,
+    hmacKey,
+    isPBKDF2,
+    iterations,
+    showMultiMatrix,
+    casing,
+    outputFormat,
+    delimiter,
+    chunkSize,
+  ]);
 
   useEffect(() => {
     if (!autoCalculate) return undefined;
@@ -282,7 +377,12 @@ export default function HashGenerator() {
 
   // Formatted Current Output String
   const currentFormattedHash = currentHashBytes
-    ? formatHashOutput(currentHashBytes, { casing, format: outputFormat, delimiter, chunkSize })
+    ? formatHashOutput(currentHashBytes, {
+        casing,
+        format: outputFormat,
+        delimiter,
+        chunkSize,
+      })
     : "";
 
   // ─── Batch Mode Computation ─────────────────────────────────────────────────
@@ -301,14 +401,35 @@ export default function HashGenerator() {
         isHmac,
         hmacKey,
         iterations: 1,
-        isPBKDF2: false
+        isPBKDF2: false,
       });
-      const formatted = formatHashOutput(hashBytes, { casing, format: outputFormat, delimiter, chunkSize });
+      const formatted = formatHashOutput(hashBytes, {
+        casing,
+        format: outputFormat,
+        delimiter,
+        chunkSize,
+      });
       rows.push({ lineIndex: i + 1, input: line, hash: formatted });
     }
     setBatchResults(rows);
-    toast.success(`Processed ${rows.length} lines with ${algorithm.toUpperCase()}`);
-  }, [batchInput, batchTrim, batchSkipEmpty, inputEncoding, algorithm, salt, saltPosition, isHmac, hmacKey, casing, outputFormat, delimiter, chunkSize]);
+    toast.success(
+      `Processed ${rows.length} lines with ${algorithm.toUpperCase()}`,
+    );
+  }, [
+    batchInput,
+    batchTrim,
+    batchSkipEmpty,
+    inputEncoding,
+    algorithm,
+    salt,
+    saltPosition,
+    isHmac,
+    hmacKey,
+    casing,
+    outputFormat,
+    delimiter,
+    chunkSize,
+  ]);
 
   useEffect(() => {
     if (activeTab !== "batch") return undefined;
@@ -328,9 +449,13 @@ export default function HashGenerator() {
   const processFile = (file) => {
     setFileInfo({
       name: file.name,
-      size: (file.size / (1024 * 1024)).toFixed(2) + " MB (" + file.size.toLocaleString() + " bytes)",
+      size:
+        (file.size / (1024 * 1024)).toFixed(2) +
+        " MB (" +
+        file.size.toLocaleString() +
+        " bytes)",
       type: file.type || "application/octet-stream",
-      rawSize: file.size
+      rawSize: file.size,
     });
     setFileProgress(0);
     setIsHashingFile(true);
@@ -352,10 +477,15 @@ export default function HashGenerator() {
           isHmac,
           hmacKey,
           iterations: 1,
-          isPBKDF2: false
+          isPBKDF2: false,
         });
 
-        const formatted = formatHashOutput(hashBytes, { casing, format: outputFormat, delimiter, chunkSize });
+        const formatted = formatHashOutput(hashBytes, {
+          casing,
+          format: outputFormat,
+          delimiter,
+          chunkSize,
+        });
         setFileHashBytes(hashBytes);
         setFileHashResult(formatted);
         setFileProgress(100);
@@ -363,7 +493,9 @@ export default function HashGenerator() {
         const durationSec = (performance.now() - startTime) / 1000;
         const mb = file.size / (1024 * 1024);
         const speedMbS = (mb / Math.max(0.01, durationSec)).toFixed(2);
-        setFileSpeed(`${speedMbS} MB/s (${(durationSec * 1000).toFixed(0)} ms)`);
+        setFileSpeed(
+          `${speedMbS} MB/s (${(durationSec * 1000).toFixed(0)} ms)`,
+        );
 
         saveToHistory(formatted, algorithm, `File: ${file.name}`);
         toast.success(`Checksum generated for ${file.name}`);
@@ -393,7 +525,17 @@ export default function HashGenerator() {
 
     const testPayload = "Benchmark string for cryptographic speed testing 2026";
     const bytes = stringToBytes(testPayload);
-    const algosToTest = ["sha256", "md5", "sha1", "sha512", "sha3_256", "keccak256", "crc32", "ripemd160", "blake2s"];
+    const algosToTest = [
+      "sha256",
+      "md5",
+      "sha1",
+      "sha512",
+      "sha3_256",
+      "keccak256",
+      "crc32",
+      "ripemd160",
+      "blake2s",
+    ];
     const results = [];
 
     // Allow UI to render loading state
@@ -411,16 +553,24 @@ export default function HashGenerator() {
         }
       }
       const elapsed = performance.now() - start;
-      const hashesPerSec = Math.round((benchmarkRuns / Math.max(1, elapsed)) * 1000);
-      const totalMb = ((bytes.length * benchmarkRuns) / (1024 * 1024)).toFixed(2);
-      const mbPerSec = (((bytes.length * benchmarkRuns) / (1024 * 1024)) / (elapsed / 1000)).toFixed(2);
+      const hashesPerSec = Math.round(
+        (benchmarkRuns / Math.max(1, elapsed)) * 1000,
+      );
+      const totalMb = ((bytes.length * benchmarkRuns) / (1024 * 1024)).toFixed(
+        2,
+      );
+      const mbPerSec = (
+        (bytes.length * benchmarkRuns) /
+        (1024 * 1024) /
+        (elapsed / 1000)
+      ).toFixed(2);
 
       results.push({
         algorithm: alg.toUpperCase(),
         elapsedMs: elapsed.toFixed(1),
         hashesPerSec: hashesPerSec.toLocaleString(),
         mbPerSec: mbPerSec,
-        rawHps: hashesPerSec
+        rawHps: hashesPerSec,
       });
     }
 
@@ -438,7 +588,7 @@ export default function HashGenerator() {
         QRCode.toCanvas(qrCanvasRef.current, currentFormattedHash, {
           width: 256,
           margin: 2,
-          color: { dark: "#0f172a", light: "#ffffff" }
+          color: { dark: "#0f172a", light: "#ffffff" },
         });
       });
     }
@@ -488,8 +638,12 @@ export default function HashGenerator() {
 
   // ─── Verifier Diff Calculation ──────────────────────────────────────────────
   const renderVerifierDiff = () => {
-    const target = verifierCaseInsensitive ? verifierTarget.trim().toLowerCase() : verifierTarget.trim();
-    const candidate = verifierCaseInsensitive ? verifierCandidate.trim().toLowerCase() : verifierCandidate.trim();
+    const target = verifierCaseInsensitive
+      ? verifierTarget.trim().toLowerCase()
+      : verifierTarget.trim();
+    const candidate = verifierCaseInsensitive
+      ? verifierCandidate.trim().toLowerCase()
+      : verifierCandidate.trim();
 
     if (!target || !candidate) {
       return (
@@ -508,9 +662,12 @@ export default function HashGenerator() {
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-semibold text-emerald-800 dark:text-emerald-300">Integrity Verified 100% Match</h4>
+            <h4 className="font-semibold text-emerald-800 dark:text-emerald-300">
+              Integrity Verified 100% Match
+            </h4>
             <p className="text-xs text-emerald-700 dark:text-emerald-400">
-              Both cryptographic hashes are bit-for-bit identical. The file or message has not been altered.
+              Both cryptographic hashes are bit-for-bit identical. The file or
+              message has not been altered.
             </p>
           </div>
         </div>
@@ -533,11 +690,11 @@ export default function HashGenerator() {
             "inline-block px-[2px] rounded font-mono text-xs",
             charMatch
               ? "text-slate-800 dark:text-slate-200"
-              : "bg-red-500/20 text-red-600 dark:text-red-400 font-bold underline"
+              : "bg-red-500/20 text-red-600 dark:text-red-400 font-bold underline",
           )}
         >
           {c1 || "·"}
-        </span>
+        </span>,
       );
 
       diffCandidateChars.push(
@@ -547,11 +704,11 @@ export default function HashGenerator() {
             "inline-block px-[2px] rounded font-mono text-xs",
             charMatch
               ? "text-slate-800 dark:text-slate-200"
-              : "bg-red-500/20 text-red-600 dark:text-red-400 font-bold underline"
+              : "bg-red-500/20 text-red-600 dark:text-red-400 font-bold underline",
           )}
         >
           {c2 || "·"}
-        </span>
+        </span>,
       );
     }
 
@@ -562,21 +719,32 @@ export default function HashGenerator() {
             <XCircle className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-semibold text-red-800 dark:text-red-300">Checksum Mismatch Detected</h4>
+            <h4 className="font-semibold text-red-800 dark:text-red-300">
+              Checksum Mismatch Detected
+            </h4>
             <p className="text-xs text-red-700 dark:text-red-400">
-              The candidate hash does not match the expected checksum. Differing characters are highlighted in red below.
+              The candidate hash does not match the expected checksum. Differing
+              characters are highlighted in red below.
             </p>
           </div>
         </div>
 
         <div className="bg-white/80 dark:bg-slate-900/80 p-3 rounded-lg border border-red-200 dark:border-red-900/50 space-y-2">
           <div>
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Expected Hash:</div>
-            <div className="break-all font-mono leading-relaxed">{diffTargetChars}</div>
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
+              Expected Hash:
+            </div>
+            <div className="break-all font-mono leading-relaxed">
+              {diffTargetChars}
+            </div>
           </div>
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Candidate Hash:</div>
-            <div className="break-all font-mono leading-relaxed">{diffCandidateChars}</div>
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
+              Candidate Hash:
+            </div>
+            <div className="break-all font-mono leading-relaxed">
+              {diffCandidateChars}
+            </div>
           </div>
         </div>
       </div>
@@ -596,51 +764,91 @@ export default function HashGenerator() {
       <div
         className="h-2 w-full rounded-full transition-all duration-500 shadow-inner"
         style={{
-          background: `linear-gradient(90deg, ${c1}, ${c2}, ${c3}, ${c4})`
+          background: `linear-gradient(90deg, ${c1}, ${c2}, ${c3}, ${c4})`,
         }}
         title="Visual Entropy Fingerprint"
       />
     );
   };
 
-  const activeAlgObj = HASH_ALGORITHMS.find((a) => a.id === algorithm) || HASH_ALGORITHMS[0];
+  const activeAlgObj =
+    HASH_ALGORITHMS.find((a) => a.id === algorithm) || HASH_ALGORITHMS[0];
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl" className="pb-16 pt-4 px-4 sm:px-6 lg:px-8">
+    <ToolPageShell widthClassName="max-w-7xl" className="pb-16 pt-4">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="inline-flex flex-wrap items-center gap-2 self-start rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
-          <Sparkles className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+          <Sparkles
+            className="h-3.5 w-3.5 text-indigo-500"
+            aria-hidden="true"
+          />
           <span>Cryptographic Hash Suite 2026</span>
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">100% Client-Side</span>
+          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+            100% Client-Side
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <button
-              onClick={() => setShowAdvanced(!showAdvanced)}
-              className={cn(
-                "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all shadow-sm",
-                showAdvanced
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-indigo-500/20"
-                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60"
-              )}
-            >
-              <Sliders className="w-4 h-4" />
-              <span>Advanced Options</span>
-              {showAdvanced ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            </button>
+          <button
+            onClick={() => setShowAdvanced(!showAdvanced)}
+            className={cn(
+              "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all shadow-sm",
+              showAdvanced
+                ? "bg-indigo-600 text-white border-indigo-600 shadow-indigo-500/20"
+                : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60",
+            )}
+          >
+            <Sliders className="w-4 h-4" />
+            <span>Advanced Options</span>
+            {showAdvanced ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
         </div>
       </div>
 
       {/* ─── Mode Navigation Tabs ───────────────────────────────────────────── */}
       <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl mb-6 overflow-x-auto scrollbar-none border border-slate-200 dark:border-slate-700/60">
         {[
-          { id: "text", label: "Text Input", icon: FileText, desc: "Live string hashing" },
-          { id: "file", label: "File Checksum", icon: FileArchive, desc: "Drag & drop files" },
-          { id: "batch", label: "Batch Mode", icon: Layers, desc: "Multi-line processing" },
-          { id: "verify", label: "Hash Verifier", icon: ShieldCheck, desc: "Match & compare checksums" },
-          { id: "identify", label: "Hash Identifier", icon: Search, desc: "Reverse detect hash type" },
-          { id: "benchmark", label: "Benchmark", icon: Zap, desc: "Speed throughput test" }
+          {
+            id: "text",
+            label: "Text Input",
+            icon: FileText,
+            desc: "Live string hashing",
+          },
+          {
+            id: "file",
+            label: "File Checksum",
+            icon: FileArchive,
+            desc: "Drag & drop files",
+          },
+          {
+            id: "batch",
+            label: "Batch Mode",
+            icon: Layers,
+            desc: "Multi-line processing",
+          },
+          {
+            id: "verify",
+            label: "Hash Verifier",
+            icon: ShieldCheck,
+            desc: "Match & compare checksums",
+          },
+          {
+            id: "identify",
+            label: "Hash Identifier",
+            icon: Search,
+            desc: "Reverse detect hash type",
+          },
+          {
+            id: "benchmark",
+            label: "Benchmark",
+            icon: Zap,
+            desc: "Speed throughput test",
+          },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -652,10 +860,17 @@ export default function HashGenerator() {
                 "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap",
                 isActive
                   ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/80 dark:border-slate-700"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-700/40"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-700/40",
               )}
             >
-              <Icon className={cn("w-4 h-4", isActive ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400")} />
+              <Icon
+                className={cn(
+                  "w-4 h-4",
+                  isActive
+                    ? "text-indigo-600 dark:text-indigo-400"
+                    : "text-slate-400",
+                )}
+              />
               <span>{tab.label}</span>
             </button>
           );
@@ -672,11 +887,13 @@ export default function HashGenerator() {
               <span
                 className={cn(
                   "text-[10px] px-1.5 py-0.5 rounded font-bold uppercase",
-                  activeAlgObj.security === "Strong" || activeAlgObj.security === "Ultra Strong"
+                  activeAlgObj.security === "Strong" ||
+                    activeAlgObj.security === "Ultra Strong"
                     ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
-                    : activeAlgObj.security === "Broken" || activeAlgObj.security === "Deprecated"
-                    ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                    : activeAlgObj.security === "Broken" ||
+                        activeAlgObj.security === "Deprecated"
+                      ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300",
                 )}
               >
                 {activeAlgObj.security}
@@ -695,21 +912,30 @@ export default function HashGenerator() {
                 ))}
               </optgroup>
               <optgroup label="SHA-2 Family">
-                {HASH_ALGORITHMS.filter((a) => a.category === "SHA-2 Family" && !a.popular).map((a) => (
+                {HASH_ALGORITHMS.filter(
+                  (a) => a.category === "SHA-2 Family" && !a.popular,
+                ).map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name} ({a.bits}-bit)
                   </option>
                 ))}
               </optgroup>
               <optgroup label="SHA-3 & Keccak (Ethereum)">
-                {HASH_ALGORITHMS.filter((a) => a.category.includes("SHA-3") || a.category.includes("Keccak")).map((a) => (
+                {HASH_ALGORITHMS.filter(
+                  (a) =>
+                    a.category.includes("SHA-3") ||
+                    a.category.includes("Keccak"),
+                ).map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name} ({a.bits}-bit)
                   </option>
                 ))}
               </optgroup>
               <optgroup label="Specialized & Checksums">
-                {HASH_ALGORITHMS.filter((a) => a.category === "Specialized" || a.category === "Checksum").map((a) => (
+                {HASH_ALGORITHMS.filter(
+                  (a) =>
+                    a.category === "Specialized" || a.category === "Checksum",
+                ).map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name} ({a.bits}-bit)
                   </option>
@@ -750,7 +976,7 @@ export default function HashGenerator() {
                     "w-1/2 py-1 text-xs font-semibold rounded-lg transition",
                     casing === "lower"
                       ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
-                      : "text-slate-600 dark:text-slate-400"
+                      : "text-slate-600 dark:text-slate-400",
                   )}
                 >
                   lower
@@ -761,7 +987,7 @@ export default function HashGenerator() {
                     "w-1/2 py-1 text-xs font-semibold rounded-lg transition",
                     casing === "upper"
                       ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
-                      : "text-slate-600 dark:text-slate-400"
+                      : "text-slate-600 dark:text-slate-400",
                   )}
                 >
                   UPPER
@@ -827,7 +1053,8 @@ export default function HashGenerator() {
                 className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                Prevents rainbow table attacks by injecting high-entropy entropy.
+                Prevents rainbow table attacks by injecting high-entropy
+                entropy.
               </p>
             </div>
 
@@ -849,14 +1076,18 @@ export default function HashGenerator() {
                 <input
                   type={showHmacKey ? "text" : "password"}
                   disabled={!isHmac}
-                  placeholder={isHmac ? "Enter HMAC Secret Key" : "Enable HMAC mode to enter key"}
+                  placeholder={
+                    isHmac
+                      ? "Enter HMAC Secret Key"
+                      : "Enable HMAC mode to enter key"
+                  }
                   value={hmacKey}
                   onChange={(e) => setHmacKey(e.target.value)}
                   className={cn(
                     "w-full rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 border transition",
                     isHmac
                       ? "bg-white dark:bg-slate-900 border-amber-300 dark:border-amber-700 focus:ring-2 focus:ring-amber-500"
-                      : "bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 cursor-not-allowed opacity-60"
+                      : "bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 cursor-not-allowed opacity-60",
                   )}
                 />
                 {isHmac && (
@@ -865,7 +1096,11 @@ export default function HashGenerator() {
                     onClick={() => setShowHmacKey(!showHmacKey)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                   >
-                    {showHmacKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    {showHmacKey ? (
+                      <EyeOff className="w-3.5 h-3.5" />
+                    ) : (
+                      <Eye className="w-3.5 h-3.5" />
+                    )}
                   </button>
                 )}
               </div>
@@ -889,7 +1124,10 @@ export default function HashGenerator() {
                     onChange={(e) => setIsPBKDF2(e.target.checked)}
                     className="rounded text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5"
                   />
-                  <label htmlFor="pbkdf2-chk" className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">
+                  <label
+                    htmlFor="pbkdf2-chk"
+                    className="text-[10px] text-slate-600 dark:text-slate-400 font-medium"
+                  >
                     PBKDF2
                   </label>
                 </div>
@@ -900,7 +1138,9 @@ export default function HashGenerator() {
                   min={1}
                   max={100000}
                   value={iterations}
-                  onChange={(e) => setIterations(Math.max(1, parseInt(e.target.value) || 1))}
+                  onChange={(e) =>
+                    setIterations(Math.max(1, parseInt(e.target.value) || 1))
+                  }
                   className="w-1/2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200"
                 />
                 <select
@@ -931,7 +1171,9 @@ export default function HashGenerator() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-indigo-500" />
-                  <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">Plaintext Input</h3>
+                  <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">
+                    Plaintext Input
+                  </h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -964,7 +1206,9 @@ export default function HashGenerator() {
               {/* Sample Preset Buttons & Metadata */}
               <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400">Samples:</span>
+                  <span className="text-[11px] font-semibold text-slate-400">
+                    Samples:
+                  </span>
                   {SAMPLE_INPUTS.map((sample) => (
                     <button
                       key={sample.label}
@@ -977,7 +1221,8 @@ export default function HashGenerator() {
                 </div>
 
                 <div className="text-[11px] text-slate-400 font-mono">
-                  {inputText.length} chars | {new TextEncoder().encode(inputText).length} bytes
+                  {inputText.length} chars |{" "}
+                  {new TextEncoder().encode(inputText).length} bytes
                 </div>
               </div>
             </div>
@@ -998,7 +1243,8 @@ export default function HashGenerator() {
                         {algorithm.toUpperCase()} {isHmac ? "HMAC" : "Digest"}
                       </h3>
                       <p className="text-[11px] text-slate-400">
-                        {outputFormat.toUpperCase()} representation ({activeAlgObj.bits} bits)
+                        {outputFormat.toUpperCase()} representation (
+                        {activeAlgObj.bits} bits)
                       </p>
                     </div>
                   </div>
@@ -1012,7 +1258,9 @@ export default function HashGenerator() {
                       <QrCode className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() => downloadHashFile(currentFormattedHash, algorithm)}
+                      onClick={() =>
+                        downloadHashFile(currentFormattedHash, algorithm)
+                      }
                       className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition"
                       title="Download .hash file"
                     >
@@ -1020,7 +1268,12 @@ export default function HashGenerator() {
                     </button>
                     <button
                       onClick={() => {
-                        saveToHistory(currentFormattedHash, algorithm, inputText, true);
+                        saveToHistory(
+                          currentFormattedHash,
+                          algorithm,
+                          inputText,
+                          true,
+                        );
                         toast.success("Saved to favorites!");
                       }}
                       className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-amber-400 transition"
@@ -1034,7 +1287,11 @@ export default function HashGenerator() {
                 {/* Hash Display Area */}
                 <div className="bg-slate-950/90 rounded-xl p-4 border border-slate-800/80 relative group">
                   <div className="font-mono text-sm sm:text-base leading-relaxed break-all text-emerald-400 select-all min-h-[72px]">
-                    {currentFormattedHash || <span className="text-slate-600">Calculating hash digest...</span>}
+                    {currentFormattedHash || (
+                      <span className="text-slate-600">
+                        Calculating hash digest...
+                      </span>
+                    )}
                   </div>
 
                   {renderHashColorBar(currentFormattedHash)}
@@ -1100,19 +1357,61 @@ export default function HashGenerator() {
                   Multi-Algorithm Matrix (Live Digest Overview)
                 </h3>
               </div>
-              <span className="text-xs text-slate-500">Instant comparison across algorithms</span>
+              <span className="text-xs text-slate-500">
+                Instant comparison across algorithms
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {[
-                { id: "sha256", name: "SHA-256", bits: "256-bit", desc: "Industry Standard" },
-                { id: "md5", name: "MD5", bits: "128-bit", desc: "Fast File Checksum" },
-                { id: "sha1", name: "SHA-1", bits: "160-bit", desc: "Git Commit Standard" },
-                { id: "sha512", name: "SHA-512", bits: "512-bit", desc: "Quantum Resistant" },
-                { id: "sha3_256", name: "SHA3-256", bits: "256-bit", desc: "FIPS 202 Sponge" },
-                { id: "keccak256", name: "Keccak-256", bits: "256-bit", desc: "Ethereum EVM" },
-                { id: "ripemd160", name: "RIPEMD-160", bits: "160-bit", desc: "Bitcoin Address" },
-                { id: "crc32", name: "CRC-32", bits: "32-bit", desc: "Network Checksum" }
+                {
+                  id: "sha256",
+                  name: "SHA-256",
+                  bits: "256-bit",
+                  desc: "Industry Standard",
+                },
+                {
+                  id: "md5",
+                  name: "MD5",
+                  bits: "128-bit",
+                  desc: "Fast File Checksum",
+                },
+                {
+                  id: "sha1",
+                  name: "SHA-1",
+                  bits: "160-bit",
+                  desc: "Git Commit Standard",
+                },
+                {
+                  id: "sha512",
+                  name: "SHA-512",
+                  bits: "512-bit",
+                  desc: "Quantum Resistant",
+                },
+                {
+                  id: "sha3_256",
+                  name: "SHA3-256",
+                  bits: "256-bit",
+                  desc: "FIPS 202 Sponge",
+                },
+                {
+                  id: "keccak256",
+                  name: "Keccak-256",
+                  bits: "256-bit",
+                  desc: "Ethereum EVM",
+                },
+                {
+                  id: "ripemd160",
+                  name: "RIPEMD-160",
+                  bits: "160-bit",
+                  desc: "Bitcoin Address",
+                },
+                {
+                  id: "crc32",
+                  name: "CRC-32",
+                  bits: "32-bit",
+                  desc: "Network Checksum",
+                },
               ].map((alg) => {
                 const val = multiHashes[alg.id] || "";
                 return (
@@ -1122,7 +1421,9 @@ export default function HashGenerator() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200">{alg.name}</span>
+                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200">
+                          {alg.name}
+                        </span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">
                           {alg.bits}
                         </span>
@@ -1141,7 +1442,11 @@ export default function HashGenerator() {
                     </div>
 
                     <div className="font-mono text-xs text-slate-700 dark:text-slate-300 break-all bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200/50 dark:border-slate-800 select-all min-h-[34px]">
-                      {val || <span className="text-slate-400 text-[11px]">Computing...</span>}
+                      {val || (
+                        <span className="text-slate-400 text-[11px]">
+                          Computing...
+                        </span>
+                      )}
                     </div>
                   </div>
                 );
@@ -1157,9 +1462,12 @@ export default function HashGenerator() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">File Cryptographic Checksum</h3>
+                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+                  File Cryptographic Checksum
+                </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Calculate hash of any file locally in the browser (ISO, ZIP, EXE, PDF, MP4, etc.)
+                  Calculate hash of any file locally in the browser (ISO, ZIP,
+                  EXE, PDF, MP4, etc.)
                 </p>
               </div>
               <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800">
@@ -1182,17 +1490,26 @@ export default function HashGenerator() {
               }}
               className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-2xl p-10 text-center cursor-pointer transition-all duration-300 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/20 group"
             >
-              <input ref={fileInputRef} type="file" onChange={handleFileSelect} className="hidden" />
+              <input
+                ref={fileInputRef}
+                type="file"
+                onChange={handleFileSelect}
+                className="hidden"
+              />
 
               <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition duration-300">
                 <Upload className="w-8 h-8" />
               </div>
 
               <h4 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-200">
-                Drag & Drop any file here, or <span className="text-indigo-600 dark:text-indigo-400 underline">browse files</span>
+                Drag & Drop any file here, or{" "}
+                <span className="text-indigo-600 dark:text-indigo-400 underline">
+                  browse files
+                </span>
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
-                No file size limits. Files are processed 100% on your device and are never uploaded to any server.
+                No file size limits. Files are processed 100% on your device and
+                are never uploaded to any server.
               </p>
             </div>
 
@@ -1220,17 +1537,25 @@ export default function HashGenerator() {
               <div className="space-y-4 p-5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-4 border-b border-slate-200 dark:border-slate-700">
                   <div>
-                    <div className="text-[11px] text-slate-500 uppercase font-semibold">File Name</div>
+                    <div className="text-[11px] text-slate-500 uppercase font-semibold">
+                      File Name
+                    </div>
                     <div className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
                       {fileInfo.name}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-500 uppercase font-semibold">File Size</div>
-                    <div className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">{fileInfo.size}</div>
+                    <div className="text-[11px] text-slate-500 uppercase font-semibold">
+                      File Size
+                    </div>
+                    <div className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+                      {fileInfo.size}
+                    </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-500 uppercase font-semibold">Speed & Time</div>
+                    <div className="text-[11px] text-slate-500 uppercase font-semibold">
+                      Speed & Time
+                    </div>
                     <div className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 font-mono">
                       {fileSpeed || "Calculated"}
                     </div>
@@ -1254,10 +1579,16 @@ export default function HashGenerator() {
                         Verify Against Expected
                       </button>
                       <button
-                        onClick={() => copyToClipboard(fileHashResult, "file_hash")}
+                        onClick={() =>
+                          copyToClipboard(fileHashResult, "file_hash")
+                        }
                         className="text-xs px-3 py-1 rounded bg-indigo-600 text-white font-medium hover:bg-indigo-500 transition flex items-center gap-1"
                       >
-                        {copiedId === "file_hash" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedId === "file_hash" ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
                         <span>Copy</span>
                       </button>
                     </div>
@@ -1279,8 +1610,12 @@ export default function HashGenerator() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">Batch Line-by-Line Processing</h3>
-                <p className="text-xs text-slate-500">Each line in the input box is independently hashed</p>
+                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+                  Batch Line-by-Line Processing
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Each line in the input box is independently hashed
+                </p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -1293,7 +1628,9 @@ export default function HashGenerator() {
                 </button>
                 <button
                   onClick={() => {
-                    const allHashes = batchResults.map((r) => r.hash).join("\n");
+                    const allHashes = batchResults
+                      .map((r) => r.hash)
+                      .join("\n");
                     copyToClipboard(allHashes, "all_batch");
                   }}
                   className="text-xs px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1.5"
@@ -1322,7 +1659,9 @@ export default function HashGenerator() {
                     onChange={(e) => setBatchTrim(e.target.checked)}
                     className="rounded text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5"
                   />
-                  <span className="text-slate-600 dark:text-slate-400">Trim Whitespace</span>
+                  <span className="text-slate-600 dark:text-slate-400">
+                    Trim Whitespace
+                  </span>
                 </label>
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
@@ -1331,7 +1670,9 @@ export default function HashGenerator() {
                     onChange={(e) => setBatchSkipEmpty(e.target.checked)}
                     className="rounded text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5"
                   />
-                  <span className="text-slate-600 dark:text-slate-400">Skip Empty Lines</span>
+                  <span className="text-slate-600 dark:text-slate-400">
+                    Skip Empty Lines
+                  </span>
                 </label>
               </div>
 
@@ -1355,16 +1696,32 @@ export default function HashGenerator() {
                     <tr>
                       <th className="py-2.5 px-3 w-12 text-center">#</th>
                       <th className="py-2.5 px-4 w-1/3">Plaintext String</th>
-                      <th className="py-2.5 px-4">Generated Hash ({algorithm.toUpperCase()})</th>
+                      <th className="py-2.5 px-4">
+                        Generated Hash ({algorithm.toUpperCase()})
+                      </th>
                       <th className="py-2.5 px-3 w-16 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
                     {batchResults
-                      .filter((r) => !batchFilter || r.input.toLowerCase().includes(batchFilter.toLowerCase()) || r.hash.toLowerCase().includes(batchFilter.toLowerCase()))
+                      .filter(
+                        (r) =>
+                          !batchFilter ||
+                          r.input
+                            .toLowerCase()
+                            .includes(batchFilter.toLowerCase()) ||
+                          r.hash
+                            .toLowerCase()
+                            .includes(batchFilter.toLowerCase()),
+                      )
                       .map((row) => (
-                        <tr key={row.lineIndex} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                          <td className="py-2 px-3 text-center text-slate-400">{row.lineIndex}</td>
+                        <tr
+                          key={row.lineIndex}
+                          className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
+                        >
+                          <td className="py-2 px-3 text-center text-slate-400">
+                            {row.lineIndex}
+                          </td>
                           <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200 truncate max-w-[200px]">
                             {row.input}
                           </td>
@@ -1373,7 +1730,12 @@ export default function HashGenerator() {
                           </td>
                           <td className="py-2 px-3 text-right">
                             <button
-                              onClick={() => copyToClipboard(row.hash, `batch_${row.lineIndex}`)}
+                              onClick={() =>
+                                copyToClipboard(
+                                  row.hash,
+                                  `batch_${row.lineIndex}`,
+                                )
+                              }
                               className="text-slate-400 hover:text-indigo-600 p-1"
                               title="Copy this hash"
                             >
@@ -1404,7 +1766,8 @@ export default function HashGenerator() {
                   Hash Integrity Verifier & Matcher
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Validate that downloaded files or messages match expected checksums exactly
+                  Validate that downloaded files or messages match expected
+                  checksums exactly
                 </p>
               </div>
 
@@ -1462,7 +1825,8 @@ export default function HashGenerator() {
                 Cryptographic Hash Type Identifier
               </h3>
               <p className="text-xs text-slate-500">
-                Analyze unknown hash strings, determine candidate algorithms, bit depth, and security level
+                Analyze unknown hash strings, determine candidate algorithms,
+                bit depth, and security level
               </p>
             </div>
 
@@ -1480,7 +1844,10 @@ export default function HashGenerator() {
               <div className="flex items-center gap-2 mt-1.5 text-xs text-slate-400">
                 <span>Length: {mysteryHash.trim().length} characters</span>
                 <span>•</span>
-                <span>Hexadecimal: {/^[0-9a-fA-F]+$/.test(mysteryHash.trim()) ? "Yes" : "No"}</span>
+                <span>
+                  Hexadecimal:{" "}
+                  {/^[0-9a-fA-F]+$/.test(mysteryHash.trim()) ? "Yes" : "No"}
+                </span>
               </div>
             </div>
 
@@ -1492,7 +1859,8 @@ export default function HashGenerator() {
 
               {identifiedTypes.length === 0 ? (
                 <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/40 text-center text-slate-500 text-xs">
-                  No standard hash pattern recognized for this length. Ensure it is hexadecimal or standard shadow hash.
+                  No standard hash pattern recognized for this length. Ensure it
+                  is hexadecimal or standard shadow hash.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1503,7 +1871,9 @@ export default function HashGenerator() {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-sm text-slate-800 dark:text-slate-200">{candidate.name}</span>
+                          <span className="font-bold text-sm text-slate-800 dark:text-slate-200">
+                            {candidate.name}
+                          </span>
                           <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono">
                             {candidate.bits}-bit
                           </span>
@@ -1513,19 +1883,25 @@ export default function HashGenerator() {
                         </span>
                       </div>
 
-                      <p className="text-xs text-slate-600 dark:text-slate-400">{candidate.desc}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        {candidate.desc}
+                      </p>
 
                       <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px]">
                         <span className="text-slate-500">{candidate.type}</span>
                         <button
                           onClick={() => {
                             const foundAlg = HASH_ALGORITHMS.find(
-                              (a) => a.name.toLowerCase() === candidate.name.toLowerCase()
+                              (a) =>
+                                a.name.toLowerCase() ===
+                                candidate.name.toLowerCase(),
                             );
                             if (foundAlg) {
                               setAlgorithm(foundAlg.id);
                               setActiveTab("text");
-                              toast.success(`Switched active algorithm to ${foundAlg.name}`);
+                              toast.success(
+                                `Switched active algorithm to ${foundAlg.name}`,
+                              );
                             }
                           }}
                           className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
@@ -1552,7 +1928,8 @@ export default function HashGenerator() {
                   Browser Hashing Performance Benchmark
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Measures raw cryptographic throughput & hashes-per-second on your current CPU
+                  Measures raw cryptographic throughput & hashes-per-second on
+                  your current CPU
                 </p>
               </div>
 
@@ -1593,7 +1970,8 @@ export default function HashGenerator() {
             {benchmarkResults ? (
               <div className="space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Benchmark Results ({benchmarkRuns.toLocaleString()} hashes per algorithm)
+                  Benchmark Results ({benchmarkRuns.toLocaleString()} hashes per
+                  algorithm)
                 </h4>
                 <div className="space-y-2.5">
                   {benchmarkResults.map((res, i) => (
@@ -1606,8 +1984,12 @@ export default function HashGenerator() {
                           {i + 1}
                         </span>
                         <div>
-                          <div className="font-bold text-sm text-slate-800 dark:text-slate-200">{res.algorithm}</div>
-                          <div className="text-[11px] text-slate-400">{res.elapsedMs} ms total time</div>
+                          <div className="font-bold text-sm text-slate-800 dark:text-slate-200">
+                            {res.algorithm}
+                          </div>
+                          <div className="text-[11px] text-slate-400">
+                            {res.elapsedMs} ms total time
+                          </div>
                         </div>
                       </div>
 
@@ -1616,7 +1998,9 @@ export default function HashGenerator() {
                           <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">
                             {res.hashesPerSec} ops/sec
                           </div>
-                          <div className="text-[10px] text-slate-400">{res.mbPerSec} MB/s throughput</div>
+                          <div className="text-[10px] text-slate-400">
+                            {res.mbPerSec} MB/s throughput
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1625,7 +2009,8 @@ export default function HashGenerator() {
               </div>
             ) : (
               <div className="p-8 rounded-xl bg-slate-50 dark:bg-slate-800/30 text-center text-slate-500 text-xs">
-                Click &quot;Run Benchmark&quot; above to test your machine&apos;s client-side hashing speed.
+                Click &quot;Run Benchmark&quot; above to test your
+                machine&apos;s client-side hashing speed.
               </div>
             )}
           </div>
@@ -1644,7 +2029,15 @@ export default function HashGenerator() {
 
           {/* Language Switcher */}
           <div className="flex items-center gap-1 overflow-x-auto">
-            {["javascript", "python", "php", "bash", "go", "rust", "csharp"].map((lang) => (
+            {[
+              "javascript",
+              "python",
+              "php",
+              "bash",
+              "go",
+              "rust",
+              "csharp",
+            ].map((lang) => (
               <button
                 key={lang}
                 onClick={() => setCodeLanguage(lang)}
@@ -1652,7 +2045,7 @@ export default function HashGenerator() {
                   "px-3 py-1 rounded-lg text-xs font-semibold uppercase transition",
                   codeLanguage === lang
                     ? "bg-indigo-600 text-white"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200",
                 )}
               >
                 {lang}
@@ -1669,7 +2062,7 @@ export default function HashGenerator() {
                 text: inputText,
                 salt,
                 isHmac,
-                hmacKey
+                hmacKey,
               })}
             </code>
           </pre>
@@ -1681,13 +2074,17 @@ export default function HashGenerator() {
                 text: inputText,
                 salt,
                 isHmac,
-                hmacKey
+                hmacKey,
               });
               copyToClipboard(snippet, "code_snippet");
             }}
             className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-medium transition flex items-center gap-1.5"
           >
-            {copiedId === "code_snippet" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedId === "code_snippet" ? (
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
             <span>Copy Code</span>
           </button>
         </div>
@@ -1711,7 +2108,7 @@ export default function HashGenerator() {
                   "text-xs px-2.5 py-1 rounded-lg font-medium transition flex items-center gap-1",
                   favoritesOnly
                     ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
-                    : "text-slate-500 hover:text-slate-800"
+                    : "text-slate-500 hover:text-slate-800",
                 )}
               >
                 <Bookmark className="w-3 h-3" />
@@ -1729,7 +2126,11 @@ export default function HashGenerator() {
 
           <div className="space-y-2 max-h-60 overflow-y-auto scrollbar-thin">
             {history
-              .filter((item) => (!favoritesOnly || item.isFavorite) && (!historySearch || item.hash.includes(historySearch)))
+              .filter(
+                (item) =>
+                  (!favoritesOnly || item.isFavorite) &&
+                  (!historySearch || item.hash.includes(historySearch)),
+              )
               .map((item) => (
                 <div
                   key={item.id}
@@ -1740,7 +2141,9 @@ export default function HashGenerator() {
                       onClick={() => toggleFavorite(item.id)}
                       className={cn(
                         "p-1 rounded transition",
-                        item.isFavorite ? "text-amber-500" : "text-slate-400 hover:text-slate-600"
+                        item.isFavorite
+                          ? "text-amber-500"
+                          : "text-slate-400 hover:text-slate-600",
                       )}
                     >
                       <Bookmark className="w-3.5 h-3.5 fill-current" />
@@ -1754,9 +2157,13 @@ export default function HashGenerator() {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px] text-slate-400">{item.timestamp}</span>
+                    <span className="text-[10px] text-slate-400">
+                      {item.timestamp}
+                    </span>
                     <button
-                      onClick={() => copyToClipboard(item.hash, `hist_${item.id}`)}
+                      onClick={() =>
+                        copyToClipboard(item.hash, `hist_${item.id}`)
+                      }
                       className="p-1 text-slate-400 hover:text-indigo-600 transition"
                     >
                       {copiedId === `hist_${item.id}` ? (
@@ -1778,7 +2185,9 @@ export default function HashGenerator() {
           Cryptographic Hash Algorithm Comparison & Security Guide
         </h3>
         <p className="text-xs text-slate-500 max-w-3xl">
-          Quick reference table comparing output lengths, collision resistance, and modern security recommendations according to NIST and IETF guidelines.
+          Quick reference table comparing output lengths, collision resistance,
+          and modern security recommendations according to NIST and IETF
+          guidelines.
         </p>
 
         <div className="overflow-x-auto">
@@ -1794,25 +2203,37 @@ export default function HashGenerator() {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {HASH_ALGORITHMS.map((alg) => (
-                <tr key={alg.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 px-4 font-bold text-slate-800 dark:text-slate-200">{alg.name}</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">{alg.category}</td>
-                  <td className="py-2.5 px-4 font-mono">{alg.bits} bits ({alg.hexLength} hex)</td>
+                <tr
+                  key={alg.id}
+                  className="hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                >
+                  <td className="py-2.5 px-4 font-bold text-slate-800 dark:text-slate-200">
+                    {alg.name}
+                  </td>
+                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">
+                    {alg.category}
+                  </td>
+                  <td className="py-2.5 px-4 font-mono">
+                    {alg.bits} bits ({alg.hexLength} hex)
+                  </td>
                   <td className="py-2.5 px-4">
                     <span
                       className={cn(
                         "px-2 py-0.5 rounded text-[10px] font-bold uppercase",
                         alg.security.includes("Strong")
                           ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
-                          : alg.security === "Broken" || alg.security === "Deprecated"
-                          ? "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                          : alg.security === "Broken" ||
+                              alg.security === "Deprecated"
+                            ? "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300",
                       )}
                     >
                       {alg.security}
                     </span>
                   </td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">{alg.description}</td>
+                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">
+                    {alg.description}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -1828,30 +2249,50 @@ export default function HashGenerator() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 space-y-1.5">
-            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">What is a cryptographic hash function?</h4>
+            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+              What is a cryptographic hash function?
+            </h4>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              A cryptographic hash function is a one-way mathematical algorithm that transforms arbitrary data of any size into a fixed-size bit string (digest). It is deterministic: the same input always produces the exact same hash.
+              A cryptographic hash function is a one-way mathematical algorithm
+              that transforms arbitrary data of any size into a fixed-size bit
+              string (digest). It is deterministic: the same input always
+              produces the exact same hash.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 space-y-1.5">
-            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">What is the difference between Hashing and Encryption?</h4>
+            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+              What is the difference between Hashing and Encryption?
+            </h4>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Encryption is a two-way function designed to be reversed (decrypted) with a secret key. Hashing is strictly one-way and cannot be decrypted or reverse-engineered back to the original message.
+              Encryption is a two-way function designed to be reversed
+              (decrypted) with a secret key. Hashing is strictly one-way and
+              cannot be decrypted or reverse-engineered back to the original
+              message.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 space-y-1.5">
-            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">Why are MD5 and SHA-1 deprecated?</h4>
+            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+              Why are MD5 and SHA-1 deprecated?
+            </h4>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Practical collision attacks have been proven against MD5 and SHA-1 where two different inputs produce the exact same hash. For security-critical applications, always use SHA-256, SHA-512, SHA-3, or BLAKE2.
+              Practical collision attacks have been proven against MD5 and SHA-1
+              where two different inputs produce the exact same hash. For
+              security-critical applications, always use SHA-256, SHA-512,
+              SHA-3, or BLAKE2.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 space-y-1.5">
-            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">What is Keccak-256 vs SHA3-256?</h4>
+            <h4 className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+              What is Keccak-256 vs SHA3-256?
+            </h4>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Keccak is the underlying sponge algorithm submitted to the NIST competition. Ethereum adopted the original Keccak-256 before NIST finalized the official FIPS 202 SHA-3 standard (which uses a different padding constant 0x06).
+              Keccak is the underlying sponge algorithm submitted to the NIST
+              competition. Ethereum adopted the original Keccak-256 before NIST
+              finalized the official FIPS 202 SHA-3 standard (which uses a
+              different padding constant 0x06).
             </p>
           </div>
         </div>
@@ -1862,7 +2303,9 @@ export default function HashGenerator() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 max-w-sm w-full shadow-2xl space-y-4 text-center animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">QR Code Hash Preview</h3>
+              <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">
+                QR Code Hash Preview
+              </h3>
               <button
                 onClick={() => setShowQrModal(false)}
                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
@@ -1875,7 +2318,9 @@ export default function HashGenerator() {
               <canvas ref={qrCanvasRef} />
             </div>
 
-            <p className="text-xs text-slate-500 font-mono break-all">{currentFormattedHash}</p>
+            <p className="text-xs text-slate-500 font-mono break-all">
+              {currentFormattedHash}
+            </p>
 
             <button
               onClick={() => setShowQrModal(false)}

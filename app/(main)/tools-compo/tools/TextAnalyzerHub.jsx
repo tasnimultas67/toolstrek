@@ -22,7 +22,7 @@ import {
   RefreshCw,
   Eye,
   EyeOff,
-  Code
+  Code,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 
@@ -41,7 +41,8 @@ export default function TextAnalyzerHub() {
   // Selected sub-options for tabs
   const [selectedCaseStyle, setSelectedCaseStyle] = useState("upper");
   const [selectedCleanAction, setSelectedCleanAction] = useState("trim");
-  const [selectedEncodeAction, setSelectedEncodeAction] = useState("base64_encode");
+  const [selectedEncodeAction, setSelectedEncodeAction] =
+    useState("base64_encode");
 
   // Advanced configurations
   const [countersConfig, setCountersConfig] = useState({
@@ -87,49 +88,192 @@ export default function TextAnalyzerHub() {
   const encoderDropdownRef = useRef(null);
 
   // Word frequency results calculation helper
-  const STOP_WORDS = useMemo(() => new Set([
-    "a", "an", "the", "and", "or", "but", "is", "are", "was", "were", "to", "of", "in", 
-    "for", "on", "with", "at", "by", "this", "that", "it", "he", "she", "they", "we", 
-    "you", "i", "has", "have", "had", "do", "does", "did", "as", "from", "at", "by", "an"
-  ]), []);
+  const STOP_WORDS = useMemo(
+    () =>
+      new Set([
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "is",
+        "are",
+        "was",
+        "were",
+        "to",
+        "of",
+        "in",
+        "for",
+        "on",
+        "with",
+        "at",
+        "by",
+        "this",
+        "that",
+        "it",
+        "he",
+        "she",
+        "they",
+        "we",
+        "you",
+        "i",
+        "has",
+        "have",
+        "had",
+        "do",
+        "does",
+        "did",
+        "as",
+        "from",
+        "at",
+        "by",
+        "an",
+      ]),
+    [],
+  );
 
   // Dropdown lists
   const caseOptions = [
     { value: "upper", label: "UPPERCASE", desc: "ALL CAPITAL LETTERS" },
     { value: "lower", label: "lowercase", desc: "all lowercase letters" },
     { value: "title", label: "Title Case", desc: "Capitalize Important Words" },
-    { value: "sentence", label: "Sentence case", desc: "Capitalize first word of sentences" },
-    { value: "camel", label: "camelCase", desc: "firstWordLowercaseSubsequentCapital" },
-    { value: "pascal", label: "PascalCase", desc: "AllWordsCapitalizedNoSpaces" },
-    { value: "snake", label: "snake_case", desc: "lowercase_words_with_underscores" },
-    { value: "kebab", label: "kebab-case", desc: "lowercase-words-with-hyphens" },
-    { value: "alternating", label: "AlTeRnAtInG CaSe", desc: "aLtErNaTiNg lEtTeRs" },
-    { value: "inverse", label: "iNVERSE cASE", desc: "sWAP cASE oF eACH lETTER" },
+    {
+      value: "sentence",
+      label: "Sentence case",
+      desc: "Capitalize first word of sentences",
+    },
+    {
+      value: "camel",
+      label: "camelCase",
+      desc: "firstWordLowercaseSubsequentCapital",
+    },
+    {
+      value: "pascal",
+      label: "PascalCase",
+      desc: "AllWordsCapitalizedNoSpaces",
+    },
+    {
+      value: "snake",
+      label: "snake_case",
+      desc: "lowercase_words_with_underscores",
+    },
+    {
+      value: "kebab",
+      label: "kebab-case",
+      desc: "lowercase-words-with-hyphens",
+    },
+    {
+      value: "alternating",
+      label: "AlTeRnAtInG CaSe",
+      desc: "aLtErNaTiNg lEtTeRs",
+    },
+    {
+      value: "inverse",
+      label: "iNVERSE cASE",
+      desc: "sWAP cASE oF eACH lETTER",
+    },
   ];
 
   const cleanerOptions = [
-    { value: "trim", label: "Trim Whitespace", desc: "Remove leading & trailing space" },
-    { value: "remove_empty_lines", label: "Remove Empty Lines", desc: "Delete all blank lines" },
-    { value: "remove_duplicate_lines", label: "Remove Duplicate Lines", desc: "Deduplicate unique content lines" },
-    { value: "remove_extra_spaces", label: "Remove Extra Spaces", desc: "Collapse multiple spaces into one" },
-    { value: "remove_line_breaks", label: "Remove All Line Breaks", desc: "Merge lines into single paragraph" },
-    { value: "strip_html", label: "Strip HTML Tags", desc: "Remove HTML tags safely" },
-    { value: "remove_punctuation", label: "Remove Punctuation", desc: "Delete commas, periods, etc." },
-    { value: "remove_numbers", label: "Remove Numbers", desc: "Delete digit characters (0-9)" },
-    { value: "custom_regex", label: "Custom Regex Replace", desc: "Run custom replace patterns" },
+    {
+      value: "trim",
+      label: "Trim Whitespace",
+      desc: "Remove leading & trailing space",
+    },
+    {
+      value: "remove_empty_lines",
+      label: "Remove Empty Lines",
+      desc: "Delete all blank lines",
+    },
+    {
+      value: "remove_duplicate_lines",
+      label: "Remove Duplicate Lines",
+      desc: "Deduplicate unique content lines",
+    },
+    {
+      value: "remove_extra_spaces",
+      label: "Remove Extra Spaces",
+      desc: "Collapse multiple spaces into one",
+    },
+    {
+      value: "remove_line_breaks",
+      label: "Remove All Line Breaks",
+      desc: "Merge lines into single paragraph",
+    },
+    {
+      value: "strip_html",
+      label: "Strip HTML Tags",
+      desc: "Remove HTML tags safely",
+    },
+    {
+      value: "remove_punctuation",
+      label: "Remove Punctuation",
+      desc: "Delete commas, periods, etc.",
+    },
+    {
+      value: "remove_numbers",
+      label: "Remove Numbers",
+      desc: "Delete digit characters (0-9)",
+    },
+    {
+      value: "custom_regex",
+      label: "Custom Regex Replace",
+      desc: "Run custom replace patterns",
+    },
   ];
 
   const encoderOptions = [
-    { value: "base64_encode", label: "Base64 Encode", desc: "Binary-to-Text encoding" },
-    { value: "base64_decode", label: "Base64 Decode", desc: "Text-to-Binary recovery" },
-    { value: "url_encode", label: "URL Encode", desc: "Convert string to percent-encoding" },
-    { value: "url_decode", label: "URL Decode", desc: "Restore percent-encoded string" },
-    { value: "html_encode", label: "HTML Entities Encode", desc: "Escape characters for HTML markup" },
-    { value: "html_decode", label: "HTML Entities Decode", desc: "Restore standard characters" },
-    { value: "binary_encode", label: "Binary Encode", desc: "Transform characters to 8-bit bytes" },
-    { value: "binary_decode", label: "Binary Decode", desc: "Restore binary bytes to characters" },
-    { value: "hex_encode", label: "Hexadecimal Encode", desc: "Convert string to base-16 notation" },
-    { value: "hex_decode", label: "Hexadecimal Decode", desc: "Restore base-16 notation to text" },
+    {
+      value: "base64_encode",
+      label: "Base64 Encode",
+      desc: "Binary-to-Text encoding",
+    },
+    {
+      value: "base64_decode",
+      label: "Base64 Decode",
+      desc: "Text-to-Binary recovery",
+    },
+    {
+      value: "url_encode",
+      label: "URL Encode",
+      desc: "Convert string to percent-encoding",
+    },
+    {
+      value: "url_decode",
+      label: "URL Decode",
+      desc: "Restore percent-encoded string",
+    },
+    {
+      value: "html_encode",
+      label: "HTML Entities Encode",
+      desc: "Escape characters for HTML markup",
+    },
+    {
+      value: "html_decode",
+      label: "HTML Entities Decode",
+      desc: "Restore standard characters",
+    },
+    {
+      value: "binary_encode",
+      label: "Binary Encode",
+      desc: "Transform characters to 8-bit bytes",
+    },
+    {
+      value: "binary_decode",
+      label: "Binary Decode",
+      desc: "Restore binary bytes to characters",
+    },
+    {
+      value: "hex_encode",
+      label: "Hexadecimal Encode",
+      desc: "Convert string to base-16 notation",
+    },
+    {
+      value: "hex_decode",
+      label: "Hexadecimal Decode",
+      desc: "Restore base-16 notation to text",
+    },
   ];
 
   // Clipboard functionality
@@ -148,7 +292,9 @@ export default function TextAnalyzerHub() {
       setTimeout(() => setPasted(false), 2000);
     } catch (err) {
       // Fallback if clipboard API permission denied
-      alert("Failed to read clipboard automatically. Please press Ctrl+V to paste manually.");
+      alert(
+        "Failed to read clipboard automatically. Please press Ctrl+V to paste manually.",
+      );
     }
   };
 
@@ -159,13 +305,22 @@ export default function TextAnalyzerHub() {
   // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (caseDropdownRef.current && !caseDropdownRef.current.contains(event.target)) {
+      if (
+        caseDropdownRef.current &&
+        !caseDropdownRef.current.contains(event.target)
+      ) {
         setIsCaseDropdownOpen(false);
       }
-      if (cleanerDropdownRef.current && !cleanerDropdownRef.current.contains(event.target)) {
+      if (
+        cleanerDropdownRef.current &&
+        !cleanerDropdownRef.current.contains(event.target)
+      ) {
         setIsCleanerDropdownOpen(false);
       }
-      if (encoderDropdownRef.current && !encoderDropdownRef.current.contains(event.target)) {
+      if (
+        encoderDropdownRef.current &&
+        !encoderDropdownRef.current.contains(event.target)
+      ) {
         setIsEncoderDropdownOpen(false);
       }
     };
@@ -209,19 +364,21 @@ export default function TextAnalyzerHub() {
     const lines = text.split(/\r\n|\r|\n/).filter((l) => l.length > 0).length;
 
     // Sentences
-    const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+    const sentences = text
+      .split(/[.!?]+/)
+      .filter((s) => s.trim().length > 0).length;
 
     // Paragraphs
-    const paragraphs = text.split(/\n\s*\n/).filter((p) => p.trim().length > 0).length;
+    const paragraphs = text
+      .split(/\n\s*\n/)
+      .filter((p) => p.trim().length > 0).length;
 
     // Words & Frequency
     const cleanWordText = text
       .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, " ")
       .replace(/[0-9]/g, " ");
 
-    const wordsArray = cleanWordText
-      .split(/\s+/)
-      .filter((w) => w.length > 0);
+    const wordsArray = cleanWordText.split(/\s+/).filter((w) => w.length > 0);
 
     const wordsCount = wordsArray.length;
 
@@ -230,10 +387,15 @@ export default function TextAnalyzerHub() {
     let uniqueCount = 0;
 
     wordsArray.forEach((rawWord) => {
-      let word = countersConfig.caseSensitiveFreq ? rawWord : rawWord.toLowerCase();
-      
+      let word = countersConfig.caseSensitiveFreq
+        ? rawWord
+        : rawWord.toLowerCase();
+
       // Stop word exclusion
-      if (countersConfig.excludeStopWords && STOP_WORDS.has(word.toLowerCase())) {
+      if (
+        countersConfig.excludeStopWords &&
+        STOP_WORDS.has(word.toLowerCase())
+      ) {
         return;
       }
 
@@ -252,7 +414,7 @@ export default function TextAnalyzerHub() {
     // Reading & Speaking times
     const readWpm = countersConfig.readingWpm || 200;
     const speakWpm = countersConfig.speakingWpm || 130;
-    
+
     const readSecondsTotal = Math.round((wordsCount / readWpm) * 60);
     const speakSecondsTotal = Math.round((wordsCount / speakWpm) * 60);
 
@@ -267,8 +429,10 @@ export default function TextAnalyzerHub() {
     const speakingTime = formatDuration(speakSecondsTotal);
 
     // Average lengths
-    const avgWordLength = wordsCount > 0 ? parseFloat((charsNoSpaces / wordsCount).toFixed(1)) : 0;
-    const avgSentenceLength = sentences > 0 ? parseFloat((wordsCount / sentences).toFixed(1)) : 0;
+    const avgWordLength =
+      wordsCount > 0 ? parseFloat((charsNoSpaces / wordsCount).toFixed(1)) : 0;
+    const avgSentenceLength =
+      sentences > 0 ? parseFloat((wordsCount / sentences).toFixed(1)) : 0;
 
     return {
       chars,
@@ -309,7 +473,11 @@ export default function TextAnalyzerHub() {
         output = text.toLowerCase().replace(/\b[a-z]/g, (letter, index) => {
           if (converterConfig.smartTitleCase) {
             // Check if it's an article/preposition in intermediate position
-            const word = text.slice(index).split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "");
+            const word = text
+              .slice(index)
+              .split(/\s+/)[0]
+              .toLowerCase()
+              .replace(/[^a-z]/g, "");
             const isMinorWord = STOP_WORDS.has(word);
             const isFirst = index === 0;
             if (isMinorWord && !isFirst) {
@@ -335,7 +503,11 @@ export default function TextAnalyzerHub() {
         break;
       case "camel":
         {
-          const words = wordsOfText(converterConfig.keepSpecialChars ? text : text.replace(/[^a-zA-Z0-9 ]/g, ""));
+          const words = wordsOfText(
+            converterConfig.keepSpecialChars
+              ? text
+              : text.replace(/[^a-zA-Z0-9 ]/g, ""),
+          );
           output = words
             .map((word, index) => {
               const cleaned = word.toLowerCase();
@@ -347,7 +519,11 @@ export default function TextAnalyzerHub() {
         break;
       case "pascal":
         {
-          const words = wordsOfText(converterConfig.keepSpecialChars ? text : text.replace(/[^a-zA-Z0-9 ]/g, ""));
+          const words = wordsOfText(
+            converterConfig.keepSpecialChars
+              ? text
+              : text.replace(/[^a-zA-Z0-9 ]/g, ""),
+          );
           output = words
             .map((word) => {
               const cleaned = word.toLowerCase();
@@ -359,21 +535,31 @@ export default function TextAnalyzerHub() {
       case "snake":
         {
           const delim = converterConfig.customDelimiter || "_";
-          const words = wordsOfText(converterConfig.keepSpecialChars ? text : text.replace(/[^a-zA-Z0-9 ]/g, ""));
+          const words = wordsOfText(
+            converterConfig.keepSpecialChars
+              ? text
+              : text.replace(/[^a-zA-Z0-9 ]/g, ""),
+          );
           output = words.map((w) => w.toLowerCase()).join(delim);
         }
         break;
       case "kebab":
         {
           const delim = converterConfig.customDelimiter || "-";
-          const words = wordsOfText(converterConfig.keepSpecialChars ? text : text.replace(/[^a-zA-Z0-9 ]/g, ""));
+          const words = wordsOfText(
+            converterConfig.keepSpecialChars
+              ? text
+              : text.replace(/[^a-zA-Z0-9 ]/g, ""),
+          );
           output = words.map((w) => w.toLowerCase()).join(delim);
         }
         break;
       case "alternating":
         output = text
           .split("")
-          .map((char, index) => (index % 2 === 0 ? char.toLowerCase() : char.toUpperCase()))
+          .map((char, index) =>
+            index % 2 === 0 ? char.toLowerCase() : char.toUpperCase(),
+          )
           .join("");
         break;
       case "inverse":
@@ -450,7 +636,10 @@ export default function TextAnalyzerHub() {
         if (cleanerConfig.customRegexPattern) {
           try {
             const re = new RegExp(cleanerConfig.customRegexPattern, "g");
-            output = text.replace(re, cleanerConfig.customRegexReplacement || "");
+            output = text.replace(
+              re,
+              cleanerConfig.customRegexReplacement || "",
+            );
           } catch (e) {
             alert("Invalid custom regular expression pattern!");
             output = text;
@@ -501,13 +690,18 @@ export default function TextAnalyzerHub() {
 
       let highlightedHtml = escapeHtml(text);
       const highlightRegex = new RegExp(
-        replaceConfig.isRegex ? searchPattern : searchPattern.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"),
-        flags
+        replaceConfig.isRegex
+          ? searchPattern
+          : searchPattern.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"),
+        flags,
       );
 
-      highlightedHtml = highlightedHtml.replace(highlightRegex, (matchedStr) => {
-        return `<mark class="bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-100 rounded-sm px-0.5 border-b-2 border-amber-500 font-medium">${matchedStr}</mark>`;
-      });
+      highlightedHtml = highlightedHtml.replace(
+        highlightRegex,
+        (matchedStr) => {
+          return `<mark class="bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-100 rounded-sm px-0.5 border-b-2 border-amber-500 font-medium">${matchedStr}</mark>`;
+        },
+      );
 
       return { count, htmlPreview: highlightedHtml };
     } catch (e) {
@@ -554,10 +748,15 @@ export default function TextAnalyzerHub() {
         case "base64_encode":
           {
             const bytes = new TextEncoder().encode(text);
-            const binString = Array.from(bytes, (byte) => String.fromCharCode(byte)).join("");
+            const binString = Array.from(bytes, (byte) =>
+              String.fromCharCode(byte),
+            ).join("");
             let b64 = btoa(binString);
             if (encoderConfig.base64UrlSafe) {
-              b64 = b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+              b64 = b64
+                .replace(/\+/g, "-")
+                .replace(/\//g, "_")
+                .replace(/=+$/, "");
             }
             output = b64;
           }
@@ -572,7 +771,9 @@ export default function TextAnalyzerHub() {
               }
             }
             const binString = atob(cleanB64);
-            const bytes = Uint8Array.from(binString, (char) => char.charCodeAt(0));
+            const bytes = Uint8Array.from(binString, (char) =>
+              char.charCodeAt(0),
+            );
             output = new TextDecoder().decode(bytes);
           }
           break;
@@ -585,7 +786,10 @@ export default function TextAnalyzerHub() {
         case "html_encode":
           {
             if (encoderConfig.htmlEntitiesAll) {
-              output = text.split("").map((c) => `&#${c.charCodeAt(0)};`).join("");
+              output = text
+                .split("")
+                .map((c) => `&#${c.charCodeAt(0)};`)
+                .join("");
             } else {
               output = text
                 .replace(/&/g, "&amp;")
@@ -604,7 +808,12 @@ export default function TextAnalyzerHub() {
           break;
         case "binary_encode":
           {
-            const spacer = encoderConfig.binarySpacer === "space" ? " " : encoderConfig.binarySpacer === "comma" ? "," : "";
+            const spacer =
+              encoderConfig.binarySpacer === "space"
+                ? " "
+                : encoderConfig.binarySpacer === "comma"
+                  ? ","
+                  : "";
             output = text
               .split("")
               .map((char) => char.charCodeAt(0).toString(2).padStart(8, "0"))
@@ -615,7 +824,9 @@ export default function TextAnalyzerHub() {
           {
             const cleanBinary = text.replace(/[\s,]/g, "");
             if (cleanBinary.length % 8 !== 0) {
-              throw new Error("Binary representation length must be a multiple of 8.");
+              throw new Error(
+                "Binary representation length must be a multiple of 8.",
+              );
             }
             const bytes = [];
             for (let i = 0; i < cleanBinary.length; i += 8) {
@@ -636,7 +847,9 @@ export default function TextAnalyzerHub() {
           {
             const cleanHex = text.replace(/[\s:]/g, "");
             if (cleanHex.length % 2 !== 0) {
-              throw new Error("Hex representation length must be a multiple of 2.");
+              throw new Error(
+                "Hex representation length must be a multiple of 2.",
+              );
             }
             const bytes = [];
             for (let i = 0; i < cleanHex.length; i += 2) {
@@ -650,28 +863,17 @@ export default function TextAnalyzerHub() {
       }
       setText(output);
     } catch (err) {
-      alert(`Encoding/Decoding failed: ${err.message}. Verify that input data format matches the conversion style.`);
+      alert(
+        `Encoding/Decoding failed: ${err.message}. Verify that input data format matches the conversion style.`,
+      );
     }
   };
 
   return (
     <ToolPageShell widthClassName="max-w-5xl">
-      <div className="flex flex-col gap-6 md:gap-8 pt-8 font-sans w-full selection:bg-brandColor/20 text-[14px]">
+      <div className="flex flex-col gap-3 md:gap-6 font-sans w-full selection:bg-brandColor/20 text-[14px]">
         {/* Header Block */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between border-b border-gray-100 dark:border-gray-800 pb-5 gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-brandColor text-white rounded-2xl shadow-lg shadow-brandColor/20">
-              <FileText className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
-                Text Analyzer <span className="text-brandColor">Hub</span>
-              </h1>
-              <p className="text-[13px] md:text-[14px] text-gray-400 dark:text-gray-500 mt-0.5">
-                The ultimate productivity workspace to count, convert, clean, search, and encode text.
-              </p>
-            </div>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-2 self-start md:self-auto">
             <button
               onClick={() => setShowAdvanced(!showAdvanced)}
@@ -754,41 +956,62 @@ export default function TextAnalyzerHub() {
               <>
                 <div className="flex flex-col gap-3">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-brandColor" /> Reading speed limits
+                    <BookOpen className="w-4 h-4 text-brandColor" /> Reading
+                    speed limits
                   </h3>
                   <div className="flex items-center gap-3">
-                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">Reading WPM:</label>
+                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">
+                      Reading WPM:
+                    </label>
                     <input
                       type="number"
                       min="50"
                       max="800"
                       value={countersConfig.readingWpm}
-                      onChange={(e) => setCountersConfig({ ...countersConfig, readingWpm: parseInt(e.target.value) || 200 })}
+                      onChange={(e) =>
+                        setCountersConfig({
+                          ...countersConfig,
+                          readingWpm: parseInt(e.target.value) || 200,
+                        })
+                      }
                       className="w-24 px-3 py-1.5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 rounded-lg outline-none focus:border-brandColor/50 text-[13px]"
                     />
                   </div>
                   <div className="flex items-center gap-3">
-                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">Speaking WPM:</label>
+                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">
+                      Speaking WPM:
+                    </label>
                     <input
                       type="number"
                       min="50"
                       max="800"
                       value={countersConfig.speakingWpm}
-                      onChange={(e) => setCountersConfig({ ...countersConfig, speakingWpm: parseInt(e.target.value) || 130 })}
+                      onChange={(e) =>
+                        setCountersConfig({
+                          ...countersConfig,
+                          speakingWpm: parseInt(e.target.value) || 130,
+                        })
+                      }
                       className="w-24 px-3 py-1.5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 rounded-lg outline-none focus:border-brandColor/50 text-[13px]"
                     />
                   </div>
                 </div>
                 <div className="flex flex-col gap-3.5">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Settings2 className="w-4 h-4 text-brandColor" /> Frequency & Character rules
+                    <Settings2 className="w-4 h-4 text-brandColor" /> Frequency
+                    & Character rules
                   </h3>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                     <label className="flex items-center gap-2 text-[13px] text-gray-500 dark:text-gray-400 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={countersConfig.caseSensitiveFreq}
-                        onChange={(e) => setCountersConfig({ ...countersConfig, caseSensitiveFreq: e.target.checked })}
+                        onChange={(e) =>
+                          setCountersConfig({
+                            ...countersConfig,
+                            caseSensitiveFreq: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Case Sensitive Freq
@@ -797,7 +1020,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={countersConfig.excludeStopWords}
-                        onChange={(e) => setCountersConfig({ ...countersConfig, excludeStopWords: e.target.checked })}
+                        onChange={(e) =>
+                          setCountersConfig({
+                            ...countersConfig,
+                            excludeStopWords: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Exclude Stop Words
@@ -806,7 +1034,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={countersConfig.ignoreNumbers}
-                        onChange={(e) => setCountersConfig({ ...countersConfig, ignoreNumbers: e.target.checked })}
+                        onChange={(e) =>
+                          setCountersConfig({
+                            ...countersConfig,
+                            ignoreNumbers: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Ignore Numbers
@@ -815,7 +1048,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={countersConfig.ignorePunctuation}
-                        onChange={(e) => setCountersConfig({ ...countersConfig, ignorePunctuation: e.target.checked })}
+                        onChange={(e) =>
+                          setCountersConfig({
+                            ...countersConfig,
+                            ignorePunctuation: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Ignore Punctuation
@@ -829,18 +1067,28 @@ export default function TextAnalyzerHub() {
               <>
                 <div className="flex flex-col gap-3">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Settings2 className="w-4 h-4 text-brandColor" /> Word joining configuration
+                    <Settings2 className="w-4 h-4 text-brandColor" /> Word
+                    joining configuration
                   </h3>
                   <div className="flex items-center gap-3">
-                    <label className="text-[13px] text-gray-500 dark:text-gray-400">Snake/Kebab Joiner:</label>
+                    <label className="text-[13px] text-gray-500 dark:text-gray-400">
+                      Snake/Kebab Joiner:
+                    </label>
                     <input
                       type="text"
                       maxLength="3"
                       value={converterConfig.customDelimiter}
-                      onChange={(e) => setConverterConfig({ ...converterConfig, customDelimiter: e.target.value })}
+                      onChange={(e) =>
+                        setConverterConfig({
+                          ...converterConfig,
+                          customDelimiter: e.target.value,
+                        })
+                      }
                       className="w-14 px-3 py-1.5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 rounded-lg outline-none focus:border-brandColor/50 text-[13px] text-center"
                     />
-                    <span className="text-[11px] text-gray-400">Character used instead of space (default: _ or -)</span>
+                    <span className="text-[11px] text-gray-400">
+                      Character used instead of space (default: _ or -)
+                    </span>
                   </div>
                 </div>
                 <div className="flex flex-col gap-3.5">
@@ -852,7 +1100,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={converterConfig.smartTitleCase}
-                        onChange={(e) => setConverterConfig({ ...converterConfig, smartTitleCase: e.target.checked })}
+                        onChange={(e) =>
+                          setConverterConfig({
+                            ...converterConfig,
+                            smartTitleCase: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Smart Title Case
@@ -861,7 +1114,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={converterConfig.keepSpecialChars}
-                        onChange={(e) => setConverterConfig({ ...converterConfig, keepSpecialChars: e.target.checked })}
+                        onChange={(e) =>
+                          setConverterConfig({
+                            ...converterConfig,
+                            keepSpecialChars: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Keep Special Characters
@@ -875,23 +1133,38 @@ export default function TextAnalyzerHub() {
               <>
                 <div className="flex flex-col gap-3">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Settings2 className="w-4 h-4 text-brandColor" /> Join & HTML rules
+                    <Settings2 className="w-4 h-4 text-brandColor" /> Join &
+                    HTML rules
                   </h3>
                   <div className="flex items-center gap-3">
-                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">Join lines with:</label>
+                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">
+                      Join lines with:
+                    </label>
                     <input
                       type="text"
                       value={cleanerConfig.joinSeparator}
-                      onChange={(e) => setCleanerConfig({ ...cleanerConfig, joinSeparator: e.target.value })}
+                      onChange={(e) =>
+                        setCleanerConfig({
+                          ...cleanerConfig,
+                          joinSeparator: e.target.value,
+                        })
+                      }
                       className="w-24 px-3 py-1.5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 rounded-lg outline-none focus:border-brandColor/50 text-[13px]"
                       placeholder="e.g. space, comma"
                     />
                   </div>
                   <div className="flex items-center gap-3">
-                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">HTML Strip level:</label>
+                    <label className="text-[13px] text-gray-500 dark:text-gray-400 w-1/3">
+                      HTML Strip level:
+                    </label>
                     <div className="flex gap-2">
                       <button
-                        onClick={() => setCleanerConfig({ ...cleanerConfig, stripHtmlMode: "all" })}
+                        onClick={() =>
+                          setCleanerConfig({
+                            ...cleanerConfig,
+                            stripHtmlMode: "all",
+                          })
+                        }
                         className={`px-3 py-1 rounded-md text-[12px] font-bold border transition-all ${
                           cleanerConfig.stripHtmlMode === "all"
                             ? "bg-brandColor border-brandColor text-white"
@@ -901,7 +1174,12 @@ export default function TextAnalyzerHub() {
                         All tags
                       </button>
                       <button
-                        onClick={() => setCleanerConfig({ ...cleanerConfig, stripHtmlMode: "structural" })}
+                        onClick={() =>
+                          setCleanerConfig({
+                            ...cleanerConfig,
+                            stripHtmlMode: "structural",
+                          })
+                        }
                         className={`px-3 py-1 rounded-md text-[12px] font-bold border transition-all ${
                           cleanerConfig.stripHtmlMode === "structural"
                             ? "bg-brandColor border-brandColor text-white"
@@ -915,21 +1193,32 @@ export default function TextAnalyzerHub() {
                 </div>
                 <div className="flex flex-col gap-3">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Code className="w-4 h-4 text-brandColor" /> Custom Regular Expression pattern
+                    <Code className="w-4 h-4 text-brandColor" /> Custom Regular
+                    Expression pattern
                   </h3>
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="text"
                       placeholder="Regex Pattern (e.g. [a-z]+)"
                       value={cleanerConfig.customRegexPattern}
-                      onChange={(e) => setCleanerConfig({ ...cleanerConfig, customRegexPattern: e.target.value })}
+                      onChange={(e) =>
+                        setCleanerConfig({
+                          ...cleanerConfig,
+                          customRegexPattern: e.target.value,
+                        })
+                      }
                       className="px-3 py-1.5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 rounded-lg outline-none focus:border-brandColor/50 text-[13px]"
                     />
                     <input
                       type="text"
                       placeholder="Replacement text"
                       value={cleanerConfig.customRegexReplacement}
-                      onChange={(e) => setCleanerConfig({ ...cleanerConfig, customRegexReplacement: e.target.value })}
+                      onChange={(e) =>
+                        setCleanerConfig({
+                          ...cleanerConfig,
+                          customRegexReplacement: e.target.value,
+                        })
+                      }
                       className="px-3 py-1.5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 rounded-lg outline-none focus:border-brandColor/50 text-[13px]"
                     />
                   </div>
@@ -941,14 +1230,20 @@ export default function TextAnalyzerHub() {
               <>
                 <div className="flex flex-col gap-3.5 col-span-1 md:col-span-2">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Search className="w-4 h-4 text-brandColor" /> Query modifiers
+                    <Search className="w-4 h-4 text-brandColor" /> Query
+                    modifiers
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <label className="flex items-center gap-2 text-[13px] text-gray-500 dark:text-gray-400 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={replaceConfig.caseSensitive}
-                        onChange={(e) => setReplaceConfig({ ...replaceConfig, caseSensitive: e.target.checked })}
+                        onChange={(e) =>
+                          setReplaceConfig({
+                            ...replaceConfig,
+                            caseSensitive: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Case Sensitive
@@ -957,7 +1252,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={replaceConfig.wholeWord}
-                        onChange={(e) => setReplaceConfig({ ...replaceConfig, wholeWord: e.target.checked })}
+                        onChange={(e) =>
+                          setReplaceConfig({
+                            ...replaceConfig,
+                            wholeWord: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Match Whole Word
@@ -966,7 +1266,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={replaceConfig.isRegex}
-                        onChange={(e) => setReplaceConfig({ ...replaceConfig, isRegex: e.target.checked })}
+                        onChange={(e) =>
+                          setReplaceConfig({
+                            ...replaceConfig,
+                            isRegex: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Use Regular Expression
@@ -975,7 +1280,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={replaceConfig.multiLine}
-                        onChange={(e) => setReplaceConfig({ ...replaceConfig, multiLine: e.target.checked })}
+                        onChange={(e) =>
+                          setReplaceConfig({
+                            ...replaceConfig,
+                            multiLine: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Multiline matches
@@ -989,15 +1299,23 @@ export default function TextAnalyzerHub() {
               <>
                 <div className="flex flex-col gap-3">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Binary className="w-4 h-4 text-brandColor" /> Binary formatting
+                    <Binary className="w-4 h-4 text-brandColor" /> Binary
+                    formatting
                   </h3>
                   <div className="flex items-center gap-3">
-                    <label className="text-[13px] text-gray-500 dark:text-gray-400">Byte separator:</label>
+                    <label className="text-[13px] text-gray-500 dark:text-gray-400">
+                      Byte separator:
+                    </label>
                     <div className="flex gap-1.5">
                       {["space", "comma", "none"].map((mode) => (
                         <button
                           key={mode}
-                          onClick={() => setEncoderConfig({ ...encoderConfig, binarySpacer: mode })}
+                          onClick={() =>
+                            setEncoderConfig({
+                              ...encoderConfig,
+                              binarySpacer: mode,
+                            })
+                          }
                           className={`px-3 py-1.5 rounded-lg text-[12px] font-bold border capitalize transition-all ${
                             encoderConfig.binarySpacer === mode
                               ? "bg-brandColor border-brandColor text-white"
@@ -1012,14 +1330,20 @@ export default function TextAnalyzerHub() {
                 </div>
                 <div className="flex flex-col gap-3.5">
                   <h3 className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                    <Settings2 className="w-4 h-4 text-brandColor" /> Encoding modes
+                    <Settings2 className="w-4 h-4 text-brandColor" /> Encoding
+                    modes
                   </h3>
                   <div className="grid grid-cols-2 gap-4">
                     <label className="flex items-center gap-2 text-[13px] text-gray-500 dark:text-gray-400 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={encoderConfig.htmlEntitiesAll}
-                        onChange={(e) => setEncoderConfig({ ...encoderConfig, htmlEntitiesAll: e.target.checked })}
+                        onChange={(e) =>
+                          setEncoderConfig({
+                            ...encoderConfig,
+                            htmlEntitiesAll: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Encode All HTML Entities
@@ -1028,7 +1352,12 @@ export default function TextAnalyzerHub() {
                       <input
                         type="checkbox"
                         checked={encoderConfig.base64UrlSafe}
-                        onChange={(e) => setEncoderConfig({ ...encoderConfig, base64UrlSafe: e.target.checked })}
+                        onChange={(e) =>
+                          setEncoderConfig({
+                            ...encoderConfig,
+                            base64UrlSafe: e.target.checked,
+                          })
+                        }
                         className="rounded border-gray-300 dark:border-gray-750 text-brandColor focus:ring-brandColor"
                       />
                       Base64 URL-safe Encoding
@@ -1053,7 +1382,11 @@ export default function TextAnalyzerHub() {
                 className="flex items-center gap-1 px-3 py-1.5 text-gray-500 hover:text-brandColor rounded-lg text-[13px] font-semibold transition-all hover:bg-white dark:hover:bg-gray-700"
                 title="Paste from clipboard"
               >
-                {pasted ? <Check className="w-3.5 h-3.5 text-green-500" /> : <ClipboardPaste className="w-3.5 h-3.5" />}
+                {pasted ? (
+                  <Check className="w-3.5 h-3.5 text-green-500" />
+                ) : (
+                  <ClipboardPaste className="w-3.5 h-3.5" />
+                )}
                 {pasted ? "Pasted!" : "Paste"}
               </button>
               <button
@@ -1062,7 +1395,11 @@ export default function TextAnalyzerHub() {
                 className="flex items-center gap-1 px-3 py-1.5 text-gray-500 disabled:opacity-40 disabled:hover:text-gray-500 hover:text-brandColor rounded-lg text-[13px] font-semibold transition-all hover:bg-white dark:hover:bg-gray-700"
                 title="Copy to clipboard"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? (
+                  <Check className="w-3.5 h-3.5 text-green-500" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
                 {copied ? "Copied!" : "Copy"}
               </button>
               <button
@@ -1121,27 +1458,48 @@ export default function TextAnalyzerHub() {
           {activeTab === "counters" && (
             <div className="flex flex-col gap-6">
               <h2 className="text-[15px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 border-b border-gray-50 dark:border-gray-800 pb-3">
-                <TrendingUp className="w-4 h-4 text-brandColor" /> Detailed Counter Statistics
+                <TrendingUp className="w-4 h-4 text-brandColor" /> Detailed
+                Counter Statistics
               </h2>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-slate-50 dark:bg-gray-800/30 p-4 rounded-2xl border border-slate-100/50 dark:border-gray-800/40">
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Words</div>
-                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">{textStats.words}</div>
+                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                    Words
+                  </div>
+                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">
+                    {textStats.words}
+                  </div>
                 </div>
                 <div className="bg-slate-50 dark:bg-gray-800/30 p-4 rounded-2xl border border-slate-100/50 dark:border-gray-800/40">
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Characters</div>
-                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">{textStats.chars}</div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">({textStats.charsNoSpaces} without spaces)</div>
+                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                    Characters
+                  </div>
+                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">
+                    {textStats.chars}
+                  </div>
+                  <div className="text-[11px] text-gray-400 mt-0.5">
+                    ({textStats.charsNoSpaces} without spaces)
+                  </div>
                 </div>
                 <div className="bg-slate-50 dark:bg-gray-800/30 p-4 rounded-2xl border border-slate-100/50 dark:border-gray-800/40">
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Lines</div>
-                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">{textStats.lines}</div>
+                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                    Lines
+                  </div>
+                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">
+                    {textStats.lines}
+                  </div>
                 </div>
                 <div className="bg-slate-50 dark:bg-gray-800/30 p-4 rounded-2xl border border-slate-100/50 dark:border-gray-800/40">
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Sentences</div>
-                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">{textStats.sentences}</div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">({textStats.paragraphs} paragraphs)</div>
+                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                    Sentences
+                  </div>
+                  <div className="text-2xl font-extrabold text-gray-800 dark:text-white mt-1">
+                    {textStats.sentences}
+                  </div>
+                  <div className="text-[11px] text-gray-400 mt-0.5">
+                    ({textStats.paragraphs} paragraphs)
+                  </div>
                 </div>
               </div>
 
@@ -1153,9 +1511,15 @@ export default function TextAnalyzerHub() {
                       <BookOpen className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Reading Time</div>
-                      <div className="text-lg font-bold text-gray-800 dark:text-white mt-0.5">{textStats.readingTime}</div>
-                      <div className="text-[10px] text-gray-400">Based on {countersConfig.readingWpm} WPM</div>
+                      <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                        Reading Time
+                      </div>
+                      <div className="text-lg font-bold text-gray-800 dark:text-white mt-0.5">
+                        {textStats.readingTime}
+                      </div>
+                      <div className="text-[10px] text-gray-400">
+                        Based on {countersConfig.readingWpm} WPM
+                      </div>
                     </div>
                   </div>
                   <div className="bg-slate-50 dark:bg-gray-800/30 p-4 rounded-2xl border border-slate-100/50 dark:border-gray-800/40 flex items-center gap-3">
@@ -1163,25 +1527,43 @@ export default function TextAnalyzerHub() {
                       <Volume2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Speaking Time</div>
-                      <div className="text-lg font-bold text-gray-800 dark:text-white mt-0.5">{textStats.speakingTime}</div>
-                      <div className="text-[10px] text-gray-400">Based on {countersConfig.speakingWpm} WPM</div>
+                      <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                        Speaking Time
+                      </div>
+                      <div className="text-lg font-bold text-gray-800 dark:text-white mt-0.5">
+                        {textStats.speakingTime}
+                      </div>
+                      <div className="text-[10px] text-gray-400">
+                        Based on {countersConfig.speakingWpm} WPM
+                      </div>
                     </div>
                   </div>
                   <div className="bg-slate-50 dark:bg-gray-800/30 p-4 rounded-2xl border border-slate-100/50 dark:border-gray-800/40">
-                    <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">Text Averages</div>
+                    <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                      Text Averages
+                    </div>
                     <div className="flex flex-col gap-1.5 mt-2">
                       <div className="flex justify-between text-[13px]">
                         <span className="text-gray-500">Avg. word length:</span>
-                        <span className="font-bold text-gray-700 dark:text-gray-300">{textStats.avgWordLength} chars</span>
+                        <span className="font-bold text-gray-700 dark:text-gray-300">
+                          {textStats.avgWordLength} chars
+                        </span>
                       </div>
                       <div className="flex justify-between text-[13px]">
-                        <span className="text-gray-500">Avg. sentence length:</span>
-                        <span className="font-bold text-gray-700 dark:text-gray-300">{textStats.avgSentenceLength} words</span>
+                        <span className="text-gray-500">
+                          Avg. sentence length:
+                        </span>
+                        <span className="font-bold text-gray-700 dark:text-gray-300">
+                          {textStats.avgSentenceLength} words
+                        </span>
                       </div>
                       <div className="flex justify-between text-[13px]">
-                        <span className="text-gray-500">Unique words count:</span>
-                        <span className="font-bold text-gray-700 dark:text-gray-300">{textStats.uniqueWords}</span>
+                        <span className="text-gray-500">
+                          Unique words count:
+                        </span>
+                        <span className="font-bold text-gray-700 dark:text-gray-300">
+                          {textStats.uniqueWords}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -1190,7 +1572,9 @@ export default function TextAnalyzerHub() {
                 {/* Word Frequency */}
                 <div className="col-span-1 md:col-span-2 bg-slate-50 dark:bg-gray-800/30 p-5 rounded-2xl border border-slate-100/50 dark:border-gray-800/40">
                   <div className="flex justify-between items-center pb-3 border-b border-gray-250 dark:border-gray-750">
-                    <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wide">Top 10 Word Frequency</div>
+                    <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wide">
+                      Top 10 Word Frequency
+                    </div>
                     {countersConfig.excludeStopWords && (
                       <span className="text-[10px] bg-brandColor/10 text-brandColor px-2 py-0.5 rounded font-semibold">
                         Stop Words Filtered
@@ -1209,7 +1593,10 @@ export default function TextAnalyzerHub() {
                         const maxCount = textStats.wordFreq[0]?.count || 1;
                         const pct = Math.round((item.count / maxCount) * 100);
                         return (
-                          <div key={idx} className="flex items-center gap-3 text-[13px]">
+                          <div
+                            key={idx}
+                            className="flex items-center gap-3 text-[13px]"
+                          >
                             <span className="w-24 text-gray-600 dark:text-gray-300 truncate font-semibold">
                               {item.word}
                             </span>
@@ -1219,7 +1606,9 @@ export default function TextAnalyzerHub() {
                                 style={{ width: `${pct}%` }}
                               ></div>
                             </div>
-                            <span className="w-8 text-right text-gray-500 font-bold">{item.count}</span>
+                            <span className="w-8 text-right text-gray-500 font-bold">
+                              {item.count}
+                            </span>
                           </div>
                         );
                       })}
@@ -1238,8 +1627,10 @@ export default function TextAnalyzerHub() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <div className="flex-1 flex flex-col gap-1.5">
-                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Select Casing Layout</label>
-                  
+                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                    Select Casing Layout
+                  </label>
+
                   {/* Custom Dropdown Container */}
                   <div className="relative" ref={caseDropdownRef}>
                     <button
@@ -1248,13 +1639,23 @@ export default function TextAnalyzerHub() {
                     >
                       <div className="flex flex-col">
                         <span className="font-semibold text-[14px]">
-                          {caseOptions.find((o) => o.value === selectedCaseStyle)?.label}
+                          {
+                            caseOptions.find(
+                              (o) => o.value === selectedCaseStyle,
+                            )?.label
+                          }
                         </span>
                         <span className="text-[11px] text-gray-400 mt-0.5">
-                          {caseOptions.find((o) => o.value === selectedCaseStyle)?.desc}
+                          {
+                            caseOptions.find(
+                              (o) => o.value === selectedCaseStyle,
+                            )?.desc
+                          }
                         </span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isCaseDropdownOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`w-4 h-4 text-gray-400 transition-transform ${isCaseDropdownOpen ? "rotate-180" : ""}`}
+                      />
                     </button>
 
                     {/* Animated Dropdown Menu */}
@@ -1270,10 +1671,14 @@ export default function TextAnalyzerHub() {
                             className={`w-full flex flex-col px-4 py-2 text-left hover:bg-slate-50 dark:hover:bg-gray-800 border-b border-gray-50 dark:border-gray-800 last:border-0 transition-colors
                               ${selectedCaseStyle === opt.value ? "bg-brandColor/5 dark:bg-brandColor/10" : ""}`}
                           >
-                            <span className={`text-[13.5px] font-bold ${selectedCaseStyle === opt.value ? "text-brandColor dark:text-white" : "text-gray-700 dark:text-gray-300"}`}>
+                            <span
+                              className={`text-[13.5px] font-bold ${selectedCaseStyle === opt.value ? "text-brandColor dark:text-white" : "text-gray-700 dark:text-gray-300"}`}
+                            >
                               {opt.label}
                             </span>
-                            <span className="text-[11px] text-gray-400 mt-0.5">{opt.desc}</span>
+                            <span className="text-[11px] text-gray-400 mt-0.5">
+                              {opt.desc}
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -1292,7 +1697,9 @@ export default function TextAnalyzerHub() {
 
               {/* Quick Case conversion buttons for faster access */}
               <div className="flex flex-col gap-2 mt-2">
-                <span className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Quick convert options</span>
+                <span className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                  Quick convert options
+                </span>
                 <div className="flex flex-wrap gap-2">
                   {caseOptions.slice(0, 6).map((opt) => (
                     <button
@@ -1312,28 +1719,43 @@ export default function TextAnalyzerHub() {
           {activeTab === "cleaner" && (
             <div className="flex flex-col gap-6">
               <h2 className="text-[15px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 border-b border-gray-50 dark:border-gray-800 pb-3">
-                <Sparkles className="w-4 h-4 text-brandColor" /> Text Cleaner & Formatting Sanitizer
+                <Sparkles className="w-4 h-4 text-brandColor" /> Text Cleaner &
+                Formatting Sanitizer
               </h2>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <div className="flex-1 flex flex-col gap-1.5">
-                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Sanitize Action</label>
+                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                    Sanitize Action
+                  </label>
 
                   {/* Custom Dropdown Container */}
                   <div className="relative" ref={cleanerDropdownRef}>
                     <button
-                      onClick={() => setIsCleanerDropdownOpen(!isCleanerDropdownOpen)}
+                      onClick={() =>
+                        setIsCleanerDropdownOpen(!isCleanerDropdownOpen)
+                      }
                       className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-gray-800/40 hover:bg-slate-100 dark:hover:bg-gray-800/80 border border-gray-200 dark:border-gray-800 rounded-xl transition-all text-left text-gray-700 dark:text-gray-200 focus:outline-none"
                     >
                       <div className="flex flex-col">
                         <span className="font-semibold text-[14px]">
-                          {cleanerOptions.find((o) => o.value === selectedCleanAction)?.label}
+                          {
+                            cleanerOptions.find(
+                              (o) => o.value === selectedCleanAction,
+                            )?.label
+                          }
                         </span>
                         <span className="text-[11px] text-gray-400 mt-0.5">
-                          {cleanerOptions.find((o) => o.value === selectedCleanAction)?.desc}
+                          {
+                            cleanerOptions.find(
+                              (o) => o.value === selectedCleanAction,
+                            )?.desc
+                          }
                         </span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isCleanerDropdownOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`w-4 h-4 text-gray-400 transition-transform ${isCleanerDropdownOpen ? "rotate-180" : ""}`}
+                      />
                     </button>
 
                     {/* Animated Dropdown Menu */}
@@ -1349,10 +1771,14 @@ export default function TextAnalyzerHub() {
                             className={`w-full flex flex-col px-4 py-2 text-left hover:bg-slate-50 dark:hover:bg-gray-800 border-b border-gray-50 dark:border-gray-800 last:border-0 transition-colors
                               ${selectedCleanAction === opt.value ? "bg-brandColor/5 dark:bg-brandColor/10" : ""}`}
                           >
-                            <span className={`text-[13.5px] font-bold ${selectedCleanAction === opt.value ? "text-brandColor dark:text-white" : "text-gray-700 dark:text-gray-300"}`}>
+                            <span
+                              className={`text-[13.5px] font-bold ${selectedCleanAction === opt.value ? "text-brandColor dark:text-white" : "text-gray-700 dark:text-gray-300"}`}
+                            >
                               {opt.label}
                             </span>
-                            <span className="text-[11px] text-gray-400 mt-0.5">{opt.desc}</span>
+                            <span className="text-[11px] text-gray-400 mt-0.5">
+                              {opt.desc}
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -1371,7 +1797,9 @@ export default function TextAnalyzerHub() {
 
               {/* Clean shortcuts for high frequency commands */}
               <div className="flex flex-col gap-2 mt-2">
-                <span className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Quick clean shortcuts</span>
+                <span className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                  Quick clean shortcuts
+                </span>
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => runTextCleaning("trim")}
@@ -1409,26 +1837,41 @@ export default function TextAnalyzerHub() {
           {activeTab === "replace" && (
             <div className="flex flex-col gap-6">
               <h2 className="text-[15px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 border-b border-gray-50 dark:border-gray-800 pb-3">
-                <Search className="w-4 h-4 text-brandColor" /> Dynamic Find & Replace
+                <Search className="w-4 h-4 text-brandColor" /> Dynamic Find &
+                Replace
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Find text or regex pattern</label>
+                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                    Find text or regex pattern
+                  </label>
                   <input
                     type="text"
                     value={replaceConfig.findText}
-                    onChange={(e) => setReplaceConfig({ ...replaceConfig, findText: e.target.value })}
+                    onChange={(e) =>
+                      setReplaceConfig({
+                        ...replaceConfig,
+                        findText: e.target.value,
+                      })
+                    }
                     className="px-4 py-3 border border-gray-200 dark:border-gray-800 bg-slate-50 dark:bg-gray-800/40 text-gray-700 dark:text-gray-200 rounded-xl outline-none focus:border-brandColor/50 focus:bg-white dark:focus:bg-gray-900 text-[13.5px]"
                     placeholder="Type pattern to match..."
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Replace with</label>
+                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                    Replace with
+                  </label>
                   <input
                     type="text"
                     value={replaceConfig.replaceText}
-                    onChange={(e) => setReplaceConfig({ ...replaceConfig, replaceText: e.target.value })}
+                    onChange={(e) =>
+                      setReplaceConfig({
+                        ...replaceConfig,
+                        replaceText: e.target.value,
+                      })
+                    }
                     className="px-4 py-3 border border-gray-200 dark:border-gray-800 bg-slate-50 dark:bg-gray-800/40 text-gray-700 dark:text-gray-200 rounded-xl outline-none focus:border-brandColor/50 focus:bg-white dark:focus:bg-gray-900 text-[13.5px]"
                     placeholder="Type replacement text..."
                   />
@@ -1440,7 +1883,11 @@ export default function TextAnalyzerHub() {
                   <Info className="w-4 h-4 text-brandColor" />
                   {replaceConfig.findText ? (
                     <span>
-                      Found <strong className="text-brandColor dark:text-white font-bold">{matchDetails.count}</strong> occurrences.
+                      Found{" "}
+                      <strong className="text-brandColor dark:text-white font-bold">
+                        {matchDetails.count}
+                      </strong>{" "}
+                      occurrences.
                     </span>
                   ) : (
                     <span>Enter search criteria to find matches.</span>
@@ -1464,7 +1911,9 @@ export default function TextAnalyzerHub() {
                   </div>
                   <div
                     className="w-full max-h-44 overflow-y-auto p-4 border border-slate-105 dark:border-gray-800 bg-slate-50/50 dark:bg-gray-900/60 rounded-2xl text-[14px] leading-relaxed break-words whitespace-pre-wrap text-gray-700 dark:text-gray-300 scrollbar-thin"
-                    dangerouslySetInnerHTML={{ __html: matchDetails.htmlPreview }}
+                    dangerouslySetInnerHTML={{
+                      __html: matchDetails.htmlPreview,
+                    }}
                   />
                 </div>
               )}
@@ -1474,28 +1923,43 @@ export default function TextAnalyzerHub() {
           {activeTab === "encoder" && (
             <div className="flex flex-col gap-6">
               <h2 className="text-[15px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 border-b border-gray-50 dark:border-gray-800 pb-3">
-                <Binary className="w-4 h-4 text-brandColor" /> Text Encoding & Decoding Workspace
+                <Binary className="w-4 h-4 text-brandColor" /> Text Encoding &
+                Decoding Workspace
               </h2>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <div className="flex-1 flex flex-col gap-1.5">
-                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Select Codec</label>
+                  <label className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                    Select Codec
+                  </label>
 
                   {/* Custom Dropdown Container */}
                   <div className="relative" ref={encoderDropdownRef}>
                     <button
-                      onClick={() => setIsEncoderDropdownOpen(!isEncoderDropdownOpen)}
+                      onClick={() =>
+                        setIsEncoderDropdownOpen(!isEncoderDropdownOpen)
+                      }
                       className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-gray-800/40 hover:bg-slate-100 dark:hover:bg-gray-800/80 border border-gray-200 dark:border-gray-800 rounded-xl transition-all text-left text-gray-700 dark:text-gray-200 focus:outline-none"
                     >
                       <div className="flex flex-col">
                         <span className="font-semibold text-[14px]">
-                          {encoderOptions.find((o) => o.value === selectedEncodeAction)?.label}
+                          {
+                            encoderOptions.find(
+                              (o) => o.value === selectedEncodeAction,
+                            )?.label
+                          }
                         </span>
                         <span className="text-[11px] text-gray-400 mt-0.5">
-                          {encoderOptions.find((o) => o.value === selectedEncodeAction)?.desc}
+                          {
+                            encoderOptions.find(
+                              (o) => o.value === selectedEncodeAction,
+                            )?.desc
+                          }
                         </span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isEncoderDropdownOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`w-4 h-4 text-gray-400 transition-transform ${isEncoderDropdownOpen ? "rotate-180" : ""}`}
+                      />
                     </button>
 
                     {/* Animated Dropdown Menu */}
@@ -1511,10 +1975,14 @@ export default function TextAnalyzerHub() {
                             className={`w-full flex flex-col px-4 py-2 text-left hover:bg-slate-50 dark:hover:bg-gray-800 border-b border-gray-50 dark:border-gray-800 last:border-0 transition-colors
                               ${selectedEncodeAction === opt.value ? "bg-brandColor/5 dark:bg-brandColor/10" : ""}`}
                           >
-                            <span className={`text-[13.5px] font-bold ${selectedEncodeAction === opt.value ? "text-brandColor dark:text-white" : "text-gray-700 dark:text-gray-300"}`}>
+                            <span
+                              className={`text-[13.5px] font-bold ${selectedEncodeAction === opt.value ? "text-brandColor dark:text-white" : "text-gray-700 dark:text-gray-300"}`}
+                            >
                               {opt.label}
                             </span>
-                            <span className="text-[11px] text-gray-400 mt-0.5">{opt.desc}</span>
+                            <span className="text-[11px] text-gray-400 mt-0.5">
+                              {opt.desc}
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -1533,7 +2001,9 @@ export default function TextAnalyzerHub() {
 
               {/* Fast switch toggle codecs */}
               <div className="flex flex-col gap-2 mt-2">
-                <span className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">Common quick codecs</span>
+                <span className="text-[12px] font-bold text-gray-400 uppercase tracking-wide">
+                  Common quick codecs
+                </span>
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => runEncodingDecoding("base64_encode")}
@@ -1574,7 +2044,8 @@ export default function TextAnalyzerHub() {
           <div className="flex items-center gap-2 border-b border-slate-200/50 dark:border-gray-800/80 pb-3">
             <HelpCircle className="w-5 h-5 text-brandColor" />
             <h3 className="text-[14px] font-bold text-gray-700 dark:text-gray-300">
-              Understanding {activeTab === "counters" && "Stats & Estimation Metrics"}
+              Understanding{" "}
+              {activeTab === "counters" && "Stats & Estimation Metrics"}
               {activeTab === "converter" && "Case Styling Schemas"}
               {activeTab === "cleaner" && "Text Sanitation Operations"}
               {activeTab === "replace" && "Pattern Find & Replace Rules"}
@@ -1586,13 +2057,30 @@ export default function TextAnalyzerHub() {
             {activeTab === "counters" && (
               <>
                 <p>
-                  Our analyzer counts text metrics in real-time as you type, ignoring formatting details to preserve raw totals.
+                  Our analyzer counts text metrics in real-time as you type,
+                  ignoring formatting details to preserve raw totals.
                 </p>
                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                  <li><strong>Words count</strong>: Splits based on whitespace blocks, ignoring numerical digits or punctuation when parsing boundaries.</li>
-                  <li><strong>Reading Time estimation</strong>: Derived from a global average adult reading threshold of 200 Words Per Minute (WPM). Adjustable inside the Advanced Options.</li>
-                  <li><strong>Speaking Time estimation</strong>: Derived from public speaking thresholds averaging 130 Words Per Minute (WPM).</li>
-                  <li><strong>Unique words frequency</strong>: Maps top recurring words to highlight theme prominence. Useful for SEO keyword checking.</li>
+                  <li>
+                    <strong>Words count</strong>: Splits based on whitespace
+                    blocks, ignoring numerical digits or punctuation when
+                    parsing boundaries.
+                  </li>
+                  <li>
+                    <strong>Reading Time estimation</strong>: Derived from a
+                    global average adult reading threshold of 200 Words Per
+                    Minute (WPM). Adjustable inside the Advanced Options.
+                  </li>
+                  <li>
+                    <strong>Speaking Time estimation</strong>: Derived from
+                    public speaking thresholds averaging 130 Words Per Minute
+                    (WPM).
+                  </li>
+                  <li>
+                    <strong>Unique words frequency</strong>: Maps top recurring
+                    words to highlight theme prominence. Useful for SEO keyword
+                    checking.
+                  </li>
                 </ul>
               </>
             )}
@@ -1600,24 +2088,54 @@ export default function TextAnalyzerHub() {
             {activeTab === "converter" && (
               <>
                 <p>
-                  Easily normalize or format your strings into coding styles or structured schemas.
+                  Easily normalize or format your strings into coding styles or
+                  structured schemas.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-1">
                   <div>
-                    <h4 className="font-bold text-gray-700 dark:text-gray-300 text-[13px]">Coding Formats:</h4>
+                    <h4 className="font-bold text-gray-700 dark:text-gray-300 text-[13px]">
+                      Coding Formats:
+                    </h4>
                     <ul className="list-disc pl-5 mt-1 flex flex-col gap-1 text-[13px]">
-                      <li><strong>camelCase</strong>: Removes spaces, lowercases first word, capitalizes others.</li>
-                      <li><strong>PascalCase</strong>: Removes spaces, capitalizes every word.</li>
-                      <li><strong>snake_case</strong>: Replaces spaces with underscores. Customizable joiners in advanced configurations.</li>
-                      <li><strong>kebab-case</strong>: Replaces spaces with dashes/hyphens.</li>
+                      <li>
+                        <strong>camelCase</strong>: Removes spaces, lowercases
+                        first word, capitalizes others.
+                      </li>
+                      <li>
+                        <strong>PascalCase</strong>: Removes spaces, capitalizes
+                        every word.
+                      </li>
+                      <li>
+                        <strong>snake_case</strong>: Replaces spaces with
+                        underscores. Customizable joiners in advanced
+                        configurations.
+                      </li>
+                      <li>
+                        <strong>kebab-case</strong>: Replaces spaces with
+                        dashes/hyphens.
+                      </li>
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-700 dark:text-gray-300 text-[13px]">Writing Formats:</h4>
+                    <h4 className="font-bold text-gray-700 dark:text-gray-300 text-[13px]">
+                      Writing Formats:
+                    </h4>
                     <ul className="list-disc pl-5 mt-1 flex flex-col gap-1 text-[13px]">
-                      <li><strong>Sentence case</strong>: Capitalizes first character of sentences, keeping the rest lowercase. Auto-corrects personal pronouns (e.g. &apos;I&apos;).</li>
-                      <li><strong>Title Case</strong>: Capitalizes all word beginnings. Enable &quot;Smart Title Case&quot; to automatically bypass prepositions.</li>
-                      <li><strong>Alternating & Inverse</strong>: Primarily used for artistic stylization or correcting accidental Caps Lock.</li>
+                      <li>
+                        <strong>Sentence case</strong>: Capitalizes first
+                        character of sentences, keeping the rest lowercase.
+                        Auto-corrects personal pronouns (e.g. &apos;I&apos;).
+                      </li>
+                      <li>
+                        <strong>Title Case</strong>: Capitalizes all word
+                        beginnings. Enable &quot;Smart Title Case&quot; to
+                        automatically bypass prepositions.
+                      </li>
+                      <li>
+                        <strong>Alternating & Inverse</strong>: Primarily used
+                        for artistic stylization or correcting accidental Caps
+                        Lock.
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -1627,13 +2145,27 @@ export default function TextAnalyzerHub() {
             {activeTab === "cleaner" && (
               <>
                 <p>
-                  Clean text logs, lists, copy documents, or scrapings to eliminate structural formatting noise.
+                  Clean text logs, lists, copy documents, or scrapings to
+                  eliminate structural formatting noise.
                 </p>
                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                  <li><strong>Trim lines</strong>: Clears spaces at the boundary of line breaks.</li>
-                  <li><strong>Remove empty lines</strong>: Completely removes line spaces containing zero alphanumeric entries.</li>
-                  <li><strong>Remove duplicate lines</strong>: Removes duplicate lines. Useful to sanitize unique email lists or IDs.</li>
-                  <li><strong>Strip HTML Tags</strong>: Removes tag elements (`&lt;div&gt;`, `&lt;a&gt;`) to recover plain copy text. Choose structural vs all in advanced configurations.</li>
+                  <li>
+                    <strong>Trim lines</strong>: Clears spaces at the boundary
+                    of line breaks.
+                  </li>
+                  <li>
+                    <strong>Remove empty lines</strong>: Completely removes line
+                    spaces containing zero alphanumeric entries.
+                  </li>
+                  <li>
+                    <strong>Remove duplicate lines</strong>: Removes duplicate
+                    lines. Useful to sanitize unique email lists or IDs.
+                  </li>
+                  <li>
+                    <strong>Strip HTML Tags</strong>: Removes tag elements
+                    (`&lt;div&gt;`, `&lt;a&gt;`) to recover plain copy text.
+                    Choose structural vs all in advanced configurations.
+                  </li>
                 </ul>
               </>
             )}
@@ -1641,12 +2173,24 @@ export default function TextAnalyzerHub() {
             {activeTab === "replace" && (
               <>
                 <p>
-                  Powerful inline search and replace toolkit, incorporating both standard text scanning and Regular Expressions (Regex).
+                  Powerful inline search and replace toolkit, incorporating both
+                  standard text scanning and Regular Expressions (Regex).
                 </p>
                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                  <li><strong>Case Sensitive</strong>: Toggles whether uppercase and lowercase letters are treated as unique matches.</li>
-                  <li><strong>Whole Word</strong>: Employs boundary matching markers (`\b`) to prevent replacing substrings within larger words.</li>
-                  <li><strong>Regular Expression</strong>: Standard JS engine parsing. Enables patterns like `\d+` to target numbers or `[a-z]+` to target words.</li>
+                  <li>
+                    <strong>Case Sensitive</strong>: Toggles whether uppercase
+                    and lowercase letters are treated as unique matches.
+                  </li>
+                  <li>
+                    <strong>Whole Word</strong>: Employs boundary matching
+                    markers (`\b`) to prevent replacing substrings within larger
+                    words.
+                  </li>
+                  <li>
+                    <strong>Regular Expression</strong>: Standard JS engine
+                    parsing. Enables patterns like `\d+` to target numbers or
+                    `[a-z]+` to target words.
+                  </li>
                 </ul>
               </>
             )}
@@ -1654,13 +2198,30 @@ export default function TextAnalyzerHub() {
             {activeTab === "encoder" && (
               <>
                 <p>
-                  Transcribe standard characters into alternative formats for data transfer, developers testing, or encoding parameters.
+                  Transcribe standard characters into alternative formats for
+                  data transfer, developers testing, or encoding parameters.
                 </p>
                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                  <li><strong>Base64</strong>: Encodes binary formats to ascii-safe text schemas. Safe for transmission across networks.</li>
-                  <li><strong>URL Percent Encoding</strong>: Escapes structural characters (like `?`, `&`, `=`) to safely pass strings as URL query variables.</li>
-                  <li><strong>HTML Entities</strong>: Converts characters to XML-safe entities (`&amp;` for `&`) to prevent code execution in markup.</li>
-                  <li><strong>Binary & Hex</strong>: Encodes characters to raw computer representations (8-bit binary strings or base-16 strings).</li>
+                  <li>
+                    <strong>Base64</strong>: Encodes binary formats to
+                    ascii-safe text schemas. Safe for transmission across
+                    networks.
+                  </li>
+                  <li>
+                    <strong>URL Percent Encoding</strong>: Escapes structural
+                    characters (like `?`, `&`, `=`) to safely pass strings as
+                    URL query variables.
+                  </li>
+                  <li>
+                    <strong>HTML Entities</strong>: Converts characters to
+                    XML-safe entities (`&amp;` for `&`) to prevent code
+                    execution in markup.
+                  </li>
+                  <li>
+                    <strong>Binary & Hex</strong>: Encodes characters to raw
+                    computer representations (8-bit binary strings or base-16
+                    strings).
+                  </li>
                 </ul>
               </>
             )}

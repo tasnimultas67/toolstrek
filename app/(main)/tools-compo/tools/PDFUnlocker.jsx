@@ -215,12 +215,11 @@ function parseEncryption(lines, password) {
         ? "owner"
         : "user"
       : null,
-    note:
-      wrongPassword
-        ? "The password was not accepted. Try the document's user password or owner password."
-        : passwordAccepted
-          ? "The password was accepted. The restriction audit below comes from the PDF security dictionary."
-          : "This PDF has encryption or permission flags. Enter a password if one is required.",
+    note: wrongPassword
+      ? "The password was not accepted. Try the document's user password or owner password."
+      : passwordAccepted
+        ? "The password was accepted. The restriction audit below comes from the PDF security dictionary."
+        : "This PDF has encryption or permission flags. Enter a password if one is required.",
   };
 }
 
@@ -235,7 +234,10 @@ async function inspectPdf(bytes, password) {
   ]);
   const encryption = parseEncryption(encryptionRun.lines, password);
 
-  if (encryption.wrongPassword || (/invalid password/i.test(encryptionRun.lines.join("\n")))) {
+  if (
+    encryption.wrongPassword ||
+    /invalid password/i.test(encryptionRun.lines.join("\n"))
+  ) {
     return {
       ...encryption,
       pages: null,
@@ -247,8 +249,9 @@ async function inspectPdf(bytes, password) {
 
   if (encryptionRun.code !== 0) {
     const firstLine =
-      encryptionRun.lines.find((line) => /error|invalid|password/i.test(line)) ||
-      "The PDF could not be inspected.";
+      encryptionRun.lines.find((line) =>
+        /error|invalid|password/i.test(line),
+      ) || "The PDF could not be inspected.";
     throw new Error(firstLine.replace(/^.*?: /, "").trim());
   }
 
@@ -306,7 +309,10 @@ async function rebuildWithRaster(bytes, password, qualityId, onProgress) {
   try {
     source = await loadingTask.promise;
   } catch (error) {
-    if (error?.name === "PasswordException" || /password/i.test(error?.message || "")) {
+    if (
+      error?.name === "PasswordException" ||
+      /password/i.test(error?.message || "")
+    ) {
       throw new Error(
         "The password was not accepted. Try the user password or owner password, then rebuild again.",
       );
@@ -318,7 +324,8 @@ async function rebuildWithRaster(bytes, password, qualityId, onProgress) {
   const output = await PDFDocument.create();
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d", { alpha: false });
-  if (!context) throw new Error("Canvas rendering is not available in this browser.");
+  if (!context)
+    throw new Error("Canvas rendering is not available in this browser.");
 
   try {
     for (let pageIndex = 1; pageIndex <= source.numPages; pageIndex += 1) {
@@ -335,7 +342,9 @@ async function rebuildWithRaster(bytes, password, qualityId, onProgress) {
       await page.render({ canvasContext: context, viewport }).promise;
 
       const jpeg = await canvasToJpeg(canvas, quality.quality);
-      const image = await output.embedJpg(new Uint8Array(await jpeg.arrayBuffer()));
+      const image = await output.embedJpg(
+        new Uint8Array(await jpeg.arrayBuffer()),
+      );
       const outputPage = output.addPage([base.width, base.height]);
       outputPage.drawImage(image, {
         x: 0,
@@ -460,7 +469,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
   const handleFile = useCallback(async (nextFile) => {
     if (!nextFile) return;
     if (!isPdf(nextFile)) {
-      toast.error("Choose a PDF file. Other document types are not supported here.");
+      toast.error(
+        "Choose a PDF file. Other document types are not supported here.",
+      );
       return;
     }
     if (nextFile.size > 200 * 1024 * 1024) {
@@ -482,7 +493,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
       toast.success(`${nextFile.name} loaded. Inspecting permissions locally…`);
     } catch (readError) {
       console.error("PDF read failed:", readError);
-      setError("That PDF could not be read. Try downloading it again or choose another file.");
+      setError(
+        "That PDF could not be read. Try downloading it again or choose another file.",
+      );
       toast.error("Could not read that PDF.");
     } finally {
       setBusy(false);
@@ -514,7 +527,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
       setQpdfReady(true);
       setAuditStatus("success");
       if (nextAudit.wrongPassword) {
-        toast.error("That password was not accepted. Try the user or owner password.");
+        toast.error(
+          "That password was not accepted. Try the user or owner password.",
+        );
       } else if (nextAudit.encrypted) {
         toast.success(
           nextAudit.passwordAccepted
@@ -522,11 +537,15 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             : "Encryption audit updated.",
         );
       } else {
-        toast.success("This PDF is not encrypted. You can still optimise or flatten it.");
+        toast.success(
+          "This PDF is not encrypted. You can still optimise or flatten it.",
+        );
       }
     } catch (inspectionError) {
       console.error("PDF inspection failed:", inspectionError);
-      setAuditError(inspectionError?.message || "The PDF could not be inspected.");
+      setAuditError(
+        inspectionError?.message || "The PDF could not be inspected.",
+      );
       setAuditStatus("error");
       toast.error(inspectionError?.message || "Could not inspect this PDF.");
     }
@@ -562,7 +581,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast.success(restrictionMode ? "Updated PDF downloaded." : "Unlocked PDF downloaded.");
+    toast.success(
+      restrictionMode ? "Updated PDF downloaded." : "Unlocked PDF downloaded.",
+    );
   };
 
   const unlock = async () => {
@@ -571,7 +592,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
       return;
     }
     if (audit?.passwordRequired && !password) {
-      setError("This PDF is password-protected. Enter a password before unlocking.");
+      setError(
+        "This PDF is password-protected. Enter a password before unlocking.",
+      );
       toast.error("Enter the PDF password first.");
       return;
     }
@@ -605,7 +628,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
           note: "The rebuilt PDF is image-based, so text may no longer be selectable. The password and restrictions are removed.",
         });
         setProgress(100);
-        toast.success(restrictionMode ? "PDF restrictions removed. Download it below." : "PDF rebuilt and password removed. Download it below.");
+        toast.success(
+          restrictionMode
+            ? "PDF restrictions removed. Download it below."
+            : "PDF rebuilt and password removed. Download it below.",
+        );
         return;
       }
 
@@ -620,7 +647,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
         // No previous output.
       }
 
-      setBusyStage(restrictionMode ? "Removing permission restrictions…" : "Removing encryption and restrictions…");
+      setBusyStage(
+        restrictionMode
+          ? "Removing permission restrictions…"
+          : "Removing encryption and restrictions…",
+      );
       const unlockRun = await runQpdf(buildQpdfArgs(options, password));
       setProgress(76);
 
@@ -632,10 +663,14 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
       try {
         output = readFromQpdf(runtime, "/output.pdf");
       } catch {
-        throw new Error("The engine finished but did not produce an output file.");
+        throw new Error(
+          "The engine finished but did not produce an output file.",
+        );
       }
       if (!output?.length) {
-        throw new Error("The engine produced an empty PDF. Try the rebuilt-pages engine.");
+        throw new Error(
+          "The engine produced an empty PDF. Try the rebuilt-pages engine.",
+        );
       }
 
       setBusyStage("Verifying the unlocked document…");
@@ -658,17 +693,24 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
         engine: "Lossless qpdf",
         note: `Encryption and permission restrictions were removed without rasterising the pages. ${verifyNotes}`,
       });
-      toast.success(restrictionMode ? "PDF restrictions removed losslessly. Download it below." : "PDF unlocked losslessly. Download it below.");
+      toast.success(
+        restrictionMode
+          ? "PDF restrictions removed losslessly. Download it below."
+          : "PDF unlocked losslessly. Download it below.",
+      );
     } catch (unlockError) {
       console.error("PDF unlock failed:", unlockError);
       const message =
-        unlockError?.message ||
-        restrictionMode
+        unlockError?.message || restrictionMode
           ? "The restrictions could not be removed. Check the password and confirm the PDF can be processed by the lossless engine."
           : "The PDF could not be unlocked. Check the password and try the rebuilt-pages engine.";
       setError(message);
       if (/cross-origin isolated|SharedArrayBuffer|Worker/i.test(message)) {
-        toast.error(restrictionMode ? "The lossless engine needs a cross-origin isolated page. Check the local qpdf runtime and try again." : "The lossless engine is unavailable here. Switch to Rebuild pages and try again.");
+        toast.error(
+          restrictionMode
+            ? "The lossless engine needs a cross-origin isolated page. Check the local qpdf runtime and try again."
+            : "The lossless engine is unavailable here. Switch to Rebuild pages and try again.",
+        );
       } else {
         toast.error(message);
       }
@@ -689,24 +731,35 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
 
   const encrypted = audit?.encrypted;
   const restrictions = audit?.restrictions || [];
-  const restrictedCount = restrictions.filter((item) => item.status === "restricted").length;
-  const allowedCount = restrictions.filter((item) => item.status === "allowed").length;
+  const restrictedCount = restrictions.filter(
+    (item) => item.status === "restricted",
+  ).length;
+  const allowedCount = restrictions.filter(
+    (item) => item.status === "allowed",
+  ).length;
   const passwordProblem = audit?.wrongPassword;
 
   return (
     <StudioPage
       title={restrictionMode ? "Remove PDF Restrictions" : "PDF Unlocker"}
-      description={restrictionMode
-        ? "Inspect printing, copying, and editing permissions, then remove restrictions from PDFs you are authorized to modify. A lossless local engine preserves the document pages."
-        : "Audit PDF encryption and permissions, then unlock documents locally with a lossless qpdf engine or a compatibility rebuild option."}
+      description={
+        restrictionMode
+          ? "Inspect printing, copying, and editing permissions, then remove restrictions from PDFs you are authorized to modify. A lossless local engine preserves the document pages."
+          : "Audit PDF encryption and permissions, then unlock documents locally with a lossless qpdf engine or a compatibility rebuild option."
+      }
       category="PDF"
-      href={restrictionMode ? "/tools/remove-pdf-restrictions" : "/tools/pdf-unlocker"}
+      href={
+        restrictionMode
+          ? "/tools/remove-pdf-restrictions"
+          : "/tools/pdf-unlocker"
+      }
       icon={restrictionMode ? ShieldCheck : Unlock}
       badge={restrictionMode ? "PDF Permissions Studio" : "PDF Security Studio"}
     >
       <div className="mb-6 flex items-start gap-2 rounded-xl border border-purple-100 bg-purple-50/70 px-4 py-3 text-xs leading-relaxed text-purple-900 dark:border-purple-900/50 dark:bg-purple-950/20 dark:text-purple-200">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
-        Only process PDFs you own or have permission to modify. Your document and any password stay in this browser tab and are never uploaded.
+        Only process PDFs you own or have permission to modify. Your document
+        and any password stay in this browser tab and are never uploaded.
       </div>
 
       {!file ? (
@@ -717,7 +770,7 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
           }}
           onDragLeave={() => setDragActive(false)}
           onDrop={handleDrop}
-          className={`mx-auto mb-6 max-w-3xl rounded-3xl border-2 border-dashed p-8 text-center transition-all sm:p-12 ${
+          className={`mx-auto mb-6 rounded-3xl border-2 border-dashed p-8 text-center transition-all sm:p-12 ${
             dragActive
               ? "border-sky-400 bg-sky-50 dark:border-sky-500 dark:bg-sky-950/20"
               : "border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-900"
@@ -729,16 +782,23 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             accept="application/pdf,.pdf"
             className="sr-only"
             onChange={handleInput}
-            aria-label={restrictionMode ? "Upload a PDF to remove restrictions" : "Upload a PDF to unlock"}
+            aria-label={
+              restrictionMode
+                ? "Upload a PDF to remove restrictions"
+                : "Upload a PDF to unlock"
+            }
           />
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 dark:bg-sky-950/50 dark:text-sky-300">
             <UploadCloud className="h-8 w-8" />
           </div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-            {restrictionMode ? "Drop a PDF with restricted permissions here" : "Drop a password-protected PDF here"}
+            {restrictionMode
+              ? "Drop a PDF with restricted permissions here"
+              : "Drop a password-protected PDF here"}
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-            Up to 200 MB. We inspect its security dictionary and permission flags, then update the PDF locally. Nothing is uploaded.
+            Up to 200 MB. We inspect its security dictionary and permission
+            flags, then update the PDF locally. Nothing is uploaded.
           </p>
           <button
             type="button"
@@ -746,11 +806,17 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             disabled={busy}
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileLock2 className="h-4 w-4" />}
+            {busy ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <FileLock2 className="h-4 w-4" />
+            )}
             {busy ? busyStage : "Choose a PDF"}
           </button>
           <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">
-            {restrictionMode ? "Printing, copying, and editing permissions are inspected before export." : "AES-256, AES-128, RC4 and owner-password restrictions supported."}
+            {restrictionMode
+              ? "Printing, copying, and editing permissions are inspected before export."
+              : "AES-256, AES-128, RC4 and owner-password restrictions supported."}
           </p>
         </div>
       ) : null}
@@ -759,8 +825,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
         <div className="mx-auto mb-5 flex max-w-3xl items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            This browser session is not cross-origin isolated, so the lossless engine
-            cannot start. {restrictionMode ? "Open this tool on a cross-origin isolated origin to use the lossless permissions engine." : "Rebuild pages works here and still removes the password."}
+            This browser session is not cross-origin isolated, so the lossless
+            engine cannot start.{" "}
+            {restrictionMode
+              ? "Open this tool on a cross-origin isolated origin to use the lossless permissions engine."
+              : "Rebuild pages works here and still removes the password."}
           </span>
         </div>
       ) : null}
@@ -778,7 +847,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             <div className="flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-sky-600 dark:text-sky-400" />
               <h2 className="text-sm font-bold text-gray-900 sm:text-base dark:text-white">
-                {restrictionMode ? "Restriction removal settings" : "Unlock settings"}
+                {restrictionMode
+                  ? "Restriction removal settings"
+                  : "Unlock settings"}
               </h2>
             </div>
             <button
@@ -791,7 +862,10 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             </button>
           </div>
 
-          <fieldset disabled={busy} className="m-0 min-w-0 space-y-5 border-0 p-5 disabled:opacity-60">
+          <fieldset
+            disabled={busy}
+            className="m-0 min-w-0 space-y-5 border-0 p-5 disabled:opacity-60"
+          >
             {file ? (
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-950">
                 <div className="flex items-start gap-2">
@@ -799,9 +873,14 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                     <FileText className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-gray-900 dark:text-white">{file.name}</p>
+                    <p className="truncate text-xs font-bold text-gray-900 dark:text-white">
+                      {file.name}
+                    </p>
                     <p className="mt-0.5 text-[11px] text-gray-500 dark:text-gray-400">
-                      {formatBytes(file.size)}{audit?.pages ? ` · ${audit.pages} page${audit.pages === 1 ? "" : "s"}` : ""}
+                      {formatBytes(file.size)}
+                      {audit?.pages
+                        ? ` · ${audit.pages} page${audit.pages === 1 ? "" : "s"}`
+                        : ""}
                     </p>
                   </div>
                   <button
@@ -827,7 +906,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                   accept="application/pdf,.pdf"
                   className="sr-only"
                   onChange={handleInput}
-                  aria-label={restrictionMode ? "Upload a PDF to remove restrictions" : "Upload a PDF to unlock"}
+                  aria-label={
+                    restrictionMode
+                      ? "Upload a PDF to remove restrictions"
+                      : "Upload a PDF to unlock"
+                  }
                 />
               </div>
             ) : (
@@ -837,8 +920,14 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             )}
 
             <div>
-              <label htmlFor="pdf-password" className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300">
-                PDF password <span className="font-normal text-gray-400">(user or owner)</span>
+              <label
+                htmlFor="pdf-password"
+                className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+              >
+                PDF password{" "}
+                <span className="font-normal text-gray-400">
+                  (user or owner)
+                </span>
               </label>
               <div className="relative">
                 <input
@@ -850,7 +939,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                     setResult(null);
                   }}
                   autoComplete="off"
-                  placeholder={audit?.passwordRequired ? "Password required" : "Leave blank if none"}
+                  placeholder={
+                    audit?.passwordRequired
+                      ? "Password required"
+                      : "Leave blank if none"
+                  }
                   className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm font-medium text-gray-900 outline-none transition-colors focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                 />
                 <button
@@ -859,7 +952,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                   className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </button>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -869,7 +966,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                   disabled={!bytes || auditStatus === "loading"}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-gray-700 transition-all hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                 >
-                  {auditStatus === "loading" ? <Loader2 className="h-3 w-3 animate-spin" /> : <ShieldCheck className="h-3 w-3" />}
+                  {auditStatus === "loading" ? (
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                  ) : (
+                    <ShieldCheck className="h-3 w-3" />
+                  )}
                   Check &amp; audit
                 </button>
                 {audit?.passwordAccepted ? (
@@ -886,7 +987,8 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                 ) : null}
               </div>
               <p className="mt-1.5 text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
-                The password is used only for this tab. It is never logged, stored or sent over the network.
+                The password is used only for this tab. It is never logged,
+                stored or sent over the network.
               </p>
             </div>
 
@@ -895,7 +997,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                 Unlock engine
               </span>
               <div className="space-y-2">
-                <label className={`flex cursor-pointer gap-2 rounded-xl border p-3 transition-all ${options.engine === "lossless" ? "border-sky-300 bg-sky-50/70 dark:border-sky-800 dark:bg-sky-950/20" : "border-gray-200 dark:border-gray-700"}`}>
+                <label
+                  className={`flex cursor-pointer gap-2 rounded-xl border p-3 transition-all ${options.engine === "lossless" ? "border-sky-300 bg-sky-50/70 dark:border-sky-800 dark:bg-sky-950/20" : "border-gray-200 dark:border-gray-700"}`}
+                >
                   <input
                     type="radio"
                     name="pdf-engine"
@@ -908,49 +1012,65 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                     <span className="flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white">
                       <Sparkles className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                       Lossless qpdf
-                      <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Recommended</span>
+                      <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        Recommended
+                      </span>
                     </span>
                     <span className="mt-1 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
-                      Keeps text selectable, vector graphics and image quality. Removes AES-256, AES-128 and RC4 encryption.
+                      Keeps text selectable, vector graphics and image quality.
+                      Removes AES-256, AES-128 and RC4 encryption.
                     </span>
                   </span>
                 </label>
-                {!restrictionMode && <label className={`flex cursor-pointer gap-2 rounded-xl border p-3 transition-all ${options.engine === "raster" ? "border-sky-300 bg-sky-50/70 dark:border-sky-800 dark:bg-sky-950/20" : "border-gray-200 dark:border-gray-700"}`}>
-                  <input
-                    type="radio"
-                    name="pdf-engine"
-                    value="raster"
-                    checked={options.engine === "raster"}
-                    onChange={() => updateOption("engine", "raster")}
-                    className="mt-0.5 h-4 w-4 accent-sky-600"
-                  />
-                  <span>
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white">
-                      <Gauge className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-                      Rebuild pages
+                {!restrictionMode && (
+                  <label
+                    className={`flex cursor-pointer gap-2 rounded-xl border p-3 transition-all ${options.engine === "raster" ? "border-sky-300 bg-sky-50/70 dark:border-sky-800 dark:bg-sky-950/20" : "border-gray-200 dark:border-gray-700"}`}
+                  >
+                    <input
+                      type="radio"
+                      name="pdf-engine"
+                      value="raster"
+                      checked={options.engine === "raster"}
+                      onChange={() => updateOption("engine", "raster")}
+                      className="mt-0.5 h-4 w-4 accent-sky-600"
+                    />
+                    <span>
+                      <span className="flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white">
+                        <Gauge className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
+                        Rebuild pages
+                      </span>
+                      <span className="mt-1 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                        Works everywhere by rendering each page to an image.
+                        Removes the password but text becomes non-selectable.
+                      </span>
                     </span>
-                    <span className="mt-1 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
-                      Works everywhere by rendering each page to an image. Removes the password but text becomes non-selectable.
-                    </span>
-                  </span>
-                </label>}
+                  </label>
+                )}
               </div>
               {options.engine === "lossless" && !isolation ? (
                 <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
                   <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" />
-                  {restrictionMode ? "This page needs cross-origin isolation to start the local lossless engine." : "The lossless engine needs a cross-origin isolated page. Rebuild pages is available here."}
+                  {restrictionMode
+                    ? "This page needs cross-origin isolation to start the local lossless engine."
+                    : "The lossless engine needs a cross-origin isolated page. Rebuild pages is available here."}
                 </p>
               ) : null}
               {!restrictionMode && options.engine === "raster" ? (
                 <label className="mt-3 block">
-                  <span className="mb-1 block text-[11px] font-semibold text-gray-600 dark:text-gray-300">Rebuild quality</span>
+                  <span className="mb-1 block text-[11px] font-semibold text-gray-600 dark:text-gray-300">
+                    Rebuild quality
+                  </span>
                   <select
                     value={options.rasterQuality}
-                    onChange={(event) => updateOption("rasterQuality", event.target.value)}
+                    onChange={(event) =>
+                      updateOption("rasterQuality", event.target.value)
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs text-gray-900 outline-none focus:border-sky-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   >
                     {Object.entries(RASTER_QUALITY).map(([key, quality]) => (
-                      <option key={key} value={key}>{quality.label} — {quality.scale}× page render</option>
+                      <option key={key} value={key}>
+                        {quality.label} — {quality.scale}× page render
+                      </option>
                     ))}
                   </select>
                 </label>
@@ -963,31 +1083,79 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
               </span>
               <div className="space-y-2">
                 <label className="flex cursor-pointer items-start gap-2 rounded-lg bg-gray-50 p-2.5 text-xs dark:bg-gray-950">
-                  <input type="checkbox" checked={options.optimize} onChange={(event) => updateOption("optimize", event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600" />
+                  <input
+                    type="checkbox"
+                    checked={options.optimize}
+                    onChange={(event) =>
+                      updateOption("optimize", event.target.checked)
+                    }
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600"
+                  />
                   <span>
-                    <span className="font-semibold text-gray-800 dark:text-gray-200">Optimise file structure</span>
-                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">Compress streams and rebuild object tables for a cleaner file.</span>
+                    <span className="font-semibold text-gray-800 dark:text-gray-200">
+                      Optimise file structure
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                      Compress streams and rebuild object tables for a cleaner
+                      file.
+                    </span>
                   </span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-2 rounded-lg bg-gray-50 p-2.5 text-xs dark:bg-gray-950">
-                  <input type="checkbox" checked={options.linearize} onChange={(event) => updateOption("linearize", event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600" />
+                  <input
+                    type="checkbox"
+                    checked={options.linearize}
+                    onChange={(event) =>
+                      updateOption("linearize", event.target.checked)
+                    }
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600"
+                  />
                   <span>
-                    <span className="font-semibold text-gray-800 dark:text-gray-200">Linearise for fast web view</span>
-                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">Optimise byte order so the first page opens before the full download.</span>
+                    <span className="font-semibold text-gray-800 dark:text-gray-200">
+                      Linearise for fast web view
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                      Optimise byte order so the first page opens before the
+                      full download.
+                    </span>
                   </span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-2 rounded-lg bg-gray-50 p-2.5 text-xs dark:bg-gray-950">
-                  <input type="checkbox" checked={options.scrubMetadata} onChange={(event) => updateOption("scrubMetadata", event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600" />
+                  <input
+                    type="checkbox"
+                    checked={options.scrubMetadata}
+                    onChange={(event) =>
+                      updateOption("scrubMetadata", event.target.checked)
+                    }
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600"
+                  />
                   <span>
-                    <span className="font-semibold text-gray-800 dark:text-gray-200">Scrub document metadata</span>
-                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">Remove Info dictionary fields and XMP metadata before sharing.</span>
+                    <span className="font-semibold text-gray-800 dark:text-gray-200">
+                      Scrub document metadata
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                      Remove Info dictionary fields and XMP metadata before
+                      sharing.
+                    </span>
                   </span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-2 rounded-lg bg-gray-50 p-2.5 text-xs dark:bg-gray-950">
-                  <input type="checkbox" checked={options.flattenAnnotations} onChange={(event) => updateOption("flattenAnnotations", event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600" />
+                  <input
+                    type="checkbox"
+                    checked={options.flattenAnnotations}
+                    onChange={(event) =>
+                      updateOption("flattenAnnotations", event.target.checked)
+                    }
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-sky-600"
+                  />
                   <span>
-                    <span className="font-semibold text-gray-800 dark:text-gray-200">Flatten annotations &amp; forms</span>
-                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">Burn comments and form appearances into the page content (qpdf engine only).</span>
+                    <span className="font-semibold text-gray-800 dark:text-gray-200">
+                      Flatten annotations &amp; forms
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                      Burn comments and form appearances into the page content
+                      (qpdf engine only).
+                    </span>
                   </span>
                 </label>
               </div>
@@ -999,8 +1167,17 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
               disabled={busy || !bytes}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlock className="h-4 w-4" />}
-              {busy ? busyStage || (restrictionMode ? "Removing restrictions…" : "Unlocking…") : restrictionMode ? "Remove PDF restrictions" : "Unlock PDF"}
+              {busy ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Unlock className="h-4 w-4" />
+              )}
+              {busy
+                ? busyStage ||
+                  (restrictionMode ? "Removing restrictions…" : "Unlocking…")
+                : restrictionMode
+                  ? "Remove PDF restrictions"
+                  : "Unlock PDF"}
             </button>
             <p className="text-center text-[11px] leading-relaxed text-gray-400 dark:text-gray-500">
               {options.engine === "lossless"
@@ -1018,7 +1195,11 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                   <div className="flex items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 px-4 py-3 sm:px-5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <h2 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">{restrictionMode ? "PDF permissions are unrestricted" : "Your PDF is unlocked"}</h2>
+                      <h2 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
+                        {restrictionMode
+                          ? "PDF permissions are unrestricted"
+                          : "Your PDF is unlocked"}
+                      </h2>
                     </div>
                     <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                       {result.engine}
@@ -1027,22 +1208,38 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                   <div className="p-4 sm:p-6">
                     <div className="grid grid-cols-3 gap-3">
                       <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Original</p>
-                        <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{formatBytes(result.originalBytes)}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          Original
+                        </p>
+                        <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                          {formatBytes(result.originalBytes)}
+                        </p>
                       </div>
                       <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{restrictionMode ? "Updated" : "Unlocked"}</p>
-                        <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{formatBytes(result.outputBytes)}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          {restrictionMode ? "Updated" : "Unlocked"}
+                        </p>
+                        <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                          {formatBytes(result.outputBytes)}
+                        </p>
                       </div>
                       <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Pages</p>
-                        <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{result.pages ?? "—"}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          Pages
+                        </p>
+                        <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                          {result.pages ?? "—"}
+                        </p>
                       </div>
                     </div>
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-gray-900 dark:text-white">{result.name}</p>
-                        <p className="mt-1 max-w-xl text-xs leading-relaxed text-gray-500 dark:text-gray-400">{result.note}</p>
+                        <p className="truncate text-sm font-bold text-gray-900 dark:text-white">
+                          {result.name}
+                        </p>
+                        <p className="mt-1 max-w-xl text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+                          {result.note}
+                        </p>
                       </div>
                       <button
                         type="button"
@@ -1062,10 +1259,15 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                   <div className="p-5 sm:p-6">
                     <div className="flex items-center gap-2">
                       <Loader2 className="h-4 w-4 animate-spin text-sky-600 dark:text-sky-400" />
-                      <p className="text-sm font-bold text-gray-900 dark:text-white">{busyStage || "Working on your PDF…"}</p>
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">
+                        {busyStage || "Working on your PDF…"}
+                      </p>
                     </div>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
-                      <div className="h-full rounded-full bg-sky-500 transition-all" style={{ width: `${Math.max(3, progress)}%` }} />
+                      <div
+                        className="h-full rounded-full bg-sky-500 transition-all"
+                        style={{ width: `${Math.max(3, progress)}%` }}
+                      />
                     </div>
                     <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                       {elapsed}s elapsed · all processing stays in this tab
@@ -1078,9 +1280,13 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gray-50/70 px-4 py-3 sm:px-5 dark:border-gray-800 dark:bg-gray-950/40">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-sky-600 dark:text-sky-400" />
-                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">Encryption &amp; permission audit</h2>
+                    <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                      Encryption &amp; permission audit
+                    </h2>
                     {auditStatus === "success" ? (
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${encrypted ? "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"}`}>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${encrypted ? "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"}`}
+                      >
                         {encrypted ? audit.algorithm : "Not encrypted"}
                       </span>
                     ) : null}
@@ -1096,18 +1302,29 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                     <div className="flex min-h-52 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-sky-200 bg-sky-50/40 p-6 text-center dark:border-sky-900/50 dark:bg-sky-950/10">
                       <Loader2 className="h-8 w-8 animate-spin text-sky-500" />
                       <div>
-                        <p className="text-sm font-bold text-gray-900 dark:text-white">Inspecting the PDF security dictionary</p>
-                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Reading encryption, permissions and page count locally…</p>
+                        <p className="text-sm font-bold text-gray-900 dark:text-white">
+                          Inspecting the PDF security dictionary
+                        </p>
+                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                          Reading encryption, permissions and page count
+                          locally…
+                        </p>
                       </div>
                     </div>
                   ) : auditStatus === "error" ? (
                     <div className="flex min-h-52 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-red-200 bg-red-50/40 p-6 text-center dark:border-red-900/50 dark:bg-red-950/10">
                       <ShieldAlert className="h-8 w-8 text-red-500" />
                       <div>
-                        <p className="text-sm font-bold text-red-700 dark:text-red-300">The audit could not start</p>
-                        <p className="mt-1 max-w-lg text-xs leading-relaxed text-red-600 dark:text-red-400">{auditError}</p>
+                        <p className="text-sm font-bold text-red-700 dark:text-red-300">
+                          The audit could not start
+                        </p>
+                        <p className="mt-1 max-w-lg text-xs leading-relaxed text-red-600 dark:text-red-400">
+                          {auditError}
+                        </p>
                         <p className="mt-2 text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
-                          If the lossless engine is unavailable, choose Rebuild pages and try again. Rebuilding still removes the password.
+                          If the lossless engine is unavailable, choose Rebuild
+                          pages and try again. Rebuilding still removes the
+                          password.
                         </p>
                       </div>
                     </div>
@@ -1115,47 +1332,80 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                     <>
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <div className="rounded-xl border border-gray-100 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Encryption</p>
-                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{audit.encrypted ? audit.algorithm : "None"}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            Encryption
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                            {audit.encrypted ? audit.algorithm : "None"}
+                          </p>
                         </div>
                         <div className="rounded-xl border border-gray-100 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Pages</p>
-                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{audit.pages ?? "—"}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            Pages
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                            {audit.pages ?? "—"}
+                          </p>
                         </div>
                         <div className="rounded-xl border border-gray-100 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Restricted</p>
-                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{restrictedCount}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            Restricted
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                            {restrictedCount}
+                          </p>
                         </div>
                         <div className="rounded-xl border border-gray-100 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Allowed</p>
-                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">{allowedCount}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            Allowed
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-gray-900 dark:text-white">
+                            {allowedCount}
+                          </p>
                         </div>
                       </div>
 
-                      <div className={`mt-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${
-                        passwordProblem
-                          ? "border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-300"
-                          : audit.passwordAccepted
-                            ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-emerald-300"
-                            : "border-gray-200 bg-gray-50 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-400"
-                      }`}>
-                        {passwordProblem ? <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> : audit.passwordAccepted ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <Info className="mt-0.5 h-4 w-4 shrink-0" />}
+                      <div
+                        className={`mt-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${
+                          passwordProblem
+                            ? "border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-300"
+                            : audit.passwordAccepted
+                              ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-emerald-300"
+                              : "border-gray-200 bg-gray-50 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-400"
+                        }`}
+                      >
+                        {passwordProblem ? (
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        ) : audit.passwordAccepted ? (
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                        ) : (
+                          <Info className="mt-0.5 h-4 w-4 shrink-0" />
+                        )}
                         <span>{audit.note}</span>
                       </div>
 
                       {audit.encrypted && restrictions.length ? (
                         <div className="mt-4">
-                          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Permission matrix</p>
+                          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                            Permission matrix
+                          </p>
                           <div className="grid gap-1.5 sm:grid-cols-2">
                             {restrictions.map((item) => (
-                              <div key={item.key} className="flex items-center gap-2 rounded-lg border border-gray-100 bg-white px-2.5 py-2 text-xs dark:border-gray-800 dark:bg-gray-950">
+                              <div
+                                key={item.key}
+                                className="flex items-center gap-2 rounded-lg border border-gray-100 bg-white px-2.5 py-2 text-xs dark:border-gray-800 dark:bg-gray-950"
+                              >
                                 {item.status === "allowed" ? (
                                   <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
                                 ) : (
                                   <Lock className="h-3.5 w-3.5 shrink-0 text-amber-500" />
                                 )}
-                                <span className="text-gray-700 dark:text-gray-300">{item.label}</span>
-                                <span className={`ml-auto text-[10px] font-bold uppercase tracking-wide ${item.status === "allowed" ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
+                                <span className="text-gray-700 dark:text-gray-300">
+                                  {item.label}
+                                </span>
+                                <span
+                                  className={`ml-auto text-[10px] font-bold uppercase tracking-wide ${item.status === "allowed" ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}
+                                >
                                   {item.status}
                                 </span>
                               </div>
@@ -1164,25 +1414,33 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                         </div>
                       ) : audit.encrypted ? (
                         <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                          No readable permission flags were found. The file is encrypted; the lossless engine can still remove the password.
+                          No readable permission flags were found. The file is
+                          encrypted; the lossless engine can still remove the
+                          password.
                         </p>
                       ) : (
                         <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-100 bg-emerald-50/60 px-3 py-2.5 text-xs leading-relaxed text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-emerald-300">
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                          This PDF is not encrypted. You can still use the output options to optimise, linearise, scrub metadata or flatten annotations.
+                          This PDF is not encrypted. You can still use the
+                          output options to optimise, linearise, scrub metadata
+                          or flatten annotations.
                         </div>
                       )}
 
                       {audit.securityHandler ? (
                         <p className="mt-3 text-[11px] text-gray-400 dark:text-gray-500">
-                          Security handler revision R={audit.securityHandler}. Algorithm detection comes from qpdf&apos;s encryption report.
+                          Security handler revision R={audit.securityHandler}.
+                          Algorithm detection comes from qpdf&apos;s encryption
+                          report.
                         </p>
                       ) : null}
 
                       {passwordProblem ? (
                         <button
                           type="button"
-                          onClick={() => document.getElementById("pdf-password")?.focus()}
+                          onClick={() =>
+                            document.getElementById("pdf-password")?.focus()
+                          }
                           className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:text-sky-700 dark:text-sky-300"
                         >
                           <KeyRound className="h-3.5 w-3.5" />
@@ -1191,7 +1449,9 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
                       ) : null}
                     </>
                   ) : (
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Choose a PDF to see its audit.</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Choose a PDF to see its audit.
+                    </p>
                   )}
                 </div>
               </div>
@@ -1199,24 +1459,30 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
               <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
                 <div className="flex items-center gap-2">
                   <ShieldAlert className="h-4 w-4 text-amber-500" />
-                  <h2 className="text-sm font-bold text-gray-900 dark:text-white">What this tool does — and does not do</h2>
+                  <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                    What this tool does — and does not do
+                  </h2>
                 </div>
                 <div className="mt-3 grid gap-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400 sm:grid-cols-2">
                   <p className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                    Removes document-open passwords when you know the user or owner password.
+                    Removes document-open passwords when you know the user or
+                    owner password.
                   </p>
                   <p className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                    Removes print, copy and edit restrictions from files you own.
+                    Removes print, copy and edit restrictions from files you
+                    own.
                   </p>
                   <p className="flex items-start gap-2">
                     <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
-                    Never guesses or cracks a password. You must provide one for protected files.
+                    Never guesses or cracks a password. You must provide one for
+                    protected files.
                   </p>
                   <p className="flex items-start gap-2">
                     <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
-                    Do not use it to bypass access controls on documents you do not own.
+                    Do not use it to bypass access controls on documents you do
+                    not own.
                   </p>
                 </div>
               </div>
@@ -1225,28 +1491,46 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-8">
               <div className="flex items-center gap-2">
                 <FileLock2 className="h-4 w-4 text-sky-500" />
-                <h2 className="text-sm font-bold text-gray-900 dark:text-white">A real PDF security audit, not a fake progress bar</h2>
+                <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                  A real PDF security audit, not a fake progress bar
+                </h2>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-sky-100 bg-sky-50/60 p-4 dark:border-sky-900/40 dark:bg-sky-950/20">
                   <Lock className="h-5 w-5 text-sky-600 dark:text-sky-300" />
-                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">Encryption report</p>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">See AES-256, AES-128, RC4 or unencrypted status before you change anything.</p>
+                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">
+                    Encryption report
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                    See AES-256, AES-128, RC4 or unencrypted status before you
+                    change anything.
+                  </p>
                 </div>
                 <div className="rounded-xl border border-violet-100 bg-violet-50/60 p-4 dark:border-violet-900/40 dark:bg-violet-950/20">
                   <Layers className="h-5 w-5 text-violet-600 dark:text-violet-300" />
-                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">Permission matrix</p>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">Printing, copying, forms, annotations and editing restrictions are listed explicitly.</p>
+                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">
+                    Permission matrix
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                    Printing, copying, forms, annotations and editing
+                    restrictions are listed explicitly.
+                  </p>
                 </div>
                 <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20">
                   <ArrowDownToLine className="h-5 w-5 text-emerald-600 dark:text-emerald-300" />
-                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">Verified output</p>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">The lossless result is structurally checked before download. No watermarks.</p>
+                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">
+                    Verified output
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                    The lossless result is structurally checked before download.
+                    No watermarks.
+                  </p>
                 </div>
               </div>
               <div className="mt-4 flex items-start gap-2 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-500 dark:bg-gray-950 dark:text-gray-400">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                Passwords are kept in the password input only. They are never written to localStorage, analytics or a server.
+                Passwords are kept in the password input only. They are never
+                written to localStorage, analytics or a server.
               </div>
             </div>
           )}
@@ -1254,7 +1538,8 @@ export default function PDFUnlocker({ mode = "unlocker" }) {
       </div>
 
       <p className="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
-        qpdf and pdf.js run locally via WebAssembly. ToolsTrek cannot recover a forgotten password — only remove protection when you know it.
+        qpdf and pdf.js run locally via WebAssembly. ToolsTrek cannot recover a
+        forgotten password — only remove protection when you know it.
       </p>
     </StudioPage>
   );

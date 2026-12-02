@@ -1,11 +1,6 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   AlertCircle,
@@ -138,7 +133,9 @@ function hexToRgb(hex) {
 
 function rgbToHex(r, g, b) {
   return `#${[r, g, b]
-    .map((value) => clamp(Math.round(value), 0, 255).toString(16).padStart(2, "0"))
+    .map((value) =>
+      clamp(Math.round(value), 0, 255).toString(16).padStart(2, "0"),
+    )
     .join("")}`;
 }
 
@@ -225,7 +222,10 @@ function sampleCornerColor(canvas) {
   let g = 0;
   let b = 0;
   let count = 0;
-  const size = Math.max(2, Math.min(12, Math.floor(Math.min(canvas.width, canvas.height) / 30)));
+  const size = Math.max(
+    2,
+    Math.min(12, Math.floor(Math.min(canvas.width, canvas.height) / 30)),
+  );
   points.forEach(([x, y]) => {
     const startX = clamp(x - size, 0, Math.max(0, canvas.width - size * 2));
     const startY = clamp(y - size, 0, Math.max(0, canvas.height - size * 2));
@@ -342,12 +342,20 @@ function applyAlphaEffects(rawCanvas, settings) {
 
     if (despill > 0 && value > 1 && value < 254) {
       const luminance =
-        data[index] * 0.2126 + data[index + 1] * 0.7152 + data[index + 2] * 0.0722;
+        data[index] * 0.2126 +
+        data[index + 1] * 0.7152 +
+        data[index + 2] * 0.0722;
       const edgeAmount = despill * (1 - Math.abs(value / 255 - 0.5) * 1.35);
       if (edgeAmount > 0) {
-        data[index] = Math.round(data[index] * (1 - edgeAmount) + luminance * edgeAmount);
-        data[index + 1] = Math.round(data[index + 1] * (1 - edgeAmount) + luminance * edgeAmount);
-        data[index + 2] = Math.round(data[index + 2] * (1 - edgeAmount) + luminance * edgeAmount);
+        data[index] = Math.round(
+          data[index] * (1 - edgeAmount) + luminance * edgeAmount,
+        );
+        data[index + 1] = Math.round(
+          data[index + 1] * (1 - edgeAmount) + luminance * edgeAmount,
+        );
+        data[index + 2] = Math.round(
+          data[index + 2] * (1 - edgeAmount) + luminance * edgeAmount,
+        );
       }
     }
   }
@@ -383,13 +391,15 @@ function buildCompositeCanvas({
   context.scale(scale, scale);
   const width = base.width;
   const height = base.height;
-  const transparent =
-    settings.background === "transparent" && !forceOpaque;
+  const transparent = settings.background === "transparent" && !forceOpaque;
   const solidColor =
     settings.background === "solid" || transparent ? settings.color1 : null;
 
   if (!transparent) {
-    if (settings.background === "solid" || settings.background === "transparent") {
+    if (
+      settings.background === "solid" ||
+      settings.background === "transparent"
+    ) {
       context.fillStyle = solidColor || "#ffffff";
       context.fillRect(0, 0, width, height);
     } else if (settings.background === "gradient") {
@@ -424,18 +434,22 @@ function buildCompositeCanvas({
     }
   }
 
-  const padding = (Math.min(width, height) * clamp(Number(settings.padding) || 0, 0, 30)) / 100;
+  const padding =
+    (Math.min(width, height) * clamp(Number(settings.padding) || 0, 0, 30)) /
+    100;
   const availableWidth = Math.max(1, width - padding * 2);
   const availableHeight = Math.max(1, height - padding * 2);
   const fit = Math.min(
     availableWidth / cutoutCanvas.width,
     availableHeight / cutoutCanvas.height,
   );
-  const subjectScale = clamp(Number(settings.subjectScale) || 100, 50, 140) / 100;
+  const subjectScale =
+    clamp(Number(settings.subjectScale) || 100, 50, 140) / 100;
   const drawWidth = cutoutCanvas.width * fit * subjectScale;
   const drawHeight = cutoutCanvas.height * fit * subjectScale;
   const offsetX = (clamp(Number(settings.offsetX) || 0, -45, 45) / 100) * width;
-  const offsetY = (clamp(Number(settings.offsetY) || 0, -45, 45) / 100) * height;
+  const offsetY =
+    (clamp(Number(settings.offsetY) || 0, -45, 45) / 100) * height;
   const drawX = (width - drawWidth) / 2 + offsetX;
   const drawY = (height - drawHeight) / 2 + offsetY;
 
@@ -447,9 +461,17 @@ function buildCompositeCanvas({
     if (shadowContext) {
       shadowContext.scale(scale, scale);
       shadowContext.shadowColor = `rgba(15,23,42,${clamp(Number(settings.shadowOpacity) / 100, 0, 0.7)})`;
-      shadowContext.shadowBlur = Math.max(0, Number(settings.shadowBlur) || 0) * scale;
-      shadowContext.shadowOffsetY = (Number(settings.shadowOffset) || 0) * scale;
-      shadowContext.drawImage(cutoutCanvas, drawX, drawY, drawWidth, drawHeight);
+      shadowContext.shadowBlur =
+        Math.max(0, Number(settings.shadowBlur) || 0) * scale;
+      shadowContext.shadowOffsetY =
+        (Number(settings.shadowOffset) || 0) * scale;
+      shadowContext.drawImage(
+        cutoutCanvas,
+        drawX,
+        drawY,
+        drawWidth,
+        drawHeight,
+      );
       context.drawImage(shadowCanvas, 0, 0, width, height);
     }
   }
@@ -463,7 +485,8 @@ function canvasToBlob(canvas, mime, quality) {
     canvas.toBlob(
       (blob) => {
         if (blob) resolve(blob);
-        else reject(new Error("The browser could not encode this image format."));
+        else
+          reject(new Error("The browser could not encode this image format."));
       },
       mime,
       quality,
@@ -531,7 +554,8 @@ export default function BackgroundRemover() {
   useEffect(() => {
     return () => {
       if (sourceUrlRef.current) URL.revokeObjectURL(sourceUrlRef.current);
-      if (customBackgroundUrlRef.current) URL.revokeObjectURL(customBackgroundUrlRef.current);
+      if (customBackgroundUrlRef.current)
+        URL.revokeObjectURL(customBackgroundUrlRef.current);
     };
   }, []);
 
@@ -547,12 +571,17 @@ export default function BackgroundRemover() {
   const handleFile = useCallback(
     async (file) => {
       if (!file) return;
-      if (!file.type.startsWith("image/") && !/\.(png|jpe?g|webp|avif|bmp|gif)$/i.test(file.name)) {
+      if (
+        !file.type.startsWith("image/") &&
+        !/\.(png|jpe?g|webp|avif|bmp|gif)$/i.test(file.name)
+      ) {
         toast.error("Choose a PNG, JPEG, WebP, AVIF, BMP or GIF image.");
         return;
       }
       if (file.size > 40 * 1024 * 1024) {
-        toast.error("That image is larger than 40 MB. Resize it first, then try again.");
+        toast.error(
+          "That image is larger than 40 MB. Resize it first, then try again.",
+        );
         return;
       }
 
@@ -576,7 +605,8 @@ export default function BackgroundRemover() {
         canvas.width = width;
         canvas.height = height;
         const context = canvas.getContext("2d", { willReadFrequently: true });
-        if (!context) throw new Error("Canvas rendering is not available in this browser.");
+        if (!context)
+          throw new Error("Canvas rendering is not available in this browser.");
         context.imageSmoothingEnabled = true;
         context.imageSmoothingQuality = "high";
         context.drawImage(decoded.source, 0, 0, width, height);
@@ -645,7 +675,8 @@ export default function BackgroundRemover() {
     try {
       const url = URL.createObjectURL(file);
       const image = await loadImageElement(url);
-      if (customBackgroundUrlRef.current) URL.revokeObjectURL(customBackgroundUrlRef.current);
+      if (customBackgroundUrlRef.current)
+        URL.revokeObjectURL(customBackgroundUrlRef.current);
       customBackgroundUrlRef.current = url;
       customBackgroundRef.current = image;
       setCustomBackgroundUrl(url);
@@ -696,10 +727,14 @@ export default function BackgroundRemover() {
       await new Promise((resolve) => window.setTimeout(resolve, 20));
       setProcessedRevision((value) => value + 1);
       setProgress(100);
-      toast.success("Background removed with the colour key. Fine-tune the edges or add a backdrop.");
+      toast.success(
+        "Background removed with the colour key. Fine-tune the edges or add a backdrop.",
+      );
     } catch (processingError) {
       console.error("Colour key failed:", processingError);
-      setError("The colour cutout could not finish. Try a smaller image or a different key colour.");
+      setError(
+        "The colour cutout could not finish. Try a smaller image or a different key colour.",
+      );
       toast.error("Could not remove the background with this colour key.");
     } finally {
       setBusy(false);
@@ -735,7 +770,10 @@ export default function BackgroundRemover() {
             dtype: settings.quality === "best" ? "fp32" : "q8",
             device: "wasm",
             progress_callback: (event) => {
-              if (event?.status === "progress" && Number.isFinite(event.progress)) {
+              if (
+                event?.status === "progress" &&
+                Number.isFinite(event.progress)
+              ) {
                 setBusyStage(
                   `Downloading AI model — ${Math.round(event.progress)}%`,
                 );
@@ -776,7 +814,8 @@ export default function BackgroundRemover() {
           rgba[pixel * 4] = raw.data[sourceIndex] ?? 0;
           rgba[pixel * 4 + 1] = raw.data[sourceIndex + 1] ?? 0;
           rgba[pixel * 4 + 2] = raw.data[sourceIndex + 2] ?? 0;
-          rgba[pixel * 4 + 3] = channels === 1 ? raw.data[sourceIndex] ?? 0 : 255;
+          rgba[pixel * 4 + 3] =
+            channels === 1 ? (raw.data[sourceIndex] ?? 0) : 255;
         }
       }
       tempContext.putImageData(
@@ -801,12 +840,15 @@ export default function BackgroundRemover() {
       setProgress(92);
       setProcessedRevision((value) => value + 1);
       setProgress(100);
-      toast.success("AI portrait cutout ready. Add a backdrop, refine edges or export.");
+      toast.success(
+        "AI portrait cutout ready. Add a backdrop, refine edges or export.",
+      );
       setBusyStage("Cutout ready");
     } catch (aiError) {
       console.error("AI background removal failed:", aiError);
       const message =
-        aiError?.message?.includes("fetch") || aiError?.message?.includes("network")
+        aiError?.message?.includes("fetch") ||
+        aiError?.message?.includes("network")
           ? "The AI model could not be downloaded. Check your connection and try again, or use Colour studio mode."
           : "The AI cutout could not finish with this image. Try a smaller photo, or switch to Colour studio mode.";
       setError(message);
@@ -831,7 +873,10 @@ export default function BackgroundRemover() {
       const source = sourceCanvasRef.current;
       if (!previewCanvas || !source || !rawCutoutRef.current) return;
       try {
-        const effectiveCutout = applyAlphaEffects(rawCutoutRef.current, settings);
+        const effectiveCutout = applyAlphaEffects(
+          rawCutoutRef.current,
+          settings,
+        );
         cutoutRef.current = effectiveCutout;
         const composite = buildCompositeCanvas({
           sourceCanvas: source,
@@ -839,20 +884,33 @@ export default function BackgroundRemover() {
           settings,
           customBackground: customBackgroundRef.current,
           scale: 1,
-          forceOpaque: settings.format === "jpeg" && settings.background === "transparent",
+          forceOpaque:
+            settings.format === "jpeg" && settings.background === "transparent",
         });
         const maxPreview = 1280;
         const previewScale = Math.min(
           1,
           maxPreview / Math.max(composite.width, composite.height),
         );
-        previewCanvas.width = Math.max(1, Math.round(composite.width * previewScale));
-        previewCanvas.height = Math.max(1, Math.round(composite.height * previewScale));
+        previewCanvas.width = Math.max(
+          1,
+          Math.round(composite.width * previewScale),
+        );
+        previewCanvas.height = Math.max(
+          1,
+          Math.round(composite.height * previewScale),
+        );
         const context = previewCanvas.getContext("2d");
         context.imageSmoothingEnabled = true;
         context.imageSmoothingQuality = "high";
         context.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-        context.drawImage(composite, 0, 0, previewCanvas.width, previewCanvas.height);
+        context.drawImage(
+          composite,
+          0,
+          0,
+          previewCanvas.width,
+          previewCanvas.height,
+        );
       } catch (previewError) {
         console.error("Preview composition failed:", previewError);
       }
@@ -891,7 +949,8 @@ export default function BackgroundRemover() {
       const formatMeta =
         FORMATS.find((item) => item.value === settings.format) || FORMATS[0];
       const forceOpaque =
-        !formatMeta.supportsAlpha || settings.background === "transparent" && settings.format === "jpeg";
+        !formatMeta.supportsAlpha ||
+        (settings.background === "transparent" && settings.format === "jpeg");
       const output = buildCompositeCanvas({
         sourceCanvas: source,
         cutoutCanvas: cutout,
@@ -918,7 +977,9 @@ export default function BackgroundRemover() {
       );
     } catch (exportError) {
       console.error("Cutout export failed:", exportError);
-      toast.error("Could not export the cutout. Try a smaller output scale or PNG format.");
+      toast.error(
+        "Could not export the cutout. Try a smaller output scale or PNG format.",
+      );
     } finally {
       setExporting(false);
     }
@@ -926,7 +987,8 @@ export default function BackgroundRemover() {
 
   const resetAll = () => {
     if (sourceUrlRef.current) URL.revokeObjectURL(sourceUrlRef.current);
-    if (customBackgroundUrlRef.current) URL.revokeObjectURL(customBackgroundUrlRef.current);
+    if (customBackgroundUrlRef.current)
+      URL.revokeObjectURL(customBackgroundUrlRef.current);
     sourceUrlRef.current = "";
     customBackgroundUrlRef.current = "";
     sourceCanvasRef.current = null;
@@ -952,42 +1014,6 @@ export default function BackgroundRemover() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-rose-600 dark:text-rose-400">
-            Image &amp; Design Tools
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 sm:inline-flex dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Images never leave your browser
-          </span>
-          <FavoriteButton
-            tool={TOOL_META}
-            className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-          />
-        </div>
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-rose-700 sm:text-sm dark:bg-rose-950/40 dark:text-rose-300">
-          <Eraser className="h-3.5 w-3.5" />
-          Free Background Remover
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Cut out the subject.{" "}
-          <span className="text-rose-600 dark:text-rose-400">Design the backdrop.</span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Use a portrait AI model for hair-level detail or a precise colour key for
-          products and screenshots. Then build a transparent cutout, studio solid,
-          gradient, blurred scene or custom backdrop — with edge, shadow and aspect-ratio controls.
-        </p>
-      </div>
-
       {!sourceUrl ? (
         <div
           onDragOver={(event) => {
@@ -1017,8 +1043,8 @@ export default function BackgroundRemover() {
             Drop a photo here
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-            PNG, JPEG, WebP, AVIF, BMP or GIF up to 40 MB. Images are resized to a
-            3200 px working edge for stable in-browser processing.
+            PNG, JPEG, WebP, AVIF, BMP or GIF up to 40 MB. Images are resized to
+            a 3200 px working edge for stable in-browser processing.
           </p>
           <button
             type="button"
@@ -1026,7 +1052,11 @@ export default function BackgroundRemover() {
             disabled={busy}
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+            {busy ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <ImagePlus className="h-4 w-4" />
+            )}
             {busy ? busyStage : "Choose an image"}
           </button>
           <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">
@@ -1061,7 +1091,10 @@ export default function BackgroundRemover() {
             </button>
           </div>
 
-          <fieldset disabled={busy} className="m-0 min-w-0 space-y-5 border-0 p-5 disabled:opacity-60">
+          <fieldset
+            disabled={busy}
+            className="m-0 min-w-0 space-y-5 border-0 p-5 disabled:opacity-60"
+          >
             <div>
               <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                 Removal method
@@ -1134,7 +1167,9 @@ export default function BackgroundRemover() {
                     <input
                       type="color"
                       value={settings.keyColor}
-                      onChange={(event) => updateSetting("keyColor", event.target.value)}
+                      onChange={(event) =>
+                        updateSetting("keyColor", event.target.value)
+                      }
                       className="h-10 w-full cursor-pointer rounded-lg border border-gray-300 bg-white p-1 dark:border-gray-700 dark:bg-gray-950"
                       aria-label="Background colour to remove"
                     />
@@ -1151,28 +1186,36 @@ export default function BackgroundRemover() {
                 <label className="block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Tolerance</span>
-                    <span className="font-mono text-gray-500">{settings.tolerance}</span>
+                    <span className="font-mono text-gray-500">
+                      {settings.tolerance}
+                    </span>
                   </span>
                   <input
                     type="range"
                     min="0"
                     max="160"
                     value={settings.tolerance}
-                    onChange={(event) => updateSetting("tolerance", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("tolerance", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
                 <label className="block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Soft edge</span>
-                    <span className="font-mono text-gray-500">{settings.softness}</span>
+                    <span className="font-mono text-gray-500">
+                      {settings.softness}
+                    </span>
                   </span>
                   <input
                     type="range"
                     min="1"
                     max="100"
                     value={settings.softness}
-                    onChange={(event) => updateSetting("softness", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("softness", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
@@ -1187,21 +1230,27 @@ export default function BackgroundRemover() {
                 <label className="block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Feather</span>
-                    <span className="font-mono text-gray-500">{settings.feather}px</span>
+                    <span className="font-mono text-gray-500">
+                      {settings.feather}px
+                    </span>
                   </span>
                   <input
                     type="range"
                     min="0"
                     max="14"
                     value={settings.feather}
-                    onChange={(event) => updateSetting("feather", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("feather", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
                 <label className="block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Edge contrast</span>
-                    <span className="font-mono text-gray-500">{Number(settings.contrast).toFixed(1)}×</span>
+                    <span className="font-mono text-gray-500">
+                      {Number(settings.contrast).toFixed(1)}×
+                    </span>
                   </span>
                   <input
                     type="range"
@@ -1209,35 +1258,46 @@ export default function BackgroundRemover() {
                     max="3"
                     step="0.1"
                     value={settings.contrast}
-                    onChange={(event) => updateSetting("contrast", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("contrast", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
                 <label className="block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Edge shift</span>
-                    <span className="font-mono text-gray-500">{settings.edgeShift > 0 ? "+" : ""}{settings.edgeShift}</span>
+                    <span className="font-mono text-gray-500">
+                      {settings.edgeShift > 0 ? "+" : ""}
+                      {settings.edgeShift}
+                    </span>
                   </span>
                   <input
                     type="range"
                     min="-12"
                     max="12"
                     value={settings.edgeShift}
-                    onChange={(event) => updateSetting("edgeShift", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("edgeShift", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
                 <label className="block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Colour despill</span>
-                    <span className="font-mono text-gray-500">{settings.despill}%</span>
+                    <span className="font-mono text-gray-500">
+                      {settings.despill}%
+                    </span>
                   </span>
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={settings.despill}
-                    onChange={(event) => updateSetting("despill", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("despill", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
@@ -1255,7 +1315,9 @@ export default function BackgroundRemover() {
                     <button
                       key={background.value}
                       type="button"
-                      onClick={() => updateSetting("background", background.value)}
+                      onClick={() =>
+                        updateSetting("background", background.value)
+                      }
                       aria-pressed={settings.background === background.value}
                       className={`flex items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] font-semibold transition-all ${
                         settings.background === background.value
@@ -1275,11 +1337,15 @@ export default function BackgroundRemover() {
                   <input
                     type="color"
                     value={settings.color1}
-                    onChange={(event) => updateSetting("color1", event.target.value)}
+                    onChange={(event) =>
+                      updateSetting("color1", event.target.value)
+                    }
                     className="h-10 w-14 cursor-pointer rounded-lg border border-gray-300 bg-white p-1 dark:border-gray-700 dark:bg-gray-950"
                     aria-label="Studio background colour"
                   />
-                  <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">Studio colour</span>
+                  <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    Studio colour
+                  </span>
                 </label>
               ) : null}
 
@@ -1290,7 +1356,9 @@ export default function BackgroundRemover() {
                       <input
                         type="color"
                         value={settings.color1}
-                        onChange={(event) => updateSetting("color1", event.target.value)}
+                        onChange={(event) =>
+                          updateSetting("color1", event.target.value)
+                        }
                         className="h-9 w-10 cursor-pointer rounded-lg border border-gray-300 bg-white p-0.5 dark:border-gray-700 dark:bg-gray-950"
                         aria-label="Gradient start colour"
                       />
@@ -1300,7 +1368,9 @@ export default function BackgroundRemover() {
                       <input
                         type="color"
                         value={settings.color2}
-                        onChange={(event) => updateSetting("color2", event.target.value)}
+                        onChange={(event) =>
+                          updateSetting("color2", event.target.value)
+                        }
                         className="h-9 w-10 cursor-pointer rounded-lg border border-gray-300 bg-white p-0.5 dark:border-gray-700 dark:bg-gray-950"
                         aria-label="Gradient end colour"
                       />
@@ -1316,14 +1386,21 @@ export default function BackgroundRemover() {
                   <label className="block">
                     <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                       <span>Angle</span>
-                      <span className="font-mono text-gray-500">{settings.gradientAngle}°</span>
+                      <span className="font-mono text-gray-500">
+                        {settings.gradientAngle}°
+                      </span>
                     </span>
                     <input
                       type="range"
                       min="0"
                       max="360"
                       value={settings.gradientAngle}
-                      onChange={(event) => updateSetting("gradientAngle", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateSetting(
+                          "gradientAngle",
+                          Number(event.target.value),
+                        )
+                      }
                       className="w-full accent-rose-600"
                     />
                   </label>
@@ -1334,14 +1411,18 @@ export default function BackgroundRemover() {
                 <label className="mt-3 block">
                   <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                     <span>Blur amount</span>
-                    <span className="font-mono text-gray-500">{settings.blurAmount}px</span>
+                    <span className="font-mono text-gray-500">
+                      {settings.blurAmount}px
+                    </span>
                   </span>
                   <input
                     type="range"
                     min="0"
                     max="50"
                     value={settings.blurAmount}
-                    onChange={(event) => updateSetting("blurAmount", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("blurAmount", Number(event.target.value))
+                    }
                     className="w-full accent-rose-600"
                   />
                 </label>
@@ -1351,7 +1432,9 @@ export default function BackgroundRemover() {
                 <div className="mt-3">
                   <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800">
                     <ImagePlus className="h-3.5 w-3.5" />
-                    {customBackgroundUrl ? "Replace backdrop" : "Upload backdrop"}
+                    {customBackgroundUrl
+                      ? "Replace backdrop"
+                      : "Upload backdrop"}
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/avif,image/bmp"
@@ -1362,12 +1445,19 @@ export default function BackgroundRemover() {
                   {customBackgroundUrl ? (
                     <div className="mt-2 flex items-center gap-2 rounded-lg border border-gray-200 p-2 dark:border-gray-700">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={customBackgroundUrl} alt="Custom backdrop preview" className="h-9 w-12 rounded object-cover" />
-                      <span className="text-[11px] text-gray-500 dark:text-gray-400">Backdrop loaded</span>
+                      <img
+                        src={customBackgroundUrl}
+                        alt="Custom backdrop preview"
+                        className="h-9 w-12 rounded object-cover"
+                      />
+                      <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                        Backdrop loaded
+                      </span>
                       <button
                         type="button"
                         onClick={() => {
-                          if (customBackgroundUrlRef.current) URL.revokeObjectURL(customBackgroundUrlRef.current);
+                          if (customBackgroundUrlRef.current)
+                            URL.revokeObjectURL(customBackgroundUrlRef.current);
                           customBackgroundUrlRef.current = "";
                           customBackgroundRef.current = null;
                           setCustomBackgroundUrl("");
@@ -1390,14 +1480,20 @@ export default function BackgroundRemover() {
               </span>
               <div className="space-y-3">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Aspect ratio</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Aspect ratio
+                  </span>
                   <select
                     value={settings.ratio}
-                    onChange={(event) => updateSetting("ratio", event.target.value)}
+                    onChange={(event) =>
+                      updateSetting("ratio", event.target.value)
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-rose-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   >
                     {RATIOS.map((ratio) => (
-                      <option key={ratio.value} value={ratio.value}>{ratio.label}</option>
+                      <option key={ratio.value} value={ratio.value}>
+                        {ratio.label}
+                      </option>
                     ))}
                   </select>
                 </label>
@@ -1405,56 +1501,75 @@ export default function BackgroundRemover() {
                   <label className="block">
                     <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                       <span>Padding</span>
-                      <span className="font-mono text-gray-500">{settings.padding}%</span>
+                      <span className="font-mono text-gray-500">
+                        {settings.padding}%
+                      </span>
                     </span>
                     <input
                       type="range"
                       min="0"
                       max="20"
                       value={settings.padding}
-                      onChange={(event) => updateSetting("padding", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateSetting("padding", Number(event.target.value))
+                      }
                       className="w-full accent-rose-600"
                     />
                   </label>
                   <label className="block">
                     <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                       <span>Subject</span>
-                      <span className="font-mono text-gray-500">{settings.subjectScale}%</span>
+                      <span className="font-mono text-gray-500">
+                        {settings.subjectScale}%
+                      </span>
                     </span>
                     <input
                       type="range"
                       min="60"
                       max="140"
                       value={settings.subjectScale}
-                      onChange={(event) => updateSetting("subjectScale", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateSetting(
+                          "subjectScale",
+                          Number(event.target.value),
+                        )
+                      }
                       className="w-full accent-rose-600"
                     />
                   </label>
                   <label className="block">
                     <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                       <span>Horizontal</span>
-                      <span className="font-mono text-gray-500">{settings.offsetX}</span>
+                      <span className="font-mono text-gray-500">
+                        {settings.offsetX}
+                      </span>
                     </span>
                     <input
                       type="range"
                       min="-40"
                       max="40"
                       value={settings.offsetX}
-                      onChange={(event) => updateSetting("offsetX", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateSetting("offsetX", Number(event.target.value))
+                      }
                       className="w-full accent-rose-600"
                     />
                   </label>
                   <label className="block">
                     <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-700 dark:text-gray-300">
                       <span>Vertical</span>
-                      <span className="font-mono text-gray-500">{settings.offsetY}</span>
+                      <span className="font-mono text-gray-500">
+                        {settings.offsetY}
+                      </span>
                     </span>
                     <input
                       type="range"
                       min="-40"
                       max="40"
                       value={settings.offsetY}
-                      onChange={(event) => updateSetting("offsetY", Number(event.target.value))}
+                      onChange={(event) =>
+                        updateSetting("offsetY", Number(event.target.value))
+                      }
                       className="w-full accent-rose-600"
                     />
                   </label>
@@ -1464,23 +1579,67 @@ export default function BackgroundRemover() {
                   <input
                     type="checkbox"
                     checked={settings.shadow}
-                    onChange={(event) => updateSetting("shadow", event.target.checked)}
+                    onChange={(event) =>
+                      updateSetting("shadow", event.target.checked)
+                    }
                     className="h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500"
                   />
                 </label>
                 {settings.shadow ? (
                   <div className="grid grid-cols-3 gap-2 rounded-lg bg-gray-50 p-3 dark:bg-gray-950">
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-semibold text-gray-500">Opacity</span>
-                      <input type="range" min="0" max="70" value={settings.shadowOpacity} onChange={(event) => updateSetting("shadowOpacity", Number(event.target.value))} className="w-full accent-rose-600" />
+                      <span className="mb-1 block text-[10px] font-semibold text-gray-500">
+                        Opacity
+                      </span>
+                      <input
+                        type="range"
+                        min="0"
+                        max="70"
+                        value={settings.shadowOpacity}
+                        onChange={(event) =>
+                          updateSetting(
+                            "shadowOpacity",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full accent-rose-600"
+                      />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-semibold text-gray-500">Blur</span>
-                      <input type="range" min="0" max="60" value={settings.shadowBlur} onChange={(event) => updateSetting("shadowBlur", Number(event.target.value))} className="w-full accent-rose-600" />
+                      <span className="mb-1 block text-[10px] font-semibold text-gray-500">
+                        Blur
+                      </span>
+                      <input
+                        type="range"
+                        min="0"
+                        max="60"
+                        value={settings.shadowBlur}
+                        onChange={(event) =>
+                          updateSetting(
+                            "shadowBlur",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full accent-rose-600"
+                      />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-semibold text-gray-500">Offset</span>
-                      <input type="range" min="-20" max="40" value={settings.shadowOffset} onChange={(event) => updateSetting("shadowOffset", Number(event.target.value))} className="w-full accent-rose-600" />
+                      <span className="mb-1 block text-[10px] font-semibold text-gray-500">
+                        Offset
+                      </span>
+                      <input
+                        type="range"
+                        min="-20"
+                        max="40"
+                        value={settings.shadowOffset}
+                        onChange={(event) =>
+                          updateSetting(
+                            "shadowOffset",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full accent-rose-600"
+                      />
                     </label>
                   </div>
                 ) : null}
@@ -1493,22 +1652,32 @@ export default function BackgroundRemover() {
               </span>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Format</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Format
+                  </span>
                   <select
                     value={settings.format}
-                    onChange={(event) => updateSetting("format", event.target.value)}
+                    onChange={(event) =>
+                      updateSetting("format", event.target.value)
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-rose-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   >
                     {FORMATS.map((format) => (
-                      <option key={format.value} value={format.value}>{format.label}</option>
+                      <option key={format.value} value={format.value}>
+                        {format.label}
+                      </option>
                     ))}
                   </select>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Size</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Size
+                  </span>
                   <select
                     value={settings.exportScale}
-                    onChange={(event) => updateSetting("exportScale", Number(event.target.value))}
+                    onChange={(event) =>
+                      updateSetting("exportScale", Number(event.target.value))
+                    }
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-rose-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                   >
                     <option value="1">1×</option>
@@ -1538,8 +1707,12 @@ export default function BackgroundRemover() {
                         {sourceName}
                       </h2>
                       <p className="truncate text-[11px] text-gray-500 dark:text-gray-400">
-                        {sourceInfo ? `${sourceInfo.width} × ${sourceInfo.height}px · ${formatBytes(sourceInfo.bytes)}` : ""}
-                        {sourceInfo?.resized ? " · optimized for stability" : ""}
+                        {sourceInfo
+                          ? `${sourceInfo.width} × ${sourceInfo.height}px · ${formatBytes(sourceInfo.bytes)}`
+                          : ""}
+                        {sourceInfo?.resized
+                          ? " · optimized for stability"
+                          : ""}
                       </p>
                     </div>
                   </div>
@@ -1576,7 +1749,12 @@ export default function BackgroundRemover() {
                       onChange={handleInput}
                       aria-label="Upload an image for background removal"
                     />
-                    <button type="button" onClick={resetAll} className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-red-500 dark:hover:bg-gray-800" aria-label="Remove image">
+                    <button
+                      type="button"
+                      onClick={resetAll}
+                      className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-red-500 dark:hover:bg-gray-800"
+                      aria-label="Remove image"
+                    >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
@@ -1608,18 +1786,27 @@ export default function BackgroundRemover() {
                     {busy ? (
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl bg-gray-950/55 p-6 text-center backdrop-blur-[2px]">
                         <Loader2 className="h-8 w-8 animate-spin text-white" />
-                        <p className="text-sm font-bold text-white">{busyStage || "Working…"}</p>
+                        <p className="text-sm font-bold text-white">
+                          {busyStage || "Working…"}
+                        </p>
                         <div className="h-2 w-52 max-w-full overflow-hidden rounded-full bg-white/20">
-                          <div className="h-full rounded-full bg-rose-400 transition-all" style={{ width: `${Math.max(4, progress)}%` }} />
+                          <div
+                            className="h-full rounded-full bg-rose-400 transition-all"
+                            style={{ width: `${Math.max(4, progress)}%` }}
+                          />
                         </div>
                         <p className="text-xs text-white/75">
-                          {elapsed}s elapsed{settings.mode === "ai" && elapsed < 20 ? " · first run downloads the model" : ""}
+                          {elapsed}s elapsed
+                          {settings.mode === "ai" && elapsed < 20
+                            ? " · first run downloads the model"
+                            : ""}
                         </p>
                       </div>
                     ) : !cutoutReady ? (
                       <div className="pointer-events-none absolute inset-x-3 bottom-3 mx-auto max-w-md rounded-xl border border-white/60 bg-white/90 px-4 py-3 text-center shadow-sm backdrop-blur dark:border-gray-700 dark:bg-gray-900/90">
                         <p className="text-xs font-semibold text-gray-800 dark:text-gray-200">
-                          Ready when you are — click “Remove background” to create the cutout.
+                          Ready when you are — click “Remove background” to
+                          create the cutout.
                         </p>
                       </div>
                     ) : null}
@@ -1649,8 +1836,16 @@ export default function BackgroundRemover() {
                         disabled={busy}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                       >
-                        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
-                        {busy ? "Working…" : cutoutReady ? "Re-run cutout" : "Remove background"}
+                        {busy ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <Wand2 className="h-4 w-4" />
+                        )}
+                        {busy
+                          ? "Working…"
+                          : cutoutReady
+                            ? "Re-run cutout"
+                            : "Remove background"}
                       </button>
                       <button
                         type="button"
@@ -1658,8 +1853,16 @@ export default function BackgroundRemover() {
                         disabled={!cutoutReady || busy || exporting}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                       >
-                        {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-                        Download {FORMATS.find((item) => item.value === settings.format)?.label}
+                        {exporting ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <Download className="h-4 w-4" />
+                        )}
+                        Download{" "}
+                        {
+                          FORMATS.find((item) => item.value === settings.format)
+                            ?.label
+                        }
                       </button>
                     </div>
                   </div>
@@ -1668,24 +1871,46 @@ export default function BackgroundRemover() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Working resolution</p>
-                  <p className="mt-1 text-lg font-extrabold text-gray-900 dark:text-white">
-                    {sourceInfo ? `${sourceInfo.width} × ${sourceInfo.height}` : "—"}
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                    Working resolution
                   </p>
-                  <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">{sourceInfo?.resized ? "Optimized from the original" : "Full source resolution"}</p>
+                  <p className="mt-1 text-lg font-extrabold text-gray-900 dark:text-white">
+                    {sourceInfo
+                      ? `${sourceInfo.width} × ${sourceInfo.height}`
+                      : "—"}
+                  </p>
+                  <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                    {sourceInfo?.resized
+                      ? "Optimized from the original"
+                      : "Full source resolution"}
+                  </p>
                 </div>
                 <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Export size</p>
-                  <p className="mt-1 text-lg font-extrabold text-gray-900 dark:text-white">{displayedScale}× · {FORMATS.find((item) => item.value === settings.format)?.label}</p>
-                  <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">Built at export time, not uploaded</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                    Export size
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold text-gray-900 dark:text-white">
+                    {displayedScale}× ·{" "}
+                    {
+                      FORMATS.find((item) => item.value === settings.format)
+                        ?.label
+                    }
+                  </p>
+                  <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                    Built at export time, not uploaded
+                  </p>
                 </div>
                 <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Privacy</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                    Privacy
+                  </p>
                   <p className="mt-1 flex items-center gap-1.5 text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
                     <ShieldCheck className="h-4 w-4" />
                     100% local
                   </p>
-                  <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">Your image is never uploaded</p>
+                  <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                    Your image is never uploaded
+                  </p>
                 </div>
               </div>
             </>
@@ -1693,27 +1918,37 @@ export default function BackgroundRemover() {
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-8">
               <div className="flex items-center gap-2">
                 <Wand2 className="h-4 w-4 text-rose-500" />
-                <h2 className="text-sm font-bold text-gray-900 dark:text-white">Two ways to cut out a subject</h2>
+                <h2 className="text-sm font-bold text-gray-900 dark:text-white">
+                  Two ways to cut out a subject
+                </h2>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-rose-100 bg-rose-50/60 p-4 dark:border-rose-900/40 dark:bg-rose-950/20">
                   <Sparkles className="h-5 w-5 text-rose-600 dark:text-rose-300" />
-                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">AI portrait model</p>
+                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">
+                    AI portrait model
+                  </p>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-                    Great for people, pets and cluttered scenes. The first run downloads a compact model; subsequent runs load from cache.
+                    Great for people, pets and cluttered scenes. The first run
+                    downloads a compact model; subsequent runs load from cache.
                   </p>
                 </div>
                 <div className="rounded-xl border border-violet-100 bg-violet-50/60 p-4 dark:border-violet-900/40 dark:bg-violet-950/20">
                   <Palette className="h-5 w-5 text-violet-600 dark:text-violet-300" />
-                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">Colour studio</p>
+                  <p className="mt-2 text-sm font-bold text-gray-900 dark:text-white">
+                    Colour studio
+                  </p>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-                    Instant, offline cutouts for product photos, screenshots and flat backgrounds. Sample a corner or choose the exact colour.
+                    Instant, offline cutouts for product photos, screenshots and
+                    flat backgrounds. Sample a corner or choose the exact
+                    colour.
                   </p>
                 </div>
               </div>
               <div className="mt-4 flex items-start gap-2 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-500 dark:bg-gray-950 dark:text-gray-400">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                AI inference runs through WebAssembly inside this tab. Only the model files are downloaded; your photo is never sent anywhere.
+                AI inference runs through WebAssembly inside this tab. Only the
+                model files are downloaded; your photo is never sent anywhere.
               </div>
             </div>
           )}
@@ -1721,7 +1956,9 @@ export default function BackgroundRemover() {
       </div>
 
       <p className="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
-        AI cutouts use the MODNet portrait model via Transformers.js. Colour-studio mode is fully offline. Always check fine hair and product edges before publishing.
+        AI cutouts use the MODNet portrait model via Transformers.js.
+        Colour-studio mode is fully offline. Always check fine hair and product
+        edges before publishing.
       </p>
     </ToolPageShell>
   );

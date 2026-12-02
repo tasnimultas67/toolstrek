@@ -29,14 +29,22 @@ const STOP_WORDS = new Set([
 ]);
 
 function normalizePath(path) {
-  return typeof path === "string" ? path.split(/[?#]/, 1)[0].replace(/\/+$/, "") : "";
+  return typeof path === "string"
+    ? path.split(/[?#]/, 1)[0].replace(/\/+$/, "")
+    : "";
 }
 
 function getCategories(tool) {
   const categories = Array.isArray(tool.categories)
     ? tool.categories
     : [tool.category].filter(Boolean);
-  return [...new Set(categories.filter((category) => typeof category === "string" && category.trim()))];
+  return [
+    ...new Set(
+      categories.filter(
+        (category) => typeof category === "string" && category.trim(),
+      ),
+    ),
+  ];
 }
 
 function normalizePhrase(value) {
@@ -48,9 +56,13 @@ function normalizePhrase(value) {
 }
 
 function getPhrases(tool) {
-  return [...new Set([tool.title, ...(Array.isArray(tool.keywords) ? tool.keywords : [])]
-    .map(normalizePhrase)
-    .filter((phrase) => phrase.split(" ").length > 1))];
+  return [
+    ...new Set(
+      [tool.title, ...(Array.isArray(tool.keywords) ? tool.keywords : [])]
+        .map(normalizePhrase)
+        .filter((phrase) => phrase.split(" ").length > 1),
+    ),
+  ];
 }
 
 function getMeaningfulTokens(phrases) {
@@ -64,19 +76,24 @@ function getMeaningfulTokens(phrases) {
 function getRelevance(currentTool, candidate) {
   const currentCategories = getCategories(currentTool);
   const candidateCategories = getCategories(candidate);
-  const sharedCategories = candidateCategories.filter((category) => currentCategories.includes(category));
+  const sharedCategories = candidateCategories.filter((category) =>
+    currentCategories.includes(category),
+  );
   const currentPhrases = getPhrases(currentTool);
   const candidatePhrases = getPhrases(candidate);
   const phraseMatches = currentPhrases.filter((currentPhrase) =>
-    candidatePhrases.some((candidatePhrase) =>
-      currentPhrase === candidatePhrase ||
-      currentPhrase.startsWith(`${candidatePhrase} `) ||
-      candidatePhrase.startsWith(`${currentPhrase} `),
+    candidatePhrases.some(
+      (candidatePhrase) =>
+        currentPhrase === candidatePhrase ||
+        currentPhrase.startsWith(`${candidatePhrase} `) ||
+        candidatePhrase.startsWith(`${currentPhrase} `),
     ),
   ).length;
   const currentTokens = getMeaningfulTokens(currentPhrases);
   const candidateTokens = getMeaningfulTokens(candidatePhrases);
-  const tokenMatches = [...currentTokens].filter((word) => candidateTokens.has(word)).length;
+  const tokenMatches = [...currentTokens].filter((word) =>
+    candidateTokens.has(word),
+  ).length;
 
   return {
     sharedCategories,
@@ -89,17 +106,24 @@ function getRelevance(currentTool, candidate) {
 
 function getRelatedTools(currentTool) {
   return toolsData
-    .filter((tool) => normalizePath(tool.link) !== normalizePath(currentTool.link))
+    .filter(
+      (tool) => normalizePath(tool.link) !== normalizePath(currentTool.link),
+    )
     .map((tool, catalogIndex) => ({
       tool,
       catalogIndex,
       relevance: getRelevance(currentTool, tool),
     }))
-    .filter(({ relevance }) =>
-      relevance.categoryMatches > 0 || relevance.phraseMatches > 0 || relevance.tokenMatches >= 2,
+    .filter(
+      ({ relevance }) =>
+        relevance.categoryMatches > 0 ||
+        relevance.phraseMatches > 0 ||
+        relevance.tokenMatches >= 2,
     )
-    .sort((left, right) =>
-      right.relevance.score - left.relevance.score || left.catalogIndex - right.catalogIndex,
+    .sort(
+      (left, right) =>
+        right.relevance.score - left.relevance.score ||
+        left.catalogIndex - right.catalogIndex,
     )
     .slice(0, 4);
 }
@@ -119,9 +143,12 @@ export default function RelatedTools() {
 
   const cleanPathname = normalizePath(pathname);
 
-  if (!cleanPathname.startsWith("/tools/") || cleanPathname === "/tools") return null;
+  if (!cleanPathname.startsWith("/tools/") || cleanPathname === "/tools")
+    return null;
 
-  const currentTool = toolsData.find((tool) => normalizePath(tool.link) === cleanPathname);
+  const currentTool = toolsData.find(
+    (tool) => normalizePath(tool.link) === cleanPathname,
+  );
   if (!currentTool) return null;
 
   const relatedTools = getRelatedTools(currentTool);
@@ -132,17 +159,23 @@ export default function RelatedTools() {
 
   return (
     <section className="border-t border-gray-200 bg-gray-50/20 py-16 dark:border-gray-800 dark:bg-gray-900/10">
-      <div className="mx-auto w-11/12">
+      <div className="mx-auto w-[95%]">
         <div className="mb-10 flex flex-col items-start">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brandColor/10 px-3 py-1.5 text-xs font-semibold tracking-wider text-brandColor dark:bg-brandColor/20">
             <Sparkles className="h-3.5 w-3.5 text-brandColor dark:text-brandColor/90" />
-            <span className="text-brandColor dark:text-brandColor/90">Discover More</span>
+            <span className="text-brandColor dark:text-brandColor/90">
+              Discover More
+            </span>
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
             Related Tools
           </h2>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Explore other utilities in the <span className="font-semibold text-brandColor">{currentCategories.join(" / ")}</span> category to boost your productivity.
+            Explore other utilities in the{" "}
+            <span className="font-semibold text-brandColor">
+              {currentCategories.join(" / ")}
+            </span>{" "}
+            category to boost your productivity.
           </p>
         </div>
 
