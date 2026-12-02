@@ -144,27 +144,38 @@ export default function PomodoroTimer() {
 
   // ─── LocalStorage Persistence ───
   useEffect(() => {
+    let hydrationTimerId;
+
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of persisted Pomodoro state from localStorage; must run post-mount to avoid an SSR hydration mismatch
-        if (parsed.settings)
-          setSettings((prev) => ({ ...prev, ...parsed.settings }));
-        if (parsed.tasks && Array.isArray(parsed.tasks)) setTasks(parsed.tasks);
-        if (parsed.activeTaskId) setActiveTaskId(parsed.activeTaskId);
-        if (parsed.sessionHistory && Array.isArray(parsed.sessionHistory))
-          setSessionHistory(parsed.sessionHistory);
-        if (parsed.completedCycles !== undefined)
-          setCompletedCycles(parsed.completedCycles);
-        if (parsed.cycleIndex !== undefined) setCycleIndex(parsed.cycleIndex);
-        if (parsed.streakDays !== undefined) setStreakDays(parsed.streakDays);
-        if (parsed.dailyFocusMinutes !== undefined)
-          setDailyFocusMinutes(parsed.dailyFocusMinutes);
+
+        // Keep the server and first client render identical, then restore saved
+        // values after this effect completes to avoid a synchronous effect update.
+        hydrationTimerId = window.setTimeout(() => {
+          if (parsed.settings)
+            setSettings((prev) => ({ ...prev, ...parsed.settings }));
+          if (parsed.tasks && Array.isArray(parsed.tasks))
+            setTasks(parsed.tasks);
+          if (parsed.activeTaskId) setActiveTaskId(parsed.activeTaskId);
+          if (parsed.sessionHistory && Array.isArray(parsed.sessionHistory))
+            setSessionHistory(parsed.sessionHistory);
+          if (parsed.completedCycles !== undefined)
+            setCompletedCycles(parsed.completedCycles);
+          if (parsed.cycleIndex !== undefined) setCycleIndex(parsed.cycleIndex);
+          if (parsed.streakDays !== undefined) setStreakDays(parsed.streakDays);
+          if (parsed.dailyFocusMinutes !== undefined)
+            setDailyFocusMinutes(parsed.dailyFocusMinutes);
+        }, 0);
       }
     } catch (e) {
       console.warn("Could not load saved Pomodoro state", e);
     }
+
+    return () => {
+      if (hydrationTimerId !== undefined) window.clearTimeout(hydrationTimerId);
+    };
   }, []);
 
   const saveToStorage = useCallback(
