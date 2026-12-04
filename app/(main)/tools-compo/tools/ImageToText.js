@@ -299,23 +299,12 @@ export default function ImageToText() {
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-1 pt-20 pb-10">
+    <ToolPageShell widthClassName="max-w-7xl pb-10">
       <div>
         {/* Hidden canvas for preprocessing */}
         <canvas ref={canvasRef} style={{ display: "none" }} />
 
-        <div className="p-6 md:p-8">
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Image to Text Converter
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Extract text from images using OCR technology • Supports বাংলা and
-              12+ languages
-            </p>
-          </div>
-
+        <div className="">
           {/* Settings Panel - Using Custom Selects */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <CustomSelect

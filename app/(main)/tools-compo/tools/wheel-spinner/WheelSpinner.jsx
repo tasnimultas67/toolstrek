@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   CheckCircle2,
   Disc3,
@@ -29,7 +35,6 @@ import {
   CopyButton,
   FaqAccordion,
   Field,
-  Hero,
   SectionCard,
   Segmented,
   SliderRow,
@@ -38,7 +43,13 @@ import {
   fieldClass,
   labelClass,
 } from "../_shared/toolkit/ToolKit";
-import { downloadText, pickIndex, secureUnit, toCsv, uid } from "../_shared/toolkit/random";
+import {
+  downloadText,
+  pickIndex,
+  secureUnit,
+  toCsv,
+  uid,
+} from "../_shared/toolkit/random";
 import {
   DEFAULT_WHEEL_SETTINGS,
   DEMO_ENTRIES,
@@ -108,14 +119,27 @@ export default function WheelSpinner() {
     addRecentTool(TOOL_META);
     const timer = window.setTimeout(() => {
       try {
-        const raw = typeof window !== "undefined" ? window.localStorage.getItem(WHEEL_STORAGE_KEY) : null;
+        const raw =
+          typeof window !== "undefined"
+            ? window.localStorage.getItem(WHEEL_STORAGE_KEY)
+            : null;
         if (raw) {
           const saved = JSON.parse(raw);
           if (Array.isArray(saved.entries)) {
-            setEntries(saved.entries.map((entry, index) => normalizeEntry(entry, index, saved.settings?.palette || "vibrant")));
+            setEntries(
+              saved.entries.map((entry, index) =>
+                normalizeEntry(
+                  entry,
+                  index,
+                  saved.settings?.palette || "vibrant",
+                ),
+              ),
+            );
           }
-          if (saved.settings) setSettings({ ...DEFAULT_WHEEL_SETTINGS, ...saved.settings });
-          if (Array.isArray(saved.history)) setHistory(saved.history.slice(0, 100));
+          if (saved.settings)
+            setSettings({ ...DEFAULT_WHEEL_SETTINGS, ...saved.settings });
+          if (Array.isArray(saved.history))
+            setHistory(saved.history.slice(0, 100));
         }
       } catch {
         // Corrupt local data is ignored; the wheel simply starts empty.
@@ -168,7 +192,13 @@ export default function WheelSpinner() {
       const start = total > 0 ? (cursor / total) * 360 : 0;
       cursor += entry.safeWeight;
       const end = total > 0 ? (cursor / total) * 360 : 0;
-      result.push({ ...entry, start, end, center: (start + end) / 2, span: end - start });
+      result.push({
+        ...entry,
+        start,
+        end,
+        center: (start + end) / 2,
+        span: end - start,
+      });
     }
     return result;
   }, [entries]);
@@ -204,7 +234,11 @@ export default function WheelSpinner() {
   };
 
   const updateEntry = (id, patch) => {
-    setEntries((current) => current.map((entry) => (entry.id === id ? { ...entry, ...patch } : entry)));
+    setEntries((current) =>
+      current.map((entry) =>
+        entry.id === id ? { ...entry, ...patch } : entry,
+      ),
+    );
   };
 
   const removeEntry = (id) => {
@@ -226,7 +260,12 @@ export default function WheelSpinner() {
 
   const clearAll = () => {
     if (!entries.length) return;
-    if (!window.confirm("Clear every option from this wheel? This cannot be undone.")) return;
+    if (
+      !window.confirm(
+        "Clear every option from this wheel? This cannot be undone.",
+      )
+    )
+      return;
     setEntries([]);
     setWinner(null);
     setIsSpinning(false);
@@ -234,7 +273,12 @@ export default function WheelSpinner() {
   };
 
   const applyPalette = () => {
-    setEntries((current) => current.map((entry, index) => ({ ...entry, color: colorAt(settings.palette, index) })));
+    setEntries((current) =>
+      current.map((entry, index) => ({
+        ...entry,
+        color: colorAt(settings.palette, index),
+      })),
+    );
     toast.success(`${PALETTES[settings.palette].label} palette applied.`);
   };
 
@@ -252,7 +296,9 @@ export default function WheelSpinner() {
     }));
     setEntries((current) => (replace ? next : [...current, ...next]));
     setBulkText("");
-    toast.success(`${next.length} option${next.length === 1 ? "" : "s"} ${replace ? "replaced" : "added"}.`);
+    toast.success(
+      `${next.length} option${next.length === 1 ? "" : "s"} ${replace ? "replaced" : "added"}.`,
+    );
   };
 
   const exportJson = () => {
@@ -273,7 +319,10 @@ export default function WheelSpinner() {
       return;
     }
     downloadText(
-      toCsv([["Option", "Weight", "Color"], ...entries.map((entry) => [entry.label, entry.weight, entry.color])]),
+      toCsv([
+        ["Option", "Weight", "Color"],
+        ...entries.map((entry) => [entry.label, entry.weight, entry.color]),
+      ]),
       "toolstrek-wheel.csv",
       "text/csv;charset=utf-8",
     );
@@ -286,11 +335,19 @@ export default function WheelSpinner() {
     try {
       const parsed = JSON.parse(await file.text());
       const list = Array.isArray(parsed) ? parsed : parsed.entries;
-      if (!Array.isArray(list) || !list.length) throw new Error("No options found");
-      setEntries(list.map((entry, index) => normalizeEntry(entry, index, settings.palette)));
-      if (parsed.settings) setSettings({ ...DEFAULT_WHEEL_SETTINGS, ...parsed.settings });
+      if (!Array.isArray(list) || !list.length)
+        throw new Error("No options found");
+      setEntries(
+        list.map((entry, index) =>
+          normalizeEntry(entry, index, settings.palette),
+        ),
+      );
+      if (parsed.settings)
+        setSettings({ ...DEFAULT_WHEEL_SETTINGS, ...parsed.settings });
       setWinner(null);
-      toast.success(`Imported ${list.length} option${list.length === 1 ? "" : "s"}.`);
+      toast.success(
+        `Imported ${list.length} option${list.length === 1 ? "" : "s"}.`,
+      );
     } catch {
       toast.error("That file is not a valid ToolsTrek wheel JSON export.");
     }
@@ -309,8 +366,14 @@ export default function WheelSpinner() {
       oscillator.type = type;
       oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(0.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(volume, context.currentTime + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
+      gain.gain.exponentialRampToValueAtTime(
+        volume,
+        context.currentTime + 0.012,
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        context.currentTime + duration,
+      );
       oscillator.connect(gain);
       gain.connect(context.destination);
       oscillator.start();
@@ -321,7 +384,10 @@ export default function WheelSpinner() {
 
   const playWinSound = useCallback(() => {
     [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
-      window.setTimeout(() => playTone(frequency, 0.28, "triangle", 0.055), index * 105);
+      window.setTimeout(
+        () => playTone(frequency, 0.28, "triangle", 0.055),
+        index * 105,
+      );
     });
   }, [playTone]);
 
@@ -337,14 +403,21 @@ export default function WheelSpinner() {
       setWinner(entry);
       setHistory((current) =>
         [
-          { id: uid("spin"), label: entry.label, weight: entry.weight, at: Date.now() },
+          {
+            id: uid("spin"),
+            label: entry.label,
+            weight: entry.weight,
+            at: Date.now(),
+          },
           ...current,
         ].slice(0, 100),
       );
       playWinSound();
       if (settings.removeWinner) {
         removeTimer.current = window.setTimeout(() => {
-          setEntries((current) => current.filter((item) => item.id !== entry.id));
+          setEntries((current) =>
+            current.filter((item) => item.id !== entry.id),
+          );
         }, 1400);
       }
     },
@@ -369,10 +442,16 @@ export default function WheelSpinner() {
     if (index < 0) return;
     const segment = segments[index];
 
-    const landing = segment.start + Math.max(0.35, segment.span * (0.16 + secureUnit() * 0.68));
+    const landing =
+      segment.start +
+      Math.max(0.35, segment.span * (0.16 + secureUnit() * 0.68));
     const current = rotationRef.current;
     const base = Math.ceil(current / 360) * 360;
-    const target = base + Math.max(2, Number(settings.spins) || 6) * 360 + (360 - landing) + 360;
+    const target =
+      base +
+      Math.max(2, Number(settings.spins) || 6) * 360 +
+      (360 - landing) +
+      360;
 
     setRotation(target);
     rotationRef.current = target;
@@ -395,13 +474,28 @@ export default function WheelSpinner() {
     finishTimer.current = window.setTimeout(() => {
       finishSpin({ ...segment, index });
     }, durationMs + 120);
-  }, [entries, isSpinning, segments, settings.duration, settings.spins, settings.weightMode, finishSpin, playTone]);
+  }, [
+    entries,
+    isSpinning,
+    segments,
+    settings.duration,
+    settings.spins,
+    settings.weightMode,
+    finishSpin,
+    playTone,
+  ]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.code !== "Space") return;
       const tag = event.target?.tagName?.toLowerCase();
-      if (tag === "input" || tag === "textarea" || tag === "select" || event.target?.isContentEditable) return;
+      if (
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
+        event.target?.isContentEditable
+      )
+        return;
       event.preventDefault();
       spin();
     };
@@ -411,7 +505,8 @@ export default function WheelSpinner() {
 
   const toggleFullscreen = async () => {
     try {
-      if (!document.fullscreenElement) await stageRef.current?.requestFullscreen();
+      if (!document.fullscreenElement)
+        await stageRef.current?.requestFullscreen();
       else await document.exitFullscreen();
     } catch {
       toast.error("Fullscreen is not available in this browser.");
@@ -426,7 +521,11 @@ export default function WheelSpinner() {
     downloadText(
       toCsv([
         ["Result", "Weight", "Timestamp"],
-        ...history.map((item) => [item.label, item.weight, new Date(item.at).toISOString()]),
+        ...history.map((item) => [
+          item.label,
+          item.weight,
+          new Date(item.at).toISOString(),
+        ]),
       ]),
       "toolstrek-wheel-history.csv",
       "text/csv;charset=utf-8",
@@ -460,16 +559,6 @@ export default function WheelSpinner() {
         .wheel-confetti-piece { animation: wheel-confetti 1.25s ease-out forwards; }
         .winner-pop { animation: winner-pop .28s cubic-bezier(.2,.9,.3,1.2) both; }
       `}</style>
-
-      <Hero
-        eyebrow="Decision & raffle studio"
-        icon={Disc3}
-        title="Wheel Spinner"
-        description="Build a weighted wheel from your own options, spin it with cryptographically secure randomness, and keep a transparent result history. Empty by default, fully customizable, and private to your browser."
-        badges={["Secure randomness", "Weighted options", "No uploads", "Works offline"]}
-        tone="indigo"
-      />
-
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
         <div className="space-y-5">
           <SectionCard
@@ -480,7 +569,9 @@ export default function WheelSpinner() {
             actions={
               <>
                 <Chip tone="indigo">{entries.length} options</Chip>
-                <Chip tone="emerald">{totalWeight.toFixed(totalWeight % 1 === 0 ? 0 : 1)} weight</Chip>
+                <Chip tone="emerald">
+                  {totalWeight.toFixed(totalWeight % 1 === 0 ? 0 : 1)} weight
+                </Chip>
               </>
             }
           >
@@ -499,7 +590,13 @@ export default function WheelSpinner() {
                     role="img"
                     aria-label={`Prize wheel with ${entries.length} options`}
                   >
-                    <circle cx="200" cy="200" r="196" fill="#0f172a" opacity="0.08" />
+                    <circle
+                      cx="200"
+                      cy="200"
+                      r="196"
+                      fill="#0f172a"
+                      opacity="0.08"
+                    />
                     <g
                       style={{
                         transform: `rotate(${rotation}deg)`,
@@ -510,7 +607,12 @@ export default function WheelSpinner() {
                       }}
                     >
                       {segments.length === 1 ? (
-                        <circle cx="200" cy="200" r="192" fill={segments[0].color} />
+                        <circle
+                          cx="200"
+                          cy="200"
+                          r="192"
+                          fill={segments[0].color}
+                        />
                       ) : (
                         segments.map((segment) => (
                           <path
@@ -519,35 +621,84 @@ export default function WheelSpinner() {
                             fill={segment.color}
                             stroke="rgba(255,255,255,.65)"
                             strokeWidth="1.4"
-                            opacity={winner && !isSpinning && winner.id === segment.id ? 1 : 0.96}
+                            opacity={
+                              winner && !isSpinning && winner.id === segment.id
+                                ? 1
+                                : 0.96
+                            }
                           />
                         ))
                       )}
                       {settings.showLabels &&
                         segments.map((segment) => (
-                          <g key={`label-${segment.id}`} transform={`rotate(${segment.center} 200 200)`}>
-                            <g transform={segment.center > 90 && segment.center < 270 ? "rotate(180 200 78)" : undefined}>
+                          <g
+                            key={`label-${segment.id}`}
+                            transform={`rotate(${segment.center} 200 200)`}
+                          >
+                            <g
+                              transform={
+                                segment.center > 90 && segment.center < 270
+                                  ? "rotate(180 200 78)"
+                                  : undefined
+                              }
+                            >
                               <text
                                 x="200"
                                 y="78"
                                 textAnchor="middle"
-                                fontSize={Math.max(9, Math.min(16, 60 / Math.sqrt(Math.max(entries.length, 1))))}
+                                fontSize={Math.max(
+                                  9,
+                                  Math.min(
+                                    16,
+                                    60 / Math.sqrt(Math.max(entries.length, 1)),
+                                  ),
+                                )}
                                 fontWeight="800"
                                 fill={textColorFor(segment.color)}
-                                style={{ letterSpacing: "0.01em", pointerEvents: "none" }}
+                                style={{
+                                  letterSpacing: "0.01em",
+                                  pointerEvents: "none",
+                                }}
                               >
-                                {truncateLabel(segment.label, Math.max(8, Math.floor(32 - entries.length / 2)))}
+                                {truncateLabel(
+                                  segment.label,
+                                  Math.max(
+                                    8,
+                                    Math.floor(32 - entries.length / 2),
+                                  ),
+                                )}
                               </text>
                             </g>
                           </g>
                         ))}
                     </g>
-                    <circle cx="200" cy="200" r="48" fill="white" stroke="#e2e8f0" strokeWidth="3" />
+                    <circle
+                      cx="200"
+                      cy="200"
+                      r="48"
+                      fill="white"
+                      stroke="#e2e8f0"
+                      strokeWidth="3"
+                    />
                     <circle cx="200" cy="200" r="36" fill="#f8fafc" />
-                    <text x="200" y="195" textAnchor="middle" fontSize="13" fontWeight="900" fill="#0f172a">
+                    <text
+                      x="200"
+                      y="195"
+                      textAnchor="middle"
+                      fontSize="13"
+                      fontWeight="900"
+                      fill="#0f172a"
+                    >
                       {entries.length}
                     </text>
-                    <text x="200" y="211" textAnchor="middle" fontSize="9" fontWeight="700" fill="#64748b">
+                    <text
+                      x="200"
+                      y="211"
+                      textAnchor="middle"
+                      fontSize="9"
+                      fontWeight="700"
+                      fill="#64748b"
+                    >
                       OPTIONS
                     </text>
                   </svg>
@@ -557,12 +708,20 @@ export default function WheelSpinner() {
                   <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300">
                     <Disc3 className="h-8 w-8" />
                   </span>
-                  <h3 className="mt-4 text-base font-black text-slate-900 dark:text-white">Your wheel is empty</h3>
+                  <h3 className="mt-4 text-base font-black text-slate-900 dark:text-white">
+                    Your wheel is empty
+                  </h3>
                   <p className="mt-1 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                    Add your own options, paste a list, or load demo data to try the spinner. Nothing is pre-filled.
+                    Add your own options, paste a list, or load demo data to try
+                    the spinner. Nothing is pre-filled.
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    <ActionButton icon={Plus} variant="primary" tone="indigo" onClick={() => addEntry("")}>
+                    <ActionButton
+                      icon={Plus}
+                      variant="primary"
+                      tone="indigo"
+                      onClick={() => addEntry("")}
+                    >
                       Add option
                     </ActionButton>
                     <ActionButton icon={Sparkles} onClick={loadDemo}>
@@ -579,15 +738,26 @@ export default function WheelSpinner() {
                   disabled={!hasEntries || isSpinning}
                   className="inline-flex min-w-[190px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-3 text-base font-black text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 dark:focus-visible:ring-offset-slate-900"
                 >
-                  <Play className={`h-4 w-4 ${isSpinning ? "animate-pulse" : ""}`} />
+                  <Play
+                    className={`h-4 w-4 ${isSpinning ? "animate-pulse" : ""}`}
+                  />
                   {isSpinning ? "Spinning…" : "Spin the wheel"}
                 </button>
-                <ActionButton icon={Maximize2} onClick={toggleFullscreen} aria-label="Toggle fullscreen wheel">
+                <ActionButton
+                  icon={Maximize2}
+                  onClick={toggleFullscreen}
+                  aria-label="Toggle fullscreen wheel"
+                >
                   {isFullscreen ? "Exit full screen" : "Full screen"}
                 </ActionButton>
                 <ActionButton
                   icon={settings.sound ? Volume2 : VolumeX}
-                  onClick={() => setSettings((current) => ({ ...current, sound: !current.sound }))}
+                  onClick={() =>
+                    setSettings((current) => ({
+                      ...current,
+                      sound: !current.sound,
+                    }))
+                  }
                   aria-label={settings.sound ? "Mute sound" : "Enable sound"}
                 >
                   {settings.sound ? "Sound on" : "Sound off"}
@@ -599,7 +769,11 @@ export default function WheelSpinner() {
                   : "Add at least one option to enable the spin button."}
               </p>
               <p aria-live="polite" className="sr-only">
-                {winner ? `Winner: ${winner.label}` : isSpinning ? "Spinning" : ""}
+                {winner
+                  ? `Winner: ${winner.label}`
+                  : isSpinning
+                    ? "Spinning"
+                    : ""}
               </p>
             </div>
 
@@ -629,15 +803,28 @@ export default function WheelSpinner() {
                       <p className="text-sm font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
                         Winner
                       </p>
-                      <p className="text-2xl font-black leading-tight text-slate-900 dark:text-white">{winner.label}</p>
+                      <p className="text-2xl font-black leading-tight text-slate-900 dark:text-white">
+                        {winner.label}
+                      </p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <CopyButton text={winner.label} label="Copy result" tone="emerald" />
-                    <ActionButton icon={RotateCcw} onClick={spin} disabled={isSpinning}>
+                    <CopyButton
+                      text={winner.label}
+                      label="Copy result"
+                      tone="emerald"
+                    />
+                    <ActionButton
+                      icon={RotateCcw}
+                      onClick={spin}
+                      disabled={isSpinning}
+                    >
                       Spin again
                     </ActionButton>
-                    <ActionButton variant="ghost" onClick={() => setWinner(null)}>
+                    <ActionButton
+                      variant="ghost"
+                      onClick={() => setWinner(null)}
+                    >
                       Dismiss
                     </ActionButton>
                   </div>
@@ -664,8 +851,9 @@ export default function WheelSpinner() {
           >
             {entries.length === 0 ? (
               <Callout tone="indigo" variant="tip" title="No options yet">
-                Add options manually, paste a bulk list on the right, or load the demo wheel. Your data stays in this
-                browser and can be exported at any time.
+                Add options manually, paste a bulk list on the right, or load
+                the demo wheel. Your data stays in this browser and can be
+                exported at any time.
               </Callout>
             ) : (
               <div className="max-h-[380px] space-y-2 overflow-y-auto pr-1">
@@ -677,14 +865,18 @@ export default function WheelSpinner() {
                     <input
                       type="color"
                       value={entry.color}
-                      onChange={(event) => updateEntry(entry.id, { color: event.target.value })}
+                      onChange={(event) =>
+                        updateEntry(entry.id, { color: event.target.value })
+                      }
                       className="h-9 w-9 shrink-0 cursor-pointer rounded-lg border border-slate-200 bg-transparent p-0.5 dark:border-slate-700"
                       aria-label={`Colour for option ${index + 1}`}
                       title="Choose option colour"
                     />
                     <input
                       value={entry.label}
-                      onChange={(event) => updateEntry(entry.id, { label: event.target.value })}
+                      onChange={(event) =>
+                        updateEntry(entry.id, { label: event.target.value })
+                      }
                       placeholder={`Option ${index + 1}`}
                       maxLength={120}
                       className={fieldClass(false)}
@@ -698,11 +890,19 @@ export default function WheelSpinner() {
                         value={entry.weight}
                         onChange={(event) =>
                           updateEntry(entry.id, {
-                            weight: event.target.value === "" ? "" : Number(event.target.value),
+                            weight:
+                              event.target.value === ""
+                                ? ""
+                                : Number(event.target.value),
                           })
                         }
                         onBlur={(event) =>
-                          updateEntry(entry.id, { weight: Math.max(0.01, Number(event.target.value) || 1) })
+                          updateEntry(entry.id, {
+                            weight: Math.max(
+                              0.01,
+                              Number(event.target.value) || 1,
+                            ),
+                          })
                         }
                         className={`${fieldClass(false)} pr-7 text-center tabular-nums`}
                         aria-label={`Weight for ${entry.label || `option ${index + 1}`}`}
@@ -726,20 +926,46 @@ export default function WheelSpinner() {
             )}
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <ActionButton icon={Palette} onClick={applyPalette} disabled={!entries.length}>
+              <ActionButton
+                icon={Palette}
+                onClick={applyPalette}
+                disabled={!entries.length}
+              >
                 Apply palette
               </ActionButton>
-              <ActionButton icon={FileJson} onClick={exportJson} disabled={!entries.length}>
+              <ActionButton
+                icon={FileJson}
+                onClick={exportJson}
+                disabled={!entries.length}
+              >
                 Export JSON
               </ActionButton>
-              <ActionButton icon={Download} onClick={exportCsv} disabled={!entries.length}>
+              <ActionButton
+                icon={Download}
+                onClick={exportCsv}
+                disabled={!entries.length}
+              >
                 Export CSV
               </ActionButton>
-              <ActionButton icon={Download} onClick={() => importRef.current?.click()}>
+              <ActionButton
+                icon={Download}
+                onClick={() => importRef.current?.click()}
+              >
                 Import JSON
               </ActionButton>
-              <input ref={importRef} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
-              <ActionButton variant="danger" icon={Trash2} onClick={clearAll} disabled={!entries.length}>
+              <input
+                ref={importRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={importJson}
+              />
+              <ActionButton
+                variant="danger"
+                icon={Trash2}
+                onClick={clearAll}
+                disabled={!entries.length}
+              >
                 Clear all
               </ActionButton>
             </div>
@@ -747,7 +973,12 @@ export default function WheelSpinner() {
         </div>
 
         <div className="space-y-5">
-          <SectionCard icon={Sparkles} title="Spin settings" description="Tune the animation and fairness model." tone="violet">
+          <SectionCard
+            icon={Sparkles}
+            title="Spin settings"
+            description="Tune the animation and fairness model."
+            tone="violet"
+          >
             <div className="space-y-4">
               <SliderRow
                 label="Spin duration"
@@ -755,7 +986,9 @@ export default function WheelSpinner() {
                 min={2}
                 max={12}
                 step={1}
-                onChange={(value) => setSettings((current) => ({ ...current, duration: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({ ...current, duration: value }))
+                }
                 format={(value) => `${value}s`}
                 tone="violet"
               />
@@ -765,14 +998,18 @@ export default function WheelSpinner() {
                 min={2}
                 max={20}
                 step={1}
-                onChange={(value) => setSettings((current) => ({ ...current, spins: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({ ...current, spins: value }))
+                }
                 format={(value) => `${value} turns`}
                 tone="violet"
               />
               <Segmented
                 label="Probability mode"
                 value={settings.weightMode}
-                onChange={(value) => setSettings((current) => ({ ...current, weightMode: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({ ...current, weightMode: value }))
+                }
                 options={[
                   { value: "weighted", label: "Weighted" },
                   { value: "equal", label: "Equal" },
@@ -781,8 +1018,8 @@ export default function WheelSpinner() {
                 tone="violet"
               />
               <Callout tone="violet" variant="info">
-                Weighted mode gives each option a chance proportional to its weight. Equal mode ignores weights for a
-                fair draw.
+                Weighted mode gives each option a chance proportional to its
+                weight. Equal mode ignores weights for a fair draw.
               </Callout>
 
               <div>
@@ -792,7 +1029,9 @@ export default function WheelSpinner() {
                     <button
                       key={key}
                       type="button"
-                      onClick={() => setSettings((current) => ({ ...current, palette: key }))}
+                      onClick={() =>
+                        setSettings((current) => ({ ...current, palette: key }))
+                      }
                       className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-sm font-bold transition ${
                         settings.palette === key
                           ? "border-violet-400 bg-violet-50 text-violet-700 dark:border-violet-700 dark:bg-violet-950/40 dark:text-violet-300"
@@ -818,28 +1057,42 @@ export default function WheelSpinner() {
               <div className="space-y-2">
                 <ToggleRow
                   checked={settings.sound}
-                  onChange={(value) => setSettings((current) => ({ ...current, sound: value }))}
+                  onChange={(value) =>
+                    setSettings((current) => ({ ...current, sound: value }))
+                  }
                   label="Spin and win sounds"
                   description="Synthesised locally with Web Audio — no audio files are downloaded."
                   tone="violet"
                 />
                 <ToggleRow
                   checked={settings.confetti}
-                  onChange={(value) => setSettings((current) => ({ ...current, confetti: value }))}
+                  onChange={(value) =>
+                    setSettings((current) => ({ ...current, confetti: value }))
+                  }
                   label="Confetti celebration"
                   description="Show a lightweight confetti burst when a winner is revealed."
                   tone="violet"
                 />
                 <ToggleRow
                   checked={settings.removeWinner}
-                  onChange={(value) => setSettings((current) => ({ ...current, removeWinner: value }))}
+                  onChange={(value) =>
+                    setSettings((current) => ({
+                      ...current,
+                      removeWinner: value,
+                    }))
+                  }
                   label="Remove winner after spin"
                   description="Useful for elimination rounds, raffles and draft picks."
                   tone="violet"
                 />
                 <ToggleRow
                   checked={settings.showLabels}
-                  onChange={(value) => setSettings((current) => ({ ...current, showLabels: value }))}
+                  onChange={(value) =>
+                    setSettings((current) => ({
+                      ...current,
+                      showLabels: value,
+                    }))
+                  }
                   label="Show labels on wheel"
                   description="Turn off for a cleaner colour-only wheel. The winner card still shows the name."
                   tone="violet"
@@ -864,7 +1117,10 @@ export default function WheelSpinner() {
             description="Paste one option per line. Add an optional weight after a pipe: Pizza | 3."
             tone="sky"
           >
-            <Field label="Options" hint="Blank lines are ignored. Labels may contain commas and emoji.">
+            <Field
+              label="Options"
+              hint="Blank lines are ignored. Labels may contain commas and emoji."
+            >
               <textarea
                 value={bulkText}
                 onChange={(event) => setBulkText(event.target.value)}
@@ -876,25 +1132,45 @@ export default function WheelSpinner() {
             {bulkText.trim() && (
               <p className="mt-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
                 {parseWheelLines(bulkText, settings.palette).length} valid line
-                {parseWheelLines(bulkText, settings.palette).length === 1 ? "" : "s"} detected
+                {parseWheelLines(bulkText, settings.palette).length === 1
+                  ? ""
+                  : "s"}{" "}
+                detected
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
-              <ActionButton variant="primary" tone="sky" icon={Plus} onClick={() => addBulk(false)}>
+              <ActionButton
+                variant="primary"
+                tone="sky"
+                icon={Plus}
+                onClick={() => addBulk(false)}
+              >
                 Add to wheel
               </ActionButton>
-              <ActionButton onClick={() => addBulk(true)} disabled={!bulkText.trim()}>
+              <ActionButton
+                onClick={() => addBulk(true)}
+                disabled={!bulkText.trim()}
+              >
                 Replace wheel
               </ActionButton>
               <ActionButton
                 icon={Sparkles}
                 onClick={() => {
-                  setBulkText(DEMO_ENTRIES.map((label, index) => `${label} | ${index % 3 === 0 ? 2 : 1}`).join("\n"));
+                  setBulkText(
+                    DEMO_ENTRIES.map(
+                      (label, index) => `${label} | ${index % 3 === 0 ? 2 : 1}`,
+                    ).join("\n"),
+                  );
                 }}
               >
                 Fill demo list
               </ActionButton>
-              <ActionButton variant="ghost" icon={RotateCcw} onClick={() => setBulkText("")} disabled={!bulkText}>
+              <ActionButton
+                variant="ghost"
+                icon={RotateCcw}
+                onClick={() => setBulkText("")}
+                disabled={!bulkText}
+              >
                 Clear
               </ActionButton>
             </div>
@@ -907,7 +1183,11 @@ export default function WheelSpinner() {
             tone="emerald"
             actions={
               <>
-                <ActionButton icon={Download} onClick={exportHistory} disabled={!history.length}>
+                <ActionButton
+                  icon={Download}
+                  onClick={exportHistory}
+                  disabled={!history.length}
+                >
                   Export CSV
                 </ActionButton>
                 <ActionButton
@@ -940,9 +1220,14 @@ export default function WheelSpinner() {
                     key={item.id}
                     className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2 text-sm dark:bg-slate-800/40"
                   >
-                    <span className="truncate font-bold text-slate-800 dark:text-slate-100">{item.label}</span>
+                    <span className="truncate font-bold text-slate-800 dark:text-slate-100">
+                      {item.label}
+                    </span>
                     <span className="shrink-0 font-mono text-slate-500 dark:text-slate-400">
-                      {new Date(item.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      {new Date(item.at).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
                     </span>
                   </div>
                 ))
@@ -950,14 +1235,16 @@ export default function WheelSpinner() {
             </div>
             <p className="mt-3 flex items-start gap-1.5 text-sm text-slate-500 dark:text-slate-400">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              History is stored only in this browser. Export it if you need a permanent record.
+              History is stored only in this browser. Export it if you need a
+              permanent record.
             </p>
           </SectionCard>
 
           <Callout tone="emerald" variant="success" title="Fair by design">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5" /> Randomness comes from <code>crypto.getRandomValues</code>,
-              not Math.random. Nothing is uploaded or logged on a server.
+              <CheckCircle2 className="h-3.5 w-3.5" /> Randomness comes from{" "}
+              <code>crypto.getRandomValues</code>, not Math.random. Nothing is
+              uploaded or logged on a server.
             </span>
           </Callout>
         </div>

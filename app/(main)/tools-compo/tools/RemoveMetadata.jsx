@@ -157,11 +157,13 @@ function parseTIFF(buffer, start) {
           const type = read16(entryOffset + 2);
           const entryCount = read32(entryOffset + 4);
           const valueOffset = read32(entryOffset + 8);
-          const name = tagDict[tag] || `Tag_0x${tag.toString(16).toUpperCase()}`;
+          const name =
+            tagDict[tag] || `Tag_0x${tag.toString(16).toUpperCase()}`;
           const val = readValue(type, entryCount, valueOffset, entryOffset + 8);
-          if (val !== null && val !== undefined && val !== "") result[name] = val;
+          if (val !== null && val !== undefined && val !== "")
+            result[name] = val;
         }
-      } catch { }
+      } catch {}
       return result;
     }
 
@@ -188,19 +190,25 @@ function parseJpegExif(buffer) {
       offset += 2;
       if (marker === 0xffe1) {
         offset += 2; // skip segment length
-        const exifHeader = String.fromCharCode(...new Uint8Array(buffer, offset, 4));
+        const exifHeader = String.fromCharCode(
+          ...new Uint8Array(buffer, offset, 4),
+        );
         if (exifHeader === "Exif") {
           const tiffStart = offset + 6;
           return parseTIFF(buffer, tiffStart);
         }
-      } else if ((marker & 0xff00) === 0xff00 && marker !== 0xffd8 && marker !== 0xffd9) {
+      } else if (
+        (marker & 0xff00) === 0xff00 &&
+        marker !== 0xffd8 &&
+        marker !== 0xffd9
+      ) {
         if (offset + 2 > buffer.byteLength) break;
         offset += view.getUint16(offset, false);
       } else {
         break;
       }
     }
-  } catch { }
+  } catch {}
   return null;
 }
 
@@ -219,10 +227,14 @@ function parsePngChunks(buffer) {
         view.getUint8(offset + 4),
         view.getUint8(offset + 5),
         view.getUint8(offset + 6),
-        view.getUint8(offset + 7)
+        view.getUint8(offset + 7),
       );
       if (type === "tEXt" || type === "iTXt") {
-        const bytes = new Uint8Array(buffer, offset + 8, Math.min(length, 4096));
+        const bytes = new Uint8Array(
+          buffer,
+          offset + 8,
+          Math.min(length, 4096),
+        );
         const text = new TextDecoder().decode(bytes);
         const [key, ...rest] = text.split("\0");
         if (key) tags[key] = rest.join("").replace(/\0/g, " ").trim();
@@ -261,11 +273,21 @@ async function analyzeFileMetadata(file) {
         // GPS
         if (exifData.gpsTags && Object.keys(exifData.gpsTags).length > 0) {
           result.rawTags = { ...result.rawTags, ...exifData.gpsTags };
-          const lat = gpsToDecimal(exifData.gpsTags.GPSLatitude, exifData.gpsTags.GPSLatitudeRef);
-          const lon = gpsToDecimal(exifData.gpsTags.GPSLongitude, exifData.gpsTags.GPSLongitudeRef);
+          const lat = gpsToDecimal(
+            exifData.gpsTags.GPSLatitude,
+            exifData.gpsTags.GPSLatitudeRef,
+          );
+          const lon = gpsToDecimal(
+            exifData.gpsTags.GPSLongitude,
+            exifData.gpsTags.GPSLongitudeRef,
+          );
           const alt = exifData.gpsTags.GPSAltitude;
           if (lat !== null && lon !== null) {
-            result.gps = { lat, lon, alt: typeof alt === "number" ? Math.round(alt) : null };
+            result.gps = {
+              lat,
+              lon,
+              alt: typeof alt === "number" ? Math.round(alt) : null,
+            };
           }
         }
 
@@ -279,7 +301,8 @@ async function analyzeFileMetadata(file) {
         }
 
         // Dates
-        const dateTaken = combined.DateTimeOriginal || combined.DateTimeDigitized;
+        const dateTaken =
+          combined.DateTimeOriginal || combined.DateTimeDigitized;
         const dateModified = combined.DateTime;
         if (dateTaken || dateModified) {
           result.dates = { dateTaken, dateModified };
@@ -312,7 +335,9 @@ async function analyzeFileMetadata(file) {
       }
     } else if (file.type === "application/pdf") {
       try {
-        const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
+        const pdfDoc = await PDFDocument.load(buffer, {
+          ignoreEncryption: true,
+        });
         const title = pdfDoc.getTitle();
         const author = pdfDoc.getAuthor();
         const subject = pdfDoc.getSubject();
@@ -335,7 +360,14 @@ async function analyzeFileMetadata(file) {
         if (Object.keys(pdfTags).length > 0) {
           result.rawTags = pdfTags;
           result.totalCount = Object.keys(pdfTags).length;
-          result.pdfMeta = { title, author, subject, keywords, creator, producer };
+          result.pdfMeta = {
+            title,
+            author,
+            subject,
+            keywords,
+            creator,
+            producer,
+          };
           if (author || creator) {
             result.author = { artist: author, software: creator || producer };
           }
@@ -343,13 +375,17 @@ async function analyzeFileMetadata(file) {
             result.dates = { dateTaken: creationDate.toISOString() };
           }
         }
-      } catch { }
+      } catch {}
     }
 
     // Determine Risk Level
     if (result.gps) {
       result.riskLevel = "high";
-    } else if (result.camera?.serial || result.author?.artist || result.pdfMeta?.author) {
+    } else if (
+      result.camera?.serial ||
+      result.author?.artist ||
+      result.pdfMeta?.author
+    ) {
       result.riskLevel = "medium";
     } else if (result.totalCount > 0) {
       result.riskLevel = "low";
@@ -408,14 +444,19 @@ async function stripViaCanvas(file, mimeType = "image/png") {
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         ctx.drawImage(img, 0, 0);
 
-        const outMime = mimeType === "image/jpeg" ? "image/jpeg" : mimeType === "image/webp" ? "image/webp" : "image/png";
+        const outMime =
+          mimeType === "image/jpeg"
+            ? "image/jpeg"
+            : mimeType === "image/webp"
+              ? "image/webp"
+              : "image/png";
         canvas.toBlob(
           (blob) => {
             if (blob) resolve(blob);
             else reject(new Error("Failed to export clean canvas blob"));
           },
           outMime,
-          outMime === "image/jpeg" ? 0.98 : undefined
+          outMime === "image/jpeg" ? 0.98 : undefined,
         );
       } catch (err) {
         reject(err);
@@ -481,7 +522,9 @@ export default function RemoveMetadata() {
     }
 
     const initialEntries = validFiles.map((file) => {
-      const isImg = file.type.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(file.name);
+      const isImg =
+        file.type.startsWith("image/") ||
+        /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(file.name);
       return {
         id: Math.random().toString(36).substring(2, 9),
         file,
@@ -507,16 +550,18 @@ export default function RemoveMetadata() {
         prev.map((item) =>
           item.id === entry.id
             ? {
-              ...item,
-              detected,
-              status: "ready",
-            }
-            : item
-        )
+                ...item,
+                detected,
+                status: "ready",
+              }
+            : item,
+        ),
       );
     }
 
-    toast.info(`Loaded ${validFiles.length} file${validFiles.length > 1 ? "s" : ""} for metadata inspection.`);
+    toast.info(
+      `Loaded ${validFiles.length} file${validFiles.length > 1 ? "s" : ""} for metadata inspection.`,
+    );
   }, []);
 
   // Drag & drop handlers
@@ -538,7 +583,7 @@ export default function RemoveMetadata() {
         handleFilesAdded(e.dataTransfer.files);
       }
     },
-    [handleFilesAdded]
+    [handleFilesAdded],
   );
 
   // Single file clean
@@ -548,7 +593,7 @@ export default function RemoveMetadata() {
       if (!target) return;
 
       setFiles((prev) =>
-        prev.map((f) => (f.id === fileId ? { ...f, status: "processing" } : f))
+        prev.map((f) => (f.id === fileId ? { ...f, status: "processing" } : f)),
       );
 
       try {
@@ -566,21 +611,23 @@ export default function RemoveMetadata() {
         }
 
         const cleanedUrl = URL.createObjectURL(cleanedBlob);
-        const postCheck = await analyzeFileMetadata(new File([cleanedBlob], target.name, { type: target.type }));
+        const postCheck = await analyzeFileMetadata(
+          new File([cleanedBlob], target.name, { type: target.type }),
+        );
 
         setFiles((prev) =>
           prev.map((f) =>
             f.id === fileId
               ? {
-                ...f,
-                status: "cleaned",
-                cleanedBlob,
-                cleanedUrl,
-                cleanedSize: cleanedBlob.size,
-                verified: postCheck.totalCount === 0,
-              }
-              : f
-          )
+                  ...f,
+                  status: "cleaned",
+                  cleanedBlob,
+                  cleanedUrl,
+                  cleanedSize: cleanedBlob.size,
+                  verified: postCheck.totalCount === 0,
+                }
+              : f,
+          ),
         );
 
         toast.success(`Metadata stripped from "${target.name}"!`);
@@ -588,13 +635,15 @@ export default function RemoveMetadata() {
         console.error("Clean error:", err);
         setFiles((prev) =>
           prev.map((f) =>
-            f.id === fileId ? { ...f, status: "error", errorMsg: err.message } : f
-          )
+            f.id === fileId
+              ? { ...f, status: "error", errorMsg: err.message }
+              : f,
+          ),
         );
         toast.error(`Could not clean "${target.name}": ${err.message}`);
       }
     },
-    [files]
+    [files],
   );
 
   // Clean all files
@@ -615,9 +664,13 @@ export default function RemoveMetadata() {
 
   // Download all as ZIP
   const downloadAllAsZip = useCallback(async () => {
-    const cleanedFiles = files.filter((f) => f.status === "cleaned" && f.cleanedBlob);
+    const cleanedFiles = files.filter(
+      (f) => f.status === "cleaned" && f.cleanedBlob,
+    );
     if (cleanedFiles.length === 0) {
-      toast.error("Please clean at least one file before downloading the ZIP bundle.");
+      toast.error(
+        "Please clean at least one file before downloading the ZIP bundle.",
+      );
       return;
     }
 
@@ -639,7 +692,9 @@ export default function RemoveMetadata() {
       document.body.removeChild(a);
       URL.revokeObjectURL(downloadUrl);
 
-      toast.success(`Downloaded ${cleanedFiles.length} sanitized files in ZIP!`);
+      toast.success(
+        `Downloaded ${cleanedFiles.length} sanitized files in ZIP!`,
+      );
     } catch (err) {
       console.error(err);
       toast.error("Failed to generate ZIP archive.");
@@ -724,7 +779,8 @@ export default function RemoveMetadata() {
       zeroth[piexif.ImageIFD.Artist] = "Alex Morgan (Traveler)";
 
       exif[piexif.ExifIFD.DateTimeOriginal] = "2026:09:15 17:34:10";
-      exif[piexif.ExifIFD.LensModel] = "iPhone 15 Pro Max back triple camera 24mm f/1.78";
+      exif[piexif.ExifIFD.LensModel] =
+        "iPhone 15 Pro Max back triple camera 24mm f/1.78";
       exif[piexif.ExifIFD.BodySerialNumber] = "DN6X9A770L19";
 
       // GPS for Golden Gate Bridge, San Francisco (37.8199° N, 122.4783° W)
@@ -780,7 +836,7 @@ export default function RemoveMetadata() {
 
   return (
     <ToolPageShell widthClassName="max-w-6xl">
-      <div className="flex flex-col gap-10 py-6">
+      <div className="flex flex-col gap-10">
         {/* Top Navigation & Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <BackButton />
@@ -793,51 +849,17 @@ export default function RemoveMetadata() {
             />
           </div>
         </div>
-
-        {/* Hero Header */}
-        <div className="text-center max-w-3xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide text-brandColor bg-brandColor/10 dark:bg-brandColor/20 mb-4 border border-brandColor/20">
-            <ShieldOff className="w-4 h-4 text-brandColor" />
-            <span>100% Client-Side Privacy Shield</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-            Remove Metadata &amp;{" "}
-            <span className="bg-linear-to-r from-brandColor via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-              EXIF Cleaner
-            </span>
-          </h1>
-
-          <p className="mt-3.5 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
-            Instantly wipe hidden GPS location tags, camera device serial numbers, author names, creation timestamps, and tracking footprints from your photos and PDF documents. 100% private in-browser processing.
-          </p>
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-medium text-gray-600 dark:text-gray-300">
-            <span className="inline-flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/70 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-              Lossless JPEG Stripping
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/70 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700">
-              <Lock className="w-3.5 h-3.5 text-blue-500" />
-              Zero Cloud Uploads
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/70 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700">
-              <FileArchive className="w-3.5 h-3.5 text-purple-500" />
-              Batch ZIP Export
-            </span>
-          </div>
-        </div>
-
         {/* Drag and Drop Zone */}
         <div
           onDragOver={onDragOver}
           onDragLeave={onDragLeave}
           onDrop={onDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`relative border-2 border-dashed rounded-3xl p-8 sm:p-12 text-center transition-all cursor-pointer group ${isDragging
+          className={`relative border-2 border-dashed rounded-3xl p-8 sm:p-12 text-center transition-all cursor-pointer group ${
+            isDragging
               ? "border-brandColor bg-brandColor/5 dark:bg-brandColor/10 scale-[1.01]"
               : "border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900/60 hover:border-brandColor/60 hover:bg-gray-50/50 dark:hover:bg-gray-800/30"
-            }`}
+          }`}
         >
           <input
             ref={fileInputRef}
@@ -866,7 +888,8 @@ export default function RemoveMetadata() {
                 </span>
               </p>
               <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Supports JPG, JPEG, PNG, WebP, and PDF files. Processed entirely inside your device.
+                Supports JPG, JPEG, PNG, WebP, and PDF files. Processed entirely
+                inside your device.
               </p>
             </div>
 
@@ -944,7 +967,9 @@ export default function RemoveMetadata() {
                 <button
                   type="button"
                   onClick={cleanAllFiles}
-                  disabled={isCleaningAll || stats.cleanedCount === stats.totalFiles}
+                  disabled={
+                    isCleaningAll || stats.cleanedCount === stats.totalFiles
+                  }
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brandColor hover:bg-brandColorHover text-white text-xs sm:text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                 >
                   <ShieldOff className="w-4 h-4" />
@@ -981,7 +1006,13 @@ export default function RemoveMetadata() {
               <summary className="flex items-center justify-between cursor-pointer font-semibold text-xs sm:text-sm text-gray-900 dark:text-white select-none">
                 <div className="flex items-center gap-2 text-brandColor">
                   <Sliders className="w-4 h-4" />
-                  <span>Sanitization Preferences (Mode: {strippingMode === "all" ? "Wipe Everything (Recommended)" : "Custom Selection"})</span>
+                  <span>
+                    Sanitization Preferences (Mode:{" "}
+                    {strippingMode === "all"
+                      ? "Wipe Everything (Recommended)"
+                      : "Custom Selection"}
+                    )
+                  </span>
                 </div>
                 <ChevronDown className="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform duration-200" />
               </summary>
@@ -996,7 +1027,10 @@ export default function RemoveMetadata() {
                       onChange={() => setStrippingMode("all")}
                       className="text-brandColor focus:ring-brandColor"
                     />
-                    <span>Full Purge (Recommended: strips all EXIF, GPS, camera details, timestamps, and author tags)</span>
+                    <span>
+                      Full Purge (Recommended: strips all EXIF, GPS, camera
+                      details, timestamps, and author tags)
+                    </span>
                   </label>
                 </div>
 
@@ -1016,11 +1050,31 @@ export default function RemoveMetadata() {
                 {strippingMode === "custom" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pl-6 pt-2">
                     {[
-                      { key: "stripGps", label: "Strip GPS Geolocation", icon: MapPin },
-                      { key: "stripCamera", label: "Strip Camera & Device Serials", icon: Camera },
-                      { key: "stripAuthor", label: "Strip Author & Copyright", icon: User },
-                      { key: "stripDates", label: "Strip Timestamps & Dates", icon: Calendar },
-                      { key: "stripSoftware", label: "Strip Software Footprints", icon: Cpu },
+                      {
+                        key: "stripGps",
+                        label: "Strip GPS Geolocation",
+                        icon: MapPin,
+                      },
+                      {
+                        key: "stripCamera",
+                        label: "Strip Camera & Device Serials",
+                        icon: Camera,
+                      },
+                      {
+                        key: "stripAuthor",
+                        label: "Strip Author & Copyright",
+                        icon: User,
+                      },
+                      {
+                        key: "stripDates",
+                        label: "Strip Timestamps & Dates",
+                        icon: Calendar,
+                      },
+                      {
+                        key: "stripSoftware",
+                        label: "Strip Software Footprints",
+                        icon: Cpu,
+                      },
                     ].map(({ key, label, icon: Icon }) => (
                       <label
                         key={key}
@@ -1113,7 +1167,8 @@ export default function RemoveMetadata() {
                               {hasGps && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-800/60">
                                   <MapPin className="w-3 h-3 text-rose-500" />
-                                  GPS Exposed ({item.detected.gps.lat}°, {item.detected.gps.lon}°)
+                                  GPS Exposed ({item.detected.gps.lat}°,{" "}
+                                  {item.detected.gps.lon}°)
                                 </span>
                               )}
                               {tagCount > 0 ? (
@@ -1191,7 +1246,8 @@ export default function RemoveMetadata() {
               Before vs. After Metadata Sanitization
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-              See what modern smartphones and cameras silently attach to your photos versus our sanitized clean output.
+              See what modern smartphones and cameras silently attach to your
+              photos versus our sanitized clean output.
             </p>
           </div>
 
@@ -1216,7 +1272,8 @@ export default function RemoveMetadata() {
                       GPS Location Coordinates:
                     </span>{" "}
                     <span className="text-gray-600 dark:text-gray-400">
-                      37.7749° N, 122.4194° W (Pinpoints home address or exact location)
+                      37.7749° N, 122.4194° W (Pinpoints home address or exact
+                      location)
                     </span>
                   </div>
                 </div>
@@ -1331,7 +1388,8 @@ export default function RemoveMetadata() {
               Why Metadata Removal is Crucial for Modern Privacy
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Every picture you take embeds invisible digital breadcrumbs that can compromise personal safety.
+              Every picture you take embeds invisible digital breadcrumbs that
+              can compromise personal safety.
             </p>
           </div>
 
@@ -1344,7 +1402,9 @@ export default function RemoveMetadata() {
                 Stop Geolocation Stalking
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Smartphones record your exact GPS coordinates when taking photos. Stripping EXIF stops strangers from identifying your home, school, or work address.
+                Smartphones record your exact GPS coordinates when taking
+                photos. Stripping EXIF stops strangers from identifying your
+                home, school, or work address.
               </p>
             </div>
 
@@ -1356,7 +1416,9 @@ export default function RemoveMetadata() {
                 Hardware Fingerprinting
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Camera serial numbers and lens profiles allow investigators to link multiple photos across separate accounts to a single physical device.
+                Camera serial numbers and lens profiles allow investigators to
+                link multiple photos across separate accounts to a single
+                physical device.
               </p>
             </div>
 
@@ -1368,7 +1430,9 @@ export default function RemoveMetadata() {
                 Marketplace &amp; Craigslist Safety
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Before uploading item photos to eBay, Facebook Marketplace, or dating apps, remove metadata so buyers cannot see where high-value items are stored.
+                Before uploading item photos to eBay, Facebook Marketplace, or
+                dating apps, remove metadata so buyers cannot see where
+                high-value items are stored.
               </p>
             </div>
 
@@ -1380,7 +1444,9 @@ export default function RemoveMetadata() {
                 100% In-Browser &amp; Zero Latency
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Unlike online cloud converters that upload your confidential files to remote servers, ToolsTrek scrubs everything in your device&apos;s memory.
+                Unlike online cloud converters that upload your confidential
+                files to remote servers, ToolsTrek scrubs everything in your
+                device&apos;s memory.
               </p>
             </div>
           </div>
@@ -1401,7 +1467,8 @@ export default function RemoveMetadata() {
                 Select or Drop Files
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Choose single or multiple JPG, PNG, WebP, or PDF files. The tool scans for hidden tags instantly.
+                Choose single or multiple JPG, PNG, WebP, or PDF files. The tool
+                scans for hidden tags instantly.
               </p>
             </div>
 
@@ -1413,7 +1480,8 @@ export default function RemoveMetadata() {
                 Review &amp; Clean
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Inspect detected GPS or author tags, then click &quot;Strip All Metadata&quot; to purge all headers losslessly.
+                Inspect detected GPS or author tags, then click &quot;Strip All
+                Metadata&quot; to purge all headers losslessly.
               </p>
             </div>
 
@@ -1425,7 +1493,8 @@ export default function RemoveMetadata() {
                 Download Clean Files
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Download your sanitized files individually or export all of them bundled in a convenient ZIP archive.
+                Download your sanitized files individually or export all of them
+                bundled in a convenient ZIP archive.
               </p>
             </div>
           </div>
@@ -1438,7 +1507,8 @@ export default function RemoveMetadata() {
               Frequently Asked Questions
             </h2>
             <p className="text-xs text-gray-500 mt-1">
-              Everything you need to know about metadata removal and image privacy.
+              Everything you need to know about metadata removal and image
+              privacy.
             </p>
           </div>
 
@@ -1509,7 +1579,10 @@ export default function RemoveMetadata() {
                 {inspectModalFile.status === "cleaned" ? (
                   <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0" />
-                    <span>This file has been sanitized. All metadata tags were stripped.</span>
+                    <span>
+                      This file has been sanitized. All metadata tags were
+                      stripped.
+                    </span>
                   </div>
                 ) : (
                   <>
@@ -1519,22 +1592,33 @@ export default function RemoveMetadata() {
                           <MapPin className="w-4 h-4" />
                           GPS Coordinates Detected (High Privacy Risk)
                         </div>
-                        <div>Latitude: {inspectModalFile.detected.gps.lat}°</div>
-                        <div>Longitude: {inspectModalFile.detected.gps.lon}°</div>
+                        <div>
+                          Latitude: {inspectModalFile.detected.gps.lat}°
+                        </div>
+                        <div>
+                          Longitude: {inspectModalFile.detected.gps.lon}°
+                        </div>
                         {inspectModalFile.detected.gps.alt && (
-                          <div>Altitude: {inspectModalFile.detected.gps.alt}m</div>
+                          <div>
+                            Altitude: {inspectModalFile.detected.gps.alt}m
+                          </div>
                         )}
                       </div>
                     )}
 
                     <div>
                       <h4 className="font-bold text-gray-900 dark:text-white mb-2 uppercase tracking-wider text-[11px]">
-                        Detected Metadata Tags ({inspectModalFile.detected?.totalCount || 0})
+                        Detected Metadata Tags (
+                        {inspectModalFile.detected?.totalCount || 0})
                       </h4>
 
-                      {inspectModalFile.detected && Object.keys(inspectModalFile.detected.rawTags).length > 0 ? (
+                      {inspectModalFile.detected &&
+                      Object.keys(inspectModalFile.detected.rawTags).length >
+                        0 ? (
                         <div className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
-                          {Object.entries(inspectModalFile.detected.rawTags).map(([key, val]) => (
+                          {Object.entries(
+                            inspectModalFile.detected.rawTags,
+                          ).map(([key, val]) => (
                             <div
                               key={key}
                               className="px-3 py-2 flex items-start justify-between gap-3 bg-gray-50/50 dark:bg-gray-800/40"
@@ -1543,7 +1627,9 @@ export default function RemoveMetadata() {
                                 {key}
                               </span>
                               <span className="text-right text-gray-900 dark:text-white font-mono break-all max-w-[55%]">
-                                {typeof val === "object" ? JSON.stringify(val) : String(val)}
+                                {typeof val === "object"
+                                  ? JSON.stringify(val)
+                                  : String(val)}
                               </span>
                             </div>
                           ))}

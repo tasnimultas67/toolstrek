@@ -32,7 +32,6 @@ import {
   CopyButton,
   FaqAccordion,
   Field,
-  Hero,
   SectionCard,
   SliderRow,
   Stat,
@@ -224,22 +223,7 @@ export default function PasswordEntropyCalculator() {
   const phraseStrength = phrase ? strengthFor(phrase.bits) : strengthFor(0);
 
   return (
-    <div className="mx-auto w-full space-y-6 pb-12 lg:w-11/12">
-      <Hero
-        tone={TONE}
-        eyebrow="Credential strength lab"
-        icon={KeyRound}
-        title="Password Entropy Calculator"
-        description="See how many bits of real randomness your password contains. Detect dictionary words, keyboard walks, repeats and years, then compare crack times across realistic attack speeds — all without sending your password anywhere."
-        badges={[
-          "Real entropy estimate",
-          "Pattern penalties",
-          "Six attack models",
-          "Passphrase planner",
-          "100% offline",
-          "No password storage",
-        ]}
-      />
+    <div className="mx-auto w-full space-y-6">
 
       <div
         role="tablist"

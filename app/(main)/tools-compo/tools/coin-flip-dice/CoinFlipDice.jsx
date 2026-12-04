@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   CheckCircle2,
   Coins,
@@ -37,7 +43,13 @@ import {
   fieldClass,
   labelClass,
 } from "../_shared/toolkit/ToolKit";
-import { downloadText, pickIndex, randomInt, toCsv, uid } from "../_shared/toolkit/random";
+import {
+  downloadText,
+  pickIndex,
+  randomInt,
+  toCsv,
+  uid,
+} from "../_shared/toolkit/random";
 import {
   COIN_DICE_FAQS,
   COIN_STORAGE_KEY,
@@ -74,12 +86,17 @@ function normalizeFace(face, index) {
 function DieFace({ value, sides }) {
   if (sides > 6) {
     return (
-      <span className="text-2xl font-black tabular-nums text-slate-900 dark:text-white sm:text-3xl">{value}</span>
+      <span className="text-2xl font-black tabular-nums text-slate-900 dark:text-white sm:text-3xl">
+        {value}
+      </span>
     );
   }
   const dots = PIPS[value] || [];
   return (
-    <span className="grid h-full w-full grid-cols-3 grid-rows-3 gap-1 p-2.5" aria-hidden="true">
+    <span
+      className="grid h-full w-full grid-cols-3 grid-rows-3 gap-1 p-2.5"
+      aria-hidden="true"
+    >
       {Array.from({ length: 9 }, (_, index) => (
         <span
           key={index}
@@ -119,14 +136,19 @@ export default function CoinFlipDice() {
     addRecentTool(TOOL_META);
     const timer = window.setTimeout(() => {
       try {
-        const raw = typeof window !== "undefined" ? window.localStorage.getItem(COIN_STORAGE_KEY) : null;
+        const raw =
+          typeof window !== "undefined"
+            ? window.localStorage.getItem(COIN_STORAGE_KEY)
+            : null;
         if (raw) {
           const saved = JSON.parse(raw);
           if (Array.isArray(saved.faces) && saved.faces.length) {
             setFaces(saved.faces.map(normalizeFace));
           }
-          if (saved.settings) setSettings({ ...DEFAULT_COIN_DICE_SETTINGS, ...saved.settings });
-          if (Array.isArray(saved.history)) setHistory(saved.history.slice(0, 100));
+          if (saved.settings)
+            setSettings({ ...DEFAULT_COIN_DICE_SETTINGS, ...saved.settings });
+          if (Array.isArray(saved.history))
+            setHistory(saved.history.slice(0, 100));
         }
       } catch {
         // Ignore corrupt local data and start fresh.
@@ -173,8 +195,14 @@ export default function CoinFlipDice() {
       oscillator.type = type;
       oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(0.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(volume, context.currentTime + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
+      gain.gain.exponentialRampToValueAtTime(
+        volume,
+        context.currentTime + 0.01,
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        context.currentTime + duration,
+      );
       oscillator.connect(gain);
       gain.connect(context.destination);
       oscillator.start();
@@ -185,14 +213,21 @@ export default function CoinFlipDice() {
 
   const playLand = useCallback(() => {
     [660, 880, 1100].forEach((frequency, index) => {
-      window.setTimeout(() => playTone(frequency, 0.16, "triangle", 0.045), index * 80);
+      window.setTimeout(
+        () => playTone(frequency, 0.16, "triangle", 0.045),
+        index * 80,
+      );
     });
   }, [playTone]);
 
   const totalFaceWeight = useMemo(
     () =>
       faces.reduce(
-        (sum, face) => sum + (settings.coinBiasMode === "weighted" ? Math.max(0.01, Number(face.weight) || 1) : 1),
+        (sum, face) =>
+          sum +
+          (settings.coinBiasMode === "weighted"
+            ? Math.max(0.01, Number(face.weight) || 1)
+            : 1),
         0,
       ),
     [faces, settings.coinBiasMode],
@@ -201,7 +236,10 @@ export default function CoinFlipDice() {
   const coinOdds = useMemo(() => {
     if (!faces.length) return {};
     return faces.reduce((map, face) => {
-      const weight = settings.coinBiasMode === "weighted" ? Math.max(0.01, Number(face.weight) || 1) : 1;
+      const weight =
+        settings.coinBiasMode === "weighted"
+          ? Math.max(0.01, Number(face.weight) || 1)
+          : 1;
       map[face.id] = totalFaceWeight ? (weight / totalFaceWeight) * 100 : 0;
       return map;
     }, {});
@@ -223,7 +261,9 @@ export default function CoinFlipDice() {
       topFace: top ? `${top[0]} ×${top[1]}` : "—",
       best: values.length ? Math.max(...values) : "—",
       average: values.length
-        ? (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1)
+        ? (
+            values.reduce((sum, value) => sum + value, 0) / values.length
+          ).toFixed(1)
         : "—",
     };
   }, [history]);
@@ -239,7 +279,11 @@ export default function CoinFlipDice() {
     const topCount = Math.max(1, ...Object.values(counts));
     return Object.entries(counts)
       .sort((a, b) => b[1] - a[1])
-      .map(([label, count]) => ({ label, count, percent: (count / topCount) * 100 }));
+      .map(([label, count]) => ({
+        label,
+        count,
+        percent: (count / topCount) * 100,
+      }));
   }, [history]);
 
   const addFace = () => {
@@ -250,7 +294,9 @@ export default function CoinFlipDice() {
   };
 
   const updateFace = (id, patch) => {
-    setFaces((current) => current.map((face) => (face.id === id ? { ...face, ...patch } : face)));
+    setFaces((current) =>
+      current.map((face) => (face.id === id ? { ...face, ...patch } : face)),
+    );
   };
 
   const removeFace = (id) => {
@@ -311,7 +357,9 @@ export default function CoinFlipDice() {
 
     const count = Math.max(1, Math.min(20, Number(settings.coinCount) || 1));
     const weights = faces.map((face) =>
-      settings.coinBiasMode === "weighted" ? Math.max(0.01, Number(face.weight) || 1) : 1,
+      settings.coinBiasMode === "weighted"
+        ? Math.max(0.01, Number(face.weight) || 1)
+        : 1,
     );
     const results = Array.from({ length: count }, () => {
       const index = pickIndex(weights);
@@ -321,31 +369,45 @@ export default function CoinFlipDice() {
     // The outcome is locked in before the animation so the visual never changes it.
     intervalRef.current = window.setInterval(() => {
       setSpinningFaces(
-        Array.from({ length: count }, () => faces[randomInt(0, faces.length - 1)]),
+        Array.from(
+          { length: count },
+          () => faces[randomInt(0, faces.length - 1)],
+        ),
       );
       playTone(700, 0.02, "square", 0.012);
     }, 90);
 
-    timerRef.current = window.setTimeout(() => {
-      window.clearInterval(intervalRef.current);
-      setSpinningFaces([]);
-      setCoinResults(results);
-      setBusy(false);
-      playLand();
-      setHistory((current) =>
-        [
-          {
-            id: uid("flip"),
-            mode: "coin",
-            results: results.map((face) => face.label),
-            total: null,
-            at: Date.now(),
-          },
-          ...current,
-        ].slice(0, 100),
-      );
-    }, Math.max(400, Number(settings.coinDuration) * 1000));
-  }, [busy, faces, settings.coinBiasMode, settings.coinCount, settings.coinDuration, playTone, playLand]);
+    timerRef.current = window.setTimeout(
+      () => {
+        window.clearInterval(intervalRef.current);
+        setSpinningFaces([]);
+        setCoinResults(results);
+        setBusy(false);
+        playLand();
+        setHistory((current) =>
+          [
+            {
+              id: uid("flip"),
+              mode: "coin",
+              results: results.map((face) => face.label),
+              total: null,
+              at: Date.now(),
+            },
+            ...current,
+          ].slice(0, 100),
+        );
+      },
+      Math.max(400, Number(settings.coinDuration) * 1000),
+    );
+  }, [
+    busy,
+    faces,
+    settings.coinBiasMode,
+    settings.coinCount,
+    settings.coinDuration,
+    playTone,
+    playLand,
+  ]);
 
   const rollDice = useCallback(() => {
     if (busy) return;
@@ -361,11 +423,15 @@ export default function CoinFlipDice() {
     setDiceTotal(null);
     setBusy(true);
 
-    const rollPool = () => Array.from({ length: count }, () => randomInt(1, sides));
+    const rollPool = () =>
+      Array.from({ length: count }, () => randomInt(1, sides));
     const primary = rollPool();
     const secondary = settings.diceMode === "normal" ? null : rollPool();
-    const primarySum = primary.reduce((sum, value) => sum + value, 0) + modifier;
-    const secondarySum = secondary ? secondary.reduce((sum, value) => sum + value, 0) + modifier : null;
+    const primarySum =
+      primary.reduce((sum, value) => sum + value, 0) + modifier;
+    const secondarySum = secondary
+      ? secondary.reduce((sum, value) => sum + value, 0) + modifier
+      : null;
 
     let kept = primary;
     let keptSum = primarySum;
@@ -374,7 +440,10 @@ export default function CoinFlipDice() {
       kept = secondary;
       keptSum = secondarySum;
       keptSecondary = primarySum;
-    } else if (settings.diceMode === "disadvantage" && secondarySum < primarySum) {
+    } else if (
+      settings.diceMode === "disadvantage" &&
+      secondarySum < primarySum
+    ) {
       kept = secondary;
       keptSum = secondarySum;
       keptSecondary = primarySum;
@@ -387,37 +456,48 @@ export default function CoinFlipDice() {
       playTone(360 + randomInt(0, 90), 0.025, "square", 0.014);
     }, 75);
 
-    timerRef.current = window.setTimeout(() => {
-      window.clearInterval(intervalRef.current);
-      setDiceResults(kept);
-      setDiceTotal(keptSum);
-      setDicePairs(
-        secondary
-          ? [
-              { label: "First roll", value: primarySum, kept: kept === primary },
-              { label: "Second roll", value: secondarySum, kept: kept === secondary },
-            ]
-          : [],
-      );
-      setBusy(false);
-      playLand();
-      setHistory((current) =>
-        [
-          {
-            id: uid("roll"),
-            mode: "dice",
-            results: kept.map(String),
-            total: keptSum,
-            sides,
-            count,
-            modifier,
-            diceMode: settings.diceMode,
-            at: Date.now(),
-          },
-          ...current,
-        ].slice(0, 100),
-      );
-    }, Math.max(400, Number(settings.diceDuration) * 1000));
+    timerRef.current = window.setTimeout(
+      () => {
+        window.clearInterval(intervalRef.current);
+        setDiceResults(kept);
+        setDiceTotal(keptSum);
+        setDicePairs(
+          secondary
+            ? [
+                {
+                  label: "First roll",
+                  value: primarySum,
+                  kept: kept === primary,
+                },
+                {
+                  label: "Second roll",
+                  value: secondarySum,
+                  kept: kept === secondary,
+                },
+              ]
+            : [],
+        );
+        setBusy(false);
+        playLand();
+        setHistory((current) =>
+          [
+            {
+              id: uid("roll"),
+              mode: "dice",
+              results: kept.map(String),
+              total: keptSum,
+              sides,
+              count,
+              modifier,
+              diceMode: settings.diceMode,
+              at: Date.now(),
+            },
+            ...current,
+          ].slice(0, 100),
+        );
+      },
+      Math.max(400, Number(settings.diceDuration) * 1000),
+    );
   }, [
     busy,
     settings.diceCount,
@@ -451,7 +531,11 @@ export default function CoinFlipDice() {
 
   const exportConfig = () => {
     downloadText(
-      JSON.stringify({ name: "ToolsTrek coin & dice", faces, settings }, null, 2),
+      JSON.stringify(
+        { name: "ToolsTrek coin & dice", faces, settings },
+        null,
+        2,
+      ),
       "toolstrek-coin-dice.json",
       "application/json",
     );
@@ -464,12 +548,16 @@ export default function CoinFlipDice() {
     try {
       const parsed = JSON.parse(await file.text());
       const list = Array.isArray(parsed) ? parsed : parsed.faces;
-      if (Array.isArray(list) && list.length >= 2) setFaces(list.map(normalizeFace));
-      if (parsed.settings) setSettings({ ...DEFAULT_COIN_DICE_SETTINGS, ...parsed.settings });
+      if (Array.isArray(list) && list.length >= 2)
+        setFaces(list.map(normalizeFace));
+      if (parsed.settings)
+        setSettings({ ...DEFAULT_COIN_DICE_SETTINGS, ...parsed.settings });
       clearResults();
       toast.success("Coin and dice configuration imported.");
     } catch {
-      toast.error("That file is not a valid ToolsTrek coin & dice JSON export.");
+      toast.error(
+        "That file is not a valid ToolsTrek coin & dice JSON export.",
+      );
     }
   };
 
@@ -499,15 +587,6 @@ export default function CoinFlipDice() {
         }
       `}</style>
 
-      <Hero
-        eyebrow="Chance studio"
-        icon={Coins}
-        title="Coin Flip & Dice"
-        description="Flip fair or weighted custom coins and roll any dice you need — d4 to d100, pools, modifiers, advantage and disadvantage. Every outcome comes from cryptographically secure randomness and stays on your device."
-        badges={["Crypto-secure", "Custom coin faces", "Any dice sides", "Private history"]}
-        tone="amber"
-      />
-
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div className="space-y-5">
           <SectionCard
@@ -521,8 +600,16 @@ export default function CoinFlipDice() {
             tone="amber"
             actions={
               <>
-                <Chip tone="amber">{isCoinTab ? `${faces.length} sides` : `d${settings.diceSides}`}</Chip>
-                <Chip tone="emerald">{isCoinTab ? `${settings.coinCount} coin${settings.coinCount === 1 ? "" : "s"}` : `${settings.diceCount} dice`}</Chip>
+                <Chip tone="amber">
+                  {isCoinTab
+                    ? `${faces.length} sides`
+                    : `d${settings.diceSides}`}
+                </Chip>
+                <Chip tone="emerald">
+                  {isCoinTab
+                    ? `${settings.coinCount} coin${settings.coinCount === 1 ? "" : "s"}`
+                    : `${settings.diceCount} dice`}
+                </Chip>
               </>
             }
           >
@@ -533,8 +620,16 @@ export default function CoinFlipDice() {
                 clearResults();
               }}
               options={[
-                { value: "coin", label: "Coin flip", icon: <Coins className="h-3.5 w-3.5" /> },
-                { value: "dice", label: "Dice roll", icon: <Dices className="h-3.5 w-3.5" /> },
+                {
+                  value: "coin",
+                  label: "Coin flip",
+                  icon: <Coins className="h-3.5 w-3.5" />,
+                },
+                {
+                  value: "dice",
+                  label: "Dice roll",
+                  icon: <Dices className="h-3.5 w-3.5" />,
+                },
               ]}
               columns={2}
               tone="amber"
@@ -544,35 +639,46 @@ export default function CoinFlipDice() {
               <div className="mt-5 rounded-2xl border border-amber-100 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-4 dark:border-amber-900/50 dark:from-amber-950/30 dark:via-slate-900 dark:to-orange-950/20 sm:p-6">
                 <div className="flex min-h-[210px] flex-wrap items-center justify-center gap-4">
                   {busy ? (
-                    Array.from({ length: Math.max(1, Number(settings.coinCount) || 1) }, (_, index) => {
-                      const face = spinningFaces[index % Math.max(1, spinningFaces.length)] || faces[index % faces.length];
-                      return (
-                        <div key={`spinning-${index}`} className="flex flex-col items-center">
+                    Array.from(
+                      { length: Math.max(1, Number(settings.coinCount) || 1) },
+                      (_, index) => {
+                        const face =
+                          spinningFaces[
+                            index % Math.max(1, spinningFaces.length)
+                          ] || faces[index % faces.length];
+                        return (
                           <div
-                            className="coin-tossing flex h-28 w-28 items-center justify-center rounded-full border-[5px] shadow-lg sm:h-32 sm:w-32"
-                            style={{
-                              borderColor: face?.color || "#f59e0b",
-                              background: `radial-gradient(circle at 32% 28%, #ffffff, ${face?.color || "#f59e0b"} 78%)`,
-                              animationDelay: `${index * 60}ms`,
-                              ["--coin-duration"]: `${settings.coinDuration}s`,
-                            }}
+                            key={`spinning-${index}`}
+                            className="flex flex-col items-center"
                           >
-                            <span className="flex h-[82%] w-[82%] items-center justify-center rounded-full border border-white/40 bg-black/10 px-1 text-center text-sm font-black uppercase tracking-wide text-white drop-shadow sm:text-base">
-                              {face?.label || "…"}
+                            <div
+                              className="coin-tossing flex h-28 w-28 items-center justify-center rounded-full border-[5px] shadow-lg sm:h-32 sm:w-32"
+                              style={{
+                                borderColor: face?.color || "#f59e0b",
+                                background: `radial-gradient(circle at 32% 28%, #ffffff, ${face?.color || "#f59e0b"} 78%)`,
+                                animationDelay: `${index * 60}ms`,
+                                ["--coin-duration"]: `${settings.coinDuration}s`,
+                              }}
+                            >
+                              <span className="flex h-[82%] w-[82%] items-center justify-center rounded-full border border-white/40 bg-black/10 px-1 text-center text-sm font-black uppercase tracking-wide text-white drop-shadow sm:text-base">
+                                {face?.label || "…"}
+                              </span>
+                            </div>
+                            <span className="mt-2 rounded-full bg-white/80 px-2 py-0.5 text-xs font-bold text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300">
+                              Coin {index + 1}
                             </span>
                           </div>
-                          <span className="mt-2 rounded-full bg-white/80 px-2 py-0.5 text-xs font-bold text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300">
-                            Coin {index + 1}
-                          </span>
-                        </div>
-                      );
-                    })
+                        );
+                      },
+                    )
                   ) : coinResults.length === 0 ? (
                     <div className="relative">
                       <div className="flex h-40 w-40 items-center justify-center rounded-full border-[6px] border-amber-300 bg-gradient-to-br from-amber-200 via-amber-300 to-orange-400 shadow-xl shadow-amber-500/30 dark:border-amber-600 dark:from-amber-500 dark:via-amber-600 dark:to-orange-700">
                         <div className="flex h-[124px] w-[124px] flex-col items-center justify-center rounded-full border border-white/60 bg-white/20 text-amber-950 backdrop-blur-sm dark:text-amber-50">
                           <Coins className="h-9 w-9" />
-                          <span className="mt-1 text-xs font-black uppercase tracking-[0.18em]">Ready</span>
+                          <span className="mt-1 text-xs font-black uppercase tracking-[0.18em]">
+                            Ready
+                          </span>
                         </div>
                       </div>
                       {[0, 1, 2].map((index) => (
@@ -585,7 +691,10 @@ export default function CoinFlipDice() {
                     </div>
                   ) : (
                     coinResults.map((face, index) => (
-                      <div key={`${face.id}-${index}`} className="flex flex-col items-center">
+                      <div
+                        key={`${face.id}-${index}`}
+                        className="flex flex-col items-center"
+                      >
                         <div
                           className={`flex h-28 w-28 items-center justify-center rounded-full border-[5px] shadow-lg sm:h-32 sm:w-32 ${
                             busy ? "coin-tossing" : ""
@@ -594,7 +703,9 @@ export default function CoinFlipDice() {
                             borderColor: face.color,
                             background: `radial-gradient(circle at 32% 28%, #ffffff, ${face.color} 78%)`,
                             boxShadow: `0 14px 30px -12px ${face.color}`,
-                            animationDelay: busy ? `${index * 60}ms` : undefined,
+                            animationDelay: busy
+                              ? `${index * 60}ms`
+                              : undefined,
                             ["--coin-duration"]: `${settings.coinDuration}s`,
                           }}
                         >
@@ -614,7 +725,10 @@ export default function CoinFlipDice() {
                 </div>
 
                 {busy && spinningFaces.length > 0 && (
-                  <p className="mt-2 text-center text-sm font-semibold text-amber-700 dark:text-amber-300" aria-live="polite">
+                  <p
+                    className="mt-2 text-center text-sm font-semibold text-amber-700 dark:text-amber-300"
+                    aria-live="polite"
+                  >
                     Flipping…
                   </p>
                 )}
@@ -626,7 +740,9 @@ export default function CoinFlipDice() {
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 px-6 py-3 text-base font-black text-white shadow-lg shadow-amber-500/25 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 dark:focus-visible:ring-offset-slate-900"
                 >
                   <Coins className={`h-4 w-4 ${busy ? "animate-pulse" : ""}`} />
-                  {busy ? "Flipping…" : `Flip ${settings.coinCount} coin${settings.coinCount === 1 ? "" : "s"}`}
+                  {busy
+                    ? "Flipping…"
+                    : `Flip ${settings.coinCount} coin${settings.coinCount === 1 ? "" : "s"}`}
                 </button>
 
                 {coinResults.length > 0 && !busy && (
@@ -652,8 +768,18 @@ export default function CoinFlipDice() {
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <CopyButton text={coinResults.map((face) => face.label).join(" / ")} label="Copy" tone="emerald" />
-                        <ActionButton icon={RotateCcw} onClick={flipCoins} disabled={busy}>
+                        <CopyButton
+                          text={coinResults
+                            .map((face) => face.label)
+                            .join(" / ")}
+                          label="Copy"
+                          tone="emerald"
+                        />
+                        <ActionButton
+                          icon={RotateCcw}
+                          onClick={flipCoins}
+                          disabled={busy}
+                        >
                           Flip again
                         </ActionButton>
                       </div>
@@ -662,29 +788,34 @@ export default function CoinFlipDice() {
                 )}
 
                 <p aria-live="polite" className="sr-only">
-                  {busy ? "Flipping" : coinResults.length ? `Result: ${coinResults.map((face) => face.label).join(", ")}` : ""}
+                  {busy
+                    ? "Flipping"
+                    : coinResults.length
+                      ? `Result: ${coinResults.map((face) => face.label).join(", ")}`
+                      : ""}
                 </p>
               </div>
             ) : (
               <div className="mt-5 rounded-2xl border border-amber-100 bg-gradient-to-br from-slate-50 via-white to-amber-50 p-4 dark:border-amber-900/50 dark:from-slate-950/40 dark:via-slate-900 dark:to-amber-950/20 sm:p-6">
                 <div className="flex min-h-[210px] flex-wrap items-center justify-center gap-3">
-                  {(busy || diceResults.length ? diceResults : Array.from({ length: settings.diceCount }, () => null)).map(
-                    (value, index) => (
-                      <div
-                        key={index}
-                        className={`flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-slate-200 bg-white shadow-md dark:border-slate-700 dark:bg-slate-800 sm:h-24 sm:w-24 ${
-                          busy ? "dice-shaking" : ""
-                        }`}
-                        style={{ animationDelay: `${index * 40}ms` }}
-                      >
-                        {value === null || value === undefined ? (
-                          <Dices className="h-8 w-8 text-slate-300 dark:text-slate-600" />
-                        ) : (
-                          <DieFace value={value} sides={settings.diceSides} />
-                        )}
-                      </div>
-                    ),
-                  )}
+                  {(busy || diceResults.length
+                    ? diceResults
+                    : Array.from({ length: settings.diceCount }, () => null)
+                  ).map((value, index) => (
+                    <div
+                      key={index}
+                      className={`flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-slate-200 bg-white shadow-md dark:border-slate-700 dark:bg-slate-800 sm:h-24 sm:w-24 ${
+                        busy ? "dice-shaking" : ""
+                      }`}
+                      style={{ animationDelay: `${index * 40}ms` }}
+                    >
+                      {value === null || value === undefined ? (
+                        <Dices className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                      ) : (
+                        <DieFace value={value} sides={settings.diceSides} />
+                      )}
+                    </div>
+                  ))}
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300">
@@ -724,12 +855,17 @@ export default function CoinFlipDice() {
                           </p>
                           <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
                             {diceResults.join(" + ")}
-                            {Number(settings.diceModifier) !== 0 && ` ${formatSigned(settings.diceModifier)}`}
+                            {Number(settings.diceModifier) !== 0 &&
+                              ` ${formatSigned(settings.diceModifier)}`}
                           </p>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <CopyButton text={String(diceTotal)} label="Copy total" tone="emerald" />
+                        <CopyButton
+                          text={String(diceTotal)}
+                          label="Copy total"
+                          tone="emerald"
+                        />
                         <ActionButton icon={RotateCcw} onClick={rollDice}>
                           Roll again
                         </ActionButton>
@@ -755,7 +891,11 @@ export default function CoinFlipDice() {
                 )}
 
                 <p aria-live="polite" className="sr-only">
-                  {busy ? "Rolling" : diceTotal !== null ? `Total: ${diceTotal}` : ""}
+                  {busy
+                    ? "Rolling"
+                    : diceTotal !== null
+                      ? `Total: ${diceTotal}`
+                      : ""}
                 </p>
               </div>
             )}
@@ -786,13 +926,19 @@ export default function CoinFlipDice() {
                   <input
                     type="color"
                     value={face.color}
-                    onChange={(event) => updateFace(face.id, { color: event.target.value })}
+                    onChange={(event) =>
+                      updateFace(face.id, { color: event.target.value })
+                    }
                     className="h-9 w-9 shrink-0 cursor-pointer rounded-lg border border-slate-200 bg-transparent p-0.5 dark:border-slate-700"
                     aria-label={`Colour for ${face.label}`}
                   />
                   <input
                     value={face.label}
-                    onChange={(event) => updateFace(face.id, { label: event.target.value.slice(0, 40) })}
+                    onChange={(event) =>
+                      updateFace(face.id, {
+                        label: event.target.value.slice(0, 40),
+                      })
+                    }
                     placeholder={`Side ${index + 1}`}
                     className={`${fieldClass(false)} min-w-[120px] flex-1`}
                     aria-label={`Label for side ${index + 1}`}
@@ -806,11 +952,19 @@ export default function CoinFlipDice() {
                         value={face.weight}
                         onChange={(event) =>
                           updateFace(face.id, {
-                            weight: event.target.value === "" ? "" : Number(event.target.value),
+                            weight:
+                              event.target.value === ""
+                                ? ""
+                                : Number(event.target.value),
                           })
                         }
                         onBlur={(event) =>
-                          updateFace(face.id, { weight: Math.max(0.01, Number(event.target.value) || 1) })
+                          updateFace(face.id, {
+                            weight: Math.max(
+                              0.01,
+                              Number(event.target.value) || 1,
+                            ),
+                          })
                         }
                         className={`${fieldClass(false)} pr-7 text-center tabular-nums`}
                         aria-label={`Weight for ${face.label}`}
@@ -841,7 +995,10 @@ export default function CoinFlipDice() {
                 label="Coin fairness"
                 value={settings.coinBiasMode}
                 onChange={(value) => {
-                  setSettings((current) => ({ ...current, coinBiasMode: value }));
+                  setSettings((current) => ({
+                    ...current,
+                    coinBiasMode: value,
+                  }));
                   setCoinResults([]);
                 }}
                 options={[
@@ -854,7 +1011,8 @@ export default function CoinFlipDice() {
             </div>
             {settings.coinBiasMode === "weighted" && (
               <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                Weighted mode is active. A side with weight 2 is twice as likely as a side with weight 1.
+                Weighted mode is active. A side with weight 2 is twice as likely
+                as a side with weight 1.
               </p>
             )}
           </SectionCard>
@@ -877,7 +1035,9 @@ export default function CoinFlipDice() {
                     <Sparkles className="h-3.5 w-3.5 text-violet-500" />
                     {demo.label}
                   </span>
-                  <span className="text-sm leading-snug text-slate-500 dark:text-slate-400">{demo.description}</span>
+                  <span className="text-sm leading-snug text-slate-500 dark:text-slate-400">
+                    {demo.description}
+                  </span>
                 </button>
               ))}
             </div>
@@ -885,14 +1045,21 @@ export default function CoinFlipDice() {
         </div>
 
         <div className="space-y-5">
-          <SectionCard icon={Settings2} title="Rules & animation" description="Tune both the coin and the dice." tone="violet">
+          <SectionCard
+            icon={Settings2}
+            title="Rules & animation"
+            description="Tune both the coin and the dice."
+            tone="violet"
+          >
             <div className="space-y-4">
               <NumberStepper
                 label="Coins per flip"
                 value={settings.coinCount}
                 min={1}
                 max={20}
-                onChange={(value) => setSettings((current) => ({ ...current, coinCount: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({ ...current, coinCount: value }))
+                }
                 suffix="coins"
               />
               <SliderRow
@@ -901,7 +1068,12 @@ export default function CoinFlipDice() {
                 min={0.4}
                 max={4}
                 step={0.1}
-                onChange={(value) => setSettings((current) => ({ ...current, coinDuration: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({
+                    ...current,
+                    coinDuration: value,
+                  }))
+                }
                 format={(value) => `${value.toFixed(1)}s`}
                 tone="amber"
               />
@@ -914,7 +1086,11 @@ export default function CoinFlipDice() {
                       key={preset.id}
                       type="button"
                       onClick={() =>
-                        setSettings((current) => ({ ...current, diceSides: preset.sides, tab: "dice" }))
+                        setSettings((current) => ({
+                          ...current,
+                          diceSides: preset.sides,
+                          tab: "dice",
+                        }))
                       }
                       className={`rounded-lg border px-1.5 py-2 text-sm font-black transition ${
                         Number(settings.diceSides) === preset.sides
@@ -938,7 +1114,10 @@ export default function CoinFlipDice() {
                       onChange={(event) =>
                         setSettings((current) => ({
                           ...current,
-                          diceCount: Math.max(1, Math.min(20, Number(event.target.value) || 1)),
+                          diceCount: Math.max(
+                            1,
+                            Math.min(20, Number(event.target.value) || 1),
+                          ),
                         }))
                       }
                       className={fieldClass(false)}
@@ -953,7 +1132,10 @@ export default function CoinFlipDice() {
                       onChange={(event) =>
                         setSettings((current) => ({
                           ...current,
-                          diceSides: Math.max(2, Math.min(1000, Number(event.target.value) || 2)),
+                          diceSides: Math.max(
+                            2,
+                            Math.min(1000, Number(event.target.value) || 2),
+                          ),
                         }))
                       }
                       className={fieldClass(false)}
@@ -964,7 +1146,10 @@ export default function CoinFlipDice() {
                       type="number"
                       value={settings.diceModifier}
                       onChange={(event) =>
-                        setSettings((current) => ({ ...current, diceModifier: Number(event.target.value) || 0 }))
+                        setSettings((current) => ({
+                          ...current,
+                          diceModifier: Number(event.target.value) || 0,
+                        }))
                       }
                       className={fieldClass(false)}
                     />
@@ -974,7 +1159,12 @@ export default function CoinFlipDice() {
                   <Segmented
                     label="Roll mode"
                     value={settings.diceMode}
-                    onChange={(value) => setSettings((current) => ({ ...current, diceMode: value }))}
+                    onChange={(value) =>
+                      setSettings((current) => ({
+                        ...current,
+                        diceMode: value,
+                      }))
+                    }
                     options={[
                       { value: "normal", label: "Normal" },
                       { value: "advantage", label: "Advantage" },
@@ -992,13 +1182,20 @@ export default function CoinFlipDice() {
                 min={0.3}
                 max={3}
                 step={0.1}
-                onChange={(value) => setSettings((current) => ({ ...current, diceDuration: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({
+                    ...current,
+                    diceDuration: value,
+                  }))
+                }
                 format={(value) => `${value.toFixed(1)}s`}
                 tone="amber"
               />
               <ToggleRow
                 checked={settings.sound}
-                onChange={(value) => setSettings((current) => ({ ...current, sound: value }))}
+                onChange={(value) =>
+                  setSettings((current) => ({ ...current, sound: value }))
+                }
                 label="Sound effects"
                 description="Locally synthesised ticks and a landing chime. No audio files are downloaded."
                 tone="violet"
@@ -1022,7 +1219,11 @@ export default function CoinFlipDice() {
             tone="emerald"
             actions={
               <>
-                <ActionButton icon={Download} onClick={exportHistory} disabled={!history.length}>
+                <ActionButton
+                  icon={Download}
+                  onClick={exportHistory}
+                  disabled={!history.length}
+                >
                   CSV
                 </ActionButton>
                 <ActionButton
@@ -1042,7 +1243,11 @@ export default function CoinFlipDice() {
             <div className="grid grid-cols-2 gap-2">
               <Stat label="Coin flips" value={stats.flips} tone="amber" />
               <Stat label="Dice rolls" value={stats.rolls} tone="violet" />
-              <Stat label="Top coin side" value={stats.topFace} tone="emerald" />
+              <Stat
+                label="Top coin side"
+                value={stats.topFace}
+                tone="emerald"
+              />
               <Stat label="Best roll" value={stats.best} tone="emerald" />
             </div>
 
@@ -1086,11 +1291,16 @@ export default function CoinFlipDice() {
                       )}
                       <span className="truncate">
                         {item.results.join(" · ")}
-                        {item.total !== null && item.total !== undefined && ` = ${item.total}`}
+                        {item.total !== null &&
+                          item.total !== undefined &&
+                          ` = ${item.total}`}
                       </span>
                     </span>
                     <span className="shrink-0 font-mono text-sm text-slate-500 dark:text-slate-400">
-                      {new Date(item.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      {new Date(item.at).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
                     </span>
                   </div>
                 ))
@@ -1098,12 +1308,20 @@ export default function CoinFlipDice() {
             </div>
           </SectionCard>
 
-          <SectionCard icon={Download} title="Save & transfer" description="Export the configuration or import it on another device." tone="sky">
+          <SectionCard
+            icon={Download}
+            title="Save & transfer"
+            description="Export the configuration or import it on another device."
+            tone="sky"
+          >
             <div className="flex flex-wrap gap-2">
               <ActionButton icon={Download} onClick={exportConfig}>
                 Export JSON
               </ActionButton>
-              <ActionButton icon={Download} onClick={() => importRef.current?.click()}>
+              <ActionButton
+                icon={Download}
+                onClick={() => importRef.current?.click()}
+              >
                 Import JSON
               </ActionButton>
               <input
@@ -1116,21 +1334,24 @@ export default function CoinFlipDice() {
             </div>
             <p className="mt-3 flex items-start gap-1.5 text-sm text-slate-500 dark:text-slate-400">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              The export contains your coin faces and rules only — never a fabricated result or personal data.
+              The export contains your coin faces and rules only — never a
+              fabricated result or personal data.
             </p>
           </SectionCard>
 
           <Callout tone="emerald" variant="success" title="Provably fair draws">
             <span className="inline-flex items-start gap-1.5">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Outcomes use <code>crypto.getRandomValues</code>. Neither the coin nor the dice contact a server, and
-              history can be exported or wiped at any time.
+              Outcomes use <code>crypto.getRandomValues</code>. Neither the coin
+              nor the dice contact a server, and history can be exported or
+              wiped at any time.
             </span>
           </Callout>
 
           <Callout tone="amber" variant="info" title="Quick tip">
-            Press the flip or roll button repeatedly to build a distribution. With enough throws the history bars
-            approach the theoretical odds shown next to each coin side.
+            Press the flip or roll button repeatedly to build a distribution.
+            With enough throws the history bars approach the theoretical odds
+            shown next to each coin side.
           </Callout>
         </div>
       </div>

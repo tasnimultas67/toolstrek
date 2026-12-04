@@ -83,7 +83,8 @@ const createId = (prefix = "id") =>
   `${prefix}-${Date.now().toString(36)}-${idCounter++}`;
 
 const DEFAULT_DATASET =
-  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) || SAMPLE_DATASETS[0];
+  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) ||
+  SAMPLE_DATASETS[0];
 
 // Deterministic, SSR-safe ids for the *initial* dataset. React must render the
 // exact same id on the server and the client or hydration fails, so these are
@@ -126,7 +127,7 @@ export default function BarChartGenerator() {
   // ── Data ───────────────────────────────────────────────────────────────────
   const initial = useMemo(
     () => makeFromDataset(DEFAULT_DATASET, DEFAULT_PALETTE_ID),
-    []
+    [],
   );
   const [categories, setCategories] = useState(initial.categories);
   const [series, setSeries] = useState(initial.series);
@@ -194,7 +195,7 @@ export default function BarChartGenerator() {
   // ── Ordered data (sort) ────────────────────────────────────────────────────
   const { orderedCategories, orderedSeries } = useMemo(() => {
     const totals = categories.map((_, i) =>
-      series.reduce((a, s) => a + (Number(s.values[i]) || 0), 0)
+      series.reduce((a, s) => a + (Number(s.values[i]) || 0), 0),
     );
     const indices = categories.map((_, i) => i);
     if (sortMode === "desc") indices.sort((a, b) => totals[b] - totals[a]);
@@ -212,9 +213,9 @@ export default function BarChartGenerator() {
     () =>
       orderedSeries.reduce(
         (sum, s) => sum + s.values.reduce((a, v) => a + (v || 0), 0),
-        0
+        0,
       ),
-    [orderedSeries]
+    [orderedSeries],
   );
 
   const maxValue = useMemo(() => {
@@ -222,7 +223,7 @@ export default function BarChartGenerator() {
     orderedSeries.forEach((s) =>
       s.values.forEach((v) => {
         if (Math.abs(v) > Math.abs(max)) max = v;
-      })
+      }),
     );
     return max;
   }, [orderedSeries]);
@@ -230,14 +231,14 @@ export default function BarChartGenerator() {
   const seriesTotals = useMemo(
     () =>
       orderedSeries.map((s) =>
-        s.values.reduce((a, v) => a + (Number(v) || 0), 0)
+        s.values.reduce((a, v) => a + (Number(v) || 0), 0),
       ),
-    [orderedSeries]
+    [orderedSeries],
   );
 
   const fmtOptions = useMemo(
     () => ({ thousands: useThousands, compact, prefix, suffix }),
-    [useThousands, compact, prefix, suffix]
+    [useThousands, compact, prefix, suffix],
   );
 
   // ── Derived chart config ───────────────────────────────────────────────────
@@ -254,18 +255,18 @@ export default function BarChartGenerator() {
           ? formatValue(seriesTotals[index], { ...fmtOptions, decimals })
           : undefined,
       })),
-    [orderedSeries, seriesTotals, showLegendValues, fmtOptions, decimals]
+    [orderedSeries, seriesTotals, showLegendValues, fmtOptions, decimals],
   );
 
   const formatTick = useCallback(
     (value) => formatValue(value, { ...fmtOptions, decimals }),
-    [fmtOptions, decimals]
+    [fmtOptions, decimals],
   );
 
   const formatBarLabel = useCallback(
     (value) =>
       getBarLabelText({ value }, labelFormat, decimals, grandTotal, fmtOptions),
-    [labelFormat, decimals, grandTotal, fmtOptions]
+    [labelFormat, decimals, grandTotal, fmtOptions],
   );
 
   const getExportOptions = useCallback(
@@ -296,7 +297,7 @@ export default function BarChartGenerator() {
       transparentBg,
       textColor,
       mutedColor,
-    ]
+    ],
   );
 
   // ── Data handlers ──────────────────────────────────────────────────────────
@@ -309,9 +310,7 @@ export default function BarChartGenerator() {
       ...prev,
       { id: createId("cat"), label: `Item ${prev.length + 1}` },
     ]);
-    setSeries((prev) =>
-      prev.map((s) => ({ ...s, values: [...s.values, 10] }))
-    );
+    setSeries((prev) => prev.map((s) => ({ ...s, values: [...s.values, 10] })));
     toast.success("Category added");
   };
 
@@ -322,13 +321,16 @@ export default function BarChartGenerator() {
     }
     setCategories((prev) => prev.filter((_, i) => i !== index));
     setSeries((prev) =>
-      prev.map((s) => ({ ...s, values: s.values.filter((_, i) => i !== index) }))
+      prev.map((s) => ({
+        ...s,
+        values: s.values.filter((_, i) => i !== index),
+      })),
     );
   };
 
   const updateCategoryLabel = (index, label) => {
     setCategories((prev) =>
-      prev.map((c, i) => (i === index ? { ...c, label } : c))
+      prev.map((c, i) => (i === index ? { ...c, label } : c)),
     );
   };
 
@@ -371,13 +373,13 @@ export default function BarChartGenerator() {
         const values = [...s.values];
         values[index] = value;
         return { ...s, values };
-      })
+      }),
     );
 
   const applyPalette = useCallback((id) => {
     setPaletteId(id);
     setSeries((prev) =>
-      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) }))
+      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) })),
     );
   }, []);
 
@@ -403,23 +405,24 @@ export default function BarChartGenerator() {
           name: s.name,
           color: getPaletteColor(paletteId, index),
           values: s.values,
-        }))
+        })),
       );
-      const baseName = String(fileName || "").replace(/\.[^.]+$/, "").trim();
+      const baseName = String(fileName || "")
+        .replace(/\.[^.]+$/, "")
+        .trim();
       setTitle(baseName || `${labels.length} categories`);
       setSubtitle(
         `${labels.length} categories · ${importedSeries.length} ${
           importedSeries.length === 1 ? "series" : "series"
-        } · imported`
+        } · imported`,
       );
       setSortMode("none");
     },
-    [paletteId]
+    [paletteId],
   );
 
   const handleRandomize = () => {
-    const randomPalette =
-      PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    const randomPalette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
     applyPalette(randomPalette.id);
     toast.success(`Random palette: ${randomPalette.name}`);
   };
@@ -555,7 +558,7 @@ export default function BarChartGenerator() {
       dataToCsv(orderedCategories, orderedSeries),
       "text/csv;charset=utf-8",
       "bar-chart-data.csv",
-      "CSV downloaded"
+      "CSV downloaded",
     );
   };
 
@@ -578,7 +581,7 @@ export default function BarChartGenerator() {
       JSON.stringify(payload, null, 2),
       "application/json",
       "bar-chart-data.json",
-      "JSON downloaded"
+      "JSON downloaded",
     );
   };
 
@@ -593,16 +596,8 @@ export default function BarChartGenerator() {
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-6 w-full mx-auto mb-8">
+      <div className="flex flex-col gap-6 w-full mx-auto mb-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
-            <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">
-              Design &amp; Data Viz Tools
-            </span>
-          </div>
-
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
@@ -643,22 +638,6 @@ export default function BarChartGenerator() {
               className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800"
             />
           </div>
-        </div>
-
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <BarChart3 className="w-3.5 h-3.5 text-brandColor" />
-            <span>Bar &amp; Column Chart Studio</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            Bar Chart Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Turn plain numbers into clean, presentation-ready bar and column
-            charts. Add multiple series, switch between grouped and stacked
-            bars, fine-tune axes, labels and legends, then export a crisp PNG or
-            scalable SVG — all 100% in your browser.
-          </p>
         </div>
       </div>
 
@@ -810,11 +789,7 @@ export default function BarChartGenerator() {
                 onClick={handleDownloadPng}
                 primary
               />
-              <ToolBtn
-                icon={Spline}
-                label="SVG"
-                onClick={handleDownloadSvg}
-              />
+              <ToolBtn icon={Spline} label="SVG" onClick={handleDownloadSvg} />
               <ToolBtn
                 icon={copiedSvg ? Check : Copy}
                 label={copiedSvg ? "Copied" : "Copy SVG"}
@@ -1281,9 +1256,7 @@ function DataPanel({
       {/* Category matrix */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <SectionLabel icon={Table2}>
-            Data ({categories.length})
-          </SectionLabel>
+          <SectionLabel icon={Table2}>Data ({categories.length})</SectionLabel>
           <button
             type="button"
             onClick={addCategory}
@@ -1338,7 +1311,7 @@ function DataPanel({
                       updateSeriesValue(
                         s.id,
                         i,
-                        e.target.value === "" ? 0 : Number(e.target.value)
+                        e.target.value === "" ? 0 : Number(e.target.value),
                       )
                     }
                     className="w-full px-2 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs font-mono text-right text-gray-800 dark:text-gray-100 outline-none focus:border-brandColor"
@@ -1547,7 +1520,11 @@ function StylePanel({
             disabled={transparentBg}
           />
           <ColorField label="Text" value={textColor} onChange={setTextColor} />
-          <ColorField label="Gridlines" value={gridColor} onChange={setGridColor} />
+          <ColorField
+            label="Gridlines"
+            value={gridColor}
+            onChange={setGridColor}
+          />
           <ColorField label="Axis" value={axisColor} onChange={setAxisColor} />
         </div>
         <label className="mt-2 flex items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400 cursor-pointer">

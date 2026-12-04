@@ -378,17 +378,6 @@ const BMICal = () => {
     <ToolPageShell widthClassName="max-w-6xl">
       <div className="font-sans">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/30 overflow-hidden border border-gray-100 dark:border-gray-700">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-teal-500 to-blue-600 dark:from-teal-600 dark:to-blue-700 px-6 py-8 sm:px-8">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              BMI Calculator
-            </h1>
-            <p className="text-teal-100 dark:text-teal-200 mt-2 text-base sm:text-lg">
-              Get personalized insights with age, gender, and health
-              recommendations
-            </p>
-          </div>
-
           <div className="p-6 sm:p-8">
             {/* Unit Toggle */}
             <div className="mb-8">
@@ -396,7 +385,7 @@ const BMICal = () => {
                 <span className="text-gray-700 dark:text-gray-300 font-medium">
                   Measurement System
                 </span>
-                <div className="flex bg-gray-100 dark:bg-gray-700 rounded-xl p-1 w-full sm:w-auto">
+                <div className="flex bg-gray-100 dark:bg-gray-700 rounded-xl p-1 w-full sm:w-[400px]">
                   <button
                     onClick={() => {
                       setUnitSystem("metric");

@@ -43,79 +43,252 @@ const PRESETS = [
     name: "Subtle Elevation",
     description: "Delicate, clean card shadow for modern SaaS interfaces",
     layers: [
-      { inset: false, x: 0, y: 1, blur: 3, spread: 0, color: "#000000", opacity: 0.08, enabled: true },
-      { inset: false, x: 0, y: 1, blur: 2, spread: -1, color: "#000000", opacity: 0.08, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 1,
+        blur: 3,
+        spread: 0,
+        color: "#000000",
+        opacity: 0.08,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 1,
+        blur: 2,
+        spread: -1,
+        color: "#000000",
+        opacity: 0.08,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Smooth Floating",
-    description: "Dual-layer ambient & directional shadow for floating elements",
+    description:
+      "Dual-layer ambient & directional shadow for floating elements",
     layers: [
-      { inset: false, x: 0, y: 10, blur: 25, spread: -5, color: "#000000", opacity: 0.1, enabled: true },
-      { inset: false, x: 0, y: 8, blur: 10, spread: -6, color: "#000000", opacity: 0.1, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 10,
+        blur: 25,
+        spread: -5,
+        color: "#000000",
+        opacity: 0.1,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 8,
+        blur: 10,
+        spread: -6,
+        color: "#000000",
+        opacity: 0.1,
+        enabled: true,
+      },
     ],
   },
   {
     name: "High Modal Pop",
     description: "Deep, realistic elevation for dialogs, modals, and popovers",
     layers: [
-      { inset: false, x: 0, y: 20, blur: 40, spread: -10, color: "#000000", opacity: 0.18, enabled: true },
-      { inset: false, x: 0, y: 10, blur: 15, spread: -3, color: "#000000", opacity: 0.08, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 20,
+        blur: 40,
+        spread: -10,
+        color: "#000000",
+        opacity: 0.18,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 10,
+        blur: 15,
+        spread: -3,
+        color: "#000000",
+        opacity: 0.08,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Neo-Brutalism",
     description: "Bold, unblurred retro offset shadow with high graphic punch",
     layers: [
-      { inset: false, x: 6, y: 6, blur: 0, spread: 0, color: "#000000", opacity: 1, enabled: true },
+      {
+        inset: false,
+        x: 6,
+        y: 6,
+        blur: 0,
+        spread: 0,
+        color: "#000000",
+        opacity: 1,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Inner Depth (Inset)",
     description: "Pressed, recessed appearance for inputs and well panels",
     layers: [
-      { inset: true, x: 0, y: 3, blur: 6, spread: 0, color: "#000000", opacity: 0.15, enabled: true },
-      { inset: true, x: 0, y: 1, blur: 2, spread: 0, color: "#000000", opacity: 0.08, enabled: true },
+      {
+        inset: true,
+        x: 0,
+        y: 3,
+        blur: 6,
+        spread: 0,
+        color: "#000000",
+        opacity: 0.15,
+        enabled: true,
+      },
+      {
+        inset: true,
+        x: 0,
+        y: 1,
+        blur: 2,
+        spread: 0,
+        color: "#000000",
+        opacity: 0.08,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Violet SaaS Glow",
-    description: "Signature modern brand glow for active primary buttons & badges",
+    description:
+      "Signature modern brand glow for active primary buttons & badges",
     layers: [
-      { inset: false, x: 0, y: 10, blur: 25, spread: -3, color: "#7c00fe", opacity: 0.35, enabled: true },
-      { inset: false, x: 0, y: 4, blur: 8, spread: -2, color: "#7c00fe", opacity: 0.2, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 10,
+        blur: 25,
+        spread: -3,
+        color: "#7c00fe",
+        opacity: 0.35,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 4,
+        blur: 8,
+        spread: -2,
+        color: "#7c00fe",
+        opacity: 0.2,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Cyberpunk Cyan",
     description: "High-contrast neon glow for futuristic dark designs",
     layers: [
-      { inset: false, x: 0, y: 0, blur: 25, spread: 2, color: "#06b6d4", opacity: 0.45, enabled: true },
-      { inset: false, x: 0, y: 12, blur: 30, spread: -8, color: "#0284c7", opacity: 0.3, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 0,
+        blur: 25,
+        spread: 2,
+        color: "#06b6d4",
+        opacity: 0.45,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 12,
+        blur: 30,
+        spread: -8,
+        color: "#0284c7",
+        opacity: 0.3,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Warm Sunset",
     description: "Warm, radiant ambient glow ideal for highlight cards",
     layers: [
-      { inset: false, x: 0, y: 12, blur: 28, spread: -4, color: "#f97316", opacity: 0.3, enabled: true },
-      { inset: false, x: 0, y: 4, blur: 10, spread: -2, color: "#e11d48", opacity: 0.2, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 12,
+        blur: 28,
+        spread: -4,
+        color: "#f97316",
+        opacity: 0.3,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 4,
+        blur: 10,
+        spread: -2,
+        color: "#e11d48",
+        opacity: 0.2,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Hard Drop Outline",
     description: "Clean directional 2D popout shadow",
     layers: [
-      { inset: false, x: 4, y: 4, blur: 0, spread: 2, color: "#1e293b", opacity: 0.9, enabled: true },
+      {
+        inset: false,
+        x: 4,
+        y: 4,
+        blur: 0,
+        spread: 2,
+        color: "#1e293b",
+        opacity: 0.9,
+        enabled: true,
+      },
     ],
   },
   {
     name: "Subtle Stripe Style",
     description: "3-layer ultra-soft photorealistic elevation",
     layers: [
-      { inset: false, x: 0, y: 50, blur: 100, spread: -20, color: "#32325d", opacity: 0.25, enabled: true },
-      { inset: false, x: 0, y: 30, blur: 60, spread: -30, color: "#000000", opacity: 0.3, enabled: true },
-      { inset: true, x: 0, y: -2, blur: 6, spread: 0, color: "#000000", opacity: 0.04, enabled: true },
+      {
+        inset: false,
+        x: 0,
+        y: 50,
+        blur: 100,
+        spread: -20,
+        color: "#32325d",
+        opacity: 0.25,
+        enabled: true,
+      },
+      {
+        inset: false,
+        x: 0,
+        y: 30,
+        blur: 60,
+        spread: -30,
+        color: "#000000",
+        opacity: 0.3,
+        enabled: true,
+      },
+      {
+        inset: true,
+        x: 0,
+        y: -2,
+        blur: 6,
+        spread: 0,
+        color: "#000000",
+        opacity: 0.04,
+        enabled: true,
+      },
     ],
   },
 ];
@@ -136,7 +309,10 @@ const COLOR_SWATCHES = [
 function hexToRgba(hex, opacity) {
   let cleanHex = hex.replace("#", "");
   if (cleanHex.length === 3) {
-    cleanHex = cleanHex.split("").map((c) => c + c).join("");
+    cleanHex = cleanHex
+      .split("")
+      .map((c) => c + c)
+      .join("");
   }
   if (cleanHex.length !== 6) {
     return `rgba(0, 0, 0, ${opacity})`;
@@ -199,10 +375,12 @@ export default function BoxShadowGenerator() {
   const updateActiveLayer = useCallback(
     (key, value) => {
       setLayers((prev) =>
-        prev.map((l, idx) => (idx === activeLayerIndex ? { ...l, [key]: value } : l))
+        prev.map((l, idx) =>
+          idx === activeLayerIndex ? { ...l, [key]: value } : l,
+        ),
       );
     },
-    [activeLayerIndex]
+    [activeLayerIndex],
   );
 
   // Add new layer
@@ -242,7 +420,7 @@ export default function BoxShadowGenerator() {
   const handleToggleLayer = (idx, e) => {
     e?.stopPropagation();
     setLayers((prev) =>
-      prev.map((l, i) => (i === idx ? { ...l, enabled: !l.enabled } : l))
+      prev.map((l, i) => (i === idx ? { ...l, enabled: !l.enabled } : l)),
     );
   };
 
@@ -253,8 +431,8 @@ export default function BoxShadowGenerator() {
         createDefaultLayer({
           ...l,
           name: `Layer ${i + 1}`,
-        })
-      )
+        }),
+      ),
     );
     setActiveLayerIndex(0);
     toast.success(`Preset "${preset.name}" applied!`);
@@ -268,7 +446,8 @@ export default function BoxShadowGenerator() {
         y: Math.floor(Math.random() * 35) + 5,
         blur: Math.floor(Math.random() * 45) + 10,
         spread: Math.floor(Math.random() * 10) - 5,
-        color: COLOR_SWATCHES[Math.floor(Math.random() * COLOR_SWATCHES.length)].hex,
+        color:
+          COLOR_SWATCHES[Math.floor(Math.random() * COLOR_SWATCHES.length)].hex,
         opacity: Math.round((Math.random() * 0.35 + 0.1) * 100) / 100,
         inset: false,
       },
@@ -412,7 +591,9 @@ export default function BoxShadowGenerator() {
           <div className="flex items-center gap-2">
             <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
             <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">Developer & CSS Tools</span>
+            <span className="text-xs font-semibold text-brandColor">
+              Developer & CSS Tools
+            </span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -439,20 +620,6 @@ export default function BoxShadowGenerator() {
               className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-850"
             />
           </div>
-        </div>
-
-        {/* Title & Description */}
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <Box className="w-3.5 h-3.5 text-brandColor" />
-            <span>CSS3 Box Shadow Generator</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            CSS Box Shadow Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Visually design smooth, modern CSS box shadows. Adjust blur, spread, offsets, and colors with live preview, multi-layer depth, and instant 1-click CSS & Tailwind copy.
-          </p>
         </div>
       </div>
 
@@ -532,8 +699,8 @@ export default function BoxShadowGenerator() {
                   canvasBg === "white"
                     ? "radial-gradient(#e5e7eb 1px, transparent 1px)"
                     : canvasBg === "slate"
-                    ? "radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px)"
-                    : "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
+                      ? "radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px)"
+                      : "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
                 backgroundSize: "20px 20px",
               }}
             >
@@ -547,8 +714,14 @@ export default function BoxShadowGenerator() {
                   minHeight: `${boxSize}px`,
                   backgroundColor: boxColor,
                   borderRadius: `${borderRadius}px`,
-                  boxShadow: hoverEffect && isHovered ? hoverBoxShadowValue : fullBoxShadowValue,
-                  transform: hoverEffect && isHovered ? "translateY(-4px)" : "translateY(0)",
+                  boxShadow:
+                    hoverEffect && isHovered
+                      ? hoverBoxShadowValue
+                      : fullBoxShadowValue,
+                  transform:
+                    hoverEffect && isHovered
+                      ? "translateY(-4px)"
+                      : "translateY(0)",
                 }}
               >
                 {mockContent ? (
@@ -607,7 +780,9 @@ export default function BoxShadowGenerator() {
               <div>
                 <div className="flex justify-between text-[11px] font-semibold text-gray-600 dark:text-gray-400 mb-1">
                   <span>Radius</span>
-                  <span className="font-mono text-brandColor">{borderRadius}px</span>
+                  <span className="font-mono text-brandColor">
+                    {borderRadius}px
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -622,7 +797,9 @@ export default function BoxShadowGenerator() {
               {/* Content & Hover Toggles */}
               <div className="col-span-2 sm:col-span-1 flex flex-col justify-between gap-1.5">
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-[11px] font-medium text-gray-600 dark:text-gray-400">Card Mockup</span>
+                  <span className="text-[11px] font-medium text-gray-600 dark:text-gray-400">
+                    Card Mockup
+                  </span>
                   <input
                     type="checkbox"
                     checked={mockContent}
@@ -631,7 +808,9 @@ export default function BoxShadowGenerator() {
                   />
                 </label>
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-[11px] font-medium text-gray-600 dark:text-gray-400">Hover Lift</span>
+                  <span className="text-[11px] font-medium text-gray-600 dark:text-gray-400">
+                    Hover Lift
+                  </span>
                   <input
                     type="checkbox"
                     checked={hoverEffect}
@@ -688,7 +867,11 @@ export default function BoxShadowGenerator() {
                 onClick={handleCopyCode}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brandColor hover:bg-brandColorHover text-white text-xs font-semibold shadow-xs transition-all cursor-pointer active:scale-95"
               >
-                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? (
+                  <Check className="w-3.5 h-3.5" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
                 <span>{copied ? "Copied!" : "Copy Code"}</span>
               </button>
             </div>
@@ -817,16 +1000,22 @@ export default function BoxShadowGenerator() {
                         <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
                           Horizontal Offset (X)
                         </span>
-                        <span className="text-[10px] text-gray-400">Left / Right</span>
+                        <span className="text-[10px] text-gray-400">
+                          Left / Right
+                        </span>
                       </div>
                       <div className="flex items-center gap-1">
                         <input
                           type="number"
                           value={activeLayer.x}
-                          onChange={(e) => updateActiveLayer("x", Number(e.target.value))}
+                          onChange={(e) =>
+                            updateActiveLayer("x", Number(e.target.value))
+                          }
                           className="w-16 px-1.5 py-0.5 text-right font-mono text-xs rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200"
                         />
-                        <span className="text-[10px] text-gray-400 font-mono">px</span>
+                        <span className="text-[10px] text-gray-400 font-mono">
+                          px
+                        </span>
                       </div>
                     </div>
                     <input
@@ -834,7 +1023,9 @@ export default function BoxShadowGenerator() {
                       min="-100"
                       max="100"
                       value={activeLayer.x}
-                      onChange={(e) => updateActiveLayer("x", Number(e.target.value))}
+                      onChange={(e) =>
+                        updateActiveLayer("x", Number(e.target.value))
+                      }
                       className="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandColor"
                     />
                     <div className="flex justify-between text-[10px] text-gray-400 mt-1">
@@ -851,16 +1042,22 @@ export default function BoxShadowGenerator() {
                         <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
                           Vertical Offset (Y)
                         </span>
-                        <span className="text-[10px] text-gray-400">Up / Down</span>
+                        <span className="text-[10px] text-gray-400">
+                          Up / Down
+                        </span>
                       </div>
                       <div className="flex items-center gap-1">
                         <input
                           type="number"
                           value={activeLayer.y}
-                          onChange={(e) => updateActiveLayer("y", Number(e.target.value))}
+                          onChange={(e) =>
+                            updateActiveLayer("y", Number(e.target.value))
+                          }
                           className="w-16 px-1.5 py-0.5 text-right font-mono text-xs rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200"
                         />
-                        <span className="text-[10px] text-gray-400 font-mono">px</span>
+                        <span className="text-[10px] text-gray-400 font-mono">
+                          px
+                        </span>
                       </div>
                     </div>
                     <input
@@ -868,7 +1065,9 @@ export default function BoxShadowGenerator() {
                       min="-100"
                       max="100"
                       value={activeLayer.y}
-                      onChange={(e) => updateActiveLayer("y", Number(e.target.value))}
+                      onChange={(e) =>
+                        updateActiveLayer("y", Number(e.target.value))
+                      }
                       className="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandColor"
                     />
                     <div className="flex justify-between text-[10px] text-gray-400 mt-1">
@@ -885,7 +1084,9 @@ export default function BoxShadowGenerator() {
                         <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
                           Blur Radius
                         </span>
-                        <span className="text-[10px] text-gray-400">Softness</span>
+                        <span className="text-[10px] text-gray-400">
+                          Softness
+                        </span>
                       </div>
                       <div className="flex items-center gap-1">
                         <input
@@ -894,11 +1095,16 @@ export default function BoxShadowGenerator() {
                           max="100"
                           value={activeLayer.blur}
                           onChange={(e) =>
-                            updateActiveLayer("blur", Math.max(0, Number(e.target.value)))
+                            updateActiveLayer(
+                              "blur",
+                              Math.max(0, Number(e.target.value)),
+                            )
                           }
                           className="w-16 px-1.5 py-0.5 text-right font-mono text-xs rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200"
                         />
-                        <span className="text-[10px] text-gray-400 font-mono">px</span>
+                        <span className="text-[10px] text-gray-400 font-mono">
+                          px
+                        </span>
                       </div>
                     </div>
                     <input
@@ -906,7 +1112,9 @@ export default function BoxShadowGenerator() {
                       min="0"
                       max="100"
                       value={activeLayer.blur}
-                      onChange={(e) => updateActiveLayer("blur", Number(e.target.value))}
+                      onChange={(e) =>
+                        updateActiveLayer("blur", Number(e.target.value))
+                      }
                       className="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandColor"
                     />
                     <div className="flex justify-between text-[10px] text-gray-400 mt-1">
@@ -923,7 +1131,9 @@ export default function BoxShadowGenerator() {
                         <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
                           Spread Radius
                         </span>
-                        <span className="text-[10px] text-gray-400">Expansion</span>
+                        <span className="text-[10px] text-gray-400">
+                          Expansion
+                        </span>
                       </div>
                       <div className="flex items-center gap-1">
                         <input
@@ -931,10 +1141,14 @@ export default function BoxShadowGenerator() {
                           min="-50"
                           max="50"
                           value={activeLayer.spread}
-                          onChange={(e) => updateActiveLayer("spread", Number(e.target.value))}
+                          onChange={(e) =>
+                            updateActiveLayer("spread", Number(e.target.value))
+                          }
                           className="w-16 px-1.5 py-0.5 text-right font-mono text-xs rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200"
                         />
-                        <span className="text-[10px] text-gray-400 font-mono">px</span>
+                        <span className="text-[10px] text-gray-400 font-mono">
+                          px
+                        </span>
                       </div>
                     </div>
                     <input
@@ -942,7 +1156,9 @@ export default function BoxShadowGenerator() {
                       min="-50"
                       max="50"
                       value={activeLayer.spread}
-                      onChange={(e) => updateActiveLayer("spread", Number(e.target.value))}
+                      onChange={(e) =>
+                        updateActiveLayer("spread", Number(e.target.value))
+                      }
                       className="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandColor"
                     />
                     <div className="flex justify-between text-[10px] text-gray-400 mt-1">
@@ -966,13 +1182,17 @@ export default function BoxShadowGenerator() {
                           <input
                             type="color"
                             value={activeLayer.color}
-                            onChange={(e) => updateActiveLayer("color", e.target.value)}
+                            onChange={(e) =>
+                              updateActiveLayer("color", e.target.value)
+                            }
                             className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0"
                           />
                           <input
                             type="text"
                             value={activeLayer.color.toUpperCase()}
-                            onChange={(e) => updateActiveLayer("color", e.target.value)}
+                            onChange={(e) =>
+                              updateActiveLayer("color", e.target.value)
+                            }
                             className="w-20 text-xs font-mono uppercase text-gray-900 dark:text-white bg-transparent outline-none"
                             maxLength={7}
                           />
@@ -993,7 +1213,10 @@ export default function BoxShadowGenerator() {
                           max="100"
                           value={Math.round(activeLayer.opacity * 100)}
                           onChange={(e) =>
-                            updateActiveLayer("opacity", Number(e.target.value) / 100)
+                            updateActiveLayer(
+                              "opacity",
+                              Number(e.target.value) / 100,
+                            )
                           }
                           className="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandColor"
                         />
@@ -1010,9 +1233,12 @@ export default function BoxShadowGenerator() {
                           <button
                             key={swatch.hex}
                             type="button"
-                            onClick={() => updateActiveLayer("color", swatch.hex)}
+                            onClick={() =>
+                              updateActiveLayer("color", swatch.hex)
+                            }
                             className={`w-6 h-6 rounded-lg border transition-all cursor-pointer hover:scale-110 ${
-                              activeLayer.color.toLowerCase() === swatch.hex.toLowerCase()
+                              activeLayer.color.toLowerCase() ===
+                              swatch.hex.toLowerCase()
                                 ? "ring-2 ring-brandColor ring-offset-2 dark:ring-offset-gray-900"
                                 : "border-gray-300 dark:border-gray-700"
                             }`}
@@ -1042,7 +1268,9 @@ export default function BoxShadowGenerator() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
               {PRESETS.map((preset) => {
-                const presetShadow = preset.layers.map((l) => layerToCssString(l)).join(", ");
+                const presetShadow = preset.layers
+                  .map((l) => layerToCssString(l))
+                  .join(", ");
                 return (
                   <button
                     key={preset.name}
@@ -1051,7 +1279,8 @@ export default function BoxShadowGenerator() {
                     className="group relative flex flex-col items-center justify-center p-3 rounded-xl border border-gray-200 dark:border-gray-850 bg-gray-50/70 dark:bg-gray-950/70 hover:border-brandColor/50 hover:bg-white dark:hover:bg-gray-800 transition-all cursor-pointer text-center"
                   >
                     {/* Miniature preview box */}
-                    <div className="w-12 h-12 rounded-lg bg-white dark:bg-gray-900 my-2 flex items-center justify-center transition-transform group-hover:scale-105"
+                    <div
+                      className="w-12 h-12 rounded-lg bg-white dark:bg-gray-900 my-2 flex items-center justify-center transition-transform group-hover:scale-105"
                       style={{ boxShadow: presetShadow }}
                     >
                       <div className="w-2 h-2 rounded-full bg-brandColor/30" />
@@ -1060,7 +1289,8 @@ export default function BoxShadowGenerator() {
                       {preset.name}
                     </span>
                     <span className="text-[9px] text-gray-400 line-clamp-1 mt-0.5">
-                      {preset.layers.length} layer{preset.layers.length > 1 ? "s" : ""}
+                      {preset.layers.length} layer
+                      {preset.layers.length > 1 ? "s" : ""}
                     </span>
                   </button>
                 );
@@ -1083,7 +1313,8 @@ export default function BoxShadowGenerator() {
               Understanding CSS Box Shadow Syntax
             </h2>
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-              A quick reference guide on how each CSS box-shadow property functions under the hood.
+              A quick reference guide on how each CSS box-shadow property
+              functions under the hood.
             </p>
           </div>
 
@@ -1096,7 +1327,10 @@ export default function BoxShadowGenerator() {
                 Horizontal & Vertical Offsets
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Controls the directional distance of the shadow. Positive <strong>X</strong> moves the shadow right, negative moves left. Positive <strong>Y</strong> moves it down, mimicking an overhead light source.
+                Controls the directional distance of the shadow. Positive{" "}
+                <strong>X</strong> moves the shadow right, negative moves left.
+                Positive <strong>Y</strong> moves it down, mimicking an overhead
+                light source.
               </p>
             </div>
 
@@ -1108,7 +1342,9 @@ export default function BoxShadowGenerator() {
                 Blur Radius
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Determines shadow sharpness. A value of <code>0px</code> produces a crisp, sharp shadow (ideal for neo-brutalism). Higher values soften and diffuse the shadow edge outward.
+                Determines shadow sharpness. A value of <code>0px</code>{" "}
+                produces a crisp, sharp shadow (ideal for neo-brutalism). Higher
+                values soften and diffuse the shadow edge outward.
               </p>
             </div>
 
@@ -1120,7 +1356,9 @@ export default function BoxShadowGenerator() {
                 Spread Radius
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Expands or compresses the shadow relative to the box perimeter. Positive spread makes the shadow larger; negative spread pulls the shadow inward for realistic soft elevation.
+                Expands or compresses the shadow relative to the box perimeter.
+                Positive spread makes the shadow larger; negative spread pulls
+                the shadow inward for realistic soft elevation.
               </p>
             </div>
 
@@ -1132,7 +1370,9 @@ export default function BoxShadowGenerator() {
                 Inset (Inner Shadow)
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Changes the shadow from an outer drop shadow to an inner recessed shadow. Perfect for pressed button states, input form focus fields, and neumorphic depth effects.
+                Changes the shadow from an outer drop shadow to an inner
+                recessed shadow. Perfect for pressed button states, input form
+                focus fields, and neumorphic depth effects.
               </p>
             </div>
           </div>
@@ -1145,7 +1385,8 @@ export default function BoxShadowGenerator() {
               Frequently Asked Questions
             </h2>
             <p className="text-xs text-gray-500 mt-1">
-              Everything you need to know about CSS box shadows and web implementation.
+              Everything you need to know about CSS box shadows and web
+              implementation.
             </p>
           </div>
 

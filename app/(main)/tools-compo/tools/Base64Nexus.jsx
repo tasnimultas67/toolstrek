@@ -23,14 +23,16 @@ import {
   Eye,
   RefreshCw,
   FileArchive,
-  FileWarning
+  FileWarning,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 import { cn } from "@/lib/utils";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
-const STANDARD_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-const URL_SAFE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const STANDARD_ALPHABET =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const URL_SAFE_ALPHABET =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
 // Examples & Use Cases data
 const EXAMPLES = [
@@ -39,8 +41,9 @@ const EXAMPLES = [
     title: "Data URIs (HTML/CSS)",
     desc: "Embed images or resources directly into HTML/CSS files to reduce HTTP requests. The browser decodes and displays the file inline.",
     code: `<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA\nAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO\n9TXL0Y4OHwAAAABJRU5ErkJggg==" alt="Red dot" />`,
-    loadable: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",
-    loadText: "Load Red Dot SVG/PNG"
+    loadable:
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",
+    loadText: "Load Red Dot SVG/PNG",
   },
   {
     id: "basic-auth",
@@ -48,7 +51,7 @@ const EXAMPLES = [
     desc: "Send user credentials in HTTP requests. The string is formed by encoding 'username:password' in Base64.",
     code: "Authorization: Basic YWRtaW46c3VwZXJzZWNyZXRwYXNzd29yZDEyMw==",
     loadable: "YWRtaW46c3VwZXJzZWNyZXRwYXNzd29yZDEyMw==",
-    loadText: "Load Credentials"
+    loadText: "Load Credentials",
   },
   {
     id: "jwt",
@@ -56,16 +59,17 @@ const EXAMPLES = [
     desc: "JWT Header and Payload are encoded in URL-safe Base64 without padding. They represent raw JSON structure.",
     code: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ",
     loadable: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
-    loadText: "Load JWT Header"
+    loadText: "Load JWT Header",
   },
   {
     id: "mime",
     title: "MIME Email Attachments",
     desc: "E-mail protocols only transmit plain text. Binary attachments are encoded to Base64 using 76-character line wraps.",
     code: "Content-Transfer-Encoding: base64\nContent-Type: application/pdf\n\nJVBERi0xLjQKJcfsj6IKMSAwIG9iagogIDw8IC9UeXBlIC9DYXRhbG9nCiAgICAvUGFn\nZXMgMiAwIFIKICA+PgplbmRvYmo...",
-    loadable: "JVBERi0xLjQKJcfsj6IKMSAwIG9iagogIDw8IC9UeXBlIC9DYXRhbG9nCiAgICAvUGFn\nZXMgMiAwIFIKICA+PgplbmRvYmo=",
-    loadText: "Load Sample PDF Header"
-  }
+    loadable:
+      "JVBERi0xLjQKJcfsj6IKMSAwIG9iagogIDw8IC9UeXBlIC9DYXRhbG9nCiAgICAvUGFn\nZXMgMiAwIFIKICA+PgplbmRvYmo=",
+    loadText: "Load Sample PDF Header",
+  },
 ];
 
 // ─── Encoding/Decoding Core Engines ──────────────────────────────────────────
@@ -122,10 +126,15 @@ function base64ToBytes(base64Str, alphabet, strict = false) {
 
   if (strict) {
     // Validate characters belong exclusively to the chosen alphabet or are padding characters
-    const escapedAlphabet = alphabet.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+    const escapedAlphabet = alphabet.replace(
+      /[-[\]{}()*+?.,\\^$|#\s]/g,
+      "\\$&",
+    );
     const validCharsRegex = new RegExp(`^[${escapedAlphabet}]+={0,2}$`);
     if (!validCharsRegex.test(noWhitespace)) {
-      throw new Error("Invalid Base64 character detected. Strict mode rejects non-alphabet characters.");
+      throw new Error(
+        "Invalid Base64 character detected. Strict mode rejects non-alphabet characters.",
+      );
     }
     if (noWhitespace.length % 4 !== 0) {
       if (noWhitespace.length % 4 === 1) {
@@ -137,7 +146,10 @@ function base64ToBytes(base64Str, alphabet, strict = false) {
   } else {
     // Lenient: Keep only characters in the alphabet and '='
     const alphabetSet = new Set(alphabet);
-    cleaned = noWhitespace.split("").filter(c => alphabetSet.has(c) || c === "=").join("");
+    cleaned = noWhitespace
+      .split("")
+      .filter((c) => alphabetSet.has(c) || c === "=")
+      .join("");
   }
 
   // Handle padding count
@@ -156,7 +168,7 @@ function base64ToBytes(base64Str, alphabet, strict = false) {
   }
 
   const len = cleaned.length;
-  const outputLen = Math.floor(len * 3 / 4);
+  const outputLen = Math.floor((len * 3) / 4);
   const result = new Uint8Array(outputLen);
   let outputIdx = 0;
 
@@ -167,7 +179,12 @@ function base64ToBytes(base64Str, alphabet, strict = false) {
     const c2 = charMap[cleaned[i + 2]];
     const c3 = charMap[cleaned[i + 3]];
 
-    if (c0 === undefined || c1 === undefined || c2 === undefined || c3 === undefined) {
+    if (
+      c0 === undefined ||
+      c1 === undefined ||
+      c2 === undefined ||
+      c3 === undefined
+    ) {
       throw new Error("Missing Base64 character reference during decoding.");
     }
 
@@ -199,40 +216,71 @@ function base64ToBytes(base64Str, alphabet, strict = false) {
 function sniffMimeType(bytes) {
   if (bytes.length >= 4) {
     // PNG
-    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+    if (
+      bytes[0] === 0x89 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x4e &&
+      bytes[3] === 0x47
+    ) {
       return { mime: "image/png", ext: "png", type: "Image" };
     }
     // PDF
-    if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) {
+    if (
+      bytes[0] === 0x25 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x44 &&
+      bytes[3] === 0x46
+    ) {
       return { mime: "application/pdf", ext: "pdf", type: "PDF Document" };
     }
     // ZIP
-    if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) {
+    if (
+      bytes[0] === 0x50 &&
+      bytes[1] === 0x4b &&
+      bytes[2] === 0x03 &&
+      bytes[3] === 0x04
+    ) {
       return { mime: "application/zip", ext: "zip", type: "ZIP Archive" };
     }
     // GIF
-    if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) {
+    if (
+      bytes[0] === 0x47 &&
+      bytes[1] === 0x49 &&
+      bytes[2] === 0x46 &&
+      bytes[3] === 0x38
+    ) {
       return { mime: "image/gif", ext: "gif", type: "Image" };
     }
   }
   if (bytes.length >= 3) {
     // JPEG
-    if (bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) {
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
       return { mime: "image/jpeg", ext: "jpg", type: "Image" };
     }
   }
   if (bytes.length >= 12) {
     // WebP
     if (
-      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-      bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+      bytes[0] === 0x52 &&
+      bytes[1] === 0x49 &&
+      bytes[2] === 0x46 &&
+      bytes[3] === 0x46 &&
+      bytes[8] === 0x57 &&
+      bytes[9] === 0x45 &&
+      bytes[10] === 0x42 &&
+      bytes[11] === 0x50
     ) {
       return { mime: "image/webp", ext: "webp", type: "Image" };
     }
   }
   // SVG Vector sniff
-  const textSample = new TextDecoder("utf-8").decode(bytes.subarray(0, Math.min(bytes.length, 256)));
-  if (textSample.includes("<svg") || textSample.includes("<?xml") && textSample.includes("<svg")) {
+  const textSample = new TextDecoder("utf-8").decode(
+    bytes.subarray(0, Math.min(bytes.length, 256)),
+  );
+  if (
+    textSample.includes("<svg") ||
+    (textSample.includes("<?xml") && textSample.includes("<svg"))
+  ) {
     return { mime: "image/svg+xml", ext: "svg", type: "SVG Vector Image" };
   }
 
@@ -311,18 +359,24 @@ export default function Base64Nexus() {
       return;
     }
     if (val.length !== 64) {
-      setCustomAlphabetError(`Alphabet must be exactly 64 characters (currently: ${val.length}).`);
+      setCustomAlphabetError(
+        `Alphabet must be exactly 64 characters (currently: ${val.length}).`,
+      );
       return;
     }
     const set = new Set(val);
     if (set.size !== 64) {
-      setCustomAlphabetError("All characters in the custom alphabet must be unique.");
+      setCustomAlphabetError(
+        "All characters in the custom alphabet must be unique.",
+      );
       return;
     }
     // ASCII validation
     for (let i = 0; i < val.length; i++) {
       if (val.charCodeAt(i) > 255) {
-        setCustomAlphabetError("Only standard ASCII single-byte characters are allowed in the alphabet.");
+        setCustomAlphabetError(
+          "Only standard ASCII single-byte characters are allowed in the alphabet.",
+        );
         return;
       }
     }
@@ -330,114 +384,148 @@ export default function Base64Nexus() {
   };
 
   // Convert input text to bytes according to selected encoding
-  const encodeTextToBytes = useCallback((text, encoding) => {
-    if (encoding === "utf-8") {
-      return new TextEncoder().encode(text);
-    }
-    if (encoding === "ascii") {
-      const bytes = new Uint8Array(text.length);
-      for (let i = 0; i < text.length; i++) {
-        const code = text.charCodeAt(i);
-        if (code > 127 && decodeStrict) {
-          throw new Error(`Non-ASCII character (char code ${code}) detected in strict ASCII mode.`);
+  const encodeTextToBytes = useCallback(
+    (text, encoding) => {
+      if (encoding === "utf-8") {
+        return new TextEncoder().encode(text);
+      }
+      if (encoding === "ascii") {
+        const bytes = new Uint8Array(text.length);
+        for (let i = 0; i < text.length; i++) {
+          const code = text.charCodeAt(i);
+          if (code > 127 && decodeStrict) {
+            throw new Error(
+              `Non-ASCII character (char code ${code}) detected in strict ASCII mode.`,
+            );
+          }
+          bytes[i] = code & 127;
         }
-        bytes[i] = code & 127;
+        return bytes;
       }
-      return bytes;
-    }
-    if (encoding === "utf-16le") {
-      const buffer = new ArrayBuffer(text.length * 2);
-      const view = new DataView(buffer);
-      for (let i = 0; i < text.length; i++) {
-        view.setUint16(i * 2, text.charCodeAt(i), true);
+      if (encoding === "utf-16le") {
+        const buffer = new ArrayBuffer(text.length * 2);
+        const view = new DataView(buffer);
+        for (let i = 0; i < text.length; i++) {
+          view.setUint16(i * 2, text.charCodeAt(i), true);
+        }
+        return new Uint8Array(buffer);
       }
-      return new Uint8Array(buffer);
-    }
-    if (encoding === "utf-16be") {
-      const buffer = new ArrayBuffer(text.length * 2);
-      const view = new DataView(buffer);
-      for (let i = 0; i < text.length; i++) {
-        view.setUint16(i * 2, text.charCodeAt(i), false);
+      if (encoding === "utf-16be") {
+        const buffer = new ArrayBuffer(text.length * 2);
+        const view = new DataView(buffer);
+        for (let i = 0; i < text.length; i++) {
+          view.setUint16(i * 2, text.charCodeAt(i), false);
+        }
+        return new Uint8Array(buffer);
       }
-      return new Uint8Array(buffer);
-    }
-    if (encoding === "hex") {
-      const clean = text.replace(/[^0-9a-fA-F]/g, "");
-      if (clean.length % 2 !== 0 && decodeStrict) {
-        throw new Error("Hexadecimal string length must be even in strict mode.");
+      if (encoding === "hex") {
+        const clean = text.replace(/[^0-9a-fA-F]/g, "");
+        if (clean.length % 2 !== 0 && decodeStrict) {
+          throw new Error(
+            "Hexadecimal string length must be even in strict mode.",
+          );
+        }
+        const len = Math.floor(clean.length / 2);
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+        }
+        return bytes;
       }
-      const len = Math.floor(clean.length / 2);
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+      if (encoding === "binary") {
+        const clean = text.replace(/[^01]/g, "");
+        if (clean.length % 8 !== 0 && decodeStrict) {
+          throw new Error(
+            "Binary stream bits must be multiples of 8 in strict mode.",
+          );
+        }
+        const len = Math.floor(clean.length / 8);
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = parseInt(clean.slice(i * 8, i * 8 + 8), 2);
+        }
+        return bytes;
       }
-      return bytes;
-    }
-    if (encoding === "binary") {
-      const clean = text.replace(/[^01]/g, "");
-      if (clean.length % 8 !== 0 && decodeStrict) {
-        throw new Error("Binary stream bits must be multiples of 8 in strict mode.");
-      }
-      const len = Math.floor(clean.length / 8);
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = parseInt(clean.slice(i * 8, i * 8 + 8), 2);
-      }
-      return bytes;
-    }
-    return new TextEncoder().encode(text);
-  }, [decodeStrict]);
+      return new TextEncoder().encode(text);
+    },
+    [decodeStrict],
+  );
 
   // Convert bytes back to string based on encoding
-  const decodeBytesToText = useCallback((bytes, encoding) => {
-    if (encoding === "utf-8") {
-      try {
-        return new TextDecoder("utf-8", { fatal: decodeStrict }).decode(bytes);
-      } catch (e) {
-        throw new Error("Failed to decode byte array as valid UTF-8.");
-      }
-    }
-    if (encoding === "ascii") {
-      let result = "";
-      for (let i = 0; i < bytes.length; i++) {
-        const val = bytes[i];
-        if (val > 127 && decodeStrict) {
-          throw new Error(`Byte value 0x${val.toString(16)} is invalid in 7-bit ASCII.`);
+  const decodeBytesToText = useCallback(
+    (bytes, encoding) => {
+      if (encoding === "utf-8") {
+        try {
+          return new TextDecoder("utf-8", { fatal: decodeStrict }).decode(
+            bytes,
+          );
+        } catch (e) {
+          throw new Error("Failed to decode byte array as valid UTF-8.");
         }
-        result += String.fromCharCode(val & 127);
       }
-      return result;
-    }
-    if (encoding === "utf-16le") {
-      if (bytes.length % 2 !== 0) {
-        if (decodeStrict) throw new Error("Invalid odd-numbered byte array size for UTF-16 decoding.");
+      if (encoding === "ascii") {
+        let result = "";
+        for (let i = 0; i < bytes.length; i++) {
+          const val = bytes[i];
+          if (val > 127 && decodeStrict) {
+            throw new Error(
+              `Byte value 0x${val.toString(16)} is invalid in 7-bit ASCII.`,
+            );
+          }
+          result += String.fromCharCode(val & 127);
+        }
+        return result;
       }
-      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-      let result = "";
-      for (let i = 0; i < bytes.length - 1; i += 2) {
-        result += String.fromCharCode(view.getUint16(i, true));
+      if (encoding === "utf-16le") {
+        if (bytes.length % 2 !== 0) {
+          if (decodeStrict)
+            throw new Error(
+              "Invalid odd-numbered byte array size for UTF-16 decoding.",
+            );
+        }
+        const view = new DataView(
+          bytes.buffer,
+          bytes.byteOffset,
+          bytes.byteLength,
+        );
+        let result = "";
+        for (let i = 0; i < bytes.length - 1; i += 2) {
+          result += String.fromCharCode(view.getUint16(i, true));
+        }
+        return result;
       }
-      return result;
-    }
-    if (encoding === "utf-16be") {
-      if (bytes.length % 2 !== 0) {
-        if (decodeStrict) throw new Error("Invalid odd-numbered byte array size for UTF-16 decoding.");
+      if (encoding === "utf-16be") {
+        if (bytes.length % 2 !== 0) {
+          if (decodeStrict)
+            throw new Error(
+              "Invalid odd-numbered byte array size for UTF-16 decoding.",
+            );
+        }
+        const view = new DataView(
+          bytes.buffer,
+          bytes.byteOffset,
+          bytes.byteLength,
+        );
+        let result = "";
+        for (let i = 0; i < bytes.length - 1; i += 2) {
+          result += String.fromCharCode(view.getUint16(i, false));
+        }
+        return result;
       }
-      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-      let result = "";
-      for (let i = 0; i < bytes.length - 1; i += 2) {
-        result += String.fromCharCode(view.getUint16(i, false));
+      if (encoding === "hex") {
+        return Array.from(bytes)
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join(" ");
       }
-      return result;
-    }
-    if (encoding === "hex") {
-      return Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join(" ");
-    }
-    if (encoding === "binary") {
-      return Array.from(bytes).map(b => b.toString(2).padStart(8, "0")).join(" ");
-    }
-    return new TextDecoder().decode(bytes);
-  }, [decodeStrict]);
+      if (encoding === "binary") {
+        return Array.from(bytes)
+          .map((b) => b.toString(2).padStart(8, "0"))
+          .join(" ");
+      }
+      return new TextDecoder().decode(bytes);
+    },
+    [decodeStrict],
+  );
 
   // Compute character distribution freq
   const computeFrequency = useCallback((base64String, activeAlphabet) => {
@@ -508,13 +596,21 @@ export default function Base64Nexus() {
 
           // Determine if text-compatible or media-compatible
           // If the bytes contain PNG, PDF, or if the user select specialized output, display preview metadata
-          const isStandardText = textEncoding === "utf-8" || textEncoding === "ascii" || textEncoding === "utf-16le" || textEncoding === "utf-16be";
+          const isStandardText =
+            textEncoding === "utf-8" ||
+            textEncoding === "ascii" ||
+            textEncoding === "utf-16le" ||
+            textEncoding === "utf-16be";
 
-          if (fileSniff.type === "Image" || fileSniff.type === "SVG Vector Image" || fileSniff.type === "PDF Document") {
+          if (
+            fileSniff.type === "Image" ||
+            fileSniff.type === "SVG Vector Image" ||
+            fileSniff.type === "PDF Document"
+          ) {
             const blob = new Blob([bytes], { type: fileSniff.mime });
             const url = URL.createObjectURL(blob);
 
-            setFileOutputBlobUrl(prev => {
+            setFileOutputBlobUrl((prev) => {
               if (prev) URL.revokeObjectURL(prev);
               return url;
             });
@@ -524,7 +620,7 @@ export default function Base64Nexus() {
               mime: fileSniff.mime,
               type: fileSniff.type,
               ext: fileSniff.ext,
-              bytes: bytes
+              bytes: bytes,
             });
           } else {
             setFileOutputMetadata(null);
@@ -541,7 +637,9 @@ export default function Base64Nexus() {
         }
       }
     } catch (err) {
-      setErrorMsg(err.message || "An unexpected error occurred during processing.");
+      setErrorMsg(
+        err.message || "An unexpected error occurred during processing.",
+      );
       setTextOutput("");
       setFileOutputMetadata(null);
       setFileOutputBlobUrl("");
@@ -561,7 +659,7 @@ export default function Base64Nexus() {
     getAlphabet,
     encodeTextToBytes,
     decodeBytesToText,
-    computeFrequency
+    computeFrequency,
   ]);
 
   // Trigger processing on state changes
@@ -618,7 +716,12 @@ export default function Base64Nexus() {
 
   // Helper actions
   const handleCopy = () => {
-    const textToCopy = mode === "encode" ? (inputType === "text" ? textOutput : fileOutputBase64) : textOutput;
+    const textToCopy =
+      mode === "encode"
+        ? inputType === "text"
+          ? textOutput
+          : fileOutputBase64
+        : textOutput;
     if (textToCopy) {
       navigator.clipboard.writeText(textToCopy);
       setCopied(true);
@@ -643,7 +746,7 @@ export default function Base64Nexus() {
   const handleSwap = () => {
     if (inputType === "text" && textOutput && !errorMsg) {
       const nextInput = textOutput;
-      setMode(prev => (prev === "encode" ? "decode" : "encode"));
+      setMode((prev) => (prev === "encode" ? "decode" : "encode"));
       setTextInput(nextInput);
     }
   };
@@ -662,7 +765,9 @@ export default function Base64Nexus() {
     } else {
       // Decode
       if (fileOutputMetadata && fileOutputMetadata.bytes) {
-        const blob = new Blob([fileOutputMetadata.bytes], { type: fileOutputMetadata.mime });
+        const blob = new Blob([fileOutputMetadata.bytes], {
+          type: fileOutputMetadata.mime,
+        });
         const element = document.createElement("a");
         element.href = URL.createObjectURL(blob);
         element.download = fileOutputMetadata.name;
@@ -707,30 +812,12 @@ export default function Base64Nexus() {
     <ToolPageShell className="px-4 py-8">
       {/* ── Outer container with modern glassmorphism ── */}
       <div className="relative w-full max-w-7xl mx-auto flex flex-col gap-6 selection:bg-brandColor/20 text-gray-800 dark:text-gray-200">
-
-        {/* Main Title Banner */}
-        <div className="flex flex-col items-center text-center gap-2 md:gap-3 py-6 mb-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandColor/10 dark:bg-brandColor/20 border border-brandColor/20 hover:scale-105 transition duration-200 shadow-2xs cursor-pointer">
-            <Sparkles className="w-3.5 h-3.5 text-brandColor animate-pulse" />
-            <span className="text-[12px] md:text-[14px] font-bold text-brandColor uppercase tracking-wider">Premium Encoding Hub</span>
-          </div>
-          <h1 className="text-3xl md:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brandColor to-purple-600 dark:to-purple-400">
-            Base64 Nexus
-          </h1>
-          <p className="max-w-2xl text-[14px] md:text-[16px] text-gray-500 dark:text-gray-400 px-4 leading-relaxed font-medium">
-            Encode and decode plain text, binary streams, custom alphabets, and files in real-time. Instantly preview media vectors and browse code examples.
-          </p>
-        </div>
-
         {/* ── Main Control Panel Row ── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
           {/* Column 1 & 2: Main Tool Interface (Grid-col-2 on large) */}
           <div className="lg:col-span-2 flex flex-col gap-5">
-
             {/* Nav tabs for Mode and Input Type */}
             <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 p-2 bg-gray-50/80 dark:bg-gray-950/40 border border-gray-200 dark:border-gray-800/80 rounded-2xl shadow-sm backdrop-blur-md">
-
               {/* Encode/Decode Tab Triggers */}
               <div className="flex gap-1.5 p-1 bg-gray-200/50 dark:bg-gray-900/60 rounded-xl">
                 <button
@@ -742,7 +829,7 @@ export default function Base64Nexus() {
                     "flex-1 sm:flex-initial px-5 py-2 text-[12px] md:text-[14px] font-semibold rounded-lg transition-all duration-200 cursor-pointer",
                     mode === "encode"
                       ? "bg-brandColor text-white shadow-xs"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40",
                   )}
                 >
                   <Lock className="w-3.5 h-3.5 inline mr-1.5" />
@@ -757,7 +844,7 @@ export default function Base64Nexus() {
                     "flex-1 sm:flex-initial px-5 py-2 text-[12px] md:text-[14px] font-semibold rounded-lg transition-all duration-200 cursor-pointer",
                     mode === "decode"
                       ? "bg-brandColor text-white shadow-xs"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40",
                   )}
                 >
                   <Unlock className="w-3.5 h-3.5 inline mr-1.5" />
@@ -776,7 +863,7 @@ export default function Base64Nexus() {
                     "flex-1 sm:flex-initial px-4 py-2 text-[12px] md:text-[14px] font-semibold rounded-lg transition-all duration-200 cursor-pointer",
                     inputType === "text"
                       ? "bg-brandColor text-white shadow-xs"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40",
                   )}
                 >
                   <FileText className="w-3.5 h-3.5 inline mr-1.5" />
@@ -791,7 +878,7 @@ export default function Base64Nexus() {
                     "flex-1 sm:flex-initial px-4 py-2 text-[12px] md:text-[14px] font-semibold rounded-lg transition-all duration-200 cursor-pointer",
                     inputType === "file"
                       ? "bg-brandColor text-white shadow-xs"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-300/40 dark:hover:bg-gray-800/40",
                   )}
                 >
                   <FileCode className="w-3.5 h-3.5 inline mr-1.5" />
@@ -847,10 +934,14 @@ export default function Base64Nexus() {
                   </div>
                   <div>
                     <p className="text-[14px] md:text-[16px] font-semibold text-gray-700 dark:text-gray-300">
-                      {fileInput ? fileInput.name : "Select or drag & drop a file"}
+                      {fileInput
+                        ? fileInput.name
+                        : "Select or drag & drop a file"}
                     </p>
                     <p className="text-[12px] md:text-[14px] text-gray-400 mt-1">
-                      {fileInput ? `${(fileInput.size / 1024).toFixed(2)} KB` : "Supports image, PDF, zip, text or audio binaries up to 10MB"}
+                      {fileInput
+                        ? `${(fileInput.size / 1024).toFixed(2)} KB`
+                        : "Supports image, PDF, zip, text or audio binaries up to 10MB"}
                     </p>
                   </div>
                 </div>
@@ -860,8 +951,12 @@ export default function Base64Nexus() {
               {inputType === "file" && mode === "encode" && (
                 <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-950/30 border border-gray-200/50 dark:border-gray-800/50 rounded-xl mt-1">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">Data URI Wrap</span>
-                    <span className="text-[12px] text-gray-400">Prefix outputs with mime-type headers for HTML use</span>
+                    <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                      Data URI Wrap
+                    </span>
+                    <span className="text-[12px] text-gray-400">
+                      Prefix outputs with mime-type headers for HTML use
+                    </span>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer select-none">
                     <input
@@ -893,7 +988,7 @@ export default function Base64Nexus() {
                     "p-3 rounded-full border shadow-md bg-white dark:bg-gray-900 transition duration-300 cursor-pointer active:scale-95 flex items-center justify-center",
                     textOutput
                       ? "border-brandColor/30 hover:border-brandColor text-brandColor"
-                      : "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed"
+                      : "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed",
                   )}
                 >
                   <ArrowLeftRight className="w-4 h-4 rotate-90 lg:rotate-0" />
@@ -905,21 +1000,40 @@ export default function Base64Nexus() {
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800/80 rounded-3xl p-5 shadow-xs flex flex-col gap-3 relative transition-all duration-300 hover:shadow-sm">
               <div className="flex justify-between items-center">
                 <span className="text-[12px] md:text-[14px] font-bold text-gray-400 uppercase tracking-wider">
-                  Output ({mode === "encode" ? "Base64 String" : "Decoded Text"})
+                  Output ({mode === "encode" ? "Base64 String" : "Decoded Text"}
+                  )
                 </span>
 
                 <div className="flex gap-2">
                   <button
                     onClick={handleCopy}
-                    disabled={mode === "encode" ? (inputType === "text" ? !textOutput : !fileOutputBase64) : !textOutput}
+                    disabled={
+                      mode === "encode"
+                        ? inputType === "text"
+                          ? !textOutput
+                          : !fileOutputBase64
+                        : !textOutput
+                    }
                     className="p-2 rounded-xl text-gray-400 hover:bg-brandColor/10 hover:text-brandColor transition duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     title="Copy output to clipboard"
                   >
-                    {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+                    {copied ? (
+                      <Check className="w-4 h-4 text-green-500" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
                   </button>
                   <button
                     onClick={handleDownloadFile}
-                    disabled={mode === "encode" ? (inputType === "text" ? !textOutput : !fileOutputBase64) : (fileOutputMetadata ? !fileOutputMetadata.bytes : !textOutput)}
+                    disabled={
+                      mode === "encode"
+                        ? inputType === "text"
+                          ? !textOutput
+                          : !fileOutputBase64
+                        : fileOutputMetadata
+                          ? !fileOutputMetadata.bytes
+                          : !textOutput
+                    }
                     className="p-2 rounded-xl text-gray-400 hover:bg-brandColor/10 hover:text-brandColor transition duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     title="Download output file"
                   >
@@ -972,7 +1086,8 @@ export default function Base64Nexus() {
                           {fileOutputMetadata.name}
                         </span>
                         <span className="text-[12px] text-gray-400">
-                          {fileOutputMetadata.type} • {(fileOutputMetadata.size / 1024).toFixed(2)} KB
+                          {fileOutputMetadata.type} •{" "}
+                          {(fileOutputMetadata.size / 1024).toFixed(2)} KB
                         </span>
                       </div>
                     </div>
@@ -998,23 +1113,25 @@ export default function Base64Nexus() {
                   )}
 
                   {/* Render SVG Previews */}
-                  {fileOutputMetadata.type === "SVG Vector Image" && fileOutputBlobUrl && (
-                    <div className="flex justify-center bg-white dark:bg-gray-950/80 rounded-xl p-4 max-h-64 overflow-auto border border-gray-200/50 dark:border-gray-850/50">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- blob URL preview decoded from user input; next/image adds no benefit */}
-                      <img
-                        src={fileOutputBlobUrl}
-                        alt="Base64 Decoded SVG Preview"
-                        className="max-h-56 w-auto object-contain rounded-lg"
-                      />
-                    </div>
-                  )}
+                  {fileOutputMetadata.type === "SVG Vector Image" &&
+                    fileOutputBlobUrl && (
+                      <div className="flex justify-center bg-white dark:bg-gray-950/80 rounded-xl p-4 max-h-64 overflow-auto border border-gray-200/50 dark:border-gray-850/50">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- blob URL preview decoded from user input; next/image adds no benefit */}
+                        <img
+                          src={fileOutputBlobUrl}
+                          alt="Base64 Decoded SVG Preview"
+                          className="max-h-56 w-auto object-contain rounded-lg"
+                        />
+                      </div>
+                    )}
 
                   {/* PDF Notification */}
                   {fileOutputMetadata.type === "PDF Document" && (
                     <div className="p-3.5 bg-brandColor/5 rounded-xl border border-brandColor/15 flex items-center gap-2">
                       <Info className="w-4 h-4 text-brandColor shrink-0" />
                       <span className="text-[12px] text-gray-600 dark:text-gray-400 leading-normal">
-                        Detected PDF Document binary. You can download and save it on your system by clicking the Save button.
+                        Detected PDF Document binary. You can download and save
+                        it on your system by clicking the Save button.
                       </span>
                     </div>
                   )}
@@ -1025,7 +1142,6 @@ export default function Base64Nexus() {
 
           {/* Column 3: Advanced Options & Interactive Stats Dashboard */}
           <div className="flex flex-col gap-5">
-
             {/* Quick configurations & variants card */}
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800/80 rounded-3xl p-5 shadow-xs flex flex-col gap-4">
               <h2 className="text-[14px] md:text-[16px] font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-3">
@@ -1035,7 +1151,10 @@ export default function Base64Nexus() {
 
               {/* Variant selection */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="variant-select" className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                <label
+                  htmlFor="variant-select"
+                  className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300"
+                >
                   Base64 Variant
                 </label>
                 <select
@@ -1053,7 +1172,10 @@ export default function Base64Nexus() {
               {/* Custom Alphabet Config */}
               {variant === "custom" && (
                 <div className="flex flex-col gap-1.5 animate-fadeIn">
-                  <label htmlFor="custom-alphabet-input" className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                  <label
+                    htmlFor="custom-alphabet-input"
+                    className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300"
+                  >
                     Custom 64-char Alphabet
                   </label>
                   <input
@@ -1070,7 +1192,8 @@ export default function Base64Nexus() {
                     </span>
                   ) : (
                     <span className="text-[12px] text-emerald-500 font-semibold leading-normal flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" /> Valid custom alphabet format
+                      <Sparkles className="w-3 h-3" /> Valid custom alphabet
+                      format
                     </span>
                   )}
                 </div>
@@ -1079,8 +1202,12 @@ export default function Base64Nexus() {
               {/* Padding character toggle */}
               <div className="flex items-center justify-between py-1.5 border-t border-gray-50 dark:border-gray-800/40">
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">Include Padding (=)</span>
-                  <span className="text-[12px] text-gray-400">Append padding tokens to match 4-char groups</span>
+                  <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                    Include Padding (=)
+                  </span>
+                  <span className="text-[12px] text-gray-400">
+                    Append padding tokens to match 4-char groups
+                  </span>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer select-none">
                   <input
@@ -1098,18 +1225,31 @@ export default function Base64Nexus() {
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className="flex items-center justify-between text-left text-[12px] md:text-[14px] font-bold text-brandColor py-2 border-t border-gray-50 dark:border-gray-800/40 cursor-pointer"
               >
-                <span>{showAdvanced ? "Hide Advanced Options" : "Show Advanced Options"}</span>
-                <ChevronDown className={cn("w-4 h-4 transition duration-200", showAdvanced && "rotate-180")} />
+                <span>
+                  {showAdvanced
+                    ? "Hide Advanced Options"
+                    : "Show Advanced Options"}
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "w-4 h-4 transition duration-200",
+                    showAdvanced && "rotate-180",
+                  )}
+                />
               </button>
 
               {showAdvanced && (
                 <div className="flex flex-col gap-4 pt-1 animate-fadeIn border-t border-gray-50 dark:border-gray-800/30">
-
                   {/* Text character encoding selection */}
                   {inputType === "text" && (
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="encoding-select" className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
-                        {mode === "encode" ? "Input Text Format / Encoding" : "Output Text Format / Encoding"}
+                      <label
+                        htmlFor="encoding-select"
+                        className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300"
+                      >
+                        {mode === "encode"
+                          ? "Input Text Format / Encoding"
+                          : "Output Text Format / Encoding"}
                       </label>
                       <select
                         id="encoding-select"
@@ -1130,7 +1270,10 @@ export default function Base64Nexus() {
                   {/* Line Wrapping dropdown */}
                   {mode === "encode" && (
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="wrap-select" className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                      <label
+                        htmlFor="wrap-select"
+                        className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300"
+                      >
                         Line Wrapping
                       </label>
                       <select
@@ -1141,7 +1284,9 @@ export default function Base64Nexus() {
                       >
                         <option value={0}>No Line Wrapping (Unlimited)</option>
                         <option value={64}>64 characters (Standard)</option>
-                        <option value={76}>76 characters (MIME standard)</option>
+                        <option value={76}>
+                          76 characters (MIME standard)
+                        </option>
                       </select>
                     </div>
                   )}
@@ -1149,7 +1294,10 @@ export default function Base64Nexus() {
                   {/* Line Break Style Selector */}
                   {mode === "encode" && wrapLength > 0 && (
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="linebreak-select" className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                      <label
+                        htmlFor="linebreak-select"
+                        className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300"
+                      >
                         Line Break Format
                       </label>
                       <select
@@ -1159,7 +1307,9 @@ export default function Base64Nexus() {
                         className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl text-[12px] md:text-[14px] focus:ring-2 focus:ring-brandColor/50 focus:outline-hidden"
                       >
                         <option value="\n">LF (\\n) - Unix/macOS</option>
-                        <option value="\r\n">CRLF (\\r\\n) - Windows MIME</option>
+                        <option value="\r\n">
+                          CRLF (\\r\\n) - Windows MIME
+                        </option>
                       </select>
                     </div>
                   )}
@@ -1168,8 +1318,12 @@ export default function Base64Nexus() {
                   {mode === "decode" && (
                     <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-gray-800/40">
                       <div className="flex flex-col gap-0.5">
-                        <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">Strict Validation</span>
-                        <span className="text-[12px] text-gray-400">Throw errors on invalid characters or length</span>
+                        <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                          Strict Validation
+                        </span>
+                        <span className="text-[12px] text-gray-400">
+                          Throw errors on invalid characters or length
+                        </span>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer select-none">
                         <input
@@ -1186,8 +1340,12 @@ export default function Base64Nexus() {
                   {/* Auto-copy to Clipboard toggle */}
                   <div className="flex items-center justify-between py-1.5">
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">Auto-Copy Output</span>
-                      <span className="text-[12px] text-gray-400">Instantly copy result to clipboard on change</span>
+                      <span className="text-[12px] md:text-[14px] font-bold text-gray-700 dark:text-gray-300">
+                        Auto-Copy Output
+                      </span>
+                      <span className="text-[12px] text-gray-400">
+                        Instantly copy result to clipboard on change
+                      </span>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer select-none">
                       <input
@@ -1199,7 +1357,6 @@ export default function Base64Nexus() {
                       <div className="w-9 h-5 bg-gray-300 dark:bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brandColor" />
                     </label>
                   </div>
-
                 </div>
               )}
             </div>
@@ -1213,13 +1370,17 @@ export default function Base64Nexus() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-3.5 bg-gray-50 dark:bg-gray-950/40 rounded-2xl border border-gray-100 dark:border-gray-800 flex flex-col gap-1 text-center">
-                  <span className="text-[12px] text-gray-400 font-medium">Input Size</span>
+                  <span className="text-[12px] text-gray-400 font-medium">
+                    Input Size
+                  </span>
                   <span className="text-[16px] md:text-[18px] font-black text-gray-800 dark:text-gray-200">
                     {getInputSize()} B
                   </span>
                 </div>
                 <div className="p-3.5 bg-gray-50 dark:bg-gray-950/40 rounded-2xl border border-gray-100 dark:border-gray-800 flex flex-col gap-1 text-center">
-                  <span className="text-[12px] text-gray-400 font-medium">Output Size</span>
+                  <span className="text-[12px] text-gray-400 font-medium">
+                    Output Size
+                  </span>
                   <span className="text-[16px] md:text-[18px] font-black text-gray-800 dark:text-gray-200">
                     {getOutputSize()} B
                   </span>
@@ -1230,12 +1391,20 @@ export default function Base64Nexus() {
               {getInputSize() > 0 && getOutputSize() > 0 && (
                 <div className="p-3.5 bg-brandColor/5 rounded-2xl border border-brandColor/15 flex flex-col gap-1 animate-fadeIn">
                   <div className="flex justify-between items-center text-[12px]">
-                    <span className="text-gray-500 font-bold">Data Size Overhead Ratio</span>
-                    <span className={cn(
-                      "font-black",
-                      mode === "encode" ? "text-purple-500" : "text-green-500"
-                    )}>
-                      {mode === "encode" ? "+33.3% Expansion" : "-25.0% Compression"}
+                    <span className="text-gray-500 font-bold">
+                      Data Size Overhead Ratio
+                    </span>
+                    <span
+                      className={cn(
+                        "font-black",
+                        mode === "encode"
+                          ? "text-purple-500"
+                          : "text-green-500",
+                      )}
+                    >
+                      {mode === "encode"
+                        ? "+33.3% Expansion"
+                        : "-25.0% Compression"}
                     </span>
                   </div>
                   <div className="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2 mt-1.5 overflow-hidden">
@@ -1247,8 +1416,7 @@ export default function Base64Nexus() {
                   <span className="text-[12px] text-gray-400 mt-1">
                     {mode === "encode"
                       ? "Base64 encodes every 3 binary bytes into 4 text characters, resulting in a 33% metadata overhead."
-                      : "Base64 decoding restores data back to raw binary bytes, compacting the text stream by 25%."
-                    }
+                      : "Base64 decoding restores data back to raw binary bytes, compacting the text stream by 25%."}
                   </span>
                 </div>
               )}
@@ -1259,37 +1427,46 @@ export default function Base64Nexus() {
                   Base64 Alphabet Density Grid
                 </span>
                 <p className="text-[12px] text-gray-400 mb-3">
-                  Visual mapping of alphabet frequencies in the Base64 stream. Darker nodes show higher counts.
+                  Visual mapping of alphabet frequencies in the Base64 stream.
+                  Darker nodes show higher counts.
                 </p>
 
                 <div className="grid grid-cols-8 gap-1.5 p-3.5 bg-gray-50 dark:bg-gray-950/40 rounded-2xl border border-gray-150 dark:border-gray-800/80">
-                  {getAlphabet().split("").map((char) => {
-                    const count = charFrequency[char] || 0;
-                    // Determine color density levels
-                    let densityClass = "bg-gray-200/50 dark:bg-gray-800/40 border-transparent text-gray-400 dark:text-gray-600";
-                    if (count > 0) {
-                      if (count < 3) densityClass = "bg-brandColor/15 text-brandColor border-brandColor/20";
-                      else if (count < 8) densityClass = "bg-brandColor/35 text-brandColor-dark font-black border-brandColor/40";
-                      else densityClass = "bg-brandColor text-white font-black border-brandColor shadow-xs";
-                    }
+                  {getAlphabet()
+                    .split("")
+                    .map((char) => {
+                      const count = charFrequency[char] || 0;
+                      // Determine color density levels
+                      let densityClass =
+                        "bg-gray-200/50 dark:bg-gray-800/40 border-transparent text-gray-400 dark:text-gray-600";
+                      if (count > 0) {
+                        if (count < 3)
+                          densityClass =
+                            "bg-brandColor/15 text-brandColor border-brandColor/20";
+                        else if (count < 8)
+                          densityClass =
+                            "bg-brandColor/35 text-brandColor-dark font-black border-brandColor/40";
+                        else
+                          densityClass =
+                            "bg-brandColor text-white font-black border-brandColor shadow-xs";
+                      }
 
-                    return (
-                      <div
-                        key={char}
-                        title={`Character: '${char}' | Count: ${count}`}
-                        className={cn(
-                          "aspect-square flex items-center justify-center text-[12px] font-mono rounded-md border text-center transition duration-200 cursor-pointer select-none",
-                          densityClass
-                        )}
-                      >
-                        {char}
-                      </div>
-                    );
-                  })}
+                      return (
+                        <div
+                          key={char}
+                          title={`Character: '${char}' | Count: ${count}`}
+                          className={cn(
+                            "aspect-square flex items-center justify-center text-[12px] font-mono rounded-md border text-center transition duration-200 cursor-pointer select-none",
+                            densityClass,
+                          )}
+                        >
+                          {char}
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -1301,7 +1478,9 @@ export default function Base64Nexus() {
               Base64 Examples & Common Use Cases
             </h2>
             <p className="text-[12px] md:text-[14px] text-gray-400">
-              Interactive examples demonstrating how Base64 acts as a standard backbone for embedding resources, authorization, and network protocols.
+              Interactive examples demonstrating how Base64 acts as a standard
+              backbone for embedding resources, authorization, and network
+              protocols.
             </p>
           </div>
 
@@ -1316,7 +1495,7 @@ export default function Base64Nexus() {
                     "w-full text-left px-4 py-2.5 rounded-xl text-[12px] md:text-[14px] font-semibold transition cursor-pointer",
                     activeExampleTab === ex.id
                       ? "bg-brandColor/15 border-l-4 border-brandColor text-brandColor"
-                      : "bg-gray-50/50 dark:bg-gray-950/20 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+                      : "bg-gray-50/50 dark:bg-gray-950/20 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800",
                   )}
                 >
                   {ex.title}
@@ -1329,7 +1508,10 @@ export default function Base64Nexus() {
               {EXAMPLES.map((ex) => {
                 if (ex.id !== activeExampleTab) return null;
                 return (
-                  <div key={ex.id} className="flex flex-col gap-3 h-full justify-between animate-fadeIn">
+                  <div
+                    key={ex.id}
+                    className="flex flex-col gap-3 h-full justify-between animate-fadeIn"
+                  >
                     <div className="flex flex-col gap-1">
                       <h3 className="text-[14px] md:text-[16px] font-bold text-gray-800 dark:text-gray-200">
                         {ex.title}
@@ -1383,31 +1565,38 @@ export default function Base64Nexus() {
             {[
               {
                 q: "What is Base64 encoding?",
-                a: "Base64 is a binary-to-text encoding scheme that translates raw bytes into a sequence of 64 standard ASCII characters (A-Z, a-z, 0-9, and two symbols like + and /). It is designed to represent binary data in text-only transmission channels, such as e-mail protocols or JSON APIs."
+                a: "Base64 is a binary-to-text encoding scheme that translates raw bytes into a sequence of 64 standard ASCII characters (A-Z, a-z, 0-9, and two symbols like + and /). It is designed to represent binary data in text-only transmission channels, such as e-mail protocols or JSON APIs.",
               },
               {
                 q: "Why is there a 33% size overhead when encoding?",
-                a: "Base64 represents binary data using 6 bits per character instead of the usual 8 bits in raw bytes. Because 3 bytes (24 bits) map to 4 Base64 characters (24 bits), the output string length is expanded by 4/3, resulting in a 33.3% size overhead compared to the original raw binary data."
+                a: "Base64 represents binary data using 6 bits per character instead of the usual 8 bits in raw bytes. Because 3 bytes (24 bits) map to 4 Base64 characters (24 bits), the output string length is expanded by 4/3, resulting in a 33.3% size overhead compared to the original raw binary data.",
               },
               {
                 q: "What is the difference between standard and URL-Safe Base64?",
-                a: "Standard Base64 contains character codes '+' and '/' which have reserved roles in URL structures. URL-safe Base64 substitutes '+' with '-' and '/' with '_', making the output safe to include in URL search queries and REST parameters. Additionally, padding characters ('=') are often omitted in URL-safe base64."
+                a: "Standard Base64 contains character codes '+' and '/' which have reserved roles in URL structures. URL-safe Base64 substitutes '+' with '-' and '/' with '_', making the output safe to include in URL search queries and REST parameters. Additionally, padding characters ('=') are often omitted in URL-safe base64.",
               },
               {
                 q: "Can custom alphabets be used?",
-                a: "Yes! Custom alphabets let developers map binary bytes into their own sequence of 64 characters. This is often used as a lightweight cipher, a custom obfuscation scheme, or to adjust symbol usage for specific parser constraints."
-              }
+                a: "Yes! Custom alphabets let developers map binary bytes into their own sequence of 64 characters. This is often used as a lightweight cipher, a custom obfuscation scheme, or to adjust symbol usage for specific parser constraints.",
+              },
             ].map((faq, idx) => (
               <div
                 key={idx}
                 className="border border-gray-150 dark:border-gray-800/70 rounded-2xl overflow-hidden bg-gray-50/30 dark:bg-gray-950/10"
               >
                 <button
-                  onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
+                  onClick={() =>
+                    setOpenFaqIndex(openFaqIndex === idx ? null : idx)
+                  }
                   className="w-full text-left px-5 py-4 font-bold text-gray-800 dark:text-gray-200 hover:text-brandColor transition-colors flex justify-between items-center cursor-pointer text-[13px] md:text-[15px]"
                 >
                   <span>{faq.q}</span>
-                  <ChevronDown className={cn("w-4 h-4 text-gray-400 transition-all", openFaqIndex === idx && "rotate-180")} />
+                  <ChevronDown
+                    className={cn(
+                      "w-4 h-4 text-gray-400 transition-all",
+                      openFaqIndex === idx && "rotate-180",
+                    )}
+                  />
                 </button>
                 {openFaqIndex === idx && (
                   <div className="px-5 pb-4 text-[12px] md:text-[14px] text-gray-500 dark:text-gray-400 leading-relaxed font-medium border-t border-gray-150 dark:border-gray-800/40 pt-3.5 animate-fadeIn">
@@ -1418,7 +1607,6 @@ export default function Base64Nexus() {
             ))}
           </div>
         </div>
-
       </div>
     </ToolPageShell>
   );

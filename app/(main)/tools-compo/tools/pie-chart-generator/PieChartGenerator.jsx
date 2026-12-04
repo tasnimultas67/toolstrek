@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import React, {
+  useState,
+  useMemo,
+  useRef,
+  useCallback,
+  useEffect,
+} from "react";
 import { toast } from "sonner";
 import {
   PieChart,
@@ -100,7 +106,7 @@ export default function PieChartGenerator() {
 
   // ── Data ───────────────────────────────────────────────────────────────────
   const [slices, setSlices] = useState(() =>
-    makeSlices(SAMPLE_DATASETS[0].slices)
+    makeSlices(SAMPLE_DATASETS[0].slices),
   );
   const [paletteId, setPaletteId] = useState(DEFAULT_PALETTE_ID);
   const [sortDescending, setSortDescending] = useState(false);
@@ -149,12 +155,12 @@ export default function PieChartGenerator() {
   // ── Derived geometry ───────────────────────────────────────────────────────
   const { slices: computedSlices, total } = useMemo(
     () => computeSlices(slices, { startAngle, clockwise, gapAngle }),
-    [slices, startAngle, clockwise, gapAngle]
+    [slices, startAngle, clockwise, gapAngle],
   );
 
   const topSlice = computedSlices.reduce(
     (best, s) => (s.value > (best?.value ?? -Infinity) ? s : best),
-    null
+    null,
   );
 
   // ── Handlers ───────────────────────────────────────────────────────────────
@@ -186,20 +192,20 @@ export default function PieChartGenerator() {
 
   const updateSlice = (id, key, value) => {
     setSlices((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, [key]: value } : s))
+      prev.map((s) => (s.id === id ? { ...s, [key]: value } : s)),
     );
   };
 
   const toggleExplode = (id) => {
     setSlices((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, exploded: !s.exploded } : s))
+      prev.map((s) => (s.id === id ? { ...s, exploded: !s.exploded } : s)),
     );
   };
 
   const applyPalette = useCallback((id) => {
     setPaletteId(id);
     setSlices((prev) =>
-      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) }))
+      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) })),
     );
   }, []);
 
@@ -220,19 +226,20 @@ export default function PieChartGenerator() {
           value: row.value,
           color: getPaletteColor(paletteId, index),
           exploded: false,
-        }))
+        })),
       );
-      const baseName = String(fileName || "").replace(/\.[^.]+$/, "").trim();
+      const baseName = String(fileName || "")
+        .replace(/\.[^.]+$/, "")
+        .trim();
       setTitle(baseName || `${rows.length} slices`);
       setSubtitle(`${rows.length} slices · imported data`);
       setSortDescending(false);
     },
-    [paletteId]
+    [paletteId],
   );
 
   const handleRandomize = () => {
-    const randomPalette =
-      PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    const randomPalette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
     applyPalette(randomPalette.id);
     toast.success(`Random palette: ${randomPalette.name}`);
   };
@@ -284,7 +291,7 @@ export default function PieChartGenerator() {
   const handleCopyCsv = async () => {
     try {
       await navigator.clipboard.writeText(
-        slicesToCsv(computedSlices, total, decimals)
+        slicesToCsv(computedSlices, total, decimals),
       );
       setCopiedData(true);
       toast.success("Chart data copied as CSV");
@@ -387,17 +394,17 @@ export default function PieChartGenerator() {
           ? `${formatNumber(slice.percent, decimals)}%`
           : undefined,
       })),
-    [computedSlices, showLegendValues, decimals]
+    [computedSlices, showLegendValues, decimals],
   );
 
   const formatSliceLabel = useCallback(
     (slice) => getLabelText(slice, labelFormat, decimals),
-    [labelFormat, decimals]
+    [labelFormat, decimals],
   );
 
   const formatSliceValue = useCallback(
     (value) => formatNumber(value, decimals),
-    [decimals]
+    [decimals],
   );
 
   const getExportOptions = useCallback(
@@ -427,7 +434,7 @@ export default function PieChartGenerator() {
       transparentBg,
       textColor,
       mutedColor,
-    ]
+    ],
   );
 
   const activeChartTab = CHART_TYPES.find((t) => t.id === chartType);
@@ -435,16 +442,8 @@ export default function PieChartGenerator() {
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-6 w-full mx-auto mb-8">
+      <div className="flex flex-col gap-6 w-full mx-auto mb-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
-            <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">
-              Design &amp; Data Viz Tools
-            </span>
-          </div>
-
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -485,21 +484,6 @@ export default function PieChartGenerator() {
               className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800"
             />
           </div>
-        </div>
-
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <PieChart className="w-3.5 h-3.5 text-brandColor" />
-            <span>Pie &amp; Donut Chart Studio</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            Pie Chart Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Build clean, presentation-ready pie and donut charts in seconds.
-            Enter your data, pick a palette, fine-tune labels and legend, then
-            export a crisp PNG or scalable SVG — all 100% in your browser.
-          </p>
         </div>
       </div>
 
@@ -647,11 +631,7 @@ export default function PieChartGenerator() {
                 onClick={handleDownloadPng}
                 primary
               />
-              <ToolBtn
-                icon={Spline}
-                label="SVG"
-                onClick={handleDownloadSvg}
-              />
+              <ToolBtn icon={Spline} label="SVG" onClick={handleDownloadSvg} />
               <ToolBtn
                 icon={copiedSvg ? Check : Copy}
                 label={copiedSvg ? "Copied" : "Copy SVG"}
@@ -1013,7 +993,9 @@ function DataPanel({
                 </span>
                 <span
                   className={`text-[11px] font-semibold ${
-                    active ? "text-brandColor" : "text-gray-600 dark:text-gray-300"
+                    active
+                      ? "text-brandColor"
+                      : "text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {palette.name}
@@ -1049,14 +1031,18 @@ function DataPanel({
                 <input
                   type="color"
                   value={slice.color}
-                  onChange={(e) => updateSlice(slice.id, "color", e.target.value)}
+                  onChange={(e) =>
+                    updateSlice(slice.id, "color", e.target.value)
+                  }
                   className="w-7 h-7 rounded-lg border-0 bg-transparent p-0 cursor-pointer shrink-0"
                   title="Slice colour"
                 />
                 <input
                   type="text"
                   value={slice.label}
-                  onChange={(e) => updateSlice(slice.id, "label", e.target.value)}
+                  onChange={(e) =>
+                    updateSlice(slice.id, "label", e.target.value)
+                  }
                   placeholder="Label"
                   className="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs text-gray-800 dark:text-gray-100 outline-none focus:border-brandColor"
                 />
@@ -1081,7 +1067,9 @@ function DataPanel({
                       ? "bg-brandColor/15 text-brandColor"
                       : "text-gray-400 hover:text-brandColor hover:bg-brandColor/10"
                   }`}
-                  title={slice.exploded ? "Pull slice back in" : "Pull slice out"}
+                  title={
+                    slice.exploded ? "Pull slice back in" : "Pull slice out"
+                  }
                 >
                   <Crosshair className="w-3.5 h-3.5" />
                 </button>
@@ -1269,8 +1257,16 @@ function StylePanel({
       <div>
         <SectionLabel icon={Sun}>Canvas theme</SectionLabel>
         <div className="grid grid-cols-3 gap-2 mb-3">
-          <ThemeBtn label="Light" icon={Sun} onClick={() => applyTheme("light")} />
-          <ThemeBtn label="Dark" icon={Moon} onClick={() => applyTheme("dark")} />
+          <ThemeBtn
+            label="Light"
+            icon={Sun}
+            onClick={() => applyTheme("light")}
+          />
+          <ThemeBtn
+            label="Dark"
+            icon={Moon}
+            onClick={() => applyTheme("dark")}
+          />
           <ThemeBtn
             label="Transparent"
             icon={Eye}
@@ -1485,8 +1481,8 @@ function LegendPanel({
 
       <div className="rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-3 text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
         <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />
-        Place the legend on the right or left for tall charts, and on the
-        bottom or top for wide, presentation-style slides.
+        Place the legend on the right or left for tall charts, and on the bottom
+        or top for wide, presentation-style slides.
       </div>
     </div>
   );

@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import ToolPageShell from "../../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
@@ -195,13 +200,17 @@ function Metric({ icon: Icon, label, value, sub, tone = "rose" }) {
   const tones = {
     rose: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300",
     pink: "bg-pink-50 text-pink-700 dark:bg-pink-950/40 dark:text-pink-300",
-    violet: "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300",
-    amber: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
+    violet:
+      "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300",
+    amber:
+      "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
   };
   return (
     <div className="rounded-2xl border border-slate-100 bg-white/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
       <div className="flex items-center gap-1.5">
-        <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${tones[tone]}`}>
+        <span
+          className={`flex h-6 w-6 items-center justify-center rounded-lg ${tones[tone]}`}
+        >
           <Icon className="h-3 w-3" aria-hidden="true" />
         </span>
         <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -271,12 +280,14 @@ export default function PregnancyDueDateCalculator() {
     [form, assessmentDate],
   );
 
-  const activeMode = PREGNANCY_MODES.find((mode) => mode.id === form.mode) || PREGNANCY_MODES[0];
+  const activeMode =
+    PREGNANCY_MODES.find((mode) => mode.id === form.mode) || PREGNANCY_MODES[0];
   const errors = result.errors || {};
   const errorList = Object.values(errors);
   const activeSettingCount =
-    Object.keys(DEFAULT_DISPLAY).filter((key) => display[key] !== DEFAULT_DISPLAY[key])
-      .length + (assessmentDate !== localTodayISO() ? 1 : 0);
+    Object.keys(DEFAULT_DISPLAY).filter(
+      (key) => display[key] !== DEFAULT_DISPLAY[key],
+    ).length + (assessmentDate !== localTodayISO() ? 1 : 0);
 
   const update = (patch) => setForm((current) => ({ ...current, ...patch }));
   const updateDisplay = (patch) =>
@@ -310,7 +321,9 @@ export default function PregnancyDueDateCalculator() {
       }
       toast.success("Pregnancy summary copied to clipboard.");
     } catch {
-      toast.error("Copy failed. Your browser may be blocking clipboard access.");
+      toast.error(
+        "Copy failed. Your browser may be blocking clipboard access.",
+      );
     }
   };
 
@@ -340,77 +353,8 @@ export default function PregnancyDueDateCalculator() {
 
   return (
     <ToolPageShell widthClassName="max-w-none">
-      <div className="mx-auto w-full space-y-7 pb-12 lg:w-11/12">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 p-6 text-white shadow-xl shadow-rose-500/15 sm:p-9">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-fuchsia-300/20 blur-2xl" />
-          <div className="pointer-events-none absolute right-8 top-8 hidden h-24 w-40 rounded-full border border-dashed border-white/25 lg:block" />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-rose-50 backdrop-blur-sm">
-              <Baby className="h-3.5 w-3.5" aria-hidden="true" />
-              Pregnancy timing studio
-            </span>
-            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              Pregnancy Due Date Calculator
-            </h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-rose-50/95 sm:text-base">
-              Estimate your due date from your last period, conception, an ultrasound scan or
-              an IVF transfer. See gestational age, trimester progress, milestone windows and
-              a complete week-by-week timeline — all calculated privately in your browser.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "4 dating methods",
-                "Gestational age",
-                "Milestone calendar",
-                "Calendar export",
-                "100% private",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-rose-50 backdrop-blur-sm"
-                >
-                  <CheckCircle2 className="h-3 w-3 text-rose-100" aria-hidden="true" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="pointer-events-none absolute -bottom-4 right-5 hidden w-64 opacity-95 lg:block xl:right-10">
-            <svg viewBox="0 0 260 150" role="img" aria-label="Illustration of a heart and calendar">
-              <circle cx="160" cy="72" r="58" fill="rgba(255,255,255,0.12)" />
-              <circle cx="160" cy="72" r="42" fill="none" stroke="rgba(255,255,255,0.32)" strokeDasharray="4 6" />
-              <g transform="translate(128 34) rotate(-4)">
-                <rect x="0" y="12" width="66" height="60" rx="12" fill="white" opacity="0.95" />
-                <rect x="0" y="12" width="66" height="17" rx="8" fill="#fecdd3" />
-                <rect x="12" y="4" width="5" height="15" rx="2.5" fill="#e11d48" />
-                <rect x="49" y="4" width="5" height="15" rx="2.5" fill="#e11d48" />
-                <circle cx="18" cy="39" r="4" fill="#fb7185" />
-                <circle cx="33" cy="39" r="4" fill="#f9a8d4" />
-                <circle cx="48" cy="39" r="4" fill="#e9d5ff" />
-                <circle cx="18" cy="54" r="4" fill="#f9a8d4" />
-                <circle cx="33" cy="54" r="4" fill="#e9d5ff" />
-                <circle cx="48" cy="54" r="4" fill="#fb7185" />
-              </g>
-              <path
-                d="M61 100c-14-14-27-25-27-39a16 16 0 0 1 28-10 16 16 0 0 1 28 10c0 14-13 25-27 39l-1 1z"
-                fill="white"
-                opacity="0.9"
-              />
-              <path
-                d="M61 95c-10-10-19-19-19-29a9 9 0 0 1 16-5 9 9 0 0 1 16 5c0 10-9 19-19 29l-1 1z"
-                fill="#fb7185"
-                opacity="0.55"
-              />
-              <circle cx="217" cy="30" r="10" fill="#fce7f3" opacity="0.9" />
-              <circle cx="93" cy="23" r="6" fill="#fbcfe8" opacity="0.8" />
-            </svg>
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto w-full space-y-7">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Controls */}
           <div className="space-y-6 lg:col-span-7">
             <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
@@ -463,7 +407,9 @@ export default function PregnancyDueDateCalculator() {
               </div>
 
               <div className="mt-3 rounded-xl bg-rose-50/70 px-3 py-2 text-[11px] leading-relaxed text-rose-800 dark:bg-rose-950/25 dark:text-rose-200 sm:text-xs">
-                <strong className="font-extrabold">{activeMode.tagline}:</strong>{" "}
+                <strong className="font-extrabold">
+                  {activeMode.tagline}:
+                </strong>{" "}
                 {activeMode.description}
               </div>
 
@@ -479,15 +425,24 @@ export default function PregnancyDueDateCalculator() {
                       value={form.lmpDate}
                       min="1900-01-01"
                       max="2100-12-31"
-                      onChange={(event) => update({ lmpDate: event.target.value })}
+                      onChange={(event) =>
+                        update({ lmpDate: event.target.value })
+                      }
                       aria-invalid={Boolean(errors.lmpDate)}
-                      aria-describedby={errors.lmpDate ? "pregnancy-lmp-error" : undefined}
+                      aria-describedby={
+                        errors.lmpDate ? "pregnancy-lmp-error" : undefined
+                      }
                       className={fieldClass(errors.lmpDate)}
                     />
-                    <FieldError id="pregnancy-lmp-error">{errors.lmpDate}</FieldError>
+                    <FieldError id="pregnancy-lmp-error">
+                      {errors.lmpDate}
+                    </FieldError>
                   </div>
                   <div>
-                    <label htmlFor="pregnancy-cycle-length" className={INPUT_LABEL}>
+                    <label
+                      htmlFor="pregnancy-cycle-length"
+                      className={INPUT_LABEL}
+                    >
                       Average cycle length (days)
                     </label>
                     <input
@@ -498,14 +453,18 @@ export default function PregnancyDueDateCalculator() {
                       step={1}
                       inputMode="numeric"
                       value={form.cycleLength}
-                      onChange={(event) => update({ cycleLength: event.target.value })}
+                      onChange={(event) =>
+                        update({ cycleLength: event.target.value })
+                      }
                       aria-invalid={Boolean(errors.cycleLength)}
                       aria-describedby={
                         errors.cycleLength ? "pregnancy-cycle-error" : undefined
                       }
                       className={fieldClass(errors.cycleLength)}
                     />
-                    <FieldError id="pregnancy-cycle-error">{errors.cycleLength}</FieldError>
+                    <FieldError id="pregnancy-cycle-error">
+                      {errors.cycleLength}
+                    </FieldError>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {[26, 28, 30, 32].map((days) => (
                         <button
@@ -524,16 +483,20 @@ export default function PregnancyDueDateCalculator() {
                     </div>
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 sm:col-span-2">
-                    Naegele&apos;s rule adds 280 days to the first day of your last period,
-                    then adjusts for cycles longer or shorter than 28 days. Not sure? Leave
-                    it at 28; an early dating scan can refine the estimate.
+                    Naegele&apos;s rule adds 280 days to the first day of your
+                    last period, then adjusts for cycles longer or shorter than
+                    28 days. Not sure? Leave it at 28; an early dating scan can
+                    refine the estimate.
                   </p>
                 </div>
               )}
 
               {form.mode === "conception" && (
                 <div className="mt-4">
-                  <label htmlFor="pregnancy-conception-date" className={INPUT_LABEL}>
+                  <label
+                    htmlFor="pregnancy-conception-date"
+                    className={INPUT_LABEL}
+                  >
                     Conception date
                   </label>
                   <input
@@ -542,10 +505,14 @@ export default function PregnancyDueDateCalculator() {
                     value={form.conceptionDate}
                     min="1900-01-01"
                     max="2100-12-31"
-                    onChange={(event) => update({ conceptionDate: event.target.value })}
+                    onChange={(event) =>
+                      update({ conceptionDate: event.target.value })
+                    }
                     aria-invalid={Boolean(errors.conceptionDate)}
                     aria-describedby={
-                      errors.conceptionDate ? "pregnancy-conception-error" : undefined
+                      errors.conceptionDate
+                        ? "pregnancy-conception-error"
+                        : undefined
                     }
                     className={fieldClass(errors.conceptionDate)}
                   />
@@ -553,8 +520,9 @@ export default function PregnancyDueDateCalculator() {
                     {errors.conceptionDate}
                   </FieldError>
                   <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Use a known ovulation, insemination or embryo-creation date. Conception
-                    typically happens about two weeks after the first day of your last period.
+                    Use a known ovulation, insemination or embryo-creation date.
+                    Conception typically happens about two weeks after the first
+                    day of your last period.
                   </p>
                 </div>
               )}
@@ -562,7 +530,10 @@ export default function PregnancyDueDateCalculator() {
               {form.mode === "ultrasound" && (
                 <div className="mt-4 space-y-3">
                   <div>
-                    <label htmlFor="pregnancy-scan-date" className={INPUT_LABEL}>
+                    <label
+                      htmlFor="pregnancy-scan-date"
+                      className={INPUT_LABEL}
+                    >
                       Ultrasound scan date
                     </label>
                     <input
@@ -571,16 +542,25 @@ export default function PregnancyDueDateCalculator() {
                       value={form.scanDate}
                       min="1900-01-01"
                       max="2100-12-31"
-                      onChange={(event) => update({ scanDate: event.target.value })}
+                      onChange={(event) =>
+                        update({ scanDate: event.target.value })
+                      }
                       aria-invalid={Boolean(errors.scanDate)}
-                      aria-describedby={errors.scanDate ? "pregnancy-scan-error" : undefined}
+                      aria-describedby={
+                        errors.scanDate ? "pregnancy-scan-error" : undefined
+                      }
                       className={fieldClass(errors.scanDate)}
                     />
-                    <FieldError id="pregnancy-scan-error">{errors.scanDate}</FieldError>
+                    <FieldError id="pregnancy-scan-error">
+                      {errors.scanDate}
+                    </FieldError>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="pregnancy-scan-weeks" className={INPUT_LABEL}>
+                      <label
+                        htmlFor="pregnancy-scan-weeks"
+                        className={INPUT_LABEL}
+                      >
                         Weeks at scan
                       </label>
                       <input
@@ -591,10 +571,14 @@ export default function PregnancyDueDateCalculator() {
                         step={1}
                         inputMode="numeric"
                         value={form.scanWeeks}
-                        onChange={(event) => update({ scanWeeks: event.target.value })}
+                        onChange={(event) =>
+                          update({ scanWeeks: event.target.value })
+                        }
                         aria-invalid={Boolean(errors.scanWeeks)}
                         aria-describedby={
-                          errors.scanWeeks ? "pregnancy-scan-weeks-error" : undefined
+                          errors.scanWeeks
+                            ? "pregnancy-scan-weeks-error"
+                            : undefined
                         }
                         className={fieldClass(errors.scanWeeks)}
                       />
@@ -603,7 +587,10 @@ export default function PregnancyDueDateCalculator() {
                       </FieldError>
                     </div>
                     <div>
-                      <label htmlFor="pregnancy-scan-days" className={INPUT_LABEL}>
+                      <label
+                        htmlFor="pregnancy-scan-days"
+                        className={INPUT_LABEL}
+                      >
                         Days at scan
                       </label>
                       <input
@@ -614,10 +601,14 @@ export default function PregnancyDueDateCalculator() {
                         step={1}
                         inputMode="numeric"
                         value={form.scanDays}
-                        onChange={(event) => update({ scanDays: event.target.value })}
+                        onChange={(event) =>
+                          update({ scanDays: event.target.value })
+                        }
                         aria-invalid={Boolean(errors.scanDays)}
                         aria-describedby={
-                          errors.scanDays ? "pregnancy-scan-days-error" : undefined
+                          errors.scanDays
+                            ? "pregnancy-scan-days-error"
+                            : undefined
                         }
                         className={fieldClass(errors.scanDays)}
                       />
@@ -627,8 +618,9 @@ export default function PregnancyDueDateCalculator() {
                     </div>
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Copy the gestational age printed on the scan report exactly. The
-                    calculator adds the remaining weeks needed to reach 40w 0d.
+                    Copy the gestational age printed on the scan report exactly.
+                    The calculator adds the remaining weeks needed to reach 40w
+                    0d.
                   </p>
                 </div>
               )}
@@ -636,7 +628,10 @@ export default function PregnancyDueDateCalculator() {
               {form.mode === "ivf" && (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="pregnancy-transfer-date" className={INPUT_LABEL}>
+                    <label
+                      htmlFor="pregnancy-transfer-date"
+                      className={INPUT_LABEL}
+                    >
                       Embryo transfer date
                     </label>
                     <input
@@ -645,10 +640,14 @@ export default function PregnancyDueDateCalculator() {
                       value={form.transferDate}
                       min="1900-01-01"
                       max="2100-12-31"
-                      onChange={(event) => update({ transferDate: event.target.value })}
+                      onChange={(event) =>
+                        update({ transferDate: event.target.value })
+                      }
                       aria-invalid={Boolean(errors.transferDate)}
                       aria-describedby={
-                        errors.transferDate ? "pregnancy-transfer-error" : undefined
+                        errors.transferDate
+                          ? "pregnancy-transfer-error"
+                          : undefined
                       }
                       className={fieldClass(errors.transferDate)}
                     />
@@ -657,13 +656,18 @@ export default function PregnancyDueDateCalculator() {
                     </FieldError>
                   </div>
                   <div>
-                    <label htmlFor="pregnancy-embryo-day" className={INPUT_LABEL}>
+                    <label
+                      htmlFor="pregnancy-embryo-day"
+                      className={INPUT_LABEL}
+                    >
                       Embryo stage at transfer
                     </label>
                     <select
                       id="pregnancy-embryo-day"
                       value={form.embryoDay}
-                      onChange={(event) => update({ embryoDay: event.target.value })}
+                      onChange={(event) =>
+                        update({ embryoDay: event.target.value })
+                      }
                       aria-invalid={Boolean(errors.embryoDay)}
                       aria-describedby={
                         errors.embryoDay ? "pregnancy-embryo-error" : undefined
@@ -676,12 +680,15 @@ export default function PregnancyDueDateCalculator() {
                         </option>
                       ))}
                     </select>
-                    <FieldError id="pregnancy-embryo-error">{errors.embryoDay}</FieldError>
+                    <FieldError id="pregnancy-embryo-error">
+                      {errors.embryoDay}
+                    </FieldError>
                   </div>
                   <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 sm:col-span-2">
-                    Day-5 blastocyst transfers use 261 days, day-3 transfers use 263 and
-                    day-6 transfers use 260. Your fertility clinic&apos;s embryology report
-                    is the best source for the transfer date and stage.
+                    Day-5 blastocyst transfers use 261 days, day-3 transfers use
+                    263 and day-6 transfers use 260. Your fertility
+                    clinic&apos;s embryology report is the best source for the
+                    transfer date and stage.
                   </p>
                 </div>
               )}
@@ -696,7 +703,10 @@ export default function PregnancyDueDateCalculator() {
                   className="flex w-full items-center justify-between gap-2 bg-slate-50/80 px-4 py-3 text-left transition hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-800/70"
                 >
                   <span className="flex flex-wrap items-center gap-2 text-[13px] font-extrabold text-slate-800 dark:text-slate-100">
-                    <Settings2 className="h-4 w-4 text-rose-500" aria-hidden="true" />
+                    <Settings2
+                      className="h-4 w-4 text-rose-500"
+                      aria-hidden="true"
+                    />
                     Advanced options
                     {activeSettingCount > 0 && (
                       <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-extrabold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
@@ -719,7 +729,10 @@ export default function PregnancyDueDateCalculator() {
                   >
                     <div>
                       <div className="mb-1.5 flex items-center justify-between gap-2">
-                        <label htmlFor="pregnancy-assessment-date" className={INPUT_LABEL}>
+                        <label
+                          htmlFor="pregnancy-assessment-date"
+                          className={INPUT_LABEL}
+                        >
                           Calculate progress as of
                         </label>
                         <button
@@ -736,10 +749,14 @@ export default function PregnancyDueDateCalculator() {
                         value={assessmentDate}
                         min="1900-01-01"
                         max="2100-12-31"
-                        onChange={(event) => setAssessmentDate(event.target.value)}
+                        onChange={(event) =>
+                          setAssessmentDate(event.target.value)
+                        }
                         aria-invalid={Boolean(errors.referenceDate)}
                         aria-describedby={
-                          errors.referenceDate ? "pregnancy-assessment-error" : undefined
+                          errors.referenceDate
+                            ? "pregnancy-assessment-error"
+                            : undefined
                         }
                         className={fieldClass(errors.referenceDate)}
                       />
@@ -747,8 +764,8 @@ export default function PregnancyDueDateCalculator() {
                         {errors.referenceDate}
                       </FieldError>
                       <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                        Changes gestational age, days-to-go and milestone status. It does
-                        not move the estimated due date.
+                        Changes gestational age, days-to-go and milestone
+                        status. It does not move the estimated due date.
                       </p>
                     </div>
 
@@ -761,19 +778,25 @@ export default function PregnancyDueDateCalculator() {
                       />
                       <Toggle
                         checked={display.showMilestones}
-                        onChange={(value) => updateDisplay({ showMilestones: value })}
+                        onChange={(value) =>
+                          updateDisplay({ showMilestones: value })
+                        }
                         label="Show milestone calendar"
                         description="Screening windows, trimester starts, full term and post-term dates."
                       />
                       <Toggle
                         checked={display.showDating}
-                        onChange={(value) => updateDisplay({ showDating: value })}
+                        onChange={(value) =>
+                          updateDisplay({ showDating: value })
+                        }
                         label="Show conception & dating details"
                         description="LMP equivalent, conception estimate, implantation window and fetal age."
                       />
                       <Toggle
                         checked={display.showFullTerm}
-                        onChange={(value) => updateDisplay({ showFullTerm: value })}
+                        onChange={(value) =>
+                          updateDisplay({ showFullTerm: value })
+                        }
                         label="Show full-term window"
                         description="The 37 to 42-week range when most babies are born."
                       />
@@ -781,8 +804,8 @@ export default function PregnancyDueDateCalculator() {
 
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-                        Display options change the layout only. The due-date maths stays the
-                        same.
+                        Display options change the layout only. The due-date
+                        maths stays the same.
                       </p>
                       <button
                         type="button"
@@ -798,15 +821,21 @@ export default function PregnancyDueDateCalculator() {
               </div>
 
               <p className="mt-4 flex items-start gap-1.5 rounded-xl bg-rose-50/70 px-3 py-2 text-[10px] leading-relaxed text-rose-800 dark:bg-rose-950/25 dark:text-rose-200">
-                <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Every date is calculated locally. Nothing you enter is uploaded, stored or
-                shared.
+                <Info
+                  className="mt-px h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                Every date is calculated locally. Nothing you enter is uploaded,
+                stored or shared.
               </p>
             </section>
 
             <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-rose-500" aria-hidden="true" />
+                <Sparkles
+                  className="h-4 w-4 text-rose-500"
+                  aria-hidden="true"
+                />
                 <h2 className="text-[15px] font-extrabold text-slate-900 dark:text-white lg:text-base">
                   Four ways to date a pregnancy
                 </h2>
@@ -855,7 +884,10 @@ export default function PregnancyDueDateCalculator() {
                 </div>
 
                 {!mounted ? (
-                  <div className="mt-4 animate-pulse space-y-3" aria-hidden="true">
+                  <div
+                    className="mt-4 animate-pulse space-y-3"
+                    aria-hidden="true"
+                  >
                     <div className="h-28 rounded-2xl bg-rose-100/70 dark:bg-slate-800" />
                     <div className="h-16 rounded-2xl bg-rose-100/50 dark:bg-slate-800/60" />
                   </div>
@@ -942,7 +974,11 @@ export default function PregnancyDueDateCalculator() {
                             ? `${Math.abs(result.daysToDue)} days`
                             : `${result.daysToDue} days`
                         }
-                        sub={result.isOverdue ? "After the estimate" : "Calendar days"}
+                        sub={
+                          result.isOverdue
+                            ? "After the estimate"
+                            : "Calendar days"
+                        }
                         tone="pink"
                       />
                       <Metric
@@ -954,13 +990,22 @@ export default function PregnancyDueDateCalculator() {
                       />
                       <Metric
                         icon={CalendarRange}
-                        label={display.showFullTerm ? "Full-term window" : "Due day"}
+                        label={
+                          display.showFullTerm ? "Full-term window" : "Due day"
+                        }
                         value={
                           display.showFullTerm
-                            ? formatDateRange(result.fullTermStart, result.fullTermEnd)
+                            ? formatDateRange(
+                                result.fullTermStart,
+                                result.fullTermEnd,
+                              )
                             : result.dueDay
                         }
-                        sub={display.showFullTerm ? "37 to 42 weeks" : "Estimated date"}
+                        sub={
+                          display.showFullTerm
+                            ? "37 to 42 weeks"
+                            : "Estimated date"
+                        }
                         tone="amber"
                       />
                     </div>
@@ -980,11 +1025,19 @@ export default function PregnancyDueDateCalculator() {
                           <>
                             <div className="flex items-center justify-between gap-2">
                               <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-                                <Milestone className="h-3 w-3" aria-hidden="true" />
-                                {result.currentMilestone ? "Happening now" : "Next milestone"}
+                                <Milestone
+                                  className="h-3 w-3"
+                                  aria-hidden="true"
+                                />
+                                {result.currentMilestone
+                                  ? "Happening now"
+                                  : "Next milestone"}
                               </span>
                               <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[9px] font-bold text-rose-600 dark:bg-rose-950/60 dark:text-rose-300">
-                                {formatDateRange(focusMilestone.startDate, focusMilestone.endDate)}
+                                {formatDateRange(
+                                  focusMilestone.startDate,
+                                  focusMilestone.endDate,
+                                )}
                               </span>
                             </div>
                             <p className="mt-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
@@ -1000,8 +1053,8 @@ export default function PregnancyDueDateCalculator() {
                               All listed milestones have passed
                             </p>
                             <p className="mt-1 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                              Your estimated due date has passed. Your care team can advise on
-                              monitoring and next steps.
+                              Your estimated due date has passed. Your care team
+                              can advise on monitoring and next steps.
                             </p>
                           </>
                         )}
@@ -1014,7 +1067,10 @@ export default function PregnancyDueDateCalculator() {
                         onClick={handleCopy}
                         className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-white px-2.5 py-2.5 text-[11px] font-extrabold text-rose-800 transition hover:bg-rose-50 dark:border-rose-900/60 dark:bg-slate-800 dark:text-rose-200 dark:hover:bg-slate-700"
                       >
-                        <ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ClipboardCopy
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                         Copy summary
                       </button>
                       <button
@@ -1028,9 +1084,13 @@ export default function PregnancyDueDateCalculator() {
                     </div>
 
                     <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                      <Info className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
-                      This is an educational estimate, not medical advice. Your care team&apos;s
-                      dating scan and clinical judgement are the best guide.
+                      <Info
+                        className="mt-px h-3 w-3 shrink-0"
+                        aria-hidden="true"
+                      />
+                      This is an educational estimate, not medical advice. Your
+                      care team&apos;s dating scan and clinical judgement are
+                      the best guide.
                     </p>
                   </>
                 )}
@@ -1040,7 +1100,10 @@ export default function PregnancyDueDateCalculator() {
             {result.ok && display.showDating && (
               <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
                 <div className="flex items-center gap-2">
-                  <HeartPulse className="h-4 w-4 text-rose-500" aria-hidden="true" />
+                  <HeartPulse
+                    className="h-4 w-4 text-rose-500"
+                    aria-hidden="true"
+                  />
                   <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
                     Dating details
                   </h2>
@@ -1067,7 +1130,10 @@ export default function PregnancyDueDateCalculator() {
                       Implantation window
                     </dt>
                     <dd className="mt-0.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                      {formatDateRange(result.implantationStart, result.implantationEnd)}
+                      {formatDateRange(
+                        result.implantationStart,
+                        result.implantationEnd,
+                      )}
                     </dd>
                   </div>
                   <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/40">
@@ -1081,12 +1147,19 @@ export default function PregnancyDueDateCalculator() {
                 </dl>
                 {display.showFullTerm && (
                   <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[10px] leading-relaxed text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">
-                    <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <ShieldCheck
+                      className="mt-px h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
                     Full-term window:{" "}
                     <strong className="font-extrabold">
-                      {formatDateRange(result.fullTermStart, result.fullTermEnd)}
+                      {formatDateRange(
+                        result.fullTermStart,
+                        result.fullTermEnd,
+                      )}
                     </strong>{" "}
-                    — about {formatWeeksDays(259)} to {formatWeeksDays(294)} of pregnancy.
+                    — about {formatWeeksDays(259)} to {formatWeeksDays(294)} of
+                    pregnancy.
                   </p>
                 )}
               </section>
@@ -1094,21 +1167,30 @@ export default function PregnancyDueDateCalculator() {
 
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2">
-                <HeartPulse className="h-4 w-4 text-rose-500" aria-hidden="true" />
+                <HeartPulse
+                  className="h-4 w-4 text-rose-500"
+                  aria-hidden="true"
+                />
                 <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
                   A due date is a window
                 </h2>
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                Only about <strong className="text-slate-800 dark:text-slate-100">4%</strong> of
-                babies arrive on their exact estimated due date. Most are born within two
-                weeks either side, and the 37 to 42-week full-term range matters more than a
-                single day.
+                Only about{" "}
+                <strong className="text-slate-800 dark:text-slate-100">
+                  4%
+                </strong>{" "}
+                of babies arrive on their exact estimated due date. Most are
+                born within two weeks either side, and the 37 to 42-week
+                full-term range matters more than a single day.
               </p>
               <div className="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-[10px] leading-relaxed text-amber-800 dark:bg-amber-950/20 dark:text-amber-200">
-                <Stethoscope className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Bring the dates and method you used to your first antenatal visit so your care
-                team can confirm or adjust the estimate.
+                <Stethoscope
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                Bring the dates and method you used to your first antenatal
+                visit so your care team can confirm or adjust the estimate.
               </div>
             </div>
           </div>
@@ -1120,24 +1202,31 @@ export default function PregnancyDueDateCalculator() {
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
-                  <Milestone className="h-5 w-5 text-rose-500" aria-hidden="true" />
+                  <Milestone
+                    className="h-5 w-5 text-rose-500"
+                    aria-hidden="true"
+                  />
                   <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                     Milestone calendar
                   </h2>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  Typical care windows based on your estimated due date. Your care team may
-                  schedule these differently.
+                  Typical care windows based on your estimated due date. Your
+                  care team may schedule these differently.
                 </p>
               </div>
               <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-                {formatDateRange(result.milestones[0].startDate, result.dueDate)}
+                {formatDateRange(
+                  result.milestones[0].startDate,
+                  result.dueDate,
+                )}
               </span>
             </div>
 
             <ol className="relative mt-4 space-y-2.5 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-slate-200 dark:before:bg-slate-700">
               {result.milestones.map((milestone) => {
-                const status = STATUS_STYLES[milestone.status] || STATUS_STYLES.upcoming;
+                const status =
+                  STATUS_STYLES[milestone.status] || STATUS_STYLES.upcoming;
                 return (
                   <li key={milestone.id} className="relative pl-6">
                     <span
@@ -1156,7 +1245,10 @@ export default function PregnancyDueDateCalculator() {
                         </span>
                       </div>
                       <p className="mt-0.5 text-[10px] font-bold text-rose-600 dark:text-rose-300">
-                        {formatDateRange(milestone.startDate, milestone.endDate)}
+                        {formatDateRange(
+                          milestone.startDate,
+                          milestone.endDate,
+                        )}
                       </p>
                       <p className="mt-1 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
                         {milestone.description}
@@ -1195,15 +1287,19 @@ export default function PregnancyDueDateCalculator() {
         {/* Formula */}
         <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
           <div className="flex items-center gap-2">
-            <CalendarHeart className="h-5 w-5 text-rose-500" aria-hidden="true" />
+            <CalendarHeart
+              className="h-5 w-5 text-rose-500"
+              aria-hidden="true"
+            />
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
               How the due date is calculated
             </h2>
           </div>
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            Every method answers the same question from a different starting clue. The
-            calculator converts the clue into a 40-week gestational timeline, then derives
-            your current week, trimester and milestone dates from it.
+            Every method answers the same question from a different starting
+            clue. The calculator converts the clue into a 40-week gestational
+            timeline, then derives your current week, trimester and milestone
+            dates from it.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -1215,7 +1311,8 @@ export default function PregnancyDueDateCalculator() {
                 Naegele&apos;s rule
               </h3>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                LMP + 280 days, shifted by the difference between your cycle and 28 days.
+                LMP + 280 days, shifted by the difference between your cycle and
+                28 days.
               </p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
@@ -1226,8 +1323,8 @@ export default function PregnancyDueDateCalculator() {
                 38 weeks
               </h3>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                Conception date + 266 days, because gestational age starts about two weeks
-                earlier.
+                Conception date + 266 days, because gestational age starts about
+                two weeks earlier.
               </p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
@@ -1238,7 +1335,8 @@ export default function PregnancyDueDateCalculator() {
                 Scan dating
               </h3>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                Scan date + (280 days − the scan&apos;s gestational age in days).
+                Scan date + (280 days − the scan&apos;s gestational age in
+                days).
               </p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
@@ -1249,7 +1347,8 @@ export default function PregnancyDueDateCalculator() {
                 Transfer dating
               </h3>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                Transfer date + (266 days − embryo age in days): 263, 261 or 260 days.
+                Transfer date + (266 days − embryo age in days): 263, 261 or 260
+                days.
               </p>
             </div>
           </div>
@@ -1266,14 +1365,17 @@ export default function PregnancyDueDateCalculator() {
         <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="border-b border-slate-100 p-5 dark:border-slate-800 sm:p-7">
             <div className="flex items-center gap-2">
-              <HelpCircle className="h-5 w-5 text-rose-500" aria-hidden="true" />
+              <HelpCircle
+                className="h-5 w-5 text-rose-500"
+                aria-hidden="true"
+              />
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Pregnancy Due Date Calculator FAQ
               </h2>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              The questions people ask most about dating a pregnancy, scan accuracy and what
-              the milestone dates really mean.
+              The questions people ask most about dating a pregnancy, scan
+              accuracy and what the milestone dates really mean.
             </p>
           </div>
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1313,9 +1415,10 @@ export default function PregnancyDueDateCalculator() {
         </section>
 
         <p className="mx-auto max-w-3xl text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-          Due dates are estimates, not diagnoses. Ultrasound dating, IVF protocols and
-          antenatal schedules vary by country and clinic. Always confirm your due date,
-          screening windows and care plan with a qualified healthcare professional.
+          Due dates are estimates, not diagnoses. Ultrasound dating, IVF
+          protocols and antenatal schedules vary by country and clinic. Always
+          confirm your due date, screening windows and care plan with a
+          qualified healthcare professional.
         </p>
       </div>
     </ToolPageShell>

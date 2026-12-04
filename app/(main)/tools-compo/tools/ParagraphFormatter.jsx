@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import {
   AlignLeft,
   AlignCenter,
   AlignRight,
   AlignJustify,
-  Trash2,
-  Sparkles,
   Copy,
   Download,
   Upload,
@@ -15,15 +13,10 @@ import {
   Settings2,
   FileText,
   ChevronDown,
-  CaseSensitive,
-  ArrowUpAZ,
-  List,
   FileCode,
   Eye,
-  RefreshCw,
   BookOpen,
-  ClipboardCheck,
-  AlertCircle
+  AlertCircle,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 
@@ -106,36 +99,58 @@ export default function ParagraphFormatter() {
   // Case style helper algorithms
   const toSentenceCase = (str) => {
     if (!str) return "";
-    return str.split("\n").map(line => {
-      if (!line) return "";
-      // Matches start of text or any char after sentence delimiters (. ! ?), followed by spaces
-      return line.replace(/(?:^|[.!?]\s+)([a-z])/g, (match) => match.toUpperCase());
-    }).join("\n");
+    return str
+      .split("\n")
+      .map((line) => {
+        if (!line) return "";
+        // Matches start of text or any char after sentence delimiters (. ! ?), followed by spaces
+        return line.replace(/(?:^|[.!?]\s+)([a-z])/g, (match) =>
+          match.toUpperCase(),
+        );
+      })
+      .join("\n");
   };
 
   const toTitleCase = (str) => {
     if (!str) return "";
-    const smallWords = /^(a|an|and|as|at|but|by|en|for|if|in|of|on|or|the|to|v\.?|via|vs\.?)$/i;
-    return str.split("\n").map(line => {
-      return line.split(/\s+/).map((word, index, arr) => {
-        if (!word) return "";
-        const cleanWord = word.replace(/[^a-zA-Z]/g, "");
-        if (index > 0 && index < arr.length - 1 && smallWords.test(cleanWord)) {
-          return word.toLowerCase();
-        }
-        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-      }).join(" ");
-    }).join("\n");
+    const smallWords =
+      /^(a|an|and|as|at|but|by|en|for|if|in|of|on|or|the|to|v\.?|via|vs\.?)$/i;
+    return str
+      .split("\n")
+      .map((line) => {
+        return line
+          .split(/\s+/)
+          .map((word, index, arr) => {
+            if (!word) return "";
+            const cleanWord = word.replace(/[^a-zA-Z]/g, "");
+            if (
+              index > 0 &&
+              index < arr.length - 1 &&
+              smallWords.test(cleanWord)
+            ) {
+              return word.toLowerCase();
+            }
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+          })
+          .join(" ");
+      })
+      .join("\n");
   };
 
   const toCapitalizeEachWord = (str) => {
     if (!str) return "";
-    return str.split("\n").map(line => {
-      return line.split(/\s+/).map(word => {
-        if (!word) return "";
-        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-      }).join(" ");
-    }).join("\n");
+    return str
+      .split("\n")
+      .map((line) => {
+        return line
+          .split(/\s+/)
+          .map((word) => {
+            if (!word) return "";
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+          })
+          .join(" ");
+      })
+      .join("\n");
   };
 
   // Main Live Formatter Logic
@@ -234,7 +249,7 @@ export default function ParagraphFormatter() {
     trimLines,
     collapseSpaces,
     removeBlankLines,
-    mergeLineBreaks
+    mergeLineBreaks,
   ]);
 
   // Syllables count estimator
@@ -258,7 +273,7 @@ export default function ParagraphFormatter() {
         paragraphs: 0,
         readingTime: "0 sec",
         readabilityScore: 100,
-        readabilityGrade: "N/A"
+        readabilityGrade: "N/A",
       };
     }
 
@@ -266,28 +281,37 @@ export default function ParagraphFormatter() {
     const charsWithSpaces = inputText.length;
     const charsWithoutSpaces = inputText.replace(/\s/g, "").length;
     const words = cleanText.split(/\s+/).length;
-    const sentences = cleanText.split(/[.!?]+/).filter(s => s.trim().length > 0).length || 1;
-    const paragraphs = cleanText.split(/\n\n+/).filter(p => p.trim().length > 0).length || 1;
+    const sentences =
+      cleanText.split(/[.!?]+/).filter((s) => s.trim().length > 0).length || 1;
+    const paragraphs =
+      cleanText.split(/\n\n+/).filter((p) => p.trim().length > 0).length || 1;
 
     // Reading time (average 200 words per minute)
     const readingTimeSeconds = Math.round((words / 200) * 60);
-    const readingTime = readingTimeSeconds < 60 ? `${readingTimeSeconds} sec` : `${Math.ceil(words / 200)} min`;
+    const readingTime =
+      readingTimeSeconds < 60
+        ? `${readingTimeSeconds} sec`
+        : `${Math.ceil(words / 200)} min`;
 
     // Readability rating
     let totalSyllables = 0;
-    cleanText.split(/\s+/).forEach(w => {
+    cleanText.split(/\s+/).forEach((w) => {
       totalSyllables += countSyllables(w);
     });
 
-    const score = 206.835 - 1.015 * (words / sentences) - 84.6 * (totalSyllables / words);
+    const score =
+      206.835 - 1.015 * (words / sentences) - 84.6 * (totalSyllables / words);
     const readabilityScore = Math.max(0, Math.min(100, Math.round(score)));
 
     let readabilityGrade = "Standard";
     if (readabilityScore >= 90) readabilityGrade = "Very Easy (5th Grade)";
     else if (readabilityScore >= 80) readabilityGrade = "Easy (6th Grade)";
-    else if (readabilityScore >= 70) readabilityGrade = "Fairly Easy (7th Grade)";
-    else if (readabilityScore >= 60) readabilityGrade = "Standard (8th-9th Grade)";
-    else if (readabilityScore >= 50) readabilityGrade = "Fairly Difficult (High School)";
+    else if (readabilityScore >= 70)
+      readabilityGrade = "Fairly Easy (7th Grade)";
+    else if (readabilityScore >= 60)
+      readabilityGrade = "Standard (8th-9th Grade)";
+    else if (readabilityScore >= 50)
+      readabilityGrade = "Fairly Difficult (High School)";
     else if (readabilityScore >= 30) readabilityGrade = "Difficult (College)";
     else readabilityGrade = "Very Difficult (Graduate)";
 
@@ -299,18 +323,23 @@ export default function ParagraphFormatter() {
       paragraphs,
       readingTime,
       readabilityScore,
-      readabilityGrade
+      readabilityGrade,
     };
   }, [inputText]);
 
   // Map visual bottom margins
   const spacingStyle = useMemo(() => {
     switch (paragraphSpacing) {
-      case "none": return "0px";
-      case "small": return "12px";
-      case "medium": return "20px";
-      case "large": return "32px";
-      default: return "20px";
+      case "none":
+        return "0px";
+      case "small":
+        return "12px";
+      case "medium":
+        return "20px";
+      case "large":
+        return "32px";
+      default:
+        return "20px";
     }
   }, [paragraphSpacing]);
 
@@ -333,16 +362,30 @@ export default function ParagraphFormatter() {
     let inlineStyle = "";
     if (alignment !== "left") inlineStyle += `text-align: ${alignment}; `;
     if (lineSpacing !== "1.0") inlineStyle += `line-height: ${lineSpacing}; `;
-    if (spacingStyle !== "0px") inlineStyle += `margin-bottom: ${spacingStyle}; `;
-    if (textIndentStyle !== "0px") inlineStyle += `text-indent: ${textIndentStyle}; `;
+    if (spacingStyle !== "0px")
+      inlineStyle += `margin-bottom: ${spacingStyle}; `;
+    if (textIndentStyle !== "0px")
+      inlineStyle += `text-indent: ${textIndentStyle}; `;
 
     const styleAttr = inlineStyle ? ` style="${inlineStyle.trim()}"` : "";
-    const paragraphs = formattedText.split(paragraphSpacing === "none" ? "\n" : "\n\n");
+    const paragraphs = formattedText.split(
+      paragraphSpacing === "none" ? "\n" : "\n\n",
+    );
 
     return paragraphs
-      .map((p) => `<p${styleAttr}>${p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`)
+      .map(
+        (p) =>
+          `<p${styleAttr}>${p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`,
+      )
       .join("\n");
-  }, [formattedText, alignment, lineSpacing, spacingStyle, textIndentStyle, paragraphSpacing]);
+  }, [
+    formattedText,
+    alignment,
+    lineSpacing,
+    spacingStyle,
+    textIndentStyle,
+    paragraphSpacing,
+  ]);
 
   // Handle visual, raw text or HTML copies
   const handleCopy = () => {
@@ -361,13 +404,16 @@ export default function ParagraphFormatter() {
 
   // Download files
   const handleDownload = () => {
-    const textToDownload = activeTab === "html" ? htmlOutputString : formattedText;
+    const textToDownload =
+      activeTab === "html" ? htmlOutputString : formattedText;
     if (!textToDownload.trim()) return;
 
     const fileType = activeTab === "html" ? "text/html" : "text/plain";
     const extension = activeTab === "html" ? "html" : "txt";
 
-    const blob = new Blob([textToDownload], { type: `${fileType};charset=utf-8` });
+    const blob = new Blob([textToDownload], {
+      type: `${fileType};charset=utf-8`,
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -385,33 +431,13 @@ export default function ParagraphFormatter() {
   const lineCount = inputText.split("\n").length || 1;
 
   return (
-    <ToolPageShell className="px-3 py-6 max-w-7xl mx-auto">
+    <ToolPageShell className="max-w-7xl mx-auto">
       {/* Container wrapper enforcing minimum responsive font sizes */}
       <div className="flex flex-col gap-6 text-[12px] md:text-[14px]">
-        
-        {/* Page Header */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-brandColor/15 rounded-xl border border-brandColor/20 text-brandColor">
-              <AlignLeft className="w-6 h-6 md:w-7 md:h-7" />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Paragraph Formatter & Aligner
-              </h1>
-              <p className="text-[12px] md:text-[14px] text-gray-500 dark:text-gray-400">
-                Format, align, clean, indent, and adjust line spacing of text blocks with professional controls.
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* Outer Grid Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-          
           {/* Format Options Sidebar */}
           <div className="lg:col-span-1 bg-white dark:bg-gray-900/60 backdrop-blur-md p-5 rounded-2xl border border-gray-200 dark:border-gray-800 flex flex-col gap-5">
-            
             <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-gray-800">
               <span className="font-semibold text-gray-900 dark:text-white flex items-center gap-2 text-[12px] md:text-[14px]">
                 <Settings2 className="w-4 h-4 text-brandColor" />
@@ -429,7 +455,7 @@ export default function ParagraphFormatter() {
                   { value: "left", icon: AlignLeft, title: "Left" },
                   { value: "center", icon: AlignCenter, title: "Center" },
                   { value: "right", icon: AlignRight, title: "Right" },
-                  { value: "justify", icon: AlignJustify, title: "Justify" }
+                  { value: "justify", icon: AlignJustify, title: "Justify" },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
@@ -567,8 +593,12 @@ export default function ParagraphFormatter() {
                   <option value="none">No Sorting</option>
                   <option value="asc">Alphabetical (A - Z)</option>
                   <option value="desc">Alphabetical (Z - A)</option>
-                  <option value="length-asc">Length (Shortest to Longest)</option>
-                  <option value="length-desc">Length (Longest to Shortest)</option>
+                  <option value="length-asc">
+                    Length (Shortest to Longest)
+                  </option>
+                  <option value="length-desc">
+                    Length (Longest to Shortest)
+                  </option>
                 </select>
                 <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3 top-3.5 pointer-events-none" />
               </div>
@@ -668,15 +698,12 @@ export default function ParagraphFormatter() {
                 Clear All
               </button>
             </div>
-
           </div>
 
           {/* Editors Workspace Section */}
           <div className="lg:col-span-3 flex flex-col gap-4">
-            
             {/* Top Toolbar panel */}
             <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-gray-900/60 backdrop-blur-md p-3.5 rounded-2xl border border-gray-200 dark:border-gray-800">
-              
               {/* File Upload trigger */}
               <div className="flex items-center gap-2">
                 <label className="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2.5 rounded-xl font-medium border border-gray-300 dark:border-gray-700 transition-colors cursor-pointer text-[12px] md:text-[14px]">
@@ -732,7 +759,6 @@ export default function ParagraphFormatter() {
 
             {/* Dual Panel Editor Canvas */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-[450px] md:h-[550px]">
-              
               {/* Left Panel: Raw text input */}
               <div
                 className={`flex flex-col bg-[#1e1e1e] rounded-2xl border border-gray-800/80 overflow-hidden h-full ${
@@ -752,17 +778,18 @@ export default function ParagraphFormatter() {
 
                 {/* Input Body (Gutter + Textarea) */}
                 <div className="flex flex-1 overflow-hidden">
-                  
                   {/* Dynamic gutter counter */}
                   <div
                     ref={inputGutterRef}
                     className="select-none text-right pr-3 text-gray-600 font-mono py-4 border-r border-gray-800/40 bg-[#161616] overflow-hidden w-12 text-[12px] md:text-[14px] h-full flex-shrink-0"
                   >
-                    {Array.from({ length: Math.max(1, lineCount) }).map((_, idx) => (
-                      <div key={idx} className="h-[21px] leading-[21px]">
-                        {idx + 1}
-                      </div>
-                    ))}
+                    {Array.from({ length: Math.max(1, lineCount) }).map(
+                      (_, idx) => (
+                        <div key={idx} className="h-[21px] leading-[21px]">
+                          {idx + 1}
+                        </div>
+                      ),
+                    )}
                   </div>
 
                   {/* Textarea */}
@@ -786,13 +813,12 @@ export default function ParagraphFormatter() {
               >
                 {/* Output Header with tabs */}
                 <div className="flex items-center justify-between px-3 py-2 bg-[#f8f9fa] dark:bg-[#090d13] border-b border-gray-200 dark:border-gray-900 select-none">
-                  
                   {/* Tab switches */}
                   <div className="flex bg-gray-200/60 dark:bg-gray-950 p-0.5 rounded-lg border border-gray-300 dark:border-gray-800">
                     {[
                       { key: "preview", label: "Visual Preview", icon: Eye },
                       { key: "plain", label: "Plain Text", icon: FileText },
-                      { key: "html", label: "HTML Source", icon: FileCode }
+                      { key: "html", label: "HTML Source", icon: FileCode },
                     ].map((tab) => {
                       const TabIcon = tab.icon;
                       return (
@@ -852,7 +878,7 @@ export default function ParagraphFormatter() {
                                 textAlign: alignment,
                                 lineHeight: parseFloat(lineSpacing),
                                 marginBottom: spacingStyle,
-                                textIndent: textIndentStyle
+                                textIndent: textIndentStyle,
                               }}
                             >
                               {paragraph}
@@ -894,7 +920,6 @@ export default function ParagraphFormatter() {
                   )}
                 </div>
               </div>
-
             </div>
 
             {/* Statistics Dashboard Panel */}
@@ -906,19 +931,24 @@ export default function ParagraphFormatter() {
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                
                 {[
                   { label: "Words", value: stats.words },
                   { label: "Paragraphs", value: stats.paragraphs },
                   { label: "Sentences", value: stats.sentences },
                   { label: "Characters (all)", value: stats.charsWithSpaces },
                   { label: "Read Time", value: stats.readingTime },
-                  { label: "Readability", value: stats.readabilityGrade, isFullWidth: true }
+                  {
+                    label: "Readability",
+                    value: stats.readabilityGrade,
+                    isFullWidth: true,
+                  },
                 ].map((stat, idx) => (
                   <div
                     key={idx}
                     className={`bg-gray-50 dark:bg-gray-950 p-3 rounded-xl border border-gray-150 dark:border-gray-850 flex flex-col justify-center ${
-                      stat.isFullWidth ? "col-span-2 sm:col-span-1 lg:col-span-2" : ""
+                      stat.isFullWidth
+                        ? "col-span-2 sm:col-span-1 lg:col-span-2"
+                        : ""
                     }`}
                   >
                     <span className="text-gray-400 dark:text-gray-500 text-[10px] md:text-[11px] uppercase tracking-wider font-semibold">
@@ -929,13 +959,10 @@ export default function ParagraphFormatter() {
                     </span>
                   </div>
                 ))}
-
               </div>
             </div>
-
           </div>
         </div>
-
       </div>
     </ToolPageShell>
   );

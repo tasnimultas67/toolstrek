@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import React, {
+  useState,
+  useMemo,
+  useRef,
+  useCallback,
+  useEffect,
+} from "react";
 import { toast } from "sonner";
 import {
   Orbit,
@@ -70,9 +76,7 @@ import {
   DEFAULT_CHART_HEIGHT,
   DEFAULT_CHART_WIDTH,
 } from "./polarChartEngine";
-import {
-  MAX_IMPORT_ROWS,
-} from "../_shared/chartImport";
+import { MAX_IMPORT_ROWS } from "../_shared/chartImport";
 import ChartDataImport from "../_shared/ChartDataImport";
 import ChartPreview from "../_shared/charts/ChartPreview";
 import PolarChartView from "../_shared/charts/PolarChartView";
@@ -90,7 +94,8 @@ const createId = (prefix = "id") =>
   `${prefix}-${Date.now().toString(36)}-${idCounter++}`;
 
 const DEFAULT_DATASET =
-  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) || SAMPLE_DATASETS[0];
+  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) ||
+  SAMPLE_DATASETS[0];
 
 // Coerce any user input into a safe, finite, non-negative number.
 function toNumber(value) {
@@ -134,7 +139,7 @@ export default function PolarChartGenerator() {
   // ── Data ───────────────────────────────────────────────────────────────────
   const initial = useMemo(
     () => makeFromDataset(DEFAULT_DATASET, DEFAULT_PALETTE_ID),
-    []
+    [],
   );
   const [slices, setSlices] = useState(initial);
   const [paletteId, setPaletteId] = useState(DEFAULT_PALETTE_ID);
@@ -185,7 +190,7 @@ export default function PolarChartGenerator() {
   // ── Title ──────────────────────────────────────────────────────────────────
   const [title, setTitle] = useState(DEFAULT_DATASET.name);
   const [subtitle, setSubtitle] = useState(
-    `Sessions per month · ${DEFAULT_DATASET.slices.length} channels`
+    `Sessions per month · ${DEFAULT_DATASET.slices.length} channels`,
   );
 
   // ── Canvas / theme ─────────────────────────────────────────────────────────
@@ -210,16 +215,21 @@ export default function PolarChartGenerator() {
   const orderedSlices = useMemo(() => {
     const visible = slices.filter((s) => s.visible !== false);
     const list = [...visible];
-    if (sortMode === "desc") list.sort((a, b) => toNumber(b.value) - toNumber(a.value));
-    else if (sortMode === "asc") list.sort((a, b) => toNumber(a.value) - toNumber(b.value));
+    if (sortMode === "desc")
+      list.sort((a, b) => toNumber(b.value) - toNumber(a.value));
+    else if (sortMode === "asc")
+      list.sort((a, b) => toNumber(a.value) - toNumber(b.value));
     return list.map((s) => ({ ...s, value: toNumber(s.value) }));
   }, [slices, sortMode]);
 
-  const metrics = useMemo(() => computePolarMetrics(orderedSlices), [orderedSlices]);
+  const metrics = useMemo(
+    () => computePolarMetrics(orderedSlices),
+    [orderedSlices],
+  );
 
   const fmtOptions = useMemo(
     () => ({ thousands: useThousands, compact, prefix, suffix }),
-    [useThousands, compact, prefix, suffix]
+    [useThousands, compact, prefix, suffix],
   );
 
   // ── Validation + scale metadata (shared with the JSON export) ──────────────
@@ -242,7 +252,7 @@ export default function PolarChartGenerator() {
         customMax,
         maxValue: metrics.max,
       }),
-    [scaleMode, levels, customMin, customMax, metrics.max]
+    [scaleMode, levels, customMin, customMax, metrics.max],
   );
 
   const activeMode = POLAR_MODES.find((m) => m.id === mode);
@@ -288,13 +298,13 @@ export default function PolarChartGenerator() {
 
   const toggleSliceVisibility = (id) =>
     setSlices((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, visible: !s.visible } : s))
+      prev.map((s) => (s.id === id ? { ...s, visible: !s.visible } : s)),
     );
 
   const applyPalette = useCallback((id) => {
     setPaletteId(id);
     setSlices((prev) =>
-      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) }))
+      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) })),
     );
   }, []);
 
@@ -302,7 +312,7 @@ export default function PolarChartGenerator() {
     setSlices(makeFromDataset(dataset, paletteId));
     setTitle(dataset.name);
     setSubtitle(
-      `${dataset.unit} · ${dataset.slices.length} ${dataset.slices.length === 1 ? "category" : "categories"}`
+      `${dataset.unit} · ${dataset.slices.length} ${dataset.slices.length === 1 ? "category" : "categories"}`,
     );
     setSortMode("none");
     toast.success(`Loaded “${dataset.name}”`);
@@ -321,12 +331,14 @@ export default function PolarChartGenerator() {
         visible: true,
       }));
       setSlices(items);
-      const baseName = String(fileName || "").replace(/\.[^.]+$/, "").trim();
+      const baseName = String(fileName || "")
+        .replace(/\.[^.]+$/, "")
+        .trim();
       setTitle(baseName || `${items.length} categories`);
       setSubtitle(`${items.length} categories · imported data`);
       setSortMode("none");
     },
-    [paletteId]
+    [paletteId],
   );
 
   const handleRandomize = () => {
@@ -380,7 +392,7 @@ export default function PolarChartGenerator() {
     setShowLegendValues(true);
     setTitle(DEFAULT_DATASET.name);
     setSubtitle(
-      `Sessions per month · ${DEFAULT_DATASET.slices.length} channels`
+      `Sessions per month · ${DEFAULT_DATASET.slices.length} channels`,
     );
     setTransparentBg(false);
     setBgColor("#ffffff");
@@ -495,7 +507,7 @@ export default function PolarChartGenerator() {
       slicesToCsv(orderedSlices, metrics.total),
       "text/csv;charset=utf-8",
       "polar-chart-data.csv",
-      "CSV downloaded"
+      "CSV downloaded",
     );
   };
 
@@ -513,7 +525,7 @@ export default function PolarChartGenerator() {
       JSON.stringify(payload, null, 2),
       "application/json",
       "polar-chart-data.json",
-      "JSON downloaded"
+      "JSON downloaded",
     );
   };
 
@@ -537,12 +549,12 @@ export default function PolarChartGenerator() {
           ? formatValue(slice.value, { ...fmtOptions, decimals })
           : undefined,
       })),
-    [orderedSlices, showLegendValues, fmtOptions, decimals]
+    [orderedSlices, showLegendValues, fmtOptions, decimals],
   );
 
   const formatTick = useCallback(
     (value) => formatValue(value, { ...fmtOptions, decimals }),
-    [fmtOptions, decimals]
+    [fmtOptions, decimals],
   );
 
   const labelTextFor = useCallback(
@@ -552,9 +564,9 @@ export default function PolarChartGenerator() {
         labelFormat,
         decimals,
         metrics.total,
-        fmtOptions
+        fmtOptions,
       ),
-    [labelFormat, decimals, metrics.total, fmtOptions]
+    [labelFormat, decimals, metrics.total, fmtOptions],
   );
 
   const getExportOptions = useCallback(
@@ -585,22 +597,14 @@ export default function PolarChartGenerator() {
       transparentBg,
       textColor,
       mutedColor,
-    ]
+    ],
   );
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-6 w-full mx-auto mb-8">
+      <div className="flex flex-col gap-6 w-full mx-auto mb-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
-            <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">
-              Design &amp; Data Viz Tools
-            </span>
-          </div>
-
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
@@ -641,22 +645,6 @@ export default function PolarChartGenerator() {
               className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800"
             />
           </div>
-        </div>
-
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <Orbit className="w-3.5 h-3.5 text-brandColor" />
-            <span>Polar &amp; Rose Chart Studio</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            Polar Chart Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Turn a list of categories into a clean, presentation-ready polar
-            area or rose chart. Choose the honest square-root area scale, add a
-            centre hole, fine-tune rings, rotation, gaps and labels, then export
-            a crisp PNG or scalable SVG — all 100% in your browser.
-          </p>
         </div>
       </div>
 
@@ -788,7 +776,10 @@ export default function PolarChartGenerator() {
               <StatCell
                 icon={Target}
                 label="Average"
-                value={formatValue(metrics.average, { ...fmtOptions, decimals: 1 })}
+                value={formatValue(metrics.average, {
+                  ...fmtOptions,
+                  decimals: 1,
+                })}
               />
             </div>
           </div>
@@ -1263,7 +1254,9 @@ function DataPanel({
                 </span>
                 <span
                   className={`text-[11px] font-semibold ${
-                    active ? "text-brandColor" : "text-gray-600 dark:text-gray-300"
+                    active
+                      ? "text-brandColor"
+                      : "text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {palette.name}
@@ -1277,7 +1270,9 @@ function DataPanel({
       {/* Slice manager */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <SectionLabel icon={Layers}>Categories ({slices.length})</SectionLabel>
+          <SectionLabel icon={Layers}>
+            Categories ({slices.length})
+          </SectionLabel>
           <button
             type="button"
             onClick={addSlice}
@@ -1341,7 +1336,9 @@ function DataPanel({
                   type="button"
                   onClick={() => toggleSliceVisibility(s.id)}
                   className="p-1.5 rounded-lg text-gray-400 hover:text-brandColor hover:bg-brandColor/10 transition-all cursor-pointer shrink-0"
-                  title={s.visible === false ? "Show category" : "Hide category"}
+                  title={
+                    s.visible === false ? "Show category" : "Hide category"
+                  }
                 >
                   {s.visible === false ? (
                     <EyeOff className="w-3.5 h-3.5" />
@@ -1363,8 +1360,12 @@ function DataPanel({
         </div>
 
         <div className="mt-3 flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 px-1">
-          <span>{slices.length} categories · {total.toLocaleString("en-US")} total</span>
-          <span className="text-gray-400">Values are relative, not required to sum to 100</span>
+          <span>
+            {slices.length} categories · {total.toLocaleString("en-US")} total
+          </span>
+          <span className="text-gray-400">
+            Values are relative, not required to sum to 100
+          </span>
         </div>
       </div>
     </div>
@@ -1547,7 +1548,11 @@ function ShapePanel({
 
       <div>
         <SectionLabel icon={Ruler}>Ring scale</SectionLabel>
-        <ChipGroup options={SCALE_MODES} value={scaleMode} onChange={setScaleMode} />
+        <ChipGroup
+          options={SCALE_MODES}
+          value={scaleMode}
+          onChange={setScaleMode}
+        />
         {scaleMode === "custom" && (
           <div className="grid grid-cols-2 gap-3 mt-3">
             <div>
@@ -1577,7 +1582,11 @@ function ShapePanel({
       </div>
 
       <div className="flex flex-col gap-2">
-        <ToggleRow label="Show grid rings" checked={showGrid} onChange={setShowGrid} />
+        <ToggleRow
+          label="Show grid rings"
+          checked={showGrid}
+          onChange={setShowGrid}
+        />
         <ToggleRow
           label="Show category spokes"
           checked={showSpokes}
@@ -1603,15 +1612,24 @@ function ShapePanel({
       <div>
         <SectionLabel icon={Ruler}>Grid colours</SectionLabel>
         <div className="grid grid-cols-2 gap-3">
-          <ColorField label="Gridlines" value={gridColor} onChange={setGridColor} />
-          <ColorField label="Outer ring" value={axisColor} onChange={setAxisColor} />
+          <ColorField
+            label="Gridlines"
+            value={gridColor}
+            onChange={setGridColor}
+          />
+          <ColorField
+            label="Outer ring"
+            value={axisColor}
+            onChange={setAxisColor}
+          />
         </div>
       </div>
 
       <div className="rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-3 text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
         <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />
-        Auto fit rounds the outer ring to clean values and always begins at zero;
-        pick 0–100 for percentage shares or Custom for a fixed index range.
+        Auto fit rounds the outer ring to clean values and always begins at
+        zero; pick 0–100 for percentage shares or Custom for a fixed index
+        range.
       </div>
     </div>
   );
@@ -1688,8 +1706,16 @@ function StylePanel({
       <div>
         <SectionLabel icon={Sun}>Canvas theme</SectionLabel>
         <div className="grid grid-cols-3 gap-2 mb-3">
-          <ThemeBtn label="Light" icon={Sun} onClick={() => applyTheme("light")} />
-          <ThemeBtn label="Dark" icon={Moon} onClick={() => applyTheme("dark")} />
+          <ThemeBtn
+            label="Light"
+            icon={Sun}
+            onClick={() => applyTheme("light")}
+          />
+          <ThemeBtn
+            label="Dark"
+            icon={Moon}
+            onClick={() => applyTheme("dark")}
+          />
           <ThemeBtn
             label="Transparent"
             icon={Eye}
@@ -1873,7 +1899,11 @@ function LegendPanel({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <ToggleRow label="Show legend" checked={showLegend} onChange={setShowLegend} />
+      <ToggleRow
+        label="Show legend"
+        checked={showLegend}
+        onChange={setShowLegend}
+      />
 
       <div>
         <SectionLabel icon={ListTree}>Legend position</SectionLabel>
@@ -1907,8 +1937,8 @@ function LegendPanel({
 
       <div className="rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-3 text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
         <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />
-        With many categories the right or left legend keeps the rose large; a top
-        or bottom legend suits short labels and fewer slices.
+        With many categories the right or left legend keeps the rose large; a
+        top or bottom legend suits short labels and fewer slices.
       </div>
     </div>
   );

@@ -431,59 +431,6 @@ export default function CurrencyConverter() {
       <div className="font-sans text-gray-900 dark:text-gray-100 transition-colors duration-300">
         {/* ═══════════ OUTER SHELL CARD ═══════════ */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl dark:shadow-gray-900/50 overflow-hidden border border-gray-100 dark:border-gray-700/60">
-          {/* ── GRADIENT HERO HEADER ── */}
-          <div className="relative bg-gradient-to-br from-violet-600 via-purple-700 to-indigo-800 px-6 py-8 sm:px-10 text-white overflow-hidden">
-            {/* Decorative blobs */}
-            <div className="absolute -top-20 -right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-indigo-400/20 rounded-full blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              {/* Left: title */}
-              <div className="flex items-start gap-4">
-                <div className="p-3.5 bg-white/20 rounded-2xl backdrop-blur-md border border-white/20 shadow-lg">
-                  <RefreshCw className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                    Currency Converter
-                  </h1>
-                  <p className="text-violet-200 mt-1 text-sm sm:text-base max-w-lg">
-                    Live interbank rates · 36 major currencies · Bank markup
-                    simulator · Cash note estimator
-                  </p>
-                </div>
-              </div>
-
-              {/* Right: live status pill */}
-              <div
-                className={`self-start md:self-auto flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border backdrop-blur-sm cursor-pointer select-none transition-all ${
-                  loading
-                    ? "bg-white/10 border-white/20 text-white"
-                    : hasError
-                      ? "bg-amber-500/20 border-amber-400/40 text-amber-200"
-                      : "bg-emerald-500/20 border-emerald-400/40 text-emerald-200"
-                }`}
-                onClick={() => fetchRates(from.code)}
-                title="Click to refresh rates"
-              >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    loading
-                      ? "bg-white animate-pulse"
-                      : hasError
-                        ? "bg-amber-400"
-                        : "bg-emerald-400"
-                  }`}
-                />
-                {loading
-                  ? "Fetching rates…"
-                  : isLive
-                    ? `Live rates · updated ${lastUp}`
-                    : "Offline mode · click to retry"}
-              </div>
-            </div>
-          </div>
-
           {/* ═══════════ MAIN WORKSPACE: L/R SPLIT ═══════════ */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-gray-100 dark:divide-gray-700/60">
             {/* ── LEFT: Inputs (8 cols) ── */}

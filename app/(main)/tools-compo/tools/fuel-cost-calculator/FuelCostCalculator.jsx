@@ -71,7 +71,10 @@ const INPUT_LABEL =
 function FieldError({ id, children }) {
   if (!children) return null;
   return (
-    <p id={id} className="mt-1.5 flex items-start gap-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+    <p
+      id={id}
+      className="mt-1.5 flex items-start gap-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400"
+    >
       <AlertTriangle className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
       {children}
     </p>
@@ -107,7 +110,9 @@ function Toggle({ checked, onChange, label, description }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/40">
       <div>
-        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">{label}</div>
+        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+          {label}
+        </div>
         <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
           {description}
         </p>
@@ -134,7 +139,8 @@ function Toggle({ checked, onChange, label, description }) {
 
 function Metric({ icon: Icon, label, value, sub, tone = "amber" }) {
   const tones = {
-    amber: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
+    amber:
+      "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
     teal: "bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300",
     sky: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300",
     rose: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300",
@@ -142,16 +148,22 @@ function Metric({ icon: Icon, label, value, sub, tone = "amber" }) {
   return (
     <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/30">
       <div className="flex items-center gap-2">
-        <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${tones[tone]}`}>
+        <span
+          className={`flex h-7 w-7 items-center justify-center rounded-lg ${tones[tone]}`}
+        >
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           {label}
         </span>
       </div>
-      <p className="mt-2 text-lg font-black leading-none text-slate-900 dark:text-white">{value}</p>
+      <p className="mt-2 text-lg font-black leading-none text-slate-900 dark:text-white">
+        {value}
+      </p>
       {sub && (
-        <p className="mt-1.5 text-[10px] leading-snug text-slate-500 dark:text-slate-400">{sub}</p>
+        <p className="mt-1.5 text-[10px] leading-snug text-slate-500 dark:text-slate-400">
+          {sub}
+        </p>
       )}
     </div>
   );
@@ -208,13 +220,14 @@ export default function FuelCostCalculator() {
     });
   }, [addRecentTool]);
 
-  const currency = CURRENCIES.find((item) => item.code === trip.currency) || CURRENCIES[0];
+  const currency =
+    CURRENCIES.find((item) => item.code === trip.currency) || CURRENCIES[0];
   const errors = result.errors || {};
   const errorList = Object.values(errors);
   const tradeoffLabel = trip.roundTrip ? "Round trip" : "One way";
-  const economyLabel =
-    result.unitSystem === "metric" ? "L/100 km" : "mpg (US)";
-  const costPer100Label = result.unitSystem === "metric" ? "per 100 km" : "per 100 mi";
+  const economyLabel = result.unitSystem === "metric" ? "L/100 km" : "mpg (US)";
+  const costPer100Label =
+    result.unitSystem === "metric" ? "per 100 km" : "per 100 mi";
   const tankfuls = result.ok ? result.totalDistance / result.fullTankRange : 0;
 
   const update = (patch) => setTrip((current) => ({ ...current, ...patch }));
@@ -233,35 +246,56 @@ export default function FuelCostCalculator() {
           unitSystem: nextSystem,
           distance:
             nextSystem === "imperial"
-              ? Math.round(((Number(current.distance) || 0) / 1.609344) * 100) / 100
-              : Math.round(((Number(current.distance) || 0) * 1.609344) * 100) / 100,
+              ? Math.round(((Number(current.distance) || 0) / 1.609344) * 100) /
+                100
+              : Math.round((Number(current.distance) || 0) * 1.609344 * 100) /
+                100,
           fuelPrice:
             nextSystem === "imperial"
-              ? Math.round(((Number(current.fuelPrice) || 0) * 3.785411784) * 1000) / 1000
-              : Math.round(((Number(current.fuelPrice) || 0) / 3.785411784) * 1000) / 1000,
+              ? Math.round(
+                  (Number(current.fuelPrice) || 0) * 3.785411784 * 1000,
+                ) / 1000
+              : Math.round(
+                  ((Number(current.fuelPrice) || 0) / 3.785411784) * 1000,
+                ) / 1000,
           averageSpeed:
             nextSystem === "imperial"
-              ? Math.round(((Number(current.averageSpeed) || 0) / 1.609344) * 10) / 10
-              : Math.round(((Number(current.averageSpeed) || 0) * 1.609344) * 10) / 10,
+              ? Math.round(
+                  ((Number(current.averageSpeed) || 0) / 1.609344) * 10,
+                ) / 10
+              : Math.round(
+                  (Number(current.averageSpeed) || 0) * 1.609344 * 10,
+                ) / 10,
           tankSize:
             nextSystem === "imperial"
-              ? Math.round(((Number(current.tankSize) || 0) / 3.785411784) * 100) / 100
-              : Math.round(((Number(current.tankSize) || 0) * 3.785411784) * 100) / 100,
+              ? Math.round(
+                  ((Number(current.tankSize) || 0) / 3.785411784) * 100,
+                ) / 100
+              : Math.round(
+                  (Number(current.tankSize) || 0) * 3.785411784 * 100,
+                ) / 100,
           efficiency: Math.round(converted * 100) / 100,
           efficiencyUnit: UNIT_SYSTEMS[nextSystem].efficiencyUnits[0],
         };
       })(),
     }));
-    toast.success(`Switched to ${UNIT_SYSTEMS[nextSystem].label.toLowerCase()} units.`);
+    toast.success(
+      `Switched to ${UNIT_SYSTEMS[nextSystem].label.toLowerCase()} units.`,
+    );
   };
 
   const handleEfficiencyUnit = (nextUnit) => {
     setTrip((current) => ({
       ...current,
       efficiencyUnit: nextUnit,
-      efficiency: Math.round(
-        convertEfficiency(Number(current.efficiency) || 0, current.efficiencyUnit, nextUnit) * 100,
-      ) / 100,
+      efficiency:
+        Math.round(
+          convertEfficiency(
+            Number(current.efficiency) || 0,
+            current.efficiencyUnit,
+            nextUnit,
+          ) * 100,
+        ) / 100,
     }));
   };
 
@@ -300,7 +334,9 @@ export default function FuelCostCalculator() {
       }
       toast.success("Trip summary copied to clipboard.");
     } catch {
-      toast.error("Copy failed. Your browser may be blocking clipboard access.");
+      toast.error(
+        "Copy failed. Your browser may be blocking clipboard access.",
+      );
     }
   };
 
@@ -319,64 +355,8 @@ export default function FuelCostCalculator() {
 
   return (
     <ToolPageShell widthClassName="max-w-none">
-      <div className="mx-auto w-full space-y-7 pb-12 lg:w-11/12">
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 p-6 text-white shadow-xl shadow-orange-500/15 sm:p-9">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-yellow-200/20 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-rose-300/20 blur-2xl" />
-          <div className="pointer-events-none absolute right-8 top-8 hidden h-20 w-36 rounded-full border border-dashed border-white/25 lg:block" />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-amber-50 backdrop-blur-sm">
-              <Route className="h-3.5 w-3.5" aria-hidden="true" />
-              Road-trip budget studio
-            </span>
-            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              Fuel Cost &amp; Road Trip Calculator
-            </h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-amber-50/95 sm:text-base">
-              Turn distance, fuel economy and pump prices into a complete road-trip budget.
-              See what the drive really costs, split it fairly between passengers, and plan
-              fuel stops before you leave the driveway.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "Fuel + extras",
-                "Metric & imperial",
-                "Cost per person",
-                "Range & fuel stops",
-                "100% private",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-amber-50 backdrop-blur-sm"
-                >
-                  <CheckCircle2 className="h-3 w-3 text-yellow-100" aria-hidden="true" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="pointer-events-none absolute -bottom-2 right-4 hidden w-72 opacity-95 lg:block xl:right-10">
-            <svg viewBox="0 0 300 150" role="img" aria-label="Illustration of a car on a winding road">
-              <path d="M0 125 C55 125 70 60 130 68 S230 122 300 58" fill="none" stroke="rgba(255,255,255,0.24)" strokeWidth="34" strokeLinecap="round" />
-              <path d="M0 125 C55 125 70 60 130 68 S230 122 300 58" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="2.5" strokeDasharray="10 12" strokeLinecap="round" />
-              <g transform="translate(96 35) rotate(-6)">
-                <rect x="0" y="18" width="106" height="32" rx="13" fill="white" opacity="0.96" />
-                <path d="M20 20 L37 4 H72 L89 20 Z" fill="white" opacity="0.9" />
-                <rect x="41" y="8" width="17" height="12" rx="3" fill="#fb923c" opacity="0.75" />
-                <rect x="63" y="8" width="16" height="12" rx="3" fill="#fb923c" opacity="0.75" />
-                <circle cx="25" cy="50" r="9" fill="#7c2d12" opacity="0.8" />
-                <circle cx="25" cy="50" r="4" fill="#fde68a" />
-                <circle cx="83" cy="50" r="9" fill="#7c2d12" opacity="0.8" />
-                <circle cx="83" cy="50" r="4" fill="#fde68a" />
-                <rect x="90" y="28" width="11" height="5" rx="2.5" fill="#fbbf24" />
-              </g>
-              <circle cx="230" cy="28" r="15" fill="#fef3c7" opacity="0.9" />
-            </svg>
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto w-full space-y-7">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -405,7 +385,10 @@ export default function FuelCostCalculator() {
 
               <div className="mt-4">
                 <label htmlFor="fuel-trip-name" className={INPUT_LABEL}>
-                  Trip name <span className="font-medium normal-case tracking-normal">(optional)</span>
+                  Trip name{" "}
+                  <span className="font-medium normal-case tracking-normal">
+                    (optional)
+                  </span>
                 </label>
                 <input
                   id="fuel-trip-name"
@@ -421,7 +404,10 @@ export default function FuelCostCalculator() {
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="fuel-from" className={INPUT_LABEL}>
-                    From <span className="font-medium normal-case tracking-normal">(optional)</span>
+                    From{" "}
+                    <span className="font-medium normal-case tracking-normal">
+                      (optional)
+                    </span>
                   </label>
                   <input
                     id="fuel-from"
@@ -435,7 +421,10 @@ export default function FuelCostCalculator() {
                 </div>
                 <div>
                   <label htmlFor="fuel-to" className={INPUT_LABEL}>
-                    To <span className="font-medium normal-case tracking-normal">(optional)</span>
+                    To{" "}
+                    <span className="font-medium normal-case tracking-normal">
+                      (optional)
+                    </span>
                   </label>
                   <input
                     id="fuel-to"
@@ -452,7 +441,8 @@ export default function FuelCostCalculator() {
               <div className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_1.1fr]">
                 <div>
                   <label htmlFor="fuel-distance" className={INPUT_LABEL}>
-                    One-way distance ({UNIT_SYSTEMS[trip.unitSystem].distanceLabel})
+                    One-way distance (
+                    {UNIT_SYSTEMS[trip.unitSystem].distanceLabel})
                   </label>
                   <input
                     id="fuel-distance"
@@ -462,11 +452,17 @@ export default function FuelCostCalculator() {
                     inputMode="decimal"
                     value={trip.distance}
                     aria-invalid={Boolean(errors.distance)}
-                    aria-describedby={errors.distance ? "fuel-distance-error" : undefined}
-                    onChange={(event) => update({ distance: event.target.value })}
+                    aria-describedby={
+                      errors.distance ? "fuel-distance-error" : undefined
+                    }
+                    onChange={(event) =>
+                      update({ distance: event.target.value })
+                    }
                     className={fieldClass(errors.distance)}
                   />
-                  <FieldError id="fuel-distance-error">{errors.distance}</FieldError>
+                  <FieldError id="fuel-distance-error">
+                    {errors.distance}
+                  </FieldError>
                 </div>
                 <Segmented
                   label="Distance entry"
@@ -533,7 +529,8 @@ export default function FuelCostCalculator() {
                   ))}
                 </select>
                 <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Choosing a preset fills the efficiency and tank size. You can still fine-tune both below.
+                  Choosing a preset fills the efficiency and tank size. You can
+                  still fine-tune both below.
                 </p>
               </div>
 
@@ -551,24 +548,34 @@ export default function FuelCostCalculator() {
                       inputMode="decimal"
                       value={trip.efficiency}
                       aria-invalid={Boolean(errors.efficiency)}
-                      aria-describedby={errors.efficiency ? "fuel-efficiency-error" : undefined}
-                      onChange={(event) => update({ efficiency: event.target.value })}
+                      aria-describedby={
+                        errors.efficiency ? "fuel-efficiency-error" : undefined
+                      }
+                      onChange={(event) =>
+                        update({ efficiency: event.target.value })
+                      }
                       className={fieldClass(errors.efficiency)}
                     />
                     <select
                       aria-label="Efficiency unit"
                       value={trip.efficiencyUnit}
-                      onChange={(event) => handleEfficiencyUnit(event.target.value)}
+                      onChange={(event) =>
+                        handleEfficiencyUnit(event.target.value)
+                      }
                       className={fieldClass(false)}
                     >
-                      {UNIT_SYSTEMS[trip.unitSystem].efficiencyUnits.map((unit) => (
-                        <option key={unit} value={unit}>
-                          {EFFICIENCY_UNITS[unit].label}
-                        </option>
-                      ))}
+                      {UNIT_SYSTEMS[trip.unitSystem].efficiencyUnits.map(
+                        (unit) => (
+                          <option key={unit} value={unit}>
+                            {EFFICIENCY_UNITS[unit].label}
+                          </option>
+                        ),
+                      )}
                     </select>
                   </div>
-                  <FieldError id="fuel-efficiency-error">{errors.efficiency}</FieldError>
+                  <FieldError id="fuel-efficiency-error">
+                    {errors.efficiency}
+                  </FieldError>
                 </div>
 
                 <div>
@@ -584,14 +591,20 @@ export default function FuelCostCalculator() {
                       inputMode="decimal"
                       value={trip.fuelPrice}
                       aria-invalid={Boolean(errors.fuelPrice)}
-                      aria-describedby={errors.fuelPrice ? "fuel-price-error" : undefined}
-                      onChange={(event) => update({ fuelPrice: event.target.value })}
+                      aria-describedby={
+                        errors.fuelPrice ? "fuel-price-error" : undefined
+                      }
+                      onChange={(event) =>
+                        update({ fuelPrice: event.target.value })
+                      }
                       className={fieldClass(errors.fuelPrice)}
                     />
                     <select
                       aria-label="Currency"
                       value={trip.currency}
-                      onChange={(event) => update({ currency: event.target.value })}
+                      onChange={(event) =>
+                        update({ currency: event.target.value })
+                      }
                       className={fieldClass(false)}
                     >
                       {CURRENCIES.map((item) => (
@@ -601,7 +614,9 @@ export default function FuelCostCalculator() {
                       ))}
                     </select>
                   </div>
-                  <FieldError id="fuel-price-error">{errors.fuelPrice}</FieldError>
+                  <FieldError id="fuel-price-error">
+                    {errors.fuelPrice}
+                  </FieldError>
                   <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400">
                     Displayed in {currency.label} ({currency.symbol}).
                   </p>
@@ -614,7 +629,11 @@ export default function FuelCostCalculator() {
                   <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-1.5 dark:border-slate-700 dark:bg-slate-800/80">
                     <button
                       type="button"
-                      onClick={() => update({ passengers: Math.max(1, Number(trip.passengers) - 1) })}
+                      onClick={() =>
+                        update({
+                          passengers: Math.max(1, Number(trip.passengers) - 1),
+                        })
+                      }
                       disabled={Number(trip.passengers) <= 1}
                       aria-label="Remove passenger"
                       className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition hover:bg-amber-100 hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300"
@@ -622,12 +641,19 @@ export default function FuelCostCalculator() {
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <span className="flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
-                      <Users className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+                      <Users
+                        className="h-3.5 w-3.5 text-amber-500"
+                        aria-hidden="true"
+                      />
                       {trip.passengers}
                     </span>
                     <button
                       type="button"
-                      onClick={() => update({ passengers: Math.min(12, Number(trip.passengers) + 1) })}
+                      onClick={() =>
+                        update({
+                          passengers: Math.min(12, Number(trip.passengers) + 1),
+                        })
+                      }
                       disabled={Number(trip.passengers) >= 12}
                       aria-label="Add passenger"
                       className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition hover:bg-amber-100 hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300"
@@ -635,7 +661,9 @@ export default function FuelCostCalculator() {
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
-                  <FieldError id="fuel-passengers-error">{errors.passengers}</FieldError>
+                  <FieldError id="fuel-passengers-error">
+                    {errors.passengers}
+                  </FieldError>
                 </div>
 
                 <div>
@@ -645,7 +673,9 @@ export default function FuelCostCalculator() {
                   <select
                     id="fuel-type"
                     value={trip.fuelType}
-                    onChange={(event) => update({ fuelType: event.target.value })}
+                    onChange={(event) =>
+                      update({ fuelType: event.target.value })
+                    }
                     className={fieldClass(false)}
                   >
                     {FUEL_TYPES.map((type) => (
@@ -658,9 +688,13 @@ export default function FuelCostCalculator() {
               </div>
 
               <p className="mt-4 flex items-start gap-1.5 rounded-xl bg-amber-50 px-3 py-2 text-[10px] leading-relaxed text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
-                <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Fuel cost covers every litre consumed, including from the tank you start with.
-                Starting fuel only changes when you need to stop.
+                <Info
+                  className="mt-px h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                Fuel cost covers every litre consumed, including from the tank
+                you start with. Starting fuel only changes when you need to
+                stop.
               </p>
             </section>
 
@@ -692,16 +726,24 @@ export default function FuelCostCalculator() {
               </button>
 
               {showAdvanced && (
-                <div id="fuel-advanced-panel" className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
+                <div
+                  id="fuel-advanced-panel"
+                  className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5"
+                >
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="fuel-driving-style" className={INPUT_LABEL}>
+                      <label
+                        htmlFor="fuel-driving-style"
+                        className={INPUT_LABEL}
+                      >
                         Driving style
                       </label>
                       <select
                         id="fuel-driving-style"
                         value={trip.drivingStyle}
-                        onChange={(event) => update({ drivingStyle: event.target.value })}
+                        onChange={(event) =>
+                          update({ drivingStyle: event.target.value })
+                        }
                         className={fieldClass(false)}
                       >
                         {DRIVING_STYLES.map((style) => (
@@ -719,7 +761,9 @@ export default function FuelCostCalculator() {
                       <select
                         id="fuel-load"
                         value={trip.load}
-                        onChange={(event) => update({ load: event.target.value })}
+                        onChange={(event) =>
+                          update({ load: event.target.value })
+                        }
                         className={fieldClass(false)}
                       >
                         {LOAD_OPTIONS.map((load) => (
@@ -745,14 +789,22 @@ export default function FuelCostCalculator() {
                         inputMode="decimal"
                         value={trip.tankSize}
                         aria-invalid={Boolean(errors.tankSize)}
-                        onChange={(event) => update({ tankSize: event.target.value })}
+                        onChange={(event) =>
+                          update({ tankSize: event.target.value })
+                        }
                         className={fieldClass(errors.tankSize)}
                       />
-                      <FieldError id="fuel-tank-error">{errors.tankSize}</FieldError>
+                      <FieldError id="fuel-tank-error">
+                        {errors.tankSize}
+                      </FieldError>
                     </div>
                     <div>
-                      <label htmlFor="fuel-average-speed" className={INPUT_LABEL}>
-                        Average speed ({UNIT_SYSTEMS[trip.unitSystem].speedLabel})
+                      <label
+                        htmlFor="fuel-average-speed"
+                        className={INPUT_LABEL}
+                      >
+                        Average speed (
+                        {UNIT_SYSTEMS[trip.unitSystem].speedLabel})
                       </label>
                       <input
                         id="fuel-average-speed"
@@ -762,10 +814,14 @@ export default function FuelCostCalculator() {
                         inputMode="decimal"
                         value={trip.averageSpeed}
                         aria-invalid={Boolean(errors.averageSpeed)}
-                        onChange={(event) => update({ averageSpeed: event.target.value })}
+                        onChange={(event) =>
+                          update({ averageSpeed: event.target.value })
+                        }
                         className={fieldClass(errors.averageSpeed)}
                       />
-                      <FieldError id="fuel-speed-error">{errors.averageSpeed}</FieldError>
+                      <FieldError id="fuel-speed-error">
+                        {errors.averageSpeed}
+                      </FieldError>
                     </div>
                   </div>
 
@@ -783,10 +839,14 @@ export default function FuelCostCalculator() {
                         inputMode="decimal"
                         value={trip.startingFuel}
                         aria-invalid={Boolean(errors.startingFuel)}
-                        onChange={(event) => update({ startingFuel: event.target.value })}
+                        onChange={(event) =>
+                          update({ startingFuel: event.target.value })
+                        }
                         className={fieldClass(errors.startingFuel)}
                       />
-                      <FieldError id="fuel-starting-error">{errors.startingFuel}</FieldError>
+                      <FieldError id="fuel-starting-error">
+                        {errors.startingFuel}
+                      </FieldError>
                     </div>
                     <div>
                       <label htmlFor="fuel-reserve" className={INPUT_LABEL}>
@@ -801,13 +861,20 @@ export default function FuelCostCalculator() {
                         inputMode="decimal"
                         value={trip.reserve}
                         aria-invalid={Boolean(errors.reserve)}
-                        onChange={(event) => update({ reserve: event.target.value })}
+                        onChange={(event) =>
+                          update({ reserve: event.target.value })
+                        }
                         className={fieldClass(errors.reserve)}
                       />
-                      <FieldError id="fuel-reserve-error">{errors.reserve}</FieldError>
+                      <FieldError id="fuel-reserve-error">
+                        {errors.reserve}
+                      </FieldError>
                     </div>
                     <div>
-                      <label htmlFor="fuel-break-minutes" className={INPUT_LABEL}>
+                      <label
+                        htmlFor="fuel-break-minutes"
+                        className={INPUT_LABEL}
+                      >
                         Break time (min)
                       </label>
                       <input
@@ -818,22 +885,32 @@ export default function FuelCostCalculator() {
                         inputMode="numeric"
                         value={trip.breakMinutes}
                         aria-invalid={Boolean(errors.breakMinutes)}
-                        onChange={(event) => update({ breakMinutes: event.target.value })}
+                        onChange={(event) =>
+                          update({ breakMinutes: event.target.value })
+                        }
                         className={fieldClass(errors.breakMinutes)}
                       />
-                      <FieldError id="fuel-break-error">{errors.breakMinutes}</FieldError>
+                      <FieldError id="fuel-break-error">
+                        {errors.breakMinutes}
+                      </FieldError>
                     </div>
                   </div>
 
                   <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
                     <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                      <Wallet className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+                      <Wallet
+                        className="h-3.5 w-3.5 text-amber-500"
+                        aria-hidden="true"
+                      />
                       Extra costs &amp; budget
                     </h3>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       {EXTRA_COST_FIELDS.map((field) => (
                         <div key={field.key}>
-                          <label htmlFor={`fuel-extra-${field.key}`} className={INPUT_LABEL}>
+                          <label
+                            htmlFor={`fuel-extra-${field.key}`}
+                            className={INPUT_LABEL}
+                          >
                             {field.label} ({trip.currency})
                           </label>
                           <input
@@ -844,10 +921,14 @@ export default function FuelCostCalculator() {
                             inputMode="decimal"
                             value={trip[field.key]}
                             aria-invalid={Boolean(errors[field.key])}
-                            onChange={(event) => update({ [field.key]: event.target.value })}
+                            onChange={(event) =>
+                              update({ [field.key]: event.target.value })
+                            }
                             className={fieldClass(errors[field.key])}
                           />
-                          <FieldError id={`fuel-${field.key}-error`}>{errors[field.key]}</FieldError>
+                          <FieldError id={`fuel-${field.key}-error`}>
+                            {errors[field.key]}
+                          </FieldError>
                         </div>
                       ))}
                     </div>
@@ -863,10 +944,14 @@ export default function FuelCostCalculator() {
                         inputMode="decimal"
                         value={trip.budget}
                         aria-invalid={Boolean(errors.budget)}
-                        onChange={(event) => update({ budget: event.target.value })}
+                        onChange={(event) =>
+                          update({ budget: event.target.value })
+                        }
                         className={fieldClass(errors.budget)}
                       />
-                      <FieldError id="fuel-budget-error">{errors.budget}</FieldError>
+                      <FieldError id="fuel-budget-error">
+                        {errors.budget}
+                      </FieldError>
                       <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
                         Set to 0 to hide the budget comparison.
                       </p>
@@ -891,7 +976,10 @@ export default function FuelCostCalculator() {
                 </div>
 
                 {!result.ok ? (
-                  <div role="alert" className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-900/60 dark:bg-rose-950/30">
+                  <div
+                    role="alert"
+                    className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-900/60 dark:bg-rose-950/30"
+                  >
                     <div className="flex items-center gap-2 text-sm font-extrabold text-rose-800 dark:text-rose-200">
                       <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                       Check the trip details
@@ -906,7 +994,8 @@ export default function FuelCostCalculator() {
                     </ul>
                     {errorList.length > 4 && (
                       <p className="mt-2 text-[10px] font-semibold text-rose-600 dark:text-rose-400">
-                        Plus {errorList.length - 4} more field{errorList.length - 4 === 1 ? "" : "s"} to check.
+                        Plus {errorList.length - 4} more field
+                        {errorList.length - 4 === 1 ? "" : "s"} to check.
                       </p>
                     )}
                   </div>
@@ -927,7 +1016,10 @@ export default function FuelCostCalculator() {
                         </div>
                       </div>
                       <div className="relative h-px min-w-8 flex-1 border-t-2 border-dashed border-amber-300 dark:border-amber-800">
-                        <Car className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                        <Car
+                          className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 text-amber-600 dark:text-amber-400"
+                          aria-hidden="true"
+                        />
                       </div>
                       <div className="flex min-w-0 flex-1 items-center justify-end gap-2 text-right">
                         <div className="min-w-0">
@@ -935,7 +1027,8 @@ export default function FuelCostCalculator() {
                             {trip.to.trim() || "Destination"}
                           </p>
                           <p className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">
-                            {formatNumber(result.totalDistance)} {result.distanceUnit}
+                            {formatNumber(result.totalDistance)}{" "}
+                            {result.distanceUnit}
                           </p>
                         </div>
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300">
@@ -948,7 +1041,10 @@ export default function FuelCostCalculator() {
                       <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                         Total trip cost
                       </p>
-                      <p data-testid="total-trip-cost" className="mt-1 text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+                      <p
+                        data-testid="total-trip-cost"
+                        className="mt-1 text-4xl font-black tracking-tight text-slate-900 dark:text-white"
+                      >
                         {formatCurrency(result.totalCost, trip.currency)}
                       </p>
                       <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
@@ -964,18 +1060,25 @@ export default function FuelCostCalculator() {
                         <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
                           Per person
                         </p>
-                        <p data-testid="per-person-cost" className="mt-1 text-lg font-black text-slate-900 dark:text-white">
+                        <p
+                          data-testid="per-person-cost"
+                          className="mt-1 text-lg font-black text-slate-900 dark:text-white"
+                        >
                           {formatCurrency(result.perPerson, trip.currency)}
                         </p>
                         <p className="text-[9px] text-slate-400">
-                          split {result.passengers} way{result.passengers === 1 ? "" : "s"}
+                          split {result.passengers} way
+                          {result.passengers === 1 ? "" : "s"}
                         </p>
                       </div>
                       <div className="rounded-xl bg-white/80 p-3 dark:bg-slate-800/60">
                         <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
                           Fuel used
                         </p>
-                        <p data-testid="fuel-used" className="mt-1 text-lg font-black text-slate-900 dark:text-white">
+                        <p
+                          data-testid="fuel-used"
+                          className="mt-1 text-lg font-black text-slate-900 dark:text-white"
+                        >
                           {formatNumber(result.litres)} L
                         </p>
                         <p className="text-[9px] text-slate-400">
@@ -994,7 +1097,10 @@ export default function FuelCostCalculator() {
                           : `${result.adjustmentPercent > 0 ? "+" : ""}${result.adjustmentPercent}% conditions`}
                       </span>
                       <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                        {result.driveMinutes > 0 ? formatDurationMinutes(result.driveMinutes) : "—"} driving
+                        {result.driveMinutes > 0
+                          ? formatDurationMinutes(result.driveMinutes)
+                          : "—"}{" "}
+                        driving
                       </span>
                     </div>
 
@@ -1004,7 +1110,10 @@ export default function FuelCostCalculator() {
                         onClick={handleCopy}
                         className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-white px-2.5 py-2.5 text-[11px] font-extrabold text-amber-800 transition hover:bg-amber-50 dark:border-amber-900/60 dark:bg-slate-800 dark:text-amber-200 dark:hover:bg-slate-700"
                       >
-                        <ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ClipboardCopy
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                         Copy summary
                       </button>
                       <button
@@ -1025,8 +1134,13 @@ export default function FuelCostCalculator() {
               <>
                 <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">Cost breakdown</h2>
-                    <span className="text-[10px] font-bold text-slate-400">{result.passengers} passenger{result.passengers === 1 ? "" : "s"}</span>
+                    <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      Cost breakdown
+                    </h2>
+                    <span className="text-[10px] font-bold text-slate-400">
+                      {result.passengers} passenger
+                      {result.passengers === 1 ? "" : "s"}
+                    </span>
                   </div>
 
                   <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
@@ -1050,7 +1164,10 @@ export default function FuelCostCalculator() {
                         <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
                         Fuel
                       </span>
-                      <span data-testid="fuel-cost" className="font-black text-slate-900 dark:text-white">
+                      <span
+                        data-testid="fuel-cost"
+                        className="font-black text-slate-900 dark:text-white"
+                      >
                         {formatCurrency(result.fuelCost, trip.currency)}
                       </span>
                     </div>
@@ -1064,7 +1181,9 @@ export default function FuelCostCalculator() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-2.5 text-sm dark:border-slate-800">
-                      <span className="font-extrabold text-slate-900 dark:text-white">Total</span>
+                      <span className="font-extrabold text-slate-900 dark:text-white">
+                        Total
+                      </span>
                       <span className="font-black text-slate-900 dark:text-white">
                         {formatCurrency(result.totalCost, trip.currency)}
                       </span>
@@ -1073,16 +1192,22 @@ export default function FuelCostCalculator() {
 
                   <div className="mt-3 grid grid-cols-2 gap-2 text-[10px] text-slate-500 dark:text-slate-400">
                     <div className="rounded-lg bg-slate-50 px-2.5 py-2 dark:bg-slate-800/50">
-                      <span className="block text-[9px] uppercase tracking-wider text-slate-400">Cost per {result.distanceUnit}</span>
+                      <span className="block text-[9px] uppercase tracking-wider text-slate-400">
+                        Cost per {result.distanceUnit}
+                      </span>
                       <span className="mt-0.5 block text-xs font-extrabold text-slate-800 dark:text-slate-100">
                         {formatCurrency(result.costPerDistance, trip.currency)}
                       </span>
                     </div>
                     <div className="rounded-lg bg-slate-50 px-2.5 py-2 dark:bg-slate-800/50">
-                      <span className="block text-[9px] uppercase tracking-wider text-slate-400">Cost {costPer100Label}</span>
+                      <span className="block text-[9px] uppercase tracking-wider text-slate-400">
+                        Cost {costPer100Label}
+                      </span>
                       <span className="mt-0.5 block text-xs font-extrabold text-slate-800 dark:text-slate-100">
                         {formatCurrency(
-                          result.unitSystem === "metric" ? result.costPer100Km : result.costPer100Miles,
+                          result.unitSystem === "metric"
+                            ? result.costPer100Km
+                            : result.costPer100Miles,
                           trip.currency,
                         )}
                       </span>
@@ -1091,7 +1216,9 @@ export default function FuelCostCalculator() {
                 </section>
 
                 <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-                  <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">Range & fuel plan</h2>
+                  <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    Range & fuel plan
+                  </h2>
                   <div className="mt-3">
                     <div className="flex items-end justify-between gap-2">
                       <div>
@@ -1099,33 +1226,42 @@ export default function FuelCostCalculator() {
                           Full-tank usable range
                         </p>
                         <p className="mt-0.5 text-xl font-black text-slate-900 dark:text-white">
-                          {formatNumber(result.fullTankRange)} {result.distanceUnit}
+                          {formatNumber(result.fullTankRange)}{" "}
+                          {result.distanceUnit}
                         </p>
                       </div>
                       <p className="text-right text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-                        {formatNumber(tankfuls, 1)} tankful{tankfuls >= 1 && tankfuls < 2 ? "" : "s"} for this trip
+                        {formatNumber(tankfuls, 1)} tankful
+                        {tankfuls >= 1 && tankfuls < 2 ? "" : "s"} for this trip
                       </p>
                     </div>
                     <div className="relative mt-3 h-4 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500"
-                        style={{ width: `${Math.min(100, Math.max(2, tankfuls * 100))}%` }}
+                        style={{
+                          width: `${Math.min(100, Math.max(2, tankfuls * 100))}%`,
+                        }}
                       />
                       {tankfuls > 1 && (
                         <div className="absolute inset-0 flex">
-                          {Array.from({ length: Math.min(8, Math.floor(tankfuls)) }).map((_, index) => (
+                          {Array.from({
+                            length: Math.min(8, Math.floor(tankfuls)),
+                          }).map((_, index) => (
                             <span
                               key={index}
                               className="h-full border-r border-white/60"
-                              style={{ width: `${100 / Math.max(1, Math.min(8, Math.ceil(tankfuls)))}%` }}
+                              style={{
+                                width: `${100 / Math.max(1, Math.min(8, Math.ceil(tankfuls)))}%`,
+                              }}
                             />
                           ))}
                         </div>
                       )}
                     </div>
                     <p className="mt-2 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                      Based on a {formatNumber(Number(trip.reserve))}% reserve. Starting level:
-                      {" "}{formatNumber(Number(trip.startingFuel))}% of the tank.
+                      Based on a {formatNumber(Number(trip.reserve))}% reserve.
+                      Starting level: {formatNumber(Number(trip.startingFuel))}%
+                      of the tank.
                     </p>
                   </div>
 
@@ -1146,8 +1282,12 @@ export default function FuelCostCalculator() {
                   </div>
 
                   <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-slate-50 px-3 py-2 text-[10px] leading-relaxed text-slate-500 dark:bg-slate-800/40 dark:text-slate-400">
-                    <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Estimates assume each stop fills the usable tank. Check station spacing before remote or overnight drives.
+                    <Info
+                      className="mt-px h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    Estimates assume each stop fills the usable tank. Check
+                    station spacing before remote or overnight drives.
                   </p>
                 </section>
 
@@ -1187,7 +1327,9 @@ export default function FuelCostCalculator() {
                   <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">Budget check</h2>
+                        <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                          Budget check
+                        </h2>
                         <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
                           Budget {formatCurrency(result.budget, trip.currency)}
                         </p>
@@ -1202,23 +1344,35 @@ export default function FuelCostCalculator() {
                         {result.budgetDifference >= 0 ? (
                           <Check className="h-3 w-3" aria-hidden="true" />
                         ) : (
-                          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                          <AlertTriangle
+                            className="h-3 w-3"
+                            aria-hidden="true"
+                          />
                         )}
-                        {result.budgetDifference >= 0 ? "Under budget" : "Over budget"}
+                        {result.budgetDifference >= 0
+                          ? "Under budget"
+                          : "Over budget"}
                       </span>
                     </div>
                     <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
                         className={`h-full rounded-full ${
-                          result.budgetDifference >= 0 ? "bg-emerald-500" : "bg-rose-500"
+                          result.budgetDifference >= 0
+                            ? "bg-emerald-500"
+                            : "bg-rose-500"
                         }`}
-                        style={{ width: `${Math.min(100, result.budgetPercent)}%` }}
+                        style={{
+                          width: `${Math.min(100, result.budgetPercent)}%`,
+                        }}
                       />
                     </div>
                     <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                       You are{" "}
                       <strong className="font-extrabold text-slate-800 dark:text-slate-100">
-                        {formatCurrency(Math.abs(result.budgetDifference), trip.currency)}{" "}
+                        {formatCurrency(
+                          Math.abs(result.budgetDifference),
+                          trip.currency,
+                        )}{" "}
                         {result.budgetDifference >= 0 ? "under" : "over"}
                       </strong>{" "}
                       budget ({formatNumber(result.budgetPercent)}% used).
@@ -1230,12 +1384,18 @@ export default function FuelCostCalculator() {
 
             <section className="rounded-3xl border border-teal-100 bg-teal-50/70 p-4 dark:border-teal-900/40 dark:bg-teal-950/20 sm:p-5">
               <div className="flex items-start gap-2">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400"
+                  aria-hidden="true"
+                />
                 <div>
-                  <h2 className="text-xs font-extrabold text-teal-900 dark:text-teal-100">Private by design</h2>
+                  <h2 className="text-xs font-extrabold text-teal-900 dark:text-teal-100">
+                    Private by design
+                  </h2>
                   <p className="mt-1 text-[10px] leading-relaxed text-teal-800/80 dark:text-teal-200/80">
-                    Your route, fuel prices and budget stay in this tab. Nothing is uploaded,
-                    logged or stored, and there is no account or tracking.
+                    Your route, fuel prices and budget stay in this tab. Nothing
+                    is uploaded, logged or stored, and there is no account or
+                    tracking.
                   </p>
                 </div>
               </div>
@@ -1249,18 +1409,29 @@ export default function FuelCostCalculator() {
               <Lightbulb className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Make the estimate work harder</h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Three habits that keep road-trip budgets honest.</p>
+              <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+                Make the estimate work harder
+              </h2>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Three habits that keep road-trip budgets honest.
+              </p>
             </div>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {FUEL_TIPS.map((tip, index) => (
-              <div key={tip.title} className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/30">
+              <div
+                key={tip.title}
+                className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/30"
+              >
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-[10px] font-black text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">
                   {index + 1}
                 </span>
-                <h3 className="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">{tip.title}</h3>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{tip.body}</p>
+                <h3 className="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                  {tip.title}
+                </h3>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  {tip.body}
+                </p>
               </div>
             ))}
           </div>
@@ -1271,13 +1442,18 @@ export default function FuelCostCalculator() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">
               <CircleDollarSign className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Fuel Cost &amp; Road Trip FAQ</h2>
+            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+              Fuel Cost &amp; Road Trip FAQ
+            </h2>
           </div>
           <div className="mt-4 space-y-2">
             {FUEL_FAQS.map((faq, index) => {
               const expanded = openFaq === index;
               return (
-                <div key={faq.question} className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-800">
+                <div
+                  key={faq.question}
+                  className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-800"
+                >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(expanded ? null : index)}
@@ -1292,7 +1468,10 @@ export default function FuelCostCalculator() {
                     />
                   </button>
                   {expanded && (
-                    <p id={`fuel-faq-${index}`} className="bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-900 dark:text-slate-300 sm:text-xs">
+                    <p
+                      id={`fuel-faq-${index}`}
+                      className="bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-900 dark:text-slate-300 sm:text-xs"
+                    >
                       {faq.answer}
                     </p>
                   )}
@@ -1304,8 +1483,12 @@ export default function FuelCostCalculator() {
 
         <div className="flex items-center justify-center gap-2 text-[11px] font-semibold text-slate-400">
           <Sparkles className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
-          Fuel prices vary by station, region and day. Treat this estimate as a planning guide, not a quote.
-          <ArrowRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" />
+          Fuel prices vary by station, region and day. Treat this estimate as a
+          planning guide, not a quote.
+          <ArrowRight
+            className="hidden h-3.5 w-3.5 sm:block"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </ToolPageShell>

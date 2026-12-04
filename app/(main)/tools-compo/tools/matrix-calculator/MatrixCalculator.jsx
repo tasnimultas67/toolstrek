@@ -33,7 +33,6 @@ import {
   FaqAccordion,
   Field,
   FieldError,
-  Hero,
   SectionCard,
   Segmented,
   SliderRow,
@@ -140,7 +139,11 @@ function requirementFor(operation) {
   if (operation.id === "multiply") return "A columns = B rows";
   if (operation.id === "kron") return "Any dimensions";
   if (operation.binary) return "A and B same size";
-  if (["determinant", "inverse", "trace", "adjugate", "cofactor"].includes(operation.id)) {
+  if (
+    ["determinant", "inverse", "trace", "adjugate", "cofactor"].includes(
+      operation.id,
+    )
+  ) {
     return "A square";
   }
   return "Any dimensions";
@@ -156,13 +159,15 @@ function methodNote(operationId, tolerance) {
   const notes = {
     add: "Added matching entries of A and B.",
     subtract: "Subtracted each entry of B from the matching entry of A.",
-    multiply: "Each result entry C[i][j] is the dot product of row i of A and column j of B.",
+    multiply:
+      "Each result entry C[i][j] is the dot product of row i of A and column j of B.",
     hadamard: "Multiplied matching entries of A and B (element-wise product).",
     kron: "Expanded every entry a[i][j] into the full block a[i][j] · B.",
     scalar: "Multiplied every entry of A by the scalar k.",
     transpose: "Swapped rows and columns: (Aᵀ)[i][j] = A[j][i].",
     determinant: `Determinant computed with LU decomposition and partial pivoting at tolerance ${tolerance}.`,
-    inverse: "Inverse computed with Gauss–Jordan elimination on the augmented matrix [A | I].",
+    inverse:
+      "Inverse computed with Gauss–Jordan elimination on the augmented matrix [A | I].",
     rank: "Rank is the number of pivot columns found while reducing A to row echelon form.",
     trace: "Trace is the sum of the main diagonal entries of A.",
     adjugate: "Transposed the cofactor matrix to form the adjugate.",
@@ -196,7 +201,10 @@ function MatrixTable({ matrix, format, label = "Result" }) {
         </thead>
         <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
           {matrix.map((row, rowIndex) => (
-            <tr key={rowIndex} className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+            <tr
+              key={rowIndex}
+              className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
+            >
               <th className="whitespace-nowrap bg-slate-50/60 px-2.5 py-2 text-right text-sm font-bold text-slate-400 dark:bg-slate-800/40 dark:text-slate-500">
                 R{rowIndex + 1}
               </th>
@@ -234,7 +242,9 @@ function MatrixEditorCard({
   const updateCell = (rowIndex, colIndex, value) => {
     setGrid((current) =>
       current.map((row, r) =>
-        r === rowIndex ? row.map((cell, c) => (c === colIndex ? value : cell)) : row,
+        r === rowIndex
+          ? row.map((cell, c) => (c === colIndex ? value : cell))
+          : row,
       ),
     );
   };
@@ -251,10 +261,14 @@ function MatrixEditorCard({
 
   const makeIdentity = () => {
     if (rows !== cols) {
-      toast.error("Identity matrices must be square. Match the rows and columns first.");
+      toast.error(
+        "Identity matrices must be square. Match the rows and columns first.",
+      );
       return;
     }
-    setGrid(identityMatrix(rows).map((row) => row.map((value) => String(value))));
+    setGrid(
+      identityMatrix(rows).map((row) => row.map((value) => String(value))),
+    );
     toast.success(`Set ${symbol} to the ${rows} × ${rows} identity.`);
   };
 
@@ -268,7 +282,9 @@ function MatrixEditorCard({
     setPasteText("");
     setPasteError("");
     setPasteOpen(false);
-    toast.success(`Loaded a ${parsed.rows} × ${parsed.cols} matrix into ${symbol}.`);
+    toast.success(
+      `Loaded a ${parsed.rows} × ${parsed.cols} matrix into ${symbol}.`,
+    );
   };
 
   return (
@@ -282,13 +298,23 @@ function MatrixEditorCard({
           <ActionButton icon={Shuffle} onClick={randomize}>
             Random
           </ActionButton>
-          <ActionButton icon={Grid3x3} onClick={makeIdentity} disabled={rows !== cols}>
+          <ActionButton
+            icon={Grid3x3}
+            onClick={makeIdentity}
+            disabled={rows !== cols}
+          >
             Identity
           </ActionButton>
-          <ActionButton icon={ArrowLeftRight} onClick={() => setGrid(transposeGrid(grid))}>
+          <ActionButton
+            icon={ArrowLeftRight}
+            onClick={() => setGrid(transposeGrid(grid))}
+          >
             Transpose
           </ActionButton>
-          <ActionButton icon={ClipboardPaste} onClick={() => setPasteOpen((open) => !open)}>
+          <ActionButton
+            icon={ClipboardPaste}
+            onClick={() => setPasteOpen((open) => !open)}
+          >
             Paste
           </ActionButton>
           <ActionButton icon={Eraser} onClick={clear}>
@@ -313,7 +339,9 @@ function MatrixEditorCard({
               −
             </button>
             <div className="flex flex-1 items-center justify-center border-x border-slate-200 dark:border-slate-700">
-              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">{rows}</span>
+              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+                {rows}
+              </span>
             </div>
             <button
               type="button"
@@ -339,7 +367,9 @@ function MatrixEditorCard({
               −
             </button>
             <div className="flex flex-1 items-center justify-center border-x border-slate-200 dark:border-slate-700">
-              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">{cols}</span>
+              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+                {cols}
+              </span>
             </div>
             <button
               type="button"
@@ -366,7 +396,9 @@ function MatrixEditorCard({
               <input
                 key={`${rowIndex}-${colIndex}`}
                 value={value}
-                onChange={(event) => updateCell(rowIndex, colIndex, event.target.value)}
+                onChange={(event) =>
+                  updateCell(rowIndex, colIndex, event.target.value)
+                }
                 aria-label={`Matrix ${symbol}, row ${rowIndex + 1}, column ${colIndex + 1}`}
                 inputMode="decimal"
                 spellCheck={false}
@@ -403,7 +435,12 @@ function MatrixEditorCard({
           </Field>
           {pasteError && <FieldError>{pasteError}</FieldError>}
           <div className="mt-2 flex flex-wrap gap-2">
-            <ActionButton icon={ClipboardPaste} variant="primary" tone={tone} onClick={applyPaste}>
+            <ActionButton
+              icon={ClipboardPaste}
+              variant="primary"
+              tone={tone}
+              onClick={applyPaste}
+            >
               Load into {symbol}
             </ActionButton>
             <ActionButton
@@ -443,7 +480,8 @@ export default function MatrixCalculator() {
   const needsScalar = Boolean(operation.scalar);
   const needsPower = Boolean(operation.power);
 
-  const setDisplayOption = (key, value) => setDisplay((current) => ({ ...current, [key]: value }));
+  const setDisplayOption = (key, value) =>
+    setDisplay((current) => ({ ...current, [key]: value }));
 
   const rowsA = gridA.length;
   const colsA = gridA[0]?.length || 0;
@@ -457,14 +495,19 @@ export default function MatrixCalculator() {
 
   const setVectorValue = (index, value) => {
     setVector((current) => {
-      const next = Array.from({ length: rowsA }, (_, position) => current[position] ?? "0");
+      const next = Array.from(
+        { length: rowsA },
+        (_, position) => current[position] ?? "0",
+      );
       next[index] = value;
       return next;
     });
   };
 
-  const resizeA = (rows, cols) => setGridA((current) => resizeGrid(current, rows, cols));
-  const resizeB = (rows, cols) => setGridB((current) => resizeGrid(current, rows, cols));
+  const resizeA = (rows, cols) =>
+    setGridA((current) => resizeGrid(current, rows, cols));
+  const resizeB = (rows, cols) =>
+    setGridB((current) => resizeGrid(current, rows, cols));
 
   const result = useMemo(() => {
     const parsedA = parseGrid(gridA, "Matrix A");
@@ -618,9 +661,12 @@ export default function MatrixCalculator() {
     [display.precision, display.notation],
   );
 
-  const resultMatrix = result.ok && result.kind === "matrix" ? result.value : null;
-  const resultVector = result.ok && result.kind === "vector" ? result.value : null;
-  const resultScalar = result.ok && result.kind === "scalar" ? result.value : null;
+  const resultMatrix =
+    result.ok && result.kind === "matrix" ? result.value : null;
+  const resultVector =
+    result.ok && result.kind === "vector" ? result.value : null;
+  const resultScalar =
+    result.ok && result.kind === "scalar" ? result.value : null;
   const resultFitsEditor =
     resultMatrix &&
     resultMatrix.length <= MAX_DIMENSION &&
@@ -628,21 +674,24 @@ export default function MatrixCalculator() {
 
   const resultCsv = useMemo(() => {
     if (!result.ok) return "";
-    if (result.kind === "matrix") return matrixToCsv(result.value, display.precision, display.notation);
+    if (result.kind === "matrix")
+      return matrixToCsv(result.value, display.precision, display.notation);
     if (result.kind === "vector") return result.value.map(format).join("\r\n");
     return format(result.value);
   }, [result, format, display.precision, display.notation]);
 
   const resultTsv = useMemo(() => {
     if (!result.ok) return "";
-    if (result.kind === "matrix") return matrixToTsv(result.value, display.precision, display.notation);
+    if (result.kind === "matrix")
+      return matrixToTsv(result.value, display.precision, display.notation);
     if (result.kind === "vector") return result.value.map(format).join("\t");
     return format(result.value);
   }, [result, format, display.precision, display.notation]);
 
   const resultLatex = useMemo(() => {
     if (!result.ok) return "";
-    if (result.kind === "matrix") return matrixToLatex(result.value, display.precision, display.notation);
+    if (result.kind === "matrix")
+      return matrixToLatex(result.value, display.precision, display.notation);
     if (result.kind === "vector") {
       const body = result.value.map(format).join(" \\\\ ");
       return `\\begin{bmatrix} ${body} \\end{bmatrix}`;
@@ -652,7 +701,8 @@ export default function MatrixCalculator() {
 
   const resultJson = useMemo(() => {
     if (!result.ok) return "";
-    if (result.kind === "matrix") return matrixToJson(result.value, display.precision, display.notation);
+    if (result.kind === "matrix")
+      return matrixToJson(result.value, display.precision, display.notation);
     if (result.kind === "vector") {
       return JSON.stringify(result.value.map(format), null, 2);
     }
@@ -661,7 +711,8 @@ export default function MatrixCalculator() {
 
   const formattedResultForExport = useMemo(() => {
     if (!result.ok) return null;
-    if (result.kind === "matrix") return result.value.map((row) => row.map(format));
+    if (result.kind === "matrix")
+      return result.value.map((row) => row.map(format));
     if (result.kind === "vector") return result.value.map(format);
     return format(result.value);
   }, [result, format]);
@@ -702,7 +753,11 @@ export default function MatrixCalculator() {
       toast.error("Fix the inputs before downloading.");
       return;
     }
-    downloadText(resultCsv, `matrix-${operationId}-result.csv`, "text/csv;charset=utf-8");
+    downloadText(
+      resultCsv,
+      `matrix-${operationId}-result.csv`,
+      "text/csv;charset=utf-8",
+    );
     toast.success("Result downloaded as CSV.");
   };
 
@@ -759,23 +814,7 @@ export default function MatrixCalculator() {
   };
 
   return (
-    <div className="mx-auto w-full space-y-6 pb-12 lg:w-11/12">
-      <Hero
-        tone={TONE}
-        eyebrow="Linear algebra studio"
-        icon={Grid3x3}
-        title="Matrix Calculator"
-        description="Add, multiply, invert and decompose matrices up to 8 × 8 with a live result. Choose from 16 operations, control precision and tolerance, inspect rank and determinant, follow row-reduction steps, and export as CSV, TSV, LaTeX or JSON."
-        badges={[
-          "16 operations",
-          "Matrices up to 8 × 8",
-          "Live results",
-          "RREF steps",
-          "Determinant & inverse",
-          "LaTeX / CSV / JSON",
-        ]}
-      />
-
+    <div className="mx-auto w-full space-y-6">
       <div
         role="tablist"
         aria-label="Matrix calculator sections"
@@ -828,11 +867,13 @@ export default function MatrixCalculator() {
                   >
                     {OPERATION_GROUPS.map((group) => (
                       <optgroup key={group} label={group}>
-                        {OPERATIONS.filter((item) => item.group === group).map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.label}
-                          </option>
-                        ))}
+                        {OPERATIONS.filter((item) => item.group === group).map(
+                          (item) => (
+                            <option key={item.id} value={item.id}>
+                              {item.label}
+                            </option>
+                          ),
+                        )}
                       </optgroup>
                     ))}
                   </select>
@@ -841,7 +882,11 @@ export default function MatrixCalculator() {
 
               {needsScalar && (
                 <div className="lg:col-span-4">
-                  <Field label="Scalar k" htmlFor="matrix-scalar" hint="Any finite number.">
+                  <Field
+                    label="Scalar k"
+                    htmlFor="matrix-scalar"
+                    hint="Any finite number."
+                  >
                     <input
                       id="matrix-scalar"
                       value={scalar}
@@ -900,25 +945,41 @@ export default function MatrixCalculator() {
               <Chip tone="emerald">Requires: {requirementFor(operation)}</Chip>
               <Chip tone="sky">Returns: {outputFor(operation)}</Chip>
               {needsB && (
-                <Chip tone={rowsA === rowsB && colsA === colsB ? "emerald" : "amber"}>
+                <Chip
+                  tone={
+                    rowsA === rowsB && colsA === colsB ? "emerald" : "amber"
+                  }
+                >
                   A {rowsA} × {colsA} · B {rowsB} × {colsB}
                 </Chip>
               )}
             </div>
 
             {needsB && operationId === "multiply" && colsA !== rowsB && (
-              <Callout tone="amber" variant="warning" className="mt-3" title="Dimensions do not line up">
-                Matrix multiplication needs A&apos;s columns ({colsA}) to equal B&apos;s rows ({rowsB}). Use
-                “Match B to A” or adjust the B row count.
+              <Callout
+                tone="amber"
+                variant="warning"
+                className="mt-3"
+                title="Dimensions do not line up"
+              >
+                Matrix multiplication needs A&apos;s columns ({colsA}) to equal
+                B&apos;s rows ({rowsB}). Use “Match B to A” or adjust the B row
+                count.
               </Callout>
             )}
 
             {needsB &&
               ["add", "subtract", "hadamard"].includes(operationId) &&
               (rowsA !== rowsB || colsA !== colsB) && (
-                <Callout tone="amber" variant="warning" className="mt-3" title="Dimensions do not match">
-                  This operation works entry by entry, so A and B must have the same dimensions. A is {rowsA} ×{" "}
-                  {colsA} and B is {rowsB} × {colsB}.
+                <Callout
+                  tone="amber"
+                  variant="warning"
+                  className="mt-3"
+                  title="Dimensions do not match"
+                >
+                  This operation works entry by entry, so A and B must have the
+                  same dimensions. A is {rowsA} × {colsA} and B is {rowsB} ×{" "}
+                  {colsB}.
                 </Callout>
               )}
           </SectionCard>
@@ -951,11 +1012,17 @@ export default function MatrixCalculator() {
             >
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {vectorValues.map((value, index) => (
-                  <Field key={index} label={`b${subscript(index + 1)}`} htmlFor={`matrix-b-${index}`}>
+                  <Field
+                    key={index}
+                    label={`b${subscript(index + 1)}`}
+                    htmlFor={`matrix-b-${index}`}
+                  >
                     <input
                       id={`matrix-b-${index}`}
                       value={value}
-                      onChange={(event) => setVectorValue(index, event.target.value)}
+                      onChange={(event) =>
+                        setVectorValue(index, event.target.value)
+                      }
                       inputMode="decimal"
                       className={`${fieldClass(false, TONE)} tabular-nums`}
                     />
@@ -969,7 +1036,11 @@ export default function MatrixCalculator() {
             <div className="space-y-6 xl:col-span-8">
               {!result.ok ? (
                 <SectionCard tone={TONE} icon={AlertTriangle} title="Result">
-                  <Callout tone="amber" variant="warning" title="Cannot calculate this result">
+                  <Callout
+                    tone="amber"
+                    variant="warning"
+                    title="Cannot calculate this result"
+                  >
                     {result.errors?.length > 1 ? (
                       <ul className="mt-1 list-disc space-y-1 pl-4">
                         {result.errors.slice(0, 6).map((message) => (
@@ -981,25 +1052,51 @@ export default function MatrixCalculator() {
                     )}
                   </Callout>
                   <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                    Fix the highlighted inputs above, then the result will update automatically. Dimension
-                    mismatches are usually resolved by the “Match B to A” button or by changing the row and
-                    column counts.
+                    Fix the highlighted inputs above, then the result will
+                    update automatically. Dimension mismatches are usually
+                    resolved by the “Match B to A” button or by changing the row
+                    and column counts.
                   </p>
                 </SectionCard>
               ) : (
                 <>
                   <SectionCard
                     tone={TONE}
-                    icon={result.kind === "matrix" ? Grid3x3 : result.kind === "vector" ? Rows3 : Sigma}
+                    icon={
+                      result.kind === "matrix"
+                        ? Grid3x3
+                        : result.kind === "vector"
+                          ? Rows3
+                          : Sigma
+                    }
                     title="Result"
                     description={`${operation.label} · ${operation.group}`}
                     actions={
                       <>
-                        <CopyButton text={resultCsv} tone={TONE} label="Copy CSV" />
-                        <CopyButton text={resultTsv} tone={TONE} label="Copy TSV" />
-                        <CopyButton text={resultLatex} tone={TONE} label="Copy LaTeX" />
-                        <CopyButton text={resultJson} tone={TONE} label="Copy JSON" />
-                        <ActionButton icon={FileSpreadsheet} onClick={downloadCsv}>
+                        <CopyButton
+                          text={resultCsv}
+                          tone={TONE}
+                          label="Copy CSV"
+                        />
+                        <CopyButton
+                          text={resultTsv}
+                          tone={TONE}
+                          label="Copy TSV"
+                        />
+                        <CopyButton
+                          text={resultLatex}
+                          tone={TONE}
+                          label="Copy LaTeX"
+                        />
+                        <CopyButton
+                          text={resultJson}
+                          tone={TONE}
+                          label="Copy JSON"
+                        />
+                        <ActionButton
+                          icon={FileSpreadsheet}
+                          onClick={downloadCsv}
+                        >
                           CSV
                         </ActionButton>
                         <ActionButton icon={FileJson} onClick={downloadJson}>
@@ -1014,15 +1111,22 @@ export default function MatrixCalculator() {
                       {result.kind === "matrix" && resultMatrix && (
                         <>
                           <Chip tone="sky">
-                            {resultMatrix.length} × {resultMatrix[0]?.length || 0}
+                            {resultMatrix.length} ×{" "}
+                            {resultMatrix[0]?.length || 0}
                           </Chip>
                           {resultFitsEditor && (
-                            <ActionButton variant="ghost" onClick={() => copyResultInto("A")}>
+                            <ActionButton
+                              variant="ghost"
+                              onClick={() => copyResultInto("A")}
+                            >
                               Use as A
                             </ActionButton>
                           )}
                           {resultFitsEditor && needsB && (
-                            <ActionButton variant="ghost" onClick={() => copyResultInto("B")}>
+                            <ActionButton
+                              variant="ghost"
+                              onClick={() => copyResultInto("B")}
+                            >
                               Use as B
                             </ActionButton>
                           )}
@@ -1052,7 +1156,10 @@ export default function MatrixCalculator() {
                           </thead>
                           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                             {resultVector.map((value, index) => (
-                              <tr key={index} className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                              <tr
+                                key={index}
+                                className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
+                              >
                                 <td className="px-3 py-2 font-mono text-sm font-bold text-slate-900 dark:text-white">
                                   x{subscript(index + 1)}
                                 </td>
@@ -1060,7 +1167,11 @@ export default function MatrixCalculator() {
                                   {format(value)}
                                 </td>
                                 <td className="px-3 py-2 text-right">
-                                  <CopyButton text={String(value)} tone={TONE} label="Copy" />
+                                  <CopyButton
+                                    text={String(value)}
+                                    tone={TONE}
+                                    label="Copy"
+                                  />
                                 </td>
                               </tr>
                             ))}
@@ -1078,7 +1189,11 @@ export default function MatrixCalculator() {
                           {format(resultScalar)}
                         </p>
                         <div className="mt-2 flex flex-wrap gap-2">
-                          <CopyButton text={String(resultScalar)} tone={TONE} label="Copy scalar" />
+                          <CopyButton
+                            text={String(resultScalar)}
+                            tone={TONE}
+                            label="Copy scalar"
+                          />
                           <Chip tone={TONE}>raw: {String(resultScalar)}</Chip>
                         </div>
                       </div>
@@ -1108,7 +1223,11 @@ export default function MatrixCalculator() {
                         <Stat
                           tone={TONE}
                           label="Rank"
-                          value={result.properties.rank === null ? "—" : result.properties.rank}
+                          value={
+                            result.properties.rank === null
+                              ? "—"
+                              : result.properties.rank
+                          }
                           icon={Layers}
                         />
                         <Stat
@@ -1124,19 +1243,35 @@ export default function MatrixCalculator() {
                         <Stat
                           tone={TONE}
                           label="Trace"
-                          value={result.properties.trace === null ? "n/a" : format(result.properties.trace)}
+                          value={
+                            result.properties.trace === null
+                              ? "n/a"
+                              : format(result.properties.trace)
+                          }
                           icon={Hash}
                         />
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <Chip tone={result.properties.square ? "emerald" : "amber"}>
+                        <Chip
+                          tone={result.properties.square ? "emerald" : "amber"}
+                        >
                           {result.properties.square ? "square" : "not square"}
                         </Chip>
-                        {result.properties.symmetric && <Chip tone="violet">symmetric</Chip>}
-                        {result.properties.diagonal && <Chip tone="sky">diagonal</Chip>}
-                        {result.properties.identity && <Chip tone="emerald">identity</Chip>}
-                        {result.properties.zero && <Chip tone="amber">zero matrix</Chip>}
-                        {result.properties.singular && <Chip tone="rose">singular</Chip>}
+                        {result.properties.symmetric && (
+                          <Chip tone="violet">symmetric</Chip>
+                        )}
+                        {result.properties.diagonal && (
+                          <Chip tone="sky">diagonal</Chip>
+                        )}
+                        {result.properties.identity && (
+                          <Chip tone="emerald">identity</Chip>
+                        )}
+                        {result.properties.zero && (
+                          <Chip tone="amber">zero matrix</Chip>
+                        )}
+                        {result.properties.singular && (
+                          <Chip tone="rose">singular</Chip>
+                        )}
                       </div>
                     </SectionCard>
                   )}
@@ -1147,7 +1282,13 @@ export default function MatrixCalculator() {
                       icon={Sparkles}
                       title="Working & method"
                       description="How this result was produced, plus any row operations that were collected."
-                      actions={<CopyButton text={result.steps.join("\n")} tone={TONE} label="Copy steps" />}
+                      actions={
+                        <CopyButton
+                          text={result.steps.join("\n")}
+                          tone={TONE}
+                          label="Copy steps"
+                        />
+                      }
                     >
                       <ol className="space-y-2">
                         {result.steps.map((step, index) => (
@@ -1210,7 +1351,9 @@ export default function MatrixCalculator() {
                     <select
                       id="matrix-tolerance"
                       value={display.tolerance}
-                      onChange={(event) => setDisplayOption("tolerance", event.target.value)}
+                      onChange={(event) =>
+                        setDisplayOption("tolerance", event.target.value)
+                      }
                       className={fieldClass(false, TONE)}
                     >
                       {TOLERANCE_OPTIONS.map((option) => (
@@ -1224,7 +1367,9 @@ export default function MatrixCalculator() {
                     <ToggleRow
                       tone={TONE}
                       checked={display.showProperties}
-                      onChange={(value) => setDisplayOption("showProperties", value)}
+                      onChange={(value) =>
+                        setDisplayOption("showProperties", value)
+                      }
                       label="Show result properties"
                       description="Dimensions, rank, determinant, trace and matrix type."
                     />
@@ -1242,24 +1387,35 @@ export default function MatrixCalculator() {
               <SectionCard tone={TONE} icon={Info} title="Quick reference">
                 <div className="space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   <p>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">A × B</span> needs A&apos;s
-                    columns to equal B&apos;s rows.
+                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                      A × B
+                    </span>{" "}
+                    needs A&apos;s columns to equal B&apos;s rows.
                   </p>
                   <p>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">det(A) = 0</span> means A is
-                    singular and has no inverse.
+                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                      det(A) = 0
+                    </span>{" "}
+                    means A is singular and has no inverse.
                   </p>
                   <p>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">A⁻¹</span> only exists for
-                    square, non-singular matrices.
+                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                      A⁻¹
+                    </span>{" "}
+                    only exists for square, non-singular matrices.
                   </p>
                   <p>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">Ax = b</span> has a unique
-                    solution when rank(A) equals the number of variables.
+                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                      Ax = b
+                    </span>{" "}
+                    has a unique solution when rank(A) equals the number of
+                    variables.
                   </p>
                   <p>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">Aᵀ</span> swaps rows and
-                    columns, so an m × n matrix becomes n × m.
+                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                      Aᵀ
+                    </span>{" "}
+                    swaps rows and columns, so an m × n matrix becomes n × m.
                   </p>
                 </div>
               </SectionCard>
@@ -1326,26 +1482,33 @@ export default function MatrixCalculator() {
           <div className="grid gap-6 lg:grid-cols-3">
             <SectionCard tone={TONE} icon={Grid3x3} title="Anatomy of a matrix">
               <div className="rounded-xl bg-slate-900 p-4 font-mono text-sm leading-relaxed text-indigo-300 dark:bg-slate-950">
-                A = [ a₁₁  a₁₂  a₁₃ ]
+                A = [ a₁₁ a₁₂ a₁₃ ]
                 <br />
-                &nbsp;&nbsp;&nbsp;&nbsp;[ a₂₁  a₂₂  a₂₃ ]
+                &nbsp;&nbsp;&nbsp;&nbsp;[ a₂₁ a₂₂ a₂₃ ]
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                The example above is a 2 × 3 matrix: 2 rows and 3 columns. The entry a<sub>ij</sub> sits in row i
-                and column j. Dimensions are always written rows × columns.
+                The example above is a 2 × 3 matrix: 2 rows and 3 columns. The
+                entry a<sub>ij</sub> sits in row i and column j. Dimensions are
+                always written rows × columns.
               </p>
             </SectionCard>
 
-            <SectionCard tone={TONE} icon={Sigma} title="Multiplication rule" className="lg:col-span-2">
+            <SectionCard
+              tone={TONE}
+              icon={Sigma}
+              title="Multiplication rule"
+              className="lg:col-span-2"
+            >
               <div className="rounded-xl bg-slate-900 p-4 font-mono text-sm leading-relaxed text-indigo-300 dark:bg-slate-950">
                 (m × n) · (n × p) = (m × p)
                 <br />
                 C[i][j] = Σₖ A[i][k] · B[k][j]
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                The inner dimensions must match. Each entry of the product is the dot product of a row of A with a
-                column of B. Matrix multiplication is not commutative: A × B is usually different from B × A, and
-                one order may not even be defined.
+                The inner dimensions must match. Each entry of the product is
+                the dot product of a row of A with a column of B. Matrix
+                multiplication is not commutative: A × B is usually different
+                from B × A, and one order may not even be defined.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Chip tone={TONE}>(2 × 3) · (3 × 4) = 2 × 4</Chip>
@@ -1363,10 +1526,12 @@ export default function MatrixCalculator() {
                 A⁻¹ = (1 / det(A)) · [ d −b; −c a ]
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                The determinant measures how a linear transformation scales area or volume. When det(A) = 0 the
-                transformation collapses at least one dimension, the matrix is singular, and no inverse exists.
-                This calculator uses LU decomposition with partial pivoting, which is more stable than cofactor
-                expansion for larger matrices.
+                The determinant measures how a linear transformation scales area
+                or volume. When det(A) = 0 the transformation collapses at least
+                one dimension, the matrix is singular, and no inverse exists.
+                This calculator uses LU decomposition with partial pivoting,
+                which is more stable than cofactor expansion for larger
+                matrices.
               </p>
             </SectionCard>
 
@@ -1375,10 +1540,11 @@ export default function MatrixCalculator() {
                 [ A | b ] → RREF → [ I | x ]
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Form the augmented matrix, then reduce it with Gauss–Jordan elimination. If every variable column
-                becomes a pivot and the final column does not, the system has exactly one solution. If a pivot
-                lands in the last column the equations contradict each other. Too few pivots means infinitely many
-                solutions.
+                Form the augmented matrix, then reduce it with Gauss–Jordan
+                elimination. If every variable column becomes a pivot and the
+                final column does not, the system has exactly one solution. If a
+                pivot lands in the last column the equations contradict each
+                other. Too few pivots means infinitely many solutions.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Chip tone="emerald">unique: rank(A) = n</Chip>
@@ -1389,20 +1555,29 @@ export default function MatrixCalculator() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <SectionCard tone={TONE} icon={Layers} title="Hadamard vs Kronecker">
+            <SectionCard
+              tone={TONE}
+              icon={Layers}
+              title="Hadamard vs Kronecker"
+            >
               <div className="rounded-xl bg-slate-900 p-4 font-mono text-sm leading-relaxed text-indigo-300 dark:bg-slate-950">
                 (A ⊙ B)[i][j] = A[i][j] · B[i][j]
-                <br />
-                A ⊗ B = [ a₁₁B  a₁₂B … ]
+                <br />A ⊗ B = [ a₁₁B a₁₂B … ]
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                The Hadamard product is a simple element-wise product and needs identical dimensions. The
-                Kronecker product replaces every entry of A with a scaled copy of the whole matrix B, so its
-                result is much larger: an m × n matrix times a p × q matrix produces an mp × nq matrix.
+                The Hadamard product is a simple element-wise product and needs
+                identical dimensions. The Kronecker product replaces every entry
+                of A with a scaled copy of the whole matrix B, so its result is
+                much larger: an m × n matrix times a p × q matrix produces an mp
+                × nq matrix.
               </p>
             </SectionCard>
 
-            <SectionCard tone={TONE} icon={BookOpen} title="Powers, transpose & rank">
+            <SectionCard
+              tone={TONE}
+              icon={BookOpen}
+              title="Powers, transpose & rank"
+            >
               <div className="rounded-xl bg-slate-900 p-4 font-mono text-sm leading-relaxed text-indigo-300 dark:bg-slate-950">
                 A⁰ = I, Aᵏ = A · A · … · A
                 <br />
@@ -1411,9 +1586,11 @@ export default function MatrixCalculator() {
                 rank(A) = number of pivots
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Only square matrices have powers. Negative powers use the inverse, so the matrix must also be
-                invertible. Rank counts linearly independent rows, which equals the number of pivots found during
-                row reduction and tells you the true dimension of the output space.
+                Only square matrices have powers. Negative powers use the
+                inverse, so the matrix must also be invertible. Rank counts
+                linearly independent rows, which equals the number of pivots
+                found during row reduction and tells you the true dimension of
+                the output space.
               </p>
             </SectionCard>
           </div>
@@ -1437,7 +1614,10 @@ export default function MatrixCalculator() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {OPERATIONS.map((item) => (
-                    <tr key={item.id} className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                    <tr
+                      key={item.id}
+                      className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
+                    >
                       <td className="whitespace-nowrap px-3 py-2.5 font-mono font-bold text-slate-900 dark:text-white">
                         {item.label}
                       </td>
@@ -1447,8 +1627,12 @@ export default function MatrixCalculator() {
                       <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">
                         {requirementFor(item)}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">{outputFor(item)}</td>
-                      <td className="px-3 py-2.5 text-slate-500 dark:text-slate-400">{item.description}</td>
+                      <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">
+                        {outputFor(item)}
+                      </td>
+                      <td className="px-3 py-2.5 text-slate-500 dark:text-slate-400">
+                        {item.description}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -1457,20 +1641,36 @@ export default function MatrixCalculator() {
           </SectionCard>
 
           <div className="grid gap-6 lg:grid-cols-3">
-            <Callout tone="indigo" variant="tip" title="Numbers are approximate">
-              Floating-point arithmetic can produce values such as 1e−16 where zero is expected. Raise the pivot
-              tolerance if a near-singular matrix is being reported as singular.
+            <Callout
+              tone="indigo"
+              variant="tip"
+              title="Numbers are approximate"
+            >
+              Floating-point arithmetic can produce values such as 1e−16 where
+              zero is expected. Raise the pivot tolerance if a near-singular
+              matrix is being reported as singular.
             </Callout>
-            <Callout tone="emerald" variant="success" title="Everything stays local">
-              Matrices never leave your browser. There is no upload, no account and no server-side calculation.
+            <Callout
+              tone="emerald"
+              variant="success"
+              title="Everything stays local"
+            >
+              Matrices never leave your browser. There is no upload, no account
+              and no server-side calculation.
             </Callout>
             <Callout tone="amber" variant="warning" title="Watch the size cap">
-              Each matrix is limited to {MAX_DIMENSION} × {MAX_DIMENSION}. A Kronecker product can therefore grow
-              to {(MAX_DIMENSION * MAX_DIMENSION).toLocaleString()} entries per side.
+              Each matrix is limited to {MAX_DIMENSION} × {MAX_DIMENSION}. A
+              Kronecker product can therefore grow to{" "}
+              {(MAX_DIMENSION * MAX_DIMENSION).toLocaleString()} entries per
+              side.
             </Callout>
           </div>
 
-          <FaqAccordion items={MATRIX_FAQS} tone={TONE} title="Matrix questions, answered" />
+          <FaqAccordion
+            items={MATRIX_FAQS}
+            tone={TONE}
+            title="Matrix questions, answered"
+          />
         </div>
       )}
     </div>

@@ -32,7 +32,6 @@ import {
   Chip,
   FaqAccordion,
   Field,
-  Hero,
   SectionCard,
   Stat,
   fieldClass,
@@ -69,7 +68,11 @@ import {
   validateCues,
 } from "./subtitleData";
 
-const TOOL_META = { title: "Subtitle (SRT/VTT) Editor & Sync", link: "/tools/subtitle-editor", icon: "Captions" };
+const TOOL_META = {
+  title: "Subtitle (SRT/VTT) Editor & Sync",
+  link: "/tools/subtitle-editor",
+  icon: "Captions",
+};
 const TONE = "rose";
 
 const DEFAULT_STATE = {
@@ -145,7 +148,10 @@ export default function SubtitleEditor() {
 
   useEffect(() => {
     if (!hydrated) return undefined;
-    const timer = window.setTimeout(() => writeStored(SUBTITLE_STORAGE_KEY, state), 500);
+    const timer = window.setTimeout(
+      () => writeStored(SUBTITLE_STORAGE_KEY, state),
+      500,
+    );
     return () => window.clearTimeout(timer);
   }, [state, hydrated]);
 
@@ -168,17 +174,26 @@ export default function SubtitleEditor() {
       }),
     [cues, state.maxCps, state.maxLine],
   );
-  const errorCount = issues.filter((issue) => issue.severity === "error").length;
-  const warningCount = issues.filter((issue) => issue.severity === "warning").length;
+  const errorCount = issues.filter(
+    (issue) => issue.severity === "error",
+  ).length;
+  const warningCount = issues.filter(
+    (issue) => issue.severity === "warning",
+  ).length;
 
   const updateCue = (id, patch) =>
     setState((current) => ({
       ...current,
-      cues: current.cues.map((cue) => (cue.id === id ? { ...cue, ...patch } : cue)),
+      cues: current.cues.map((cue) =>
+        cue.id === id ? { ...cue, ...patch } : cue,
+      ),
     }));
 
   const removeCue = (id) =>
-    setState((current) => ({ ...current, cues: current.cues.filter((cue) => cue.id !== id) }));
+    setState((current) => ({
+      ...current,
+      cues: current.cues.filter((cue) => cue.id !== id),
+    }));
 
   const addCue = () => {
     const last = cues[cues.length - 1];
@@ -196,7 +211,11 @@ export default function SubtitleEditor() {
     if (index === -1) return;
     const source = cues[index];
     const duration = Math.max(0.3, source.end - source.start);
-    const copy = makeCue(source.end + 0.4, source.end + 0.4 + duration, source.text);
+    const copy = makeCue(
+      source.end + 0.4,
+      source.end + 0.4 + duration,
+      source.text,
+    );
     const next = [...cues];
     next.splice(index + 1, 0, copy);
     setState((current) => ({ ...current, cues: next }));
@@ -214,7 +233,9 @@ export default function SubtitleEditor() {
     const merged = {
       ...current,
       end: Math.max(current.end, nextCue.end),
-      text: [current.text.trim(), nextCue.text.trim()].filter(Boolean).join("\n"),
+      text: [current.text.trim(), nextCue.text.trim()]
+        .filter(Boolean)
+        .join("\n"),
     };
     const next = cues.filter((_, cueIndex) => cueIndex !== index + 1);
     next[index] = merged;
@@ -232,7 +253,11 @@ export default function SubtitleEditor() {
         toast.error("No subtitle cues were found in that file.");
         return;
       }
-      setState((current) => ({ ...current, cues: parsed, sourceName: file.name }));
+      setState((current) => ({
+        ...current,
+        cues: parsed,
+        sourceName: file.name,
+      }));
       setRaw(text);
       toast.success(`${parsed.length} cues imported from ${file.name}`);
     };
@@ -243,15 +268,25 @@ export default function SubtitleEditor() {
   const parseRaw = () => {
     const parsed = parseSubtitles(raw);
     if (!parsed.length) {
-      toast.error("No cues found. Check that the text contains a timing line with -->.");
+      toast.error(
+        "No cues found. Check that the text contains a timing line with -->.",
+      );
       return;
     }
-    setState((current) => ({ ...current, cues: parsed, sourceName: "Pasted subtitles" }));
+    setState((current) => ({
+      ...current,
+      cues: parsed,
+      sourceName: "Pasted subtitles",
+    }));
     toast.success(`${parsed.length} cues parsed`);
   };
 
   const loadDemo = () => {
-    setState((current) => ({ ...current, cues: createDemoCues(), sourceName: "Demo subtitles" }));
+    setState((current) => ({
+      ...current,
+      cues: createDemoCues(),
+      sourceName: "Demo subtitles",
+    }));
     setRaw("");
     toast.success("Demo subtitles loaded — replace them with your own file");
   };
@@ -287,7 +322,9 @@ export default function SubtitleEditor() {
     if (play?.catch) play.catch(() => {});
   };
 
-  const activeCue = cues.find((cue) => currentTime >= cue.start && currentTime <= cue.end);
+  const activeCue = cues.find(
+    (cue) => currentTime >= cue.start && currentTime <= cue.end,
+  );
 
   const applyShift = () => {
     const seconds = toNumber(state.syncSeconds, null);
@@ -295,7 +332,10 @@ export default function SubtitleEditor() {
       toast.error("Enter a non-zero number of seconds to shift.");
       return;
     }
-    setState((current) => ({ ...current, cues: shiftCues(current.cues, seconds) }));
+    setState((current) => ({
+      ...current,
+      cues: shiftCues(current.cues, seconds),
+    }));
     toast.success(`All cues shifted by ${seconds > 0 ? "+" : ""}${seconds}s`);
   };
 
@@ -305,7 +345,10 @@ export default function SubtitleEditor() {
       toast.error("Enter a positive scale factor.");
       return;
     }
-    setState((current) => ({ ...current, cues: scaleCues(current.cues, factor, current.cues[0]?.start || 0) }));
+    setState((current) => ({
+      ...current,
+      cues: scaleCues(current.cues, factor, current.cues[0]?.start || 0),
+    }));
     toast.success(`Timeline scaled by ${factor}×`);
   };
 
@@ -316,7 +359,10 @@ export default function SubtitleEditor() {
       toast.error("Choose two different frame rates.");
       return;
     }
-    setState((current) => ({ ...current, cues: convertFps(current.cues, from, to) }));
+    setState((current) => ({
+      ...current,
+      cues: convertFps(current.cues, from, to),
+    }));
     toast.success(`Retimed from ${from} to ${to} fps`);
   };
 
@@ -325,13 +371,20 @@ export default function SubtitleEditor() {
       toast.error("Enter the text you want to find.");
       return;
     }
-    const result = replaceInCues(cues, state.find, state.replace, state.matchCase);
+    const result = replaceInCues(
+      cues,
+      state.find,
+      state.replace,
+      state.matchCase,
+    );
     if (!result.count) {
       toast.error("That text was not found in any cue.");
       return;
     }
     setState((current) => ({ ...current, cues: result.cues }));
-    toast.success(`Replaced ${result.count} occurrence${result.count === 1 ? "" : "s"}`);
+    toast.success(
+      `Replaced ${result.count} occurrence${result.count === 1 ? "" : "s"}`,
+    );
   };
 
   const downloadSubtitle = (format) => {
@@ -339,7 +392,9 @@ export default function SubtitleEditor() {
       toast.error("There are no cues to export.");
       return;
     }
-    const base = (state.sourceName || "toolstrek-subtitles").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-");
+    const base = (state.sourceName || "toolstrek-subtitles")
+      .replace(/\.[^.]+$/, "")
+      .replace(/[^\w-]+/g, "-");
     if (format === "srt") {
       downloadText(serializeSrt(cues), `${base}.srt`);
     } else if (format === "vtt") {
@@ -369,7 +424,12 @@ export default function SubtitleEditor() {
     }
     downloadText(
       JSON.stringify(
-        { app: "toolstrek-subtitle-editor", version: 1, sourceName: state.sourceName, cues: state.cues },
+        {
+          app: "toolstrek-subtitle-editor",
+          version: 1,
+          sourceName: state.sourceName,
+          cues: state.cues,
+        },
         null,
         2,
       ),
@@ -393,7 +453,11 @@ export default function SubtitleEditor() {
         String(cue.text || ""),
       ),
     );
-    setState((current) => ({ ...current, cues: normalised, sourceName: parsed?.sourceName || file.name }));
+    setState((current) => ({
+      ...current,
+      cues: normalised,
+      sourceName: parsed?.sourceName || file.name,
+    }));
     setJsonName(file.name);
     toast.success(`${normalised.length} cues imported from JSON`);
   };
@@ -404,18 +468,8 @@ export default function SubtitleEditor() {
   };
 
   return (
-    <div className="subtitle-tool space-y-6 pb-10">
+    <div className="subtitle-tool space-y-6">
       <style>{`.subtitle-tool .text-xs { font-size: 13px !important; }`}</style>
-
-      <Hero
-        tone={TONE}
-        eyebrow="Timed text studio"
-        icon={Captions}
-        title="Subtitle (SRT/VTT) Editor & Sync"
-        description="Import, edit, retime and validate SRT or VTT subtitles in your browser. Shift or scale the whole timeline, fix frame-rate drift, replace text across cues, preview against a local video, and export four formats."
-        badges={["Blank by default", "SRT & VTT", "Frame-rate sync", "Optional video preview"]}
-      />
-
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           <SectionCard
@@ -427,7 +481,12 @@ export default function SubtitleEditor() {
           >
             <div className="space-y-4">
               <div className="flex flex-wrap gap-2">
-                <ActionButton tone={TONE} variant="primary" icon={Upload} onClick={() => fileRef.current?.click()}>
+                <ActionButton
+                  tone={TONE}
+                  variant="primary"
+                  icon={Upload}
+                  onClick={() => fileRef.current?.click()}
+                >
                   Choose SRT / VTT file
                 </ActionButton>
                 <ActionButton tone={TONE} icon={Wand2} onClick={loadDemo}>
@@ -436,7 +495,11 @@ export default function SubtitleEditor() {
                 <ActionButton tone={TONE} icon={RotateCcw} onClick={clearAll}>
                   Clear editor
                 </ActionButton>
-                <ActionButton tone={TONE} icon={FileJson} onClick={() => jsonRef.current?.click()}>
+                <ActionButton
+                  tone={TONE}
+                  icon={FileJson}
+                  onClick={() => jsonRef.current?.click()}
+                >
                   Import JSON
                 </ActionButton>
                 <input
@@ -465,33 +528,48 @@ export default function SubtitleEditor() {
 
               {state.sourceName && (
                 <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400">
-                  Source: <span className="text-slate-700 dark:text-slate-200">{state.sourceName}</span>
+                  Source:{" "}
+                  <span className="text-slate-700 dark:text-slate-200">
+                    {state.sourceName}
+                  </span>
                   {jsonName ? ` · imported from ${jsonName}` : ""}
                 </p>
               )}
 
-              <Field label="Paste subtitle text" hint="SRT or WebVTT. Cue numbers are optional; timing lines with --> are required.">
+              <Field
+                label="Paste subtitle text"
+                hint="SRT or WebVTT. Cue numbers are optional; timing lines with --> are required."
+              >
                 <textarea
                   rows={6}
                   value={raw}
                   onChange={(event) => setRaw(event.target.value)}
-                  placeholder={"1\n00:00:01,000 --> 00:00:04,000\nYour first subtitle line\n\n2\n00:00:04,500 --> 00:00:07,000\nAnd the next one"}
+                  placeholder={
+                    "1\n00:00:01,000 --> 00:00:04,000\nYour first subtitle line\n\n2\n00:00:04,500 --> 00:00:07,000\nAnd the next one"
+                  }
                   className={`${fieldClass(false, TONE)} font-mono text-[13px]`}
                 />
               </Field>
 
               <div className="flex flex-wrap items-center gap-2">
-                <ActionButton tone={TONE} variant="primary" icon={CheckCircle2} onClick={parseRaw} disabled={!raw.trim()}>
+                <ActionButton
+                  tone={TONE}
+                  variant="primary"
+                  icon={CheckCircle2}
+                  onClick={parseRaw}
+                  disabled={!raw.trim()}
+                >
                   Parse text
                 </ActionButton>
                 <span className="text-[13px] font-medium text-slate-400">
-                  Parsing replaces the current cue list — export first if you need a backup.
+                  Parsing replaces the current cue list — export first if you
+                  need a backup.
                 </span>
               </div>
 
               <Callout tone={TONE} variant="tip" title="Keep a source file">
-                The editor autosaves your cues in this browser, but a JSON project export is the safest backup before a
-                large retime.
+                The editor autosaves your cues in this browser, but a JSON
+                project export is the safest backup before a large retime.
               </Callout>
             </div>
           </SectionCard>
@@ -501,14 +579,21 @@ export default function SubtitleEditor() {
             tone={TONE}
             title="2 · Sync & bulk edits"
             description="Fix a constant offset, a growing drift, a frame-rate mismatch, or text repeated across cues."
-            actions={<Chip tone={TONE}>{summary.count ? formatDuration(summary.duration) : "No cues"}</Chip>}
+            actions={
+              <Chip tone={TONE}>
+                {summary.count ? formatDuration(summary.duration) : "No cues"}
+              </Chip>
+            }
           >
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-800">
-                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Shift every cue</p>
+                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                    Shift every cue
+                  </p>
                   <p className="mb-3 text-[13px] text-slate-500 dark:text-slate-400">
-                    Positive values delay the subtitles; negative values make them earlier.
+                    Positive values delay the subtitles; negative values make
+                    them earlier.
                   </p>
                   <div className="flex items-end gap-2">
                     <Field label="Offset (seconds)" className="flex-1">
@@ -516,21 +601,31 @@ export default function SubtitleEditor() {
                         type="number"
                         step="0.1"
                         value={state.syncSeconds}
-                        onChange={(event) => update({ syncSeconds: event.target.value })}
+                        onChange={(event) =>
+                          update({ syncSeconds: event.target.value })
+                        }
                         placeholder="e.g. -1.5"
                         className={fieldClass(false, TONE)}
                       />
                     </Field>
-                    <ActionButton tone={TONE} icon={ArrowRightLeft} onClick={applyShift} disabled={!cues.length}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={ArrowRightLeft}
+                      onClick={applyShift}
+                      disabled={!cues.length}
+                    >
                       Apply
                     </ActionButton>
                   </div>
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-800">
-                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Scale the timeline</p>
+                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                    Scale the timeline
+                  </p>
                   <p className="mb-3 text-[13px] text-slate-500 dark:text-slate-400">
-                    Multiply all times around the first cue. 1.04 stretches; 0.96 compresses.
+                    Multiply all times around the first cue. 1.04 stretches;
+                    0.96 compresses.
                   </p>
                   <div className="flex items-end gap-2">
                     <Field label="Factor" className="flex-1">
@@ -538,12 +633,19 @@ export default function SubtitleEditor() {
                         type="number"
                         step="0.001"
                         value={state.scaleFactor}
-                        onChange={(event) => update({ scaleFactor: event.target.value })}
+                        onChange={(event) =>
+                          update({ scaleFactor: event.target.value })
+                        }
                         placeholder="e.g. 0.96"
                         className={fieldClass(false, TONE)}
                       />
                     </Field>
-                    <ActionButton tone={TONE} icon={Gauge} onClick={applyScale} disabled={!cues.length}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={Gauge}
+                      onClick={applyScale}
+                      disabled={!cues.length}
+                    >
                       Apply
                     </ActionButton>
                   </div>
@@ -551,16 +653,20 @@ export default function SubtitleEditor() {
               </div>
 
               <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-800">
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Frame-rate conversion</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  Frame-rate conversion
+                </p>
                 <p className="mb-3 text-[13px] text-slate-500 dark:text-slate-400">
-                  Use when the file was authored at one frame rate and played at another. Times are scaled by
-                  source ÷ target.
+                  Use when the file was authored at one frame rate and played at
+                  another. Times are scaled by source ÷ target.
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
                   <Field label="Source FPS" className="flex-1">
                     <select
                       value={state.fromFps}
-                      onChange={(event) => update({ fromFps: event.target.value })}
+                      onChange={(event) =>
+                        update({ fromFps: event.target.value })
+                      }
                       className={fieldClass(false, TONE)}
                     >
                       {FPS_OPTIONS.map((fps) => (
@@ -573,7 +679,9 @@ export default function SubtitleEditor() {
                   <Field label="Target FPS" className="flex-1">
                     <select
                       value={state.toFps}
-                      onChange={(event) => update({ toFps: event.target.value })}
+                      onChange={(event) =>
+                        update({ toFps: event.target.value })
+                      }
                       className={fieldClass(false, TONE)}
                     >
                       {FPS_OPTIONS.map((fps) => (
@@ -583,14 +691,21 @@ export default function SubtitleEditor() {
                       ))}
                     </select>
                   </Field>
-                  <ActionButton tone={TONE} icon={Film} onClick={applyFps} disabled={!cues.length}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={Film}
+                    onClick={applyFps}
+                    disabled={!cues.length}
+                  >
                     Retime
                   </ActionButton>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-800">
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Find & replace across cues</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  Find & replace across cues
+                </p>
                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Field label="Find">
                     <input
@@ -605,21 +720,30 @@ export default function SubtitleEditor() {
                     <input
                       type="text"
                       value={state.replace}
-                      onChange={(event) => update({ replace: event.target.value })}
+                      onChange={(event) =>
+                        update({ replace: event.target.value })
+                      }
                       placeholder="Replacement text"
                       className={fieldClass(false, TONE)}
                     />
                   </Field>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <ActionButton tone={TONE} icon={Replace} onClick={applyReplace} disabled={!cues.length || !state.find}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={Replace}
+                    onClick={applyReplace}
+                    disabled={!cues.length || !state.find}
+                  >
                     Replace all
                   </ActionButton>
                   <label className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     <input
                       type="checkbox"
                       checked={state.matchCase}
-                      onChange={(event) => update({ matchCase: event.target.checked })}
+                      onChange={(event) =>
+                        update({ matchCase: event.target.checked })
+                      }
                       className="h-4 w-4 rounded border-slate-300 accent-rose-600"
                     />
                     Match case
@@ -636,7 +760,12 @@ export default function SubtitleEditor() {
             description="Edit timing and text. Changes are saved locally as you type."
             actions={
               <div className="flex flex-wrap gap-2">
-                <ActionButton tone={TONE} variant="primary" icon={Plus} onClick={addCue}>
+                <ActionButton
+                  tone={TONE}
+                  variant="primary"
+                  icon={Plus}
+                  onClick={addCue}
+                >
                   Add cue
                 </ActionButton>
               </div>
@@ -645,10 +774,13 @@ export default function SubtitleEditor() {
             {cues.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-8 text-center dark:border-slate-700 dark:bg-slate-800/30">
                 <Captions className="mx-auto h-9 w-9 text-slate-300 dark:text-slate-600" />
-                <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">No cues yet</p>
+                <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">
+                  No cues yet
+                </p>
                 <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500 dark:text-slate-400">
-                  Paste an SRT or VTT file above, import one from your device, add a blank cue, or load the demo to see
-                  every editing tool in action.
+                  Paste an SRT or VTT file above, import one from your device,
+                  add a blank cue, or load the demo to see every editing tool in
+                  action.
                 </p>
                 <div className="mt-3 flex justify-center gap-2">
                   <ActionButton tone={TONE} icon={Plus} onClick={addCue}>
@@ -679,16 +811,24 @@ export default function SubtitleEditor() {
                           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-100 text-[13px] font-black text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                             {index + 1}
                           </span>
-                          <Chip tone={stats.duration < 0.6 ? "amber" : "emerald"}>{formatDuration(stats.duration)}</Chip>
+                          <Chip
+                            tone={stats.duration < 0.6 ? "amber" : "emerald"}
+                          >
+                            {formatDuration(stats.duration)}
+                          </Chip>
                           <Chip tone={cpsTone}>{stats.cps.toFixed(1)} CPS</Chip>
-                          {stats.lineCount > 2 && <Chip tone="amber">{stats.lineCount} lines</Chip>}
+                          {stats.lineCount > 2 && (
+                            <Chip tone="amber">{stats.lineCount} lines</Chip>
+                          )}
                         </div>
                         <div className="flex flex-wrap items-center gap-1">
                           <button
                             type="button"
                             onClick={() => {
                               if (!videoUrl) {
-                                toast.info("Add a local video to preview this cue.");
+                                toast.info(
+                                  "Add a local video to preview this cue.",
+                                );
                                 return;
                               }
                               seekTo(cue.start);
@@ -756,9 +896,14 @@ export default function SubtitleEditor() {
                       <Field label="Text" className="mt-2">
                         <textarea
                           id={`cue-text-${cue.id}`}
-                          rows={Math.min(5, Math.max(2, cue.text.split("\n").length + 1))}
+                          rows={Math.min(
+                            5,
+                            Math.max(2, cue.text.split("\n").length + 1),
+                          )}
                           value={cue.text}
-                          onChange={(event) => updateCue(cue.id, { text: event.target.value })}
+                          onChange={(event) =>
+                            updateCue(cue.id, { text: event.target.value })
+                          }
                           placeholder="Subtitle text for this cue…"
                           className={fieldClass(false, TONE)}
                         />
@@ -766,7 +911,9 @@ export default function SubtitleEditor() {
 
                       {stats.duration < 0.6 && (
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
-                          <span>This cue is very short — under 0.6 seconds.</span>
+                          <span>
+                            This cue is very short — under 0.6 seconds.
+                          </span>
                           <button
                             type="button"
                             onClick={() => fixShortCue(cue, index)}
@@ -780,7 +927,12 @@ export default function SubtitleEditor() {
                   );
                 })}
 
-                <ActionButton tone={TONE} icon={Plus} onClick={addCue} className="w-full">
+                <ActionButton
+                  tone={TONE}
+                  icon={Plus}
+                  onClick={addCue}
+                  className="w-full"
+                >
                   Add another cue
                 </ActionButton>
               </div>
@@ -796,7 +948,11 @@ export default function SubtitleEditor() {
               title="Video preview"
               description="Optional local video. It never leaves your device and is not saved."
               actions={
-                <ActionButton tone={TONE} icon={Upload} onClick={() => videoInputRef.current?.click()}>
+                <ActionButton
+                  tone={TONE}
+                  icon={Upload}
+                  onClick={() => videoInputRef.current?.click()}
+                >
                   {videoUrl ? "Replace" : "Add video"}
                 </ActionButton>
               }
@@ -819,7 +975,9 @@ export default function SubtitleEditor() {
                       ref={videoRef}
                       src={videoUrl}
                       controls
-                      onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+                      onTimeUpdate={(event) =>
+                        setCurrentTime(event.currentTarget.currentTime)
+                      }
                       className="aspect-video w-full"
                     />
                     {activeCue && (
@@ -832,15 +990,20 @@ export default function SubtitleEditor() {
                   </div>
                   <div className="flex items-center justify-between gap-2 text-[13px] text-slate-500 dark:text-slate-400">
                     <span className="truncate">{videoName}</span>
-                    <span className="font-mono tabular-nums">{formatTimestamp(currentTime).slice(0, 8)}</span>
+                    <span className="font-mono tabular-nums">
+                      {formatTimestamp(currentTime).slice(0, 8)}
+                    </span>
                   </div>
                 </div>
               ) : (
                 <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-6 text-center dark:border-slate-700 dark:bg-slate-800/30">
                   <Film className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" />
-                  <p className="mt-2 text-sm font-bold text-slate-700 dark:text-slate-200">No video loaded</p>
+                  <p className="mt-2 text-sm font-bold text-slate-700 dark:text-slate-200">
+                    No video loaded
+                  </p>
                   <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
-                    Add a local video to preview the cues in context and jump to any cue.
+                    Add a local video to preview the cues in context and jump to
+                    any cue.
                   </p>
                 </div>
               )}
@@ -848,9 +1011,24 @@ export default function SubtitleEditor() {
 
             <SectionCard icon={Gauge} tone={TONE} title="Subtitle health">
               <div className="grid grid-cols-2 gap-2">
-                <Stat tone={TONE} label="Cues" value={summary.count} icon={Captions} />
-                <Stat tone={TONE} label="Duration" value={formatDuration(summary.duration)} icon={Clock} />
-                <Stat tone={TONE} label="Words" value={summary.words} icon={FileText} />
+                <Stat
+                  tone={TONE}
+                  label="Cues"
+                  value={summary.count}
+                  icon={Captions}
+                />
+                <Stat
+                  tone={TONE}
+                  label="Duration"
+                  value={formatDuration(summary.duration)}
+                  icon={Clock}
+                />
+                <Stat
+                  tone={TONE}
+                  label="Words"
+                  value={summary.words}
+                  icon={FileText}
+                />
                 <Stat
                   tone={TONE}
                   label="Issues"
@@ -876,7 +1054,9 @@ export default function SubtitleEditor() {
                     min="20"
                     max="120"
                     value={state.maxLine}
-                    onChange={(event) => update({ maxLine: event.target.value })}
+                    onChange={(event) =>
+                      update({ maxLine: event.target.value })
+                    }
                     className={fieldClass(false, TONE)}
                   />
                 </Field>
@@ -888,7 +1068,11 @@ export default function SubtitleEditor() {
               tone={TONE}
               title="Validation"
               description={`Checked against ${state.maxCps || 25} CPS and ${state.maxLine || 42} characters per line.`}
-              actions={<Chip tone={issues.length ? "amber" : "emerald"}>{issues.length ? `${issues.length} findings` : "Clean"}</Chip>}
+              actions={
+                <Chip tone={issues.length ? "amber" : "emerald"}>
+                  {issues.length ? `${issues.length} findings` : "Clean"}
+                </Chip>
+              }
             >
               {issues.length === 0 ? (
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-[13px] text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
@@ -922,16 +1106,33 @@ export default function SubtitleEditor() {
 
             <SectionCard icon={Download} tone={TONE} title="Export & backup">
               <div className="flex flex-wrap gap-2">
-                <ActionButton tone={TONE} variant="primary" icon={Download} onClick={() => downloadSubtitle("srt")}>
+                <ActionButton
+                  tone={TONE}
+                  variant="primary"
+                  icon={Download}
+                  onClick={() => downloadSubtitle("srt")}
+                >
                   SRT
                 </ActionButton>
-                <ActionButton tone={TONE} icon={Download} onClick={() => downloadSubtitle("vtt")}>
+                <ActionButton
+                  tone={TONE}
+                  icon={Download}
+                  onClick={() => downloadSubtitle("vtt")}
+                >
                   VTT
                 </ActionButton>
-                <ActionButton tone={TONE} icon={Download} onClick={() => downloadSubtitle("csv")}>
+                <ActionButton
+                  tone={TONE}
+                  icon={Download}
+                  onClick={() => downloadSubtitle("csv")}
+                >
                   CSV
                 </ActionButton>
-                <ActionButton tone={TONE} icon={Download} onClick={() => downloadSubtitle("txt")}>
+                <ActionButton
+                  tone={TONE}
+                  icon={Download}
+                  onClick={() => downloadSubtitle("txt")}
+                >
                   Transcript
                 </ActionButton>
                 <ActionButton tone={TONE} icon={Copy} onClick={copySrt}>
@@ -942,23 +1143,26 @@ export default function SubtitleEditor() {
                 </ActionButton>
               </div>
               <p className="mt-2 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                SRT uses comma milliseconds; VTT uses a dot and a WEBVTT header. Both are UTF-8 and preserve Unicode
-                text.
+                SRT uses comma milliseconds; VTT uses a dot and a WEBVTT header.
+                Both are UTF-8 and preserve Unicode text.
               </p>
             </SectionCard>
 
             <SectionCard icon={Sparkles} tone={TONE} title="Editing tips">
               <div className="space-y-2 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                 <p>
-                  <strong>Two lines maximum.</strong> Split a long sentence across cues instead of shrinking the font.
+                  <strong>Two lines maximum.</strong> Split a long sentence
+                  across cues instead of shrinking the font.
                 </p>
                 <p>
-                  <strong>Keep cues apart.</strong> Leave at least 2 frames between consecutive subtitles so the eye can
-                  register the change.
+                  <strong>Keep cues apart.</strong> Leave at least 2 frames
+                  between consecutive subtitles so the eye can register the
+                  change.
                 </p>
                 <p>
-                  <strong>Sync first, translate second.</strong> Fix the timing before replacing text so translations do
-                  not inherit a drifting timeline.
+                  <strong>Sync first, translate second.</strong> Fix the timing
+                  before replacing text so translations do not inherit a
+                  drifting timeline.
                 </p>
               </div>
             </SectionCard>
@@ -966,7 +1170,11 @@ export default function SubtitleEditor() {
         </div>
       </div>
 
-      <FaqAccordion tone={TONE} items={SUBTITLE_FAQS} title="Subtitle editing questions" />
+      <FaqAccordion
+        tone={TONE}
+        items={SUBTITLE_FAQS}
+        title="Subtitle editing questions"
+      />
     </div>
   );
 }

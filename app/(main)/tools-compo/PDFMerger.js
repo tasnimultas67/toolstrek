@@ -101,19 +101,8 @@ const PDFMerger = () => {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-indigo-50 pb-8 pt-20 px-4 dark:from-blue-950/30 dark:via-slate-900 dark:to-indigo-950/30">
-      <div className="max-w-5xl mx-auto">
-        {/* Header Section */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-linear-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent dark:from-blue-400 dark:to-indigo-400">
-            PDF Merger
-          </h1>
-          <p className="text-gray-500 mt-2 max-w-md mx-auto dark:text-gray-400">
-            Combine multiple PDF files into one document. Free, fast, and
-            private.
-          </p>
-        </div>
-
+    <div className="">
+      <div className="mx-auto">
         {/* Main Card */}
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:bg-slate-800 dark:border-slate-700">
           {/* Dropzone Area */}

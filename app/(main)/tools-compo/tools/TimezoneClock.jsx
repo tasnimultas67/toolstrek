@@ -24,7 +24,7 @@ import {
   Info,
   CalendarDays,
   SunMedium,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
 import ReactCountryFlag from "react-country-flag";
 import ToolPageShell from "../ToolPageShell";
@@ -32,65 +32,265 @@ import ToolPageShell from "../ToolPageShell";
 // Comprehensive database of 60 major global cities spanning all timezones
 const ALL_CITIES = [
   { name: "Dhaka", country: "Bangladesh", code: "BD", timezone: "Asia/Dhaka" },
-  { name: "Chittagong", country: "Bangladesh", code: "BD", timezone: "Asia/Dhaka" },
+  {
+    name: "Chittagong",
+    country: "Bangladesh",
+    code: "BD",
+    timezone: "Asia/Dhaka",
+  },
   { name: "Kolkata", country: "India", code: "IN", timezone: "Asia/Kolkata" },
   { name: "Mumbai", country: "India", code: "IN", timezone: "Asia/Kolkata" },
   { name: "New Delhi", country: "India", code: "IN", timezone: "Asia/Kolkata" },
-  { name: "London", country: "United Kingdom", code: "GB", timezone: "Europe/London" },
-  { name: "New York", country: "United States", code: "US", timezone: "America/New_York" },
+  {
+    name: "London",
+    country: "United Kingdom",
+    code: "GB",
+    timezone: "Europe/London",
+  },
+  {
+    name: "New York",
+    country: "United States",
+    code: "US",
+    timezone: "America/New_York",
+  },
   { name: "Tokyo", country: "Japan", code: "JP", timezone: "Asia/Tokyo" },
-  { name: "Dubai", country: "United Arab Emirates", code: "AE", timezone: "Asia/Dubai" },
-  { name: "Sydney", country: "Australia", code: "AU", timezone: "Australia/Sydney" },
-  { name: "Singapore", country: "Singapore", code: "SG", timezone: "Asia/Singapore" },
+  {
+    name: "Dubai",
+    country: "United Arab Emirates",
+    code: "AE",
+    timezone: "Asia/Dubai",
+  },
+  {
+    name: "Sydney",
+    country: "Australia",
+    code: "AU",
+    timezone: "Australia/Sydney",
+  },
+  {
+    name: "Singapore",
+    country: "Singapore",
+    code: "SG",
+    timezone: "Asia/Singapore",
+  },
   { name: "Berlin", country: "Germany", code: "DE", timezone: "Europe/Berlin" },
   { name: "Paris", country: "France", code: "FR", timezone: "Europe/Paris" },
   { name: "Moscow", country: "Russia", code: "RU", timezone: "Europe/Moscow" },
-  { name: "São Paulo", country: "Brazil", code: "BR", timezone: "America/Sao_Paulo" },
+  {
+    name: "São Paulo",
+    country: "Brazil",
+    code: "BR",
+    timezone: "America/Sao_Paulo",
+  },
   { name: "Cairo", country: "Egypt", code: "EG", timezone: "Africa/Cairo" },
   { name: "Beijing", country: "China", code: "CN", timezone: "Asia/Shanghai" },
-  { name: "Mexico City", country: "Mexico", code: "MX", timezone: "America/Mexico_City" },
-  { name: "Toronto", country: "Canada", code: "CA", timezone: "America/Toronto" },
-  { name: "Auckland", country: "New Zealand", code: "NZ", timezone: "Pacific/Auckland" },
-  { name: "Jakarta", country: "Indonesia", code: "ID", timezone: "Asia/Jakarta" },
-  { name: "Istanbul", country: "Turkey", code: "TR", timezone: "Europe/Istanbul" },
+  {
+    name: "Mexico City",
+    country: "Mexico",
+    code: "MX",
+    timezone: "America/Mexico_City",
+  },
+  {
+    name: "Toronto",
+    country: "Canada",
+    code: "CA",
+    timezone: "America/Toronto",
+  },
+  {
+    name: "Auckland",
+    country: "New Zealand",
+    code: "NZ",
+    timezone: "Pacific/Auckland",
+  },
+  {
+    name: "Jakarta",
+    country: "Indonesia",
+    code: "ID",
+    timezone: "Asia/Jakarta",
+  },
+  {
+    name: "Istanbul",
+    country: "Turkey",
+    code: "TR",
+    timezone: "Europe/Istanbul",
+  },
   { name: "Nairobi", country: "Kenya", code: "KE", timezone: "Africa/Nairobi" },
-  { name: "Los Angeles", country: "United States", code: "US", timezone: "America/Los_Angeles" },
-  { name: "Chicago", country: "United States", code: "US", timezone: "America/Chicago" },
-  { name: "Houston", country: "United States", code: "US", timezone: "America/Chicago" },
-  { name: "San Francisco", country: "United States", code: "US", timezone: "America/Los_Angeles" },
-  { name: "Miami", country: "United States", code: "US", timezone: "America/New_York" },
-  { name: "Vancouver", country: "Canada", code: "CA", timezone: "America/Vancouver" },
-  { name: "Buenos Aires", country: "Argentina", code: "AR", timezone: "America/Argentina/Buenos_Aires" },
-  { name: "Santiago", country: "Chile", code: "CL", timezone: "America/Santiago" },
-  { name: "Bogota", country: "Colombia", code: "CO", timezone: "America/Bogota" },
+  {
+    name: "Los Angeles",
+    country: "United States",
+    code: "US",
+    timezone: "America/Los_Angeles",
+  },
+  {
+    name: "Chicago",
+    country: "United States",
+    code: "US",
+    timezone: "America/Chicago",
+  },
+  {
+    name: "Houston",
+    country: "United States",
+    code: "US",
+    timezone: "America/Chicago",
+  },
+  {
+    name: "San Francisco",
+    country: "United States",
+    code: "US",
+    timezone: "America/Los_Angeles",
+  },
+  {
+    name: "Miami",
+    country: "United States",
+    code: "US",
+    timezone: "America/New_York",
+  },
+  {
+    name: "Vancouver",
+    country: "Canada",
+    code: "CA",
+    timezone: "America/Vancouver",
+  },
+  {
+    name: "Buenos Aires",
+    country: "Argentina",
+    code: "AR",
+    timezone: "America/Argentina/Buenos_Aires",
+  },
+  {
+    name: "Santiago",
+    country: "Chile",
+    code: "CL",
+    timezone: "America/Santiago",
+  },
+  {
+    name: "Bogota",
+    country: "Colombia",
+    code: "CO",
+    timezone: "America/Bogota",
+  },
   { name: "Lima", country: "Peru", code: "PE", timezone: "America/Lima" },
   { name: "Lagos", country: "Nigeria", code: "NG", timezone: "Africa/Lagos" },
-  { name: "Johannesburg", country: "South Africa", code: "ZA", timezone: "Africa/Johannesburg" },
-  { name: "Cape Town", country: "South Africa", code: "ZA", timezone: "Africa/Johannesburg" },
+  {
+    name: "Johannesburg",
+    country: "South Africa",
+    code: "ZA",
+    timezone: "Africa/Johannesburg",
+  },
+  {
+    name: "Cape Town",
+    country: "South Africa",
+    code: "ZA",
+    timezone: "Africa/Johannesburg",
+  },
   { name: "Madrid", country: "Spain", code: "ES", timezone: "Europe/Madrid" },
   { name: "Rome", country: "Italy", code: "IT", timezone: "Europe/Rome" },
-  { name: "Amsterdam", country: "Netherlands", code: "NL", timezone: "Europe/Amsterdam" },
-  { name: "Brussels", country: "Belgium", code: "BE", timezone: "Europe/Brussels" },
-  { name: "Geneva", country: "Switzerland", code: "CH", timezone: "Europe/Zurich" },
+  {
+    name: "Amsterdam",
+    country: "Netherlands",
+    code: "NL",
+    timezone: "Europe/Amsterdam",
+  },
+  {
+    name: "Brussels",
+    country: "Belgium",
+    code: "BE",
+    timezone: "Europe/Brussels",
+  },
+  {
+    name: "Geneva",
+    country: "Switzerland",
+    code: "CH",
+    timezone: "Europe/Zurich",
+  },
   { name: "Athens", country: "Greece", code: "GR", timezone: "Europe/Athens" },
   { name: "Kyiv", country: "Ukraine", code: "UA", timezone: "Europe/Kyiv" },
-  { name: "Bangkok", country: "Thailand", code: "TH", timezone: "Asia/Bangkok" },
-  { name: "Kuala Lumpur", country: "Malaysia", code: "MY", timezone: "Asia/Kuala_Lumpur" },
-  { name: "Manila", country: "Philippines", code: "PH", timezone: "Asia/Manila" },
+  {
+    name: "Bangkok",
+    country: "Thailand",
+    code: "TH",
+    timezone: "Asia/Bangkok",
+  },
+  {
+    name: "Kuala Lumpur",
+    country: "Malaysia",
+    code: "MY",
+    timezone: "Asia/Kuala_Lumpur",
+  },
+  {
+    name: "Manila",
+    country: "Philippines",
+    code: "PH",
+    timezone: "Asia/Manila",
+  },
   { name: "Seoul", country: "South Korea", code: "KR", timezone: "Asia/Seoul" },
-  { name: "Hong Kong", country: "Hong Kong", code: "HK", timezone: "Asia/Hong_Kong" },
+  {
+    name: "Hong Kong",
+    country: "Hong Kong",
+    code: "HK",
+    timezone: "Asia/Hong_Kong",
+  },
   { name: "Taipei", country: "Taiwan", code: "TW", timezone: "Asia/Taipei" },
-  { name: "Riyadh", country: "Saudi Arabia", code: "SA", timezone: "Asia/Riyadh" },
-  { name: "Tel Aviv", country: "Israel", code: "IL", timezone: "Asia/Jerusalem" },
+  {
+    name: "Riyadh",
+    country: "Saudi Arabia",
+    code: "SA",
+    timezone: "Asia/Riyadh",
+  },
+  {
+    name: "Tel Aviv",
+    country: "Israel",
+    code: "IL",
+    timezone: "Asia/Jerusalem",
+  },
   { name: "Tehran", country: "Iran", code: "IR", timezone: "Asia/Tehran" },
-  { name: "Melbourne", country: "Australia", code: "AU", timezone: "Australia/Melbourne" },
-  { name: "Brisbane", country: "Australia", code: "AU", timezone: "Australia/Brisbane" },
-  { name: "Perth", country: "Australia", code: "AU", timezone: "Australia/Perth" },
-  { name: "Honolulu", country: "United States", code: "US", timezone: "Pacific/Honolulu" },
-  { name: "Casablanca", country: "Morocco", code: "MA", timezone: "Africa/Casablanca" },
-  { name: "Stockholm", country: "Sweden", code: "SE", timezone: "Europe/Stockholm" },
-  { name: "Anchorage", country: "United States", code: "US", timezone: "America/Anchorage" },
-  { name: "Reykjavik", country: "Iceland", code: "IS", timezone: "Atlantic/Reykjavik" }
+  {
+    name: "Melbourne",
+    country: "Australia",
+    code: "AU",
+    timezone: "Australia/Melbourne",
+  },
+  {
+    name: "Brisbane",
+    country: "Australia",
+    code: "AU",
+    timezone: "Australia/Brisbane",
+  },
+  {
+    name: "Perth",
+    country: "Australia",
+    code: "AU",
+    timezone: "Australia/Perth",
+  },
+  {
+    name: "Honolulu",
+    country: "United States",
+    code: "US",
+    timezone: "Pacific/Honolulu",
+  },
+  {
+    name: "Casablanca",
+    country: "Morocco",
+    code: "MA",
+    timezone: "Africa/Casablanca",
+  },
+  {
+    name: "Stockholm",
+    country: "Sweden",
+    code: "SE",
+    timezone: "Europe/Stockholm",
+  },
+  {
+    name: "Anchorage",
+    country: "United States",
+    code: "US",
+    timezone: "America/Anchorage",
+  },
+  {
+    name: "Reykjavik",
+    country: "Iceland",
+    code: "IS",
+    timezone: "Atlantic/Reykjavik",
+  },
 ];
 
 // Helper to get formatted timezone offset string (e.g. UTC +06:00)
@@ -116,8 +316,14 @@ const getUTCOffset = (timeZone, date) => {
 const getTimeDifference = (targetTz, baseTz, date) => {
   try {
     // Format the date to local string in target and base zones
-    const targetStr = date.toLocaleString("en-US", { timeZone: targetTz, hour12: false });
-    const baseStr = date.toLocaleString("en-US", { timeZone: baseTz, hour12: false });
+    const targetStr = date.toLocaleString("en-US", {
+      timeZone: targetTz,
+      hour12: false,
+    });
+    const baseStr = date.toLocaleString("en-US", {
+      timeZone: baseTz,
+      hour12: false,
+    });
 
     const targetDate = new Date(targetStr);
     const baseDate = new Date(baseStr);
@@ -240,7 +446,8 @@ export default function TimezoneClock() {
   useEffect(() => {
     queueMicrotask(() => {
       // 1. Detect local timezone
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
+      const tz =
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
       setLocalTz(tz);
 
       // 2. Fetch or generate default selected cities
@@ -266,14 +473,20 @@ export default function TimezoneClock() {
       const urlCities = params.get("cities");
 
       if (urlCities) {
-        const names = urlCities.split(",").map(name => name.trim().toLowerCase());
-        citiesToLoad = ALL_CITIES.filter(c => names.includes(c.name.toLowerCase()));
+        const names = urlCities
+          .split(",")
+          .map((name) => name.trim().toLowerCase());
+        citiesToLoad = ALL_CITIES.filter((c) =>
+          names.includes(c.name.toLowerCase()),
+        );
         // If we parsed successfully from URL, merge pins as empty
       } else if (storedCities) {
         try {
           const parsed = JSON.parse(storedCities);
           // Ensure valid cities from ALL_CITIES
-          citiesToLoad = ALL_CITIES.filter(c => parsed.some(p => p.name === c.name));
+          citiesToLoad = ALL_CITIES.filter((c) =>
+            parsed.some((p) => p.name === c.name),
+          );
         } catch (e) {
           console.error(e);
         }
@@ -281,12 +494,22 @@ export default function TimezoneClock() {
 
       // Default cities if none found
       if (citiesToLoad.length === 0) {
-        const defaultNames = ["Dhaka", "London", "New York", "Tokyo", "Dubai", "Sydney"];
-        citiesToLoad = ALL_CITIES.filter(c => defaultNames.includes(c.name));
+        const defaultNames = [
+          "Dhaka",
+          "London",
+          "New York",
+          "Tokyo",
+          "Dubai",
+          "Sydney",
+        ];
+        citiesToLoad = ALL_CITIES.filter((c) => defaultNames.includes(c.name));
 
         // Auto-add local timezone as local city if not present
-        const localMatchedCity = ALL_CITIES.find(c => c.timezone === tz);
-        if (localMatchedCity && !citiesToLoad.some(c => c.name === localMatchedCity.name)) {
+        const localMatchedCity = ALL_CITIES.find((c) => c.timezone === tz);
+        if (
+          localMatchedCity &&
+          !citiesToLoad.some((c) => c.name === localMatchedCity.name)
+        ) {
           citiesToLoad.unshift(localMatchedCity);
         } else if (!localMatchedCity) {
           // Add custom local timezone node
@@ -294,7 +517,7 @@ export default function TimezoneClock() {
             name: "My Location",
             country: "Detected Timezone",
             code: "",
-            timezone: tz
+            timezone: tz,
           };
           citiesToLoad.unshift(customLocal);
         }
@@ -303,7 +526,9 @@ export default function TimezoneClock() {
       if (storedPins) {
         try {
           const parsed = JSON.parse(storedPins);
-          pinsToLoad = parsed.filter(name => citiesToLoad.some(c => c.name === name));
+          pinsToLoad = parsed.filter((name) =>
+            citiesToLoad.some((c) => c.name === name),
+          );
         } catch (e) {
           console.error(e);
         }
@@ -335,11 +560,15 @@ export default function TimezoneClock() {
     localStorage.setItem("toolstrek_tz_pinned", JSON.stringify(updatedPins));
 
     // Sync to URL
-    const names = updatedCities.map(c => c.name).join(",");
+    const names = updatedCities.map((c) => c.name).join(",");
     const params = new URLSearchParams(window.location.search);
     if (names) {
       params.set("cities", names);
-      window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
+      window.history.replaceState(
+        {},
+        "",
+        `${window.location.pathname}?${params.toString()}`,
+      );
     } else {
       params.delete("cities");
       window.history.replaceState({}, "", window.location.pathname);
@@ -357,7 +586,7 @@ export default function TimezoneClock() {
   const handleTogglePin = (cityName) => {
     let nextPins;
     if (pinnedCities.includes(cityName)) {
-      nextPins = pinnedCities.filter(name => name !== cityName);
+      nextPins = pinnedCities.filter((name) => name !== cityName);
     } else {
       nextPins = [...pinnedCities, cityName];
     }
@@ -367,8 +596,8 @@ export default function TimezoneClock() {
 
   // Remove city clock
   const handleRemoveCity = (cityName) => {
-    const nextCities = selectedCities.filter(c => c.name !== cityName);
-    const nextPins = pinnedCities.filter(name => name !== cityName);
+    const nextCities = selectedCities.filter((c) => c.name !== cityName);
+    const nextPins = pinnedCities.filter((name) => name !== cityName);
     setSelectedCities(nextCities);
     setPinnedCities(nextPins);
     updateCitiesAndURL(nextCities, nextPins);
@@ -381,7 +610,11 @@ export default function TimezoneClock() {
 
   // Add custom city clock
   const handleAddCity = (city) => {
-    if (selectedCities.some(c => c.name.toLowerCase() === city.name.toLowerCase())) {
+    if (
+      selectedCities.some(
+        (c) => c.name.toLowerCase() === city.name.toLowerCase(),
+      )
+    ) {
       setSearchQuery("");
       setShowSearchResults(false);
       return;
@@ -401,7 +634,8 @@ export default function TimezoneClock() {
   // Share Dashboard
   const handleShareDashboard = () => {
     const url = window.location.href;
-    navigator.clipboard.writeText(url)
+    navigator.clipboard
+      .writeText(url)
       .then(() => {
         setCopiedLink(true);
         setTimeout(() => setCopiedLink(false), 2500);
@@ -414,10 +648,10 @@ export default function TimezoneClock() {
     if (!liveTime || alarms.length === 0) return;
 
     const nowMs = liveTime.getTime();
-    alarms.forEach(alarm => {
+    alarms.forEach((alarm) => {
       if (!alarm.active) return;
 
-      const city = selectedCities.find(c => c.timezone === alarm.timezone);
+      const city = selectedCities.find((c) => c.timezone === alarm.timezone);
       if (!city) return;
 
       const tzInfo = getTzValues(liveTime, alarm.timezone);
@@ -428,13 +662,13 @@ export default function TimezoneClock() {
       if (currentTzTime === alarm.time) {
         const lastTriggered = lastTriggeredAlarmTime.current[alarm.id];
         // Only trigger if not triggered in the last 60 seconds (to avoid spamming within the same minute)
-        if (!lastTriggered || (nowMs - lastTriggered) > 60000) {
+        if (!lastTriggered || nowMs - lastTriggered > 60000) {
           lastTriggeredAlarmTime.current[alarm.id] = nowMs;
           playAlarmChime();
           setTriggeredAlarm({
             ...alarm,
             cityName: city.name,
-            actualTime: currentTzTime
+            actualTime: currentTzTime,
           });
         }
       }
@@ -446,7 +680,7 @@ export default function TimezoneClock() {
     e.preventDefault();
     if (!alarmCity) return;
 
-    const cityObj = selectedCities.find(c => c.name === alarmCity);
+    const cityObj = selectedCities.find((c) => c.name === alarmCity);
     if (!cityObj) return;
 
     const newAlarm = {
@@ -454,7 +688,7 @@ export default function TimezoneClock() {
       timezone: cityObj.timezone,
       time: alarmTime,
       label: alarmLabel.trim() || "Reminder",
-      active: true
+      active: true,
     };
 
     const nextAlarms = [...alarms, newAlarm];
@@ -465,14 +699,16 @@ export default function TimezoneClock() {
 
   // Remove alarm
   const handleRemoveAlarm = (alarmId) => {
-    const nextAlarms = alarms.filter(a => a.id !== alarmId);
+    const nextAlarms = alarms.filter((a) => a.id !== alarmId);
     setAlarms(nextAlarms);
     localStorage.setItem("toolstrek_tz_alarms", JSON.stringify(nextAlarms));
   };
 
   // Toggle alarm state
   const handleToggleAlarmActive = (alarmId) => {
-    const nextAlarms = alarms.map(a => a.id === alarmId ? { ...a, active: !a.active } : a);
+    const nextAlarms = alarms.map((a) =>
+      a.id === alarmId ? { ...a, active: !a.active } : a,
+    );
     setAlarms(nextAlarms);
     localStorage.setItem("toolstrek_tz_alarms", JSON.stringify(nextAlarms));
   };
@@ -489,12 +725,14 @@ export default function TimezoneClock() {
   }, []);
 
   // Filtered search cities list
-  const filteredCities = searchQuery.trim() === ""
-    ? []
-    : ALL_CITIES.filter(city =>
-      city.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      city.country.toLowerCase().includes(searchQuery.toLowerCase())
-    ).slice(0, 8);
+  const filteredCities =
+    searchQuery.trim() === ""
+      ? []
+      : ALL_CITIES.filter(
+          (city) =>
+            city.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            city.country.toLowerCase().includes(searchQuery.toLowerCase()),
+        ).slice(0, 8);
 
   // Compute Active Time (incorporates time travel offset if enabled)
   const getActiveTime = () => {
@@ -507,7 +745,7 @@ export default function TimezoneClock() {
 
   // Quick preset adder
   const handleAddPreset = (name) => {
-    const city = ALL_CITIES.find(c => c.name === name);
+    const city = ALL_CITIES.find((c) => c.name === name);
     if (city) handleAddCity(city);
   };
 
@@ -521,23 +759,8 @@ export default function TimezoneClock() {
   });
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-4 pt-20 pb-16">
+    <ToolPageShell widthClassName="max-w-7xl pt-20 pb-16">
       <div className="dark:text-slate-100 font-sans">
-
-        {/* Header Title Section */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">
-            <Globe className="w-3.5 h-3.5 animate-spin-slow" />
-            Global Time Sync
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-slate-900 via-violet-800 to-indigo-900 bg-clip-text text-transparent dark:from-white dark:via-violet-200 dark:to-indigo-300 tracking-tight mb-3">
-            Timezone Clock & Converter
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Synchronized world clocks, advanced timeline meeting planner, visual daylight themes, and custom alarms. Built entirely client-side for maximum speed and privacy.
-          </p>
-        </div>
-
         {/* Alarm overlay notification */}
         {triggeredAlarm && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -550,7 +773,11 @@ export default function TimezoneClock() {
                 {triggeredAlarm.label}
               </p>
               <p className="text-slate-600 dark:text-slate-400 mb-5">
-                Target time reached in <span className="font-semibold text-violet-600 dark:text-violet-400">{triggeredAlarm.cityName}</span> at {triggeredAlarm.actualTime} ({triggeredAlarm.timezone}).
+                Target time reached in{" "}
+                <span className="font-semibold text-violet-600 dark:text-violet-400">
+                  {triggeredAlarm.cityName}
+                </span>{" "}
+                at {triggeredAlarm.actualTime} ({triggeredAlarm.timezone}).
               </p>
               <button
                 onClick={() => setTriggeredAlarm(null)}
@@ -565,7 +792,6 @@ export default function TimezoneClock() {
         {/* Global Controls Panel */}
         <div className="relative z-30 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-8 transition-all">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-
             {/* Search and Add Cities */}
             <div className="relative z-30" ref={searchRef}>
               <div className="relative">
@@ -587,14 +813,19 @@ export default function TimezoneClock() {
               {showSearchResults && filteredCities.length > 0 && (
                 <div className="absolute z-50 top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden animate-slide-down">
                   {filteredCities.map((city, idx) => {
-                    const isAlreadySelected = selectedCities.some(c => c.name === city.name);
+                    const isAlreadySelected = selectedCities.some(
+                      (c) => c.name === city.name,
+                    );
                     return (
                       <button
                         key={idx}
                         onClick={() => handleAddCity(city)}
                         disabled={isAlreadySelected}
-                        className={`w-full flex items-center justify-between px-4 py-3 hover:bg-violet-50 dark:hover:bg-slate-800/50 text-left transition-all ${isAlreadySelected ? "opacity-45 cursor-not-allowed" : ""
-                          }`}
+                        className={`w-full flex items-center justify-between px-4 py-3 hover:bg-violet-50 dark:hover:bg-slate-800/50 text-left transition-all ${
+                          isAlreadySelected
+                            ? "opacity-45 cursor-not-allowed"
+                            : ""
+                        }`}
                       >
                         <div className="flex items-center gap-3">
                           <span className="w-6 h-6 flex items-center justify-center rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -602,17 +833,27 @@ export default function TimezoneClock() {
                               <ReactCountryFlag
                                 countryCode={city.code}
                                 svg
-                                style={{ width: "1.25rem", height: "1.25rem", objectFit: "cover" }}
+                                style={{
+                                  width: "1.25rem",
+                                  height: "1.25rem",
+                                  objectFit: "cover",
+                                }}
                               />
                             )}
                           </span>
                           <div>
-                            <span className="font-semibold text-slate-800 dark:text-slate-200">{city.name}</span>
-                            <span className="text-xs text-slate-500 dark:text-slate-400 ml-2">{city.country}</span>
+                            <span className="font-semibold text-slate-800 dark:text-slate-200">
+                              {city.name}
+                            </span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 ml-2">
+                              {city.country}
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono text-slate-400 dark:text-slate-500 uppercase">{city.timezone.split("/")[0]}</span>
+                          <span className="text-xs font-mono text-slate-400 dark:text-slate-500 uppercase">
+                            {city.timezone.split("/")[0]}
+                          </span>
                           {isAlreadySelected ? (
                             <span className="text-xs font-medium text-slate-400 flex items-center gap-1">
                               <Check className="w-3.5 h-3.5" /> Added
@@ -626,32 +867,41 @@ export default function TimezoneClock() {
                   })}
                 </div>
               )}
-              {showSearchResults && searchQuery.trim() !== "" && filteredCities.length === 0 && (
-                <div className="absolute z-50 top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl p-4 text-center text-slate-500 dark:text-slate-400">
-                  No matching cities found in registry.
-                </div>
-              )}
+              {showSearchResults &&
+                searchQuery.trim() !== "" &&
+                filteredCities.length === 0 && (
+                  <div className="absolute z-50 top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl p-4 text-center text-slate-500 dark:text-slate-400">
+                    No matching cities found in registry.
+                  </div>
+                )}
             </div>
 
             {/* Quick Presets */}
             <div className="flex flex-wrap gap-2 items-center justify-center lg:justify-start">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Presets:</span>
-              {["New York", "London", "Tokyo", "Sydney", "Dubai"].map(name => {
-                const isSelected = selectedCities.some(c => c.name === name);
-                return (
-                  <button
-                    key={name}
-                    onClick={() => handleAddPreset(name)}
-                    disabled={isSelected}
-                    className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-all ${isSelected
-                      ? "bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600"
-                      : "bg-white hover:bg-violet-50 dark:bg-slate-900 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-violet-300 dark:hover:border-violet-800"
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Presets:
+              </span>
+              {["New York", "London", "Tokyo", "Sydney", "Dubai"].map(
+                (name) => {
+                  const isSelected = selectedCities.some(
+                    (c) => c.name === name,
+                  );
+                  return (
+                    <button
+                      key={name}
+                      onClick={() => handleAddPreset(name)}
+                      disabled={isSelected}
+                      className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-all ${
+                        isSelected
+                          ? "bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600"
+                          : "bg-white hover:bg-violet-50 dark:bg-slate-900 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-violet-300 dark:hover:border-violet-800"
                       }`}
-                  >
-                    + {name}
-                  </button>
-                );
-              })}
+                    >
+                      + {name}
+                    </button>
+                  );
+                },
+              )}
             </div>
 
             {/* Global Settings & Share */}
@@ -667,13 +917,18 @@ export default function TimezoneClock() {
 
               <button
                 onClick={handleShareDashboard}
-                className={`px-4 py-2.5 font-semibold rounded-xl text-sm transition-all flex items-center gap-2 border shadow-sm ${copiedLink
-                  ? "bg-emerald-500/10 border-emerald-500 text-emerald-600 dark:text-emerald-400"
-                  : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-800 text-slate-700 dark:text-slate-300"
-                  }`}
+                className={`px-4 py-2.5 font-semibold rounded-xl text-sm transition-all flex items-center gap-2 border shadow-sm ${
+                  copiedLink
+                    ? "bg-emerald-500/10 border-emerald-500 text-emerald-600 dark:text-emerald-400"
+                    : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-800 text-slate-700 dark:text-slate-300"
+                }`}
                 title="Copy URL with current selected cities config to share"
               >
-                {copiedLink ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4 text-violet-500" />}
+                {copiedLink ? (
+                  <Check className="w-4 h-4" />
+                ) : (
+                  <Share2 className="w-4 h-4 text-violet-500" />
+                )}
                 {copiedLink ? "Link Copied!" : "Share Clocks"}
               </button>
             </div>
@@ -697,7 +952,8 @@ export default function TimezoneClock() {
                   )}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Drag the slider to adjust hour offset dynamically and preview converted time across all cities.
+                  Drag the slider to adjust hour offset dynamically and preview
+                  converted time across all cities.
                 </p>
               </div>
             </div>
@@ -716,7 +972,9 @@ export default function TimezoneClock() {
 
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <span className="text-xs font-semibold text-slate-400 font-mono">-24 Hours</span>
+              <span className="text-xs font-semibold text-slate-400 font-mono">
+                -24 Hours
+              </span>
               <input
                 type="range"
                 min="-1440"
@@ -730,12 +988,16 @@ export default function TimezoneClock() {
                 }}
                 className="w-full h-2 bg-slate-100 dark:bg-slate-900 rounded-lg appearance-none cursor-pointer accent-violet-600 dark:accent-violet-500"
               />
-              <span className="text-xs font-semibold text-slate-400 font-mono">+24 Hours</span>
+              <span className="text-xs font-semibold text-slate-400 font-mono">
+                +24 Hours
+              </span>
             </div>
 
             <div className="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Offset Value:</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                  Offset Value:
+                </span>
                 <span className="font-mono bg-slate-200/60 dark:bg-slate-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-bold">
                   {timeTravelOffset === 0
                     ? "Live Time (0m)"
@@ -757,10 +1019,15 @@ export default function TimezoneClock() {
             const offsetStr = getUTCOffset(city.timezone, activeTime);
 
             // Time relative difference calculations
-            const relativeDiff = getTimeDifference(city.timezone, localTz, activeTime);
-            const relativeDiffStr = relativeDiff === 0
-              ? "Same as local"
-              : `${Math.abs(relativeDiff)}h ${relativeDiff > 0 ? "ahead" : "behind"}`;
+            const relativeDiff = getTimeDifference(
+              city.timezone,
+              localTz,
+              activeTime,
+            );
+            const relativeDiffStr =
+              relativeDiff === 0
+                ? "Same as local"
+                : `${Math.abs(relativeDiff)}h ${relativeDiff > 0 ? "ahead" : "behind"}`;
 
             // Day / Night Theme (day between 6 AM and 6 PM)
             const isDay = tzInfo.hour >= 6 && tzInfo.hour < 18;
@@ -769,7 +1036,8 @@ export default function TimezoneClock() {
             let formattedTime = "";
             let period = "";
             if (timeFormat === "12h") {
-              const displayHour = tzInfo.hour % 12 === 0 ? 12 : tzInfo.hour % 12;
+              const displayHour =
+                tzInfo.hour % 12 === 0 ? 12 : tzInfo.hour % 12;
               period = tzInfo.hour >= 12 ? "PM" : "AM";
               formattedTime = `${String(displayHour).padStart(2, "0")}:${String(tzInfo.minute).padStart(2, "0")}:${String(tzInfo.second).padStart(2, "0")}`;
             } else {
@@ -777,21 +1045,25 @@ export default function TimezoneClock() {
             }
 
             // Analog Clock Angles
-            const hrAngle = ((tzInfo.hour % 12) * 30) + (tzInfo.minute * 0.5);
-            const minAngle = (tzInfo.minute * 6) + (tzInfo.second * 0.1);
+            const hrAngle = (tzInfo.hour % 12) * 30 + tzInfo.minute * 0.5;
+            const minAngle = tzInfo.minute * 6 + tzInfo.second * 0.1;
             const secAngle = tzInfo.second * 6;
 
             return (
               <div
                 key={city.name}
-                className={`relative overflow-hidden rounded-3xl shadow-xl border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${isDay
-                  ? "bg-gradient-to-br from-amber-50/40 via-white to-violet-50/20 border-white/40 dark:from-slate-800 dark:via-slate-800 dark:to-slate-700/50 dark:border-slate-700/50"
-                  : "bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/80 border-indigo-950 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950/80 dark:border-indigo-900/50 text-white"
-                  }`}
+                className={`relative overflow-hidden rounded-3xl shadow-xl border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${
+                  isDay
+                    ? "bg-gradient-to-br from-amber-50/40 via-white to-violet-50/20 border-white/40 dark:from-slate-800 dark:via-slate-800 dark:to-slate-700/50 dark:border-slate-700/50"
+                    : "bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/80 border-indigo-950 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950/80 dark:border-indigo-900/50 text-white"
+                }`}
               >
                 {/* Visual Accent Glow */}
-                <div className={`pointer-events-none absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-20 -mr-10 -mt-10 ${isDay ? "bg-amber-400" : "bg-violet-600"
-                  }`} />
+                <div
+                  className={`pointer-events-none absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-20 -mr-10 -mt-10 ${
+                    isDay ? "bg-amber-400" : "bg-violet-600"
+                  }`}
+                />
 
                 {/* Card Header */}
                 <div className="flex items-center justify-between p-5 border-b border-slate-100/50 dark:border-slate-700/30">
@@ -801,7 +1073,11 @@ export default function TimezoneClock() {
                         <ReactCountryFlag
                           countryCode={city.code}
                           svg
-                          style={{ width: "1.5rem", height: "1.5rem", objectFit: "cover" }}
+                          style={{
+                            width: "1.5rem",
+                            height: "1.5rem",
+                            objectFit: "cover",
+                          }}
                         />
                       ) : (
                         <MapPin className="w-4 h-4 text-violet-500" />
@@ -813,10 +1089,14 @@ export default function TimezoneClock() {
                           {city.name}
                         </h4>
                         {city.name === "My Location" && (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-violet-600 text-white rounded font-semibold uppercase">Me</span>
+                          <span className="text-[10px] px-1.5 py-0.5 bg-violet-600 text-white rounded font-semibold uppercase">
+                            Me
+                          </span>
                         )}
                       </div>
-                      <p className={`text-xs ${isDay ? "text-slate-500 dark:text-slate-400" : "text-slate-400"}`}>
+                      <p
+                        className={`text-xs ${isDay ? "text-slate-500 dark:text-slate-400" : "text-slate-400"}`}
+                      >
                         {city.country}
                       </p>
                     </div>
@@ -826,18 +1106,24 @@ export default function TimezoneClock() {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => handleTogglePin(city.name)}
-                      className={`p-1.5 rounded-lg transition-all ${isPinned
-                        ? "text-violet-600 bg-violet-100/60 dark:text-violet-400 dark:bg-violet-950/40"
-                        : `hover:bg-slate-100 dark:hover:bg-slate-800 ${isDay ? "text-slate-400" : "text-slate-500"}`
-                        }`}
+                      className={`p-1.5 rounded-lg transition-all ${
+                        isPinned
+                          ? "text-violet-600 bg-violet-100/60 dark:text-violet-400 dark:bg-violet-950/40"
+                          : `hover:bg-slate-100 dark:hover:bg-slate-800 ${isDay ? "text-slate-400" : "text-slate-500"}`
+                      }`}
                       title={isPinned ? "Unpin Favorite" : "Pin Favorite"}
                     >
-                      {isPinned ? <Pin className="w-4 h-4 fill-violet-600 dark:fill-violet-400" /> : <PinOff className="w-4 h-4" />}
+                      {isPinned ? (
+                        <Pin className="w-4 h-4 fill-violet-600 dark:fill-violet-400" />
+                      ) : (
+                        <PinOff className="w-4 h-4" />
+                      )}
                     </button>
                     <button
                       onClick={() => handleRemoveCity(city.name)}
-                      className={`p-1.5 rounded-lg hover:bg-red-500/10 hover:text-red-500 transition-all ${isDay ? "text-slate-400" : "text-slate-500"
-                        }`}
+                      className={`p-1.5 rounded-lg hover:bg-red-500/10 hover:text-red-500 transition-all ${
+                        isDay ? "text-slate-400" : "text-slate-500"
+                      }`}
                       title="Remove clock"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -847,7 +1133,6 @@ export default function TimezoneClock() {
 
                 {/* Card Body */}
                 <div className="p-6 flex flex-col items-center">
-
                   {/* Visual Analog Clock */}
                   <div className="mb-6 relative">
                     <svg width="100" height="100" className="drop-shadow-md">
@@ -856,10 +1141,11 @@ export default function TimezoneClock() {
                         cx="50"
                         cy="50"
                         r="47"
-                        className={`${isDay
-                          ? "fill-slate-50/60 stroke-slate-200 dark:fill-slate-900/60 dark:stroke-slate-700"
-                          : "fill-slate-950/60 stroke-slate-800"
-                          }`}
+                        className={`${
+                          isDay
+                            ? "fill-slate-50/60 stroke-slate-200 dark:fill-slate-900/60 dark:stroke-slate-700"
+                            : "fill-slate-950/60 stroke-slate-800"
+                        }`}
                         strokeWidth="2.5"
                       />
 
@@ -871,7 +1157,9 @@ export default function TimezoneClock() {
                         className={`${isDay ? "fill-amber-400" : "fill-indigo-500 opacity-60"}`}
                       />
                       {/* Hour ticks */}
-                      {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+                      {[
+                        0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330,
+                      ].map((deg) => (
                         <line
                           key={deg}
                           x1="50"
@@ -928,11 +1216,18 @@ export default function TimezoneClock() {
 
                   {/* Day Night text badge */}
                   <div className="mb-2">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${isDay
-                      ? "bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400"
-                      : "bg-indigo-500/20 text-indigo-300"
-                      }`}>
-                      {isDay ? <Sun className="w-3.5 h-3.5 animate-spin-slow" /> : <Moon className="w-3.5 h-3.5 text-indigo-400" />}
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
+                        isDay
+                          ? "bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400"
+                          : "bg-indigo-500/20 text-indigo-300"
+                      }`}
+                    >
+                      {isDay ? (
+                        <Sun className="w-3.5 h-3.5 animate-spin-slow" />
+                      ) : (
+                        <Moon className="w-3.5 h-3.5 text-indigo-400" />
+                      )}
                       {isDay ? "Daytime" : "Night"}
                     </span>
                   </div>
@@ -940,31 +1235,47 @@ export default function TimezoneClock() {
                   {/* Digital Clock */}
                   <div className="text-3xl font-extrabold font-mono tracking-wider mb-1 text-center select-all select-none">
                     {formattedTime}
-                    {period && <span className="text-base font-bold ml-1 text-violet-500">{period}</span>}
+                    {period && (
+                      <span className="text-base font-bold ml-1 text-violet-500">
+                        {period}
+                      </span>
+                    )}
                   </div>
 
                   {/* Date Display */}
-                  <div className={`text-sm text-center mb-4 ${isDay ? "text-slate-600 dark:text-slate-400" : "text-slate-300"
-                    }`}>
+                  <div
+                    className={`text-sm text-center mb-4 ${
+                      isDay
+                        ? "text-slate-600 dark:text-slate-400"
+                        : "text-slate-300"
+                    }`}
+                  >
                     {tzInfo.weekday}, {tzInfo.month} {tzInfo.day}, {tzInfo.year}
                   </div>
 
                   {/* UTC & Difference Badges */}
                   <div className="w-full flex justify-center gap-2">
-                    <span className={`text-[10px] px-2 py-1 font-mono rounded font-semibold ${isDay ? "bg-slate-100 text-slate-600 dark:bg-slate-900/60 dark:text-slate-400" : "bg-slate-900 text-slate-400"
-                      }`}>
+                    <span
+                      className={`text-[10px] px-2 py-1 font-mono rounded font-semibold ${
+                        isDay
+                          ? "bg-slate-100 text-slate-600 dark:bg-slate-900/60 dark:text-slate-400"
+                          : "bg-slate-900 text-slate-400"
+                      }`}
+                    >
                       {offsetStr}
                     </span>
-                    <span className={`text-[10px] px-2 py-1 font-mono rounded font-semibold ${relativeDiff === 0
-                      ? "bg-teal-500/10 text-teal-600 dark:text-teal-400"
-                      : relativeDiff > 0
-                        ? "bg-violet-500/15 text-violet-600 dark:text-violet-400"
-                        : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                      }`}>
+                    <span
+                      className={`text-[10px] px-2 py-1 font-mono rounded font-semibold ${
+                        relativeDiff === 0
+                          ? "bg-teal-500/10 text-teal-600 dark:text-teal-400"
+                          : relativeDiff > 0
+                            ? "bg-violet-500/15 text-violet-600 dark:text-violet-400"
+                            : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                      }`}
+                    >
                       {relativeDiffStr}
                     </span>
                   </div>
-
                 </div>
               </div>
             );
@@ -983,21 +1294,27 @@ export default function TimezoneClock() {
                   Meeting Planner & Hours Matrix
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Select a base city to view hourly overlap with all other cities. Color index: Green (Working Hours), Yellow (Personal), Purple (Sleep).
+                  Select a base city to view hourly overlap with all other
+                  cities. Color index: Green (Working Hours), Yellow (Personal),
+                  Purple (Sleep).
                 </p>
               </div>
             </div>
 
             {/* Base City Selector */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase">Base City:</span>
+              <span className="text-xs font-semibold text-slate-400 uppercase">
+                Base City:
+              </span>
               <select
                 value={plannerBaseCity}
                 onChange={(e) => setPlannerBaseCity(e.target.value)}
                 className="px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-lg text-xs transition-all outline-none"
               >
-                {selectedCities.map(c => (
-                  <option key={c.name} value={c.name}>{c.name}</option>
+                {selectedCities.map((c) => (
+                  <option key={c.name} value={c.name}>
+                    {c.name}
+                  </option>
                 ))}
               </select>
             </div>
@@ -1005,30 +1322,44 @@ export default function TimezoneClock() {
 
           {selectedCities.length === 0 ? (
             <div className="text-center p-8 text-slate-500 dark:text-slate-400 text-sm">
-              Please add at least one city clock above to unlock the planner matrix.
+              Please add at least one city clock above to unlock the planner
+              matrix.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <div className="min-w-[800px] space-y-3 pb-3">
                 {/* Hour Header */}
                 <div className="flex items-center text-[10px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-2">
-                  <div className="w-[180px] flex-shrink-0 pl-2">City (Timezone)</div>
+                  <div className="w-[180px] flex-shrink-0 pl-2">
+                    City (Timezone)
+                  </div>
                   <div className="flex-1 grid grid-cols-24 gap-1 text-center font-mono">
                     {Array.from({ length: 24 }).map((_, h) => (
-                      <span key={h} className="block">{String(h).padStart(2, "0")}</span>
+                      <span key={h} className="block">
+                        {String(h).padStart(2, "0")}
+                      </span>
                     ))}
                   </div>
                 </div>
 
                 {/* Cities Matrix Rows */}
-                {selectedCities.map(city => {
-                  const baseCityObj = selectedCities.find(c => c.name === plannerBaseCity) || selectedCities[0];
+                {selectedCities.map((city) => {
+                  const baseCityObj =
+                    selectedCities.find((c) => c.name === plannerBaseCity) ||
+                    selectedCities[0];
 
                   // Compute difference offset in hours
-                  const diffHours = getTimeDifference(city.timezone, baseCityObj.timezone, activeTime);
+                  const diffHours = getTimeDifference(
+                    city.timezone,
+                    baseCityObj.timezone,
+                    activeTime,
+                  );
 
                   return (
-                    <div key={city.name} className="flex items-center hover:bg-slate-50/50 dark:hover:bg-slate-700/20 py-2 rounded-lg transition-all">
+                    <div
+                      key={city.name}
+                      className="flex items-center hover:bg-slate-50/50 dark:hover:bg-slate-700/20 py-2 rounded-lg transition-all"
+                    >
                       {/* Name */}
                       <div className="w-[180px] flex-shrink-0 flex items-center gap-2 pl-2">
                         <span className="w-5 h-5 flex items-center justify-center rounded overflow-hidden flex-shrink-0 bg-slate-100 dark:bg-slate-800">
@@ -1036,14 +1367,22 @@ export default function TimezoneClock() {
                             <ReactCountryFlag
                               countryCode={city.code}
                               svg
-                              style={{ width: "1rem", height: "1rem", objectFit: "cover" }}
+                              style={{
+                                width: "1rem",
+                                height: "1rem",
+                                objectFit: "cover",
+                              }}
                             />
                           )}
                         </span>
                         <div className="truncate">
-                          <span className="font-semibold text-xs text-slate-700 dark:text-slate-300">{city.name}</span>
+                          <span className="font-semibold text-xs text-slate-700 dark:text-slate-300">
+                            {city.name}
+                          </span>
                           <span className="block text-[9px] text-slate-400 font-mono">
-                            {diffHours === 0 ? "Base" : `${diffHours > 0 ? "+" : ""}${diffHours}h`}
+                            {diffHours === 0
+                              ? "Base"
+                              : `${diffHours > 0 ? "+" : ""}${diffHours}h`}
                           </span>
                         </div>
                       </div>
@@ -1064,13 +1403,19 @@ export default function TimezoneClock() {
                           let bgClass = "";
                           let tooltip = "";
                           if (targetHour >= 9 && targetHour <= 17) {
-                            bgClass = "bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
+                            bgClass =
+                              "bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
                             tooltip = "Working hours";
-                          } else if ((targetHour >= 6 && targetHour < 9) || (targetHour > 17 && targetHour <= 22)) {
-                            bgClass = "bg-amber-500/20 hover:bg-amber-500/40 text-amber-600 dark:text-amber-400 border border-amber-500/20";
+                          } else if (
+                            (targetHour >= 6 && targetHour < 9) ||
+                            (targetHour > 17 && targetHour <= 22)
+                          ) {
+                            bgClass =
+                              "bg-amber-500/20 hover:bg-amber-500/40 text-amber-600 dark:text-amber-400 border border-amber-500/20";
                             tooltip = "Personal hours";
                           } else {
-                            bgClass = "bg-violet-500/10 hover:bg-violet-500/25 text-violet-400 dark:text-violet-500 border border-violet-500/10";
+                            bgClass =
+                              "bg-violet-500/10 hover:bg-violet-500/25 text-violet-400 dark:text-violet-500 border border-violet-500/10";
                             tooltip = "Sleeping / Night";
                           }
 
@@ -1082,8 +1427,13 @@ export default function TimezoneClock() {
                                 // Current active time is liveTime
                                 if (liveTime) {
                                   // Base hour local time target minus current base hour local time
-                                  const tzInfo = getTzValues(liveTime, baseCityObj.timezone);
-                                  const diffMins = (baseHour - tzInfo.hour) * 60 - tzInfo.minute;
+                                  const tzInfo = getTzValues(
+                                    liveTime,
+                                    baseCityObj.timezone,
+                                  );
+                                  const diffMins =
+                                    (baseHour - tzInfo.hour) * 60 -
+                                    tzInfo.minute;
                                   setTimeTravelOffset(diffMins);
                                   setIsTimeTraveling(true);
                                 }
@@ -1106,14 +1456,15 @@ export default function TimezoneClock() {
 
         {/* Alarms and Reminders Section (Advanced Option) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
           {/* Add Alarm Form */}
           <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <div className="p-1.5 bg-violet-500/10 text-violet-500 rounded-lg">
                 <Bell className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-800 dark:text-slate-200">Set Timezone Alarm</h3>
+              <h3 className="font-bold text-slate-800 dark:text-slate-200">
+                Set Timezone Alarm
+              </h3>
             </div>
 
             <form onSubmit={handleAddAlarm} className="space-y-4">
@@ -1128,8 +1479,10 @@ export default function TimezoneClock() {
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-800 dark:text-slate-100 transition-all outline-none"
                 >
                   <option value="">Select City</option>
-                  {selectedCities.map(c => (
-                    <option key={c.name} value={c.name}>{c.name} ({getUTCOffset(c.timezone, activeTime)})</option>
+                  {selectedCities.map((c) => (
+                    <option key={c.name} value={c.name}>
+                      {c.name} ({getUTCOffset(c.timezone, activeTime)})
+                    </option>
                   ))}
                 </select>
               </div>
@@ -1177,7 +1530,9 @@ export default function TimezoneClock() {
                 <div className="p-1.5 bg-indigo-500/10 text-indigo-500 rounded-lg">
                   <Clock className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-slate-800 dark:text-slate-200">Active Reminders</h3>
+                <h3 className="font-bold text-slate-800 dark:text-slate-200">
+                  Active Reminders
+                </h3>
               </div>
               <span className="text-xs font-semibold text-slate-400 px-2 py-0.5 bg-slate-100 dark:bg-slate-950 rounded">
                 Total: {alarms.length}
@@ -1188,19 +1543,29 @@ export default function TimezoneClock() {
               <div className="flex flex-col items-center justify-center p-8 text-slate-400 dark:text-slate-500 text-sm text-center">
                 <Volume2 className="w-8 h-8 opacity-20 mb-2" />
                 No custom timezone alerts configured.
-                <span className="text-[11px] block mt-1 text-slate-400 dark:text-slate-600">Alarms trigger an in-app ring chime when the city local time hits the target.</span>
+                <span className="text-[11px] block mt-1 text-slate-400 dark:text-slate-600">
+                  Alarms trigger an in-app ring chime when the city local time
+                  hits the target.
+                </span>
               </div>
             ) : (
               <div className="space-y-3 max-h-[260px] overflow-y-auto pr-1">
-                {alarms.map(alarm => {
-                  const targetCity = ALL_CITIES.find(c => c.timezone === alarm.timezone);
-                  const isCurrentCitySelected = selectedCities.some(c => c.timezone === alarm.timezone);
+                {alarms.map((alarm) => {
+                  const targetCity = ALL_CITIES.find(
+                    (c) => c.timezone === alarm.timezone,
+                  );
+                  const isCurrentCitySelected = selectedCities.some(
+                    (c) => c.timezone === alarm.timezone,
+                  );
 
                   return (
                     <div
                       key={alarm.id}
-                      className={`flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-900 border rounded-xl transition-all ${alarm.active ? "border-slate-200 dark:border-slate-800" : "border-slate-200/55 dark:border-slate-900/50 opacity-55"
-                        }`}
+                      className={`flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-900 border rounded-xl transition-all ${
+                        alarm.active
+                          ? "border-slate-200 dark:border-slate-800"
+                          : "border-slate-200/55 dark:border-slate-900/50 opacity-55"
+                      }`}
                     >
                       <div className="flex items-start gap-3">
                         <input
@@ -1218,7 +1583,10 @@ export default function TimezoneClock() {
                               {targetCity?.name || "World"}
                             </span>
                             {!isCurrentCitySelected && (
-                              <span className="text-[9px] text-amber-500 font-semibold" title="City clock is currently not active in dashboard">
+                              <span
+                                className="text-[9px] text-amber-500 font-semibold"
+                                title="City clock is currently not active in dashboard"
+                              >
                                 (inactive)
                               </span>
                             )}
@@ -1252,10 +1620,14 @@ export default function TimezoneClock() {
             <div>
               <h4 className="font-bold text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                 Dynamic Time Greeting Generator
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-600 text-white">NEW</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-600 text-white">
+                  NEW
+                </span>
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Build personalized morning, afternoon, and evening greetings with target timezones and exportable React & JavaScript code snippets.
+                Build personalized morning, afternoon, and evening greetings
+                with target timezones and exportable React & JavaScript code
+                snippets.
               </p>
             </div>
           </div>
@@ -1271,9 +1643,11 @@ export default function TimezoneClock() {
         {/* Privacy Note Footer */}
         <div className="mt-10 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-500 bg-slate-50 dark:bg-slate-900/20 py-3 rounded-xl border border-slate-100 dark:border-slate-800/40">
           <Info className="w-4 h-4 text-violet-400 flex-shrink-0" />
-          <span>Privacy First: All configs, favorites, and alarm states are stored 100% locally in your browser. No data ever leaves your device.</span>
+          <span>
+            Privacy First: All configs, favorites, and alarm states are stored
+            100% locally in your browser. No data ever leaves your device.
+          </span>
         </div>
-
       </div>
     </ToolPageShell>
   );

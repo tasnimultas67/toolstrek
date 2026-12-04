@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   CheckCircle2,
   Copy,
@@ -38,7 +44,6 @@ import {
   Chip,
   FaqAccordion,
   Field,
-  Hero,
   SectionCard,
   SliderRow,
   Stat,
@@ -154,11 +159,18 @@ export default function ImageCropper() {
   const prevStageRef = useRef({ w: 0, h: 0 });
   const fileInputRef = useRef(null);
 
-  const baseScale = useMemo(() => fitScale(orientedSize, stage), [orientedSize, stage]);
+  const baseScale = useMemo(
+    () => fitScale(orientedSize, stage),
+    [orientedSize, stage],
+  );
   const baseScaleRef = useRef(baseScale);
 
-  const socialPreset = SOCIAL_PRESETS.find((preset) => preset.id === socialId) || null;
-  const activeRatio = socialPreset?.ratio ?? ASPECT_PRESETS.find((preset) => preset.value === aspect)?.ratio ?? null;
+  const socialPreset =
+    SOCIAL_PRESETS.find((preset) => preset.id === socialId) || null;
+  const activeRatio =
+    socialPreset?.ratio ??
+    ASPECT_PRESETS.find((preset) => preset.value === aspect)?.ratio ??
+    null;
 
   const layoutRef = useRef({ stage, oriented: orientedSize });
   const activeRatioRef = useRef(activeRatio);
@@ -193,7 +205,9 @@ export default function ImageCropper() {
       const width = Math.max(240, element.clientWidth);
       const height = Math.round(clamp(width * 0.66, 300, 620));
       setStage((current) =>
-        current.w === width && current.h === height ? current : { w: width, h: height },
+        current.w === width && current.h === height
+          ? current
+          : { w: width, h: height },
       );
     };
 
@@ -215,7 +229,12 @@ export default function ImageCropper() {
     // the stage is first measured (it starts at a placeholder size).
     const nextView = centeredView(oriented, stage);
     setView(nextView);
-    const bounds = visibleBounds(nextView, oriented, fitScale(oriented, stage), stage);
+    const bounds = visibleBounds(
+      nextView,
+      oriented,
+      fitScale(oriented, stage),
+      stage,
+    );
     setCrop(defaultCrop(bounds, activeRatioRef.current));
   }, [stage]);
 
@@ -264,7 +283,11 @@ export default function ImageCropper() {
 
       setView((current) => {
         const base = baseScaleRef.current;
-        const nextZoom = clamp(current.zoom * (event.deltaY > 0 ? 0.9 : 1.1), 1, 5);
+        const nextZoom = clamp(
+          current.zoom * (event.deltaY > 0 ? 0.9 : 1.1),
+          1,
+          5,
+        );
         if (Math.abs(nextZoom - current.zoom) < 0.001) return current;
         const currentScale = base * current.zoom;
         const nextScale = base * nextZoom;
@@ -288,58 +311,73 @@ export default function ImageCropper() {
 
   /* ------------------------------ file input ----------------------------- */
 
-  const loadFile = useCallback((file) => {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please choose an image file.");
-      return;
-    }
-    if (file.size > 40 * 1024 * 1024) {
-      toast.error("That image is larger than 40 MB. Try a smaller file.");
-      return;
-    }
+  const loadFile = useCallback(
+    (file) => {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        toast.error("Please choose an image file.");
+        return;
+      }
+      if (file.size > 40 * 1024 * 1024) {
+        toast.error("That image is larger than 40 MB. Try a smaller file.");
+        return;
+      }
 
-    const url = URL.createObjectURL(file);
-    const nextImage = new Image();
-    nextImage.decoding = "async";
-    nextImage.onload = () => {
-      URL.revokeObjectURL(url);
-      setImage(nextImage);
-      setFileMeta({
-        name: file.name || "pasted-image.png",
-        size: file.size,
-        type: file.type,
-      });
-      setTransform({ rotation: 0, straighten: 0, flipH: false, flipV: false });
-      setAspect("free");
-      setSocialId("");
-      setOutWidth("");
-      setLastExport(null);
-      setPanMode("crop");
+      const url = URL.createObjectURL(file);
+      const nextImage = new Image();
+      nextImage.decoding = "async";
+      nextImage.onload = () => {
+        URL.revokeObjectURL(url);
+        setImage(nextImage);
+        setFileMeta({
+          name: file.name || "pasted-image.png",
+          size: file.size,
+          type: file.type,
+        });
+        setTransform({
+          rotation: 0,
+          straighten: 0,
+          flipH: false,
+          flipV: false,
+        });
+        setAspect("free");
+        setSocialId("");
+        setOutWidth("");
+        setLastExport(null);
+        setPanMode("crop");
 
-      const canvas = buildOrientedCanvas(nextImage, {
-        rotation: 0,
-        straighten: 0,
-        flipH: false,
-        flipV: false,
-      });
-      orientedRef.current = canvas;
-      const oriented = { w: canvas.width, h: canvas.height };
-      setOrientedSize(oriented);
+        const canvas = buildOrientedCanvas(nextImage, {
+          rotation: 0,
+          straighten: 0,
+          flipH: false,
+          flipV: false,
+        });
+        orientedRef.current = canvas;
+        const oriented = { w: canvas.width, h: canvas.height };
+        setOrientedSize(oriented);
 
-      const nextView = centeredView(oriented, stage);
-      setView(nextView);
-      const bounds = visibleBounds(nextView, oriented, fitScale(oriented, stage), stage);
-      setCrop(defaultCrop(bounds, null));
+        const nextView = centeredView(oriented, stage);
+        setView(nextView);
+        const bounds = visibleBounds(
+          nextView,
+          oriented,
+          fitScale(oriented, stage),
+          stage,
+        );
+        setCrop(defaultCrop(bounds, null));
 
-      toast.success(`Loaded ${file.name || "image"} — ${nextImage.naturalWidth} × ${nextImage.naturalHeight}px`);
-    };
-    nextImage.onerror = () => {
-      URL.revokeObjectURL(url);
-      toast.error("That image could not be decoded by your browser.");
-    };
-    nextImage.src = url;
-  }, [stage]);
+        toast.success(
+          `Loaded ${file.name || "image"} — ${nextImage.naturalWidth} × ${nextImage.naturalHeight}px`,
+        );
+      };
+      nextImage.onerror = () => {
+        URL.revokeObjectURL(url);
+        toast.error("That image could not be decoded by your browser.");
+      };
+      nextImage.src = url;
+    },
+    [stage],
+  );
 
   useEffect(() => {
     const handlePaste = (event) => {
@@ -374,7 +412,8 @@ export default function ImageCropper() {
 
   /* ------------------------------- geometry ------------------------------- */
 
-  const currentBounds = () => visibleBounds(view, orientedSize, baseScale, stage);
+  const currentBounds = () =>
+    visibleBounds(view, orientedSize, baseScale, stage);
 
   const sourceCrop = useMemo(() => {
     const scale = baseScale * view.zoom || 1;
@@ -392,11 +431,15 @@ export default function ImageCropper() {
     1,
     Math.min(10000, Math.round(Number(outWidth) || nativeWidth)),
   );
-  const outputHeight = Math.max(1, Math.round(outputWidth * (nativeHeight / nativeWidth)));
+  const outputHeight = Math.max(
+    1,
+    Math.round(outputWidth * (nativeHeight / nativeWidth)),
+  );
 
   const resolvedFormat =
     format === "original"
-      ? fileMeta && ["image/jpeg", "image/png", "image/webp"].includes(fileMeta.type)
+      ? fileMeta &&
+        ["image/jpeg", "image/png", "image/webp"].includes(fileMeta.type)
         ? fileMeta.type
         : "image/png"
       : `image/${format}`;
@@ -429,7 +472,12 @@ export default function ImageCropper() {
     if (!orientedSize.w) return;
     const nextView = centeredView(orientedSize, stage);
     setView(nextView);
-    const bounds = visibleBounds(nextView, orientedSize, fitScale(orientedSize, stage), stage);
+    const bounds = visibleBounds(
+      nextView,
+      orientedSize,
+      fitScale(orientedSize, stage),
+      stage,
+    );
     setCrop(defaultCrop(bounds, activeRatio));
   };
 
@@ -448,14 +496,20 @@ export default function ImageCropper() {
 
     const nextView = centeredView(oriented, stage);
     setView(nextView);
-    const bounds = visibleBounds(nextView, oriented, fitScale(oriented, stage), stage);
+    const bounds = visibleBounds(
+      nextView,
+      oriented,
+      fitScale(oriented, stage),
+      stage,
+    );
     setCrop(defaultCrop(bounds, activeRatio));
   };
 
   const handleAspect = (value) => {
     setAspect(value);
     setSocialId("");
-    const ratio = ASPECT_PRESETS.find((preset) => preset.value === value)?.ratio ?? null;
+    const ratio =
+      ASPECT_PRESETS.find((preset) => preset.value === value)?.ratio ?? null;
     if (!ratio || !orientedSize.w) return;
     setCrop(
       cropForAspect(ratio, currentBounds(), {
@@ -595,7 +649,9 @@ export default function ImageCropper() {
     if (drag.type === "move") {
       setCrop(moveCrop(drag.crop, dx, dy, drag.bounds));
     } else {
-      setCrop(resizeCrop(drag.type, drag.crop, dx, dy, drag.bounds, activeRatio));
+      setCrop(
+        resizeCrop(drag.type, drag.crop, dx, dy, drag.bounds, activeRatio),
+      );
     }
   };
 
@@ -622,7 +678,9 @@ export default function ImageCropper() {
     const delta = deltas[event.key];
     if (!delta) return;
     event.preventDefault();
-    setCrop((current) => moveCrop(current, delta[0], delta[1], currentBounds()));
+    setCrop((current) =>
+      moveCrop(current, delta[0], delta[1], currentBounds()),
+    );
   };
 
   /* -------------------------------- export -------------------------------- */
@@ -666,11 +724,16 @@ export default function ImageCropper() {
       );
 
       if (copyOnly) {
-        if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
+        if (
+          !navigator.clipboard?.write ||
+          typeof ClipboardItem === "undefined"
+        ) {
           throw new Error("This browser cannot copy images to the clipboard.");
         }
         const pngBlob = await canvasToBlob(canvas, "image/png");
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": pngBlob }),
+        ]);
         toast.success("Cropped PNG copied to the clipboard.");
       } else {
         const blob = await canvasToBlob(
@@ -692,7 +755,9 @@ export default function ImageCropper() {
       }
     } catch (error) {
       console.error(error);
-      toast.error(error?.message || "The crop could not be exported. Please try again.");
+      toast.error(
+        error?.message || "The crop could not be exported. Please try again.",
+      );
     } finally {
       setExporting(false);
     }
@@ -703,22 +768,7 @@ export default function ImageCropper() {
   const hasImage = Boolean(image);
 
   return (
-    <div className="mx-auto w-full space-y-6 pb-12 lg:w-11/12">
-      <Hero
-        tone="indigo"
-        eyebrow="Image studio"
-        icon={Crop}
-        title="Image Cropper"
-        description="Crop, straighten, rotate and resize photos with pixel-perfect control. Lock any aspect ratio, preview social presets, zoom into fine details and export at full source resolution — all locally, with nothing uploaded."
-        badges={[
-          "Pixel-perfect crop",
-          "Social presets",
-          "Rotate & straighten",
-          "Full-resolution export",
-          "100% private",
-        ]}
-      />
-
+    <div className="mx-auto w-full space-y-6">
       {!hasImage ? (
         <section className="space-y-6">
           <div
@@ -796,8 +846,12 @@ export default function ImageCropper() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="mt-2.5 text-sm font-extrabold text-slate-900 dark:text-white">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{text}</p>
+                <h3 className="mt-2.5 text-sm font-extrabold text-slate-900 dark:text-white">
+                  {title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                  {text}
+                </p>
               </div>
             ))}
           </div>
@@ -817,15 +871,23 @@ export default function ImageCropper() {
                       {fileMeta?.name}
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                      {fileMeta ? formatBytes(fileMeta.size) : ""} · {orientedSize.w} × {orientedSize.h}px
+                      {fileMeta ? formatBytes(fileMeta.size) : ""} ·{" "}
+                      {orientedSize.w} × {orientedSize.h}px
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <ActionButton icon={RefreshCw} onClick={() => fileInputRef.current?.click()}>
+                  <ActionButton
+                    icon={RefreshCw}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
                     Replace
                   </ActionButton>
-                  <ActionButton icon={Trash2} variant="ghost" onClick={resetImage}>
+                  <ActionButton
+                    icon={Trash2}
+                    variant="ghost"
+                    onClick={resetImage}
+                  >
                     Remove
                   </ActionButton>
                   <input
@@ -871,7 +933,11 @@ export default function ImageCropper() {
                   backgroundPosition: "0 0, 0 9px, 9px -9px, -9px 0",
                 }}
               >
-                <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+                <canvas
+                  ref={canvasRef}
+                  className="absolute inset-0 h-full w-full"
+                  aria-hidden="true"
+                />
 
                 <div
                   className="absolute inset-0"
@@ -879,14 +945,23 @@ export default function ImageCropper() {
                   onPointerMove={handlePointerMove}
                   onPointerUp={endDrag}
                   onPointerCancel={endDrag}
-                  style={{ cursor: panMode === "pan" ? (dragging ? "grabbing" : "grab") : "default" }}
+                  style={{
+                    cursor:
+                      panMode === "pan"
+                        ? dragging
+                          ? "grabbing"
+                          : "grab"
+                        : "default",
+                  }}
                 >
                   {crop.w > 0 && (
                     <div
                       role="presentation"
                       onPointerDown={(event) => beginDrag(event, "move")}
                       className={`absolute border border-white/95 ${
-                        panMode === "pan" ? "pointer-events-none" : "cursor-move"
+                        panMode === "pan"
+                          ? "pointer-events-none"
+                          : "cursor-move"
                       }`}
                       style={{
                         left: crop.x,
@@ -905,7 +980,9 @@ export default function ImageCropper() {
                           <div
                             key={handle.type}
                             role="presentation"
-                            onPointerDown={(event) => beginDrag(event, handle.type)}
+                            onPointerDown={(event) =>
+                              beginDrag(event, handle.type)
+                            }
                             aria-label={`Resize crop from ${handle.type}`}
                             className="absolute z-20 flex h-4.5 w-4.5 items-center justify-center rounded-md border-2 border-white bg-indigo-600 shadow-md"
                             style={{
@@ -991,7 +1068,10 @@ export default function ImageCropper() {
                 </div>
 
                 <div className="ml-auto flex items-center gap-2">
-                  <label htmlFor="crop-grid" className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <label
+                    htmlFor="crop-grid"
+                    className="text-sm font-semibold text-slate-500 dark:text-slate-400"
+                  >
                     Grid
                   </label>
                   <select
@@ -1011,9 +1091,24 @@ export default function ImageCropper() {
             </section>
 
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <Stat tone="indigo" icon={Crop} label="Source crop" value={`${nativeWidth} × ${nativeHeight}`} />
-              <Stat tone="indigo" icon={ImageDown} label="Output" value={`${outputWidth} × ${outputHeight}`} />
-              <Stat tone="indigo" icon={Ruler} label="Original" value={`${orientedSize.w} × ${orientedSize.h}`} />
+              <Stat
+                tone="indigo"
+                icon={Crop}
+                label="Source crop"
+                value={`${nativeWidth} × ${nativeHeight}`}
+              />
+              <Stat
+                tone="indigo"
+                icon={ImageDown}
+                label="Output"
+                value={`${outputWidth} × ${outputHeight}`}
+              />
+              <Stat
+                tone="indigo"
+                icon={Ruler}
+                label="Original"
+                value={`${orientedSize.w} × ${orientedSize.h}`}
+              />
               <Stat
                 tone="indigo"
                 icon={Move}
@@ -1031,13 +1126,23 @@ export default function ImageCropper() {
                 description="Everything is calculated from the original pixels, not the zoomed preview."
               >
                 <div className="grid gap-2.5 sm:grid-cols-2">
-                  <Callout tone="indigo" variant="tip" title="Zoom and pan are only for selection">
-                    Zooming magnifies the working canvas so you can place the box on fine detail. The
-                    exported crop still comes from the full-resolution source.
+                  <Callout
+                    tone="indigo"
+                    variant="tip"
+                    title="Zoom and pan are only for selection"
+                  >
+                    Zooming magnifies the working canvas so you can place the
+                    box on fine detail. The exported crop still comes from the
+                    full-resolution source.
                   </Callout>
-                  <Callout tone="indigo" variant="info" title="Rotation is baked in first">
-                    Rotate, straighten and flip are applied to the working canvas before the crop, so
-                    the result never contains empty corners.
+                  <Callout
+                    tone="indigo"
+                    variant="info"
+                    title="Rotation is baked in first"
+                  >
+                    Rotate, straighten and flip are applied to the working
+                    canvas before the crop, so the result never contains empty
+                    corners.
                   </Callout>
                 </div>
               </SectionCard>
@@ -1096,7 +1201,11 @@ export default function ImageCropper() {
                 <div className="mb-1.5 flex items-center justify-between gap-2">
                   <span className={labelClass}>Position &amp; size</span>
                   <Chip tone="indigo">
-                    {activeRatio ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
+                    {activeRatio ? (
+                      <Lock className="h-3.5 w-3.5" />
+                    ) : (
+                      <Unlock className="h-3.5 w-3.5" />
+                    )}
                     {activeRatio ? "Ratio locked" : "Free"}
                   </Chip>
                 </div>
@@ -1124,7 +1233,9 @@ export default function ImageCropper() {
                                 ? Math.round(sourceCrop.w)
                                 : Math.round(sourceCrop.h)
                         }
-                        onChange={(event) => updateSourceCrop(field.key, event.target.value)}
+                        onChange={(event) =>
+                          updateSourceCrop(field.key, event.target.value)
+                        }
                         className={fieldClass(false, "indigo")}
                       />
                     </label>
@@ -1155,7 +1266,12 @@ export default function ImageCropper() {
               <div className="grid grid-cols-4 gap-1.5">
                 <button
                   type="button"
-                  onClick={() => applyTransform({ ...transform, rotation: (transform.rotation + 270) % 360 })}
+                  onClick={() =>
+                    applyTransform({
+                      ...transform,
+                      rotation: (transform.rotation + 270) % 360,
+                    })
+                  }
                   className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 py-2 text-sm font-bold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-indigo-700 dark:hover:text-indigo-300"
                   aria-label="Rotate 90 degrees counter-clockwise"
                 >
@@ -1164,7 +1280,12 @@ export default function ImageCropper() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => applyTransform({ ...transform, rotation: (transform.rotation + 90) % 360 })}
+                  onClick={() =>
+                    applyTransform({
+                      ...transform,
+                      rotation: (transform.rotation + 90) % 360,
+                    })
+                  }
                   className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 py-2 text-sm font-bold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-indigo-700 dark:hover:text-indigo-300"
                   aria-label="Rotate 90 degrees clockwise"
                 >
@@ -1173,7 +1294,9 @@ export default function ImageCropper() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => applyTransform({ ...transform, flipH: !transform.flipH })}
+                  onClick={() =>
+                    applyTransform({ ...transform, flipH: !transform.flipH })
+                  }
                   aria-pressed={transform.flipH}
                   className={`flex flex-col items-center gap-1 rounded-xl border py-2 text-sm font-bold transition ${
                     transform.flipH
@@ -1187,7 +1310,9 @@ export default function ImageCropper() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => applyTransform({ ...transform, flipV: !transform.flipV })}
+                  onClick={() =>
+                    applyTransform({ ...transform, flipV: !transform.flipV })
+                  }
                   aria-pressed={transform.flipV}
                   className={`flex flex-col items-center gap-1 rounded-xl border py-2 text-sm font-bold transition ${
                     transform.flipV
@@ -1209,23 +1334,33 @@ export default function ImageCropper() {
                   max={15}
                   step={1}
                   value={transform.straighten}
-                  onChange={(value) => applyTransform({ ...transform, straighten: value })}
+                  onChange={(value) =>
+                    applyTransform({ ...transform, straighten: value })
+                  }
                   format={(value) => `${value}°`}
                   hint="Rotates the canvas by a small angle and expands it to avoid transparent corners."
-                  onReset={() => applyTransform({ ...transform, straighten: 0 })}
+                  onReset={() =>
+                    applyTransform({ ...transform, straighten: 0 })
+                  }
                 />
               </div>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400">
                 <span>
-                  Rotation {transform.rotation}° · {transform.flipH ? "H flipped" : "H normal"} ·{" "}
+                  Rotation {transform.rotation}° ·{" "}
+                  {transform.flipH ? "H flipped" : "H normal"} ·{" "}
                   {transform.flipV ? "V flipped" : "V normal"}
                 </span>
                 <ActionButton
                   variant="ghost"
                   icon={RefreshCw}
                   onClick={() => {
-                    applyTransform({ rotation: 0, straighten: 0, flipH: false, flipV: false });
+                    applyTransform({
+                      rotation: 0,
+                      straighten: 0,
+                      flipH: false,
+                      flipV: false,
+                    });
                     toast.success("Rotation and flips reset.");
                   }}
                 >
@@ -1287,8 +1422,9 @@ export default function ImageCropper() {
 
               {outputWidth > nativeWidth && (
                 <Callout tone="indigo" variant="warning" className="mt-3">
-                  This output is larger than the crop ({nativeWidth}px wide), so the image will be
-                  upscaled. Use a larger crop for maximum sharpness.
+                  This output is larger than the crop ({nativeWidth}px wide), so
+                  the image will be upscaled. Use a larger crop for maximum
+                  sharpness.
                 </Callout>
               )}
 
@@ -1318,7 +1454,9 @@ export default function ImageCropper() {
                         type="button"
                         onClick={() => setMatte(color)}
                         aria-label={`Use ${color} as the JPEG background`}
-                        aria-pressed={matte.toLowerCase() === color.toLowerCase()}
+                        aria-pressed={
+                          matte.toLowerCase() === color.toLowerCase()
+                        }
                         className={`h-8 w-8 rounded-lg border-2 transition ${
                           matte.toLowerCase() === color.toLowerCase()
                             ? "border-indigo-600 ring-2 ring-indigo-500/30"
@@ -1340,16 +1478,20 @@ export default function ImageCropper() {
 
               <div className="mt-4 grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-800/30">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Output size</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    Output size
+                  </p>
                   <p className="text-sm font-black tabular-nums text-slate-900 dark:text-white">
                     {outputWidth} × {outputHeight}px
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-800/30">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Format</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    Format
+                  </p>
                   <p className="text-sm font-black text-slate-900 dark:text-white">
                     {formatExtension(resolvedFormat).toUpperCase()}
-                </p>
+                  </p>
                 </div>
               </div>
 
@@ -1362,7 +1504,9 @@ export default function ImageCropper() {
                   disabled={exporting || !crop.w}
                   className="w-full"
                 >
-                  {exporting ? "Rendering…" : `Download ${formatExtension(resolvedFormat).toUpperCase()}`}
+                  {exporting
+                    ? "Rendering…"
+                    : `Download ${formatExtension(resolvedFormat).toUpperCase()}`}
                 </ActionButton>
                 <ActionButton
                   variant="secondary"
@@ -1377,12 +1521,15 @@ export default function ImageCropper() {
 
               {lastExport && (
                 <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <div>
                     <p className="font-bold">Last export</p>
                     <p>
-                      {lastExport.width} × {lastExport.height}px · {formatBytes(lastExport.size)} ·{" "}
-                      {lastExport.name}
+                      {lastExport.width} × {lastExport.height}px ·{" "}
+                      {formatBytes(lastExport.size)} · {lastExport.name}
                     </p>
                   </div>
                 </div>
@@ -1398,16 +1545,25 @@ export default function ImageCropper() {
                 />
               </div>
 
-              <Callout tone="indigo" variant="success" className="mt-3" title="Private by design">
-                The image is decoded locally with a canvas and never uploaded. Closing the tab clears
-                it from memory.
+              <Callout
+                tone="indigo"
+                variant="success"
+                className="mt-3"
+                title="Private by design"
+              >
+                The image is decoded locally with a canvas and never uploaded.
+                Closing the tab clears it from memory.
               </Callout>
             </SectionCard>
           </div>
         </div>
       )}
 
-      <FaqAccordion items={CROP_FAQS} tone="indigo" title="Image cropping questions, answered" />
+      <FaqAccordion
+        items={CROP_FAQS}
+        tone="indigo"
+        title="Image cropping questions, answered"
+      />
     </div>
   );
 }

@@ -32,8 +32,20 @@ import {
 // Container presets in ML
 const CONTAINER_PRESETS = [
   { id: "glass", name: "Standard Glass", ml: 250, oz: 8.5, icon: GlassWater },
-  { id: "bottle_small", name: "Small Bottle", ml: 500, oz: 16.9, icon: Droplets },
-  { id: "bottle_large", name: "Large Flask", ml: 750, oz: 25.3, icon: Droplets },
+  {
+    id: "bottle_small",
+    name: "Small Bottle",
+    ml: 500,
+    oz: 16.9,
+    icon: Droplets,
+  },
+  {
+    id: "bottle_large",
+    name: "Large Flask",
+    ml: 750,
+    oz: 25.3,
+    icon: Droplets,
+  },
   { id: "jug", name: "Water Jug", ml: 1000, oz: 33.8, icon: Droplets },
 ];
 
@@ -162,7 +174,9 @@ export default function WaterIntakeCalculator() {
     if (highProtein) dietMl += 300;
     if (alcoholIntake) dietMl += 350;
 
-    const totalMl = Math.round(baseMl + activityMl + climateMl + healthMl + dietMl);
+    const totalMl = Math.round(
+      baseMl + activityMl + climateMl + healthMl + dietMl,
+    );
     const totalLiters = (totalMl / 1000).toFixed(2);
     const totalOz = Math.round(totalMl * 0.033814);
     const totalCups = (totalMl / 240).toFixed(1);
@@ -285,7 +299,10 @@ export default function WaterIntakeCalculator() {
 
   const loggedPercent = useMemo(() => {
     if (calculation.totalMl <= 0) return 0;
-    return Math.min(100, Math.round((loggedIntakeMl / calculation.totalMl) * 100));
+    return Math.min(
+      100,
+      Math.round((loggedIntakeMl / calculation.totalMl) * 100),
+    );
   }, [loggedIntakeMl, calculation.totalMl]);
 
   // ─── RESET ALL INPUTS ────────────────────────────────────────────────────
@@ -369,13 +386,25 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
 
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
-      doc.text(`Body Weight: ${weight} ${unitSystem === "metric" ? "kg" : "lbs"}`, 14, 56);
+      doc.text(
+        `Body Weight: ${weight} ${unitSystem === "metric" ? "kg" : "lbs"}`,
+        14,
+        56,
+      );
       doc.text(`Age: ${age} years`, 14, 62);
       doc.text(`Gender: ${gender.toUpperCase()}`, 14, 68);
       doc.text(`Activity Level: ${activityLevel.toUpperCase()}`, 14, 74);
-      doc.text(`Climate / Environment: ${climate.replace("_", " ").toUpperCase()}`, 110, 56);
+      doc.text(
+        `Climate / Environment: ${climate.replace("_", " ").toUpperCase()}`,
+        110,
+        56,
+      );
       doc.text(`Health Status: ${healthStage.toUpperCase()}`, 110, 62);
-      doc.text(`Dietary Add-ons: ${caffeineIntake ? "Caffeine, " : ""}${saltyDiet ? "Sodium, " : ""}${highProtein ? "Protein, " : ""}${alcoholIntake ? "Alcohol" : "None"}`, 110, 68);
+      doc.text(
+        `Dietary Add-ons: ${caffeineIntake ? "Caffeine, " : ""}${saltyDiet ? "Sodium, " : ""}${highProtein ? "Protein, " : ""}${alcoholIntake ? "Alcohol" : "None"}`,
+        110,
+        68,
+      );
 
       // Key Metrics Box
       doc.setFillColor(240, 249, 255);
@@ -389,11 +418,19 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
 
       doc.setTextColor(15, 23, 42);
       doc.setFontSize(20);
-      doc.text(`${calculation.totalLiters} Liters (${calculation.totalMl} ml)`, 20, 104);
+      doc.text(
+        `${calculation.totalLiters} Liters (${calculation.totalMl} ml)`,
+        20,
+        104,
+      );
 
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
-      doc.text(`• Imperial: ${calculation.totalOz} fl oz | Standard Cups: ~${calculation.totalCups}`, 20, 114);
+      doc.text(
+        `• Imperial: ${calculation.totalOz} fl oz | Standard Cups: ~${calculation.totalCups}`,
+        20,
+        114,
+      );
 
       // Hourly Schedule
       doc.setTextColor(30, 41, 59);
@@ -429,14 +466,30 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
 
       doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
-      doc.text("1. Drink water consistently throughout the day rather than all at once.", 20, yPos + 22);
-      doc.text("2. Increase water intake before, during, and after workouts.", 20, yPos + 28);
-      doc.text("3. Check your urine color: Pale straw yellow indicates optimal hydration.", 20, yPos + 34);
+      doc.text(
+        "1. Drink water consistently throughout the day rather than all at once.",
+        20,
+        yPos + 22,
+      );
+      doc.text(
+        "2. Increase water intake before, during, and after workouts.",
+        20,
+        yPos + 28,
+      );
+      doc.text(
+        "3. Check your urine color: Pale straw yellow indicates optimal hydration.",
+        20,
+        yPos + 34,
+      );
 
       // Footer
       doc.setFontSize(9);
       doc.setTextColor(148, 163, 184);
-      doc.text("ToolsTrek Water Intake Calculator — https://toolstrek.vercel.app", 14, 285);
+      doc.text(
+        "ToolsTrek Water Intake Calculator — https://toolstrek.vercel.app",
+        14,
+        285,
+      );
 
       doc.save(`Water_Intake_Plan_${weight}kg.pdf`);
       toast.success("PDF report downloaded successfully!");
@@ -448,24 +501,7 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
 
   return (
     <ToolPageShell>
-      <div className="w-full max-w-6xl mx-auto space-y-8 pb-12">
-        {/* HEADER BANNER */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white p-6 sm:p-10 shadow-xl">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wide text-white uppercase">
-              <Droplets className="w-4 h-4 text-cyan-200 animate-pulse" />
-              Smart Health Tool
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-              Water Intake Calculator
-            </h1>
-            <p className="text-sky-100 max-w-2xl text-sm sm:text-base leading-relaxed">
-              Calculate your exact daily water requirements tailored to your weight, activity level, climate, diet, and pregnancy/lifestyle factors.
-            </p>
-          </div>
-        </div>
-
+      <div className="w-full max-w-6xl mx-auto space-y-8">
         {/* MAIN TWO-COLUMN DASHBOARD */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: CONTROLS & FORM (7 COLS) */}
@@ -511,8 +547,12 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                 {/* Weight Input */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                    <span>Body Weight ({unitSystem === "metric" ? "kg" : "lbs"})</span>
-                    <span className="text-sky-500 font-semibold">{weight} {unitSystem === "metric" ? "kg" : "lbs"}</span>
+                    <span>
+                      Body Weight ({unitSystem === "metric" ? "kg" : "lbs"})
+                    </span>
+                    <span className="text-sky-500 font-semibold">
+                      {weight} {unitSystem === "metric" ? "kg" : "lbs"}
+                    </span>
                   </label>
                   <div className="relative">
                     <input
@@ -530,7 +570,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center justify-between">
                     <span>Age (Years)</span>
-                    <span className="text-sky-500 font-semibold">{age} yrs</span>
+                    <span className="text-sky-500 font-semibold">
+                      {age} yrs
+                    </span>
                   </label>
                   <input
                     type="number"
@@ -578,11 +620,31 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { id: "sedentary", label: "Sedentary", detail: "Desk work / Little exercise" },
-                    { id: "light", label: "Light Activity", detail: "1-3 days exercise (+350ml)" },
-                    { id: "moderate", label: "Moderate", detail: "3-5 days exercise (+700ml)" },
-                    { id: "active", label: "Very Active", detail: "6-7 intense days (+1050ml)" },
-                    { id: "extreme", label: "Athlete", detail: "Daily hard physical work (+1400ml)" },
+                    {
+                      id: "sedentary",
+                      label: "Sedentary",
+                      detail: "Desk work / Little exercise",
+                    },
+                    {
+                      id: "light",
+                      label: "Light Activity",
+                      detail: "1-3 days exercise (+350ml)",
+                    },
+                    {
+                      id: "moderate",
+                      label: "Moderate",
+                      detail: "3-5 days exercise (+700ml)",
+                    },
+                    {
+                      id: "active",
+                      label: "Very Active",
+                      detail: "6-7 intense days (+1050ml)",
+                    },
+                    {
+                      id: "extreme",
+                      label: "Athlete",
+                      detail: "Daily hard physical work (+1400ml)",
+                    },
                   ].map((act) => (
                     <button
                       key={act.id}
@@ -637,9 +699,21 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {[
                           { id: "normal", label: "Normal / AC", icon: Sun },
-                          { id: "warm", label: "Warm Heat (+350ml)", icon: Flame },
-                          { id: "hot_humid", label: "Hot & Humid (+700ml)", icon: Flame },
-                          { id: "cold_altitude", label: "Cold/Altitude (+350ml)", icon: CloudSnow },
+                          {
+                            id: "warm",
+                            label: "Warm Heat (+350ml)",
+                            icon: Flame,
+                          },
+                          {
+                            id: "hot_humid",
+                            label: "Hot & Humid (+700ml)",
+                            icon: Flame,
+                          },
+                          {
+                            id: "cold_altitude",
+                            label: "Cold/Altitude (+350ml)",
+                            icon: CloudSnow,
+                          },
                         ].map((c) => (
                           <button
                             key={c.id}
@@ -696,7 +770,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                           <input
                             type="checkbox"
                             checked={caffeineIntake}
-                            onChange={(e) => setCaffeineIntake(e.target.checked)}
+                            onChange={(e) =>
+                              setCaffeineIntake(e.target.checked)
+                            }
                             className="w-4 h-4 text-sky-500 rounded focus:ring-sky-500"
                           />
                           <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -765,7 +841,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                             }`}
                           >
                             <div>{p.name}</div>
-                            <div className="text-[11px] opacity-80 mt-0.5">{p.ml} ml</div>
+                            <div className="text-[11px] opacity-80 mt-0.5">
+                              {p.ml} ml
+                            </div>
                           </button>
                         ))}
                       </div>
@@ -821,11 +899,14 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                   <span className="text-5xl sm:text-6xl font-black text-slate-900 dark:text-white tracking-tight">
                     {calculation.totalLiters}
                   </span>
-                  <span className="text-2xl font-bold text-sky-500">Liters</span>
+                  <span className="text-2xl font-bold text-sky-500">
+                    Liters
+                  </span>
                 </div>
 
                 <div className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-                  {calculation.totalMl.toLocaleString()} ml &bull; {calculation.totalOz} fl oz
+                  {calculation.totalMl.toLocaleString()} ml &bull;{" "}
+                  {calculation.totalOz} fl oz
                 </div>
               </div>
 
@@ -838,7 +919,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                   <div className="text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">
                     {calculation.totalCups}
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Glasses / day</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Glasses / day
+                  </div>
                 </div>
 
                 <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl text-center border border-slate-100 dark:border-slate-800">
@@ -867,25 +950,33 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                   {calculation.activityMl > 0 && (
                     <div className="flex justify-between p-2 rounded-xl bg-sky-50 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300">
                       <span>Physical Activity</span>
-                      <span className="font-bold">+{calculation.activityMl} ml</span>
+                      <span className="font-bold">
+                        +{calculation.activityMl} ml
+                      </span>
                     </div>
                   )}
                   {calculation.climateMl > 0 && (
                     <div className="flex justify-between p-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300">
                       <span>Climate Adjustment</span>
-                      <span className="font-bold">+{calculation.climateMl} ml</span>
+                      <span className="font-bold">
+                        +{calculation.climateMl} ml
+                      </span>
                     </div>
                   )}
                   {calculation.healthMl > 0 && (
                     <div className="flex justify-between p-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300">
                       <span>Health & Life Stage</span>
-                      <span className="font-bold">+{calculation.healthMl} ml</span>
+                      <span className="font-bold">
+                        +{calculation.healthMl} ml
+                      </span>
                     </div>
                   )}
                   {calculation.dietMl > 0 && (
                     <div className="flex justify-between p-2 rounded-xl bg-purple-50 dark:bg-purple-950/30 text-purple-700 dark:text-purple-300">
                       <span>Dietary Factors</span>
-                      <span className="font-bold">+{calculation.dietMl} ml</span>
+                      <span className="font-bold">
+                        +{calculation.dietMl} ml
+                      </span>
                     </div>
                   )}
                 </div>
@@ -914,7 +1005,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                   <span>{loggedIntakeMl} ml logged</span>
-                  <span className="text-sky-500">{loggedPercent}% of target</span>
+                  <span className="text-sky-500">
+                    {loggedPercent}% of target
+                  </span>
                 </div>
                 <div className="w-full bg-slate-100 dark:bg-slate-800 h-4 rounded-full overflow-hidden p-0.5">
                   <div
@@ -984,7 +1077,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                         ({item.amountMl} ml)
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{item.desc}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -1001,7 +1096,8 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
             </div>
 
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Check your urine color throughout the day to visually assess your current hydration level.
+              Check your urine color throughout the day to visually assess your
+              current hydration level.
             </p>
 
             <div className="space-y-3">
@@ -1036,7 +1132,9 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
                   key={i}
                   className="flex items-center gap-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800"
                 >
-                  <div className={`w-8 h-8 rounded-full border-2 ${scale.color} shadow-sm shrink-0`} />
+                  <div
+                    className={`w-8 h-8 rounded-full border-2 ${scale.color} shadow-sm shrink-0`}
+                  />
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
                       {scale.status}

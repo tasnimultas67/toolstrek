@@ -18,7 +18,7 @@ import {
   HelpCircle,
   Database,
   Grid,
-  FileText
+  FileText,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 
@@ -26,7 +26,8 @@ import ToolPageShell from "../ToolPageShell";
 const PRESET_TEXTS = {
   hello: "Hello, World! 👋",
   welcome: "Welcome to ToolsTrek!",
-  binary: "01010100 01101111 01101111 01101100 01110011 01010100 01110010 01100101 01101011"
+  binary:
+    "01010100 01101111 01101111 01101100 01110011 01010100 01110010 01100101 01101011",
 };
 
 // Common characters for quick selection in the bit editor
@@ -37,31 +38,36 @@ const BIT_PRESETS = [
   { char: "?", name: "? (Symbol)" },
   { char: "@", name: "@ (At sign)" },
   { char: "!", name: "! (Exclamation)" },
-  { char: " ", name: "Space" }
+  { char: " ", name: "Space" },
 ];
 
 // Helper to determine control characters or readable character labels
 function getCharDetails(byteVal) {
-  if (byteVal === 32) return { char: "Space", type: "Whitespace", desc: "Word space (0x20)" };
-  if (byteVal === 10) return { char: "LF", type: "Control", desc: "Line feed / New Line (0x0A)" };
-  if (byteVal === 13) return { char: "CR", type: "Control", desc: "Carriage Return (0x0D)" };
-  if (byteVal === 9) return { char: "TAB", type: "Control", desc: "Tabulator (0x09)" };
-  if (byteVal === 0) return { char: "NUL", type: "Control", desc: "Null byte (0x00)" };
-  
+  if (byteVal === 32)
+    return { char: "Space", type: "Whitespace", desc: "Word space (0x20)" };
+  if (byteVal === 10)
+    return { char: "LF", type: "Control", desc: "Line feed / New Line (0x0A)" };
+  if (byteVal === 13)
+    return { char: "CR", type: "Control", desc: "Carriage Return (0x0D)" };
+  if (byteVal === 9)
+    return { char: "TAB", type: "Control", desc: "Tabulator (0x09)" };
+  if (byteVal === 0)
+    return { char: "NUL", type: "Control", desc: "Null byte (0x00)" };
+
   if (byteVal < 32 || (byteVal >= 127 && byteVal < 160)) {
-    return { 
-      char: `CTL`, 
-      type: "Control", 
-      desc: `Control Character (0x${byteVal.toString(16).toUpperCase().padStart(2, "0")})` 
+    return {
+      char: `CTL`,
+      type: "Control",
+      desc: `Control Character (0x${byteVal.toString(16).toUpperCase().padStart(2, "0")})`,
     };
   }
-  
+
   try {
     const char = String.fromCharCode(byteVal);
-    return { 
-      char: char, 
-      type: byteVal > 127 ? "Extended" : "Printable", 
-      desc: `Character glyph (0x${byteVal.toString(16).toUpperCase().padStart(2, "0")})` 
+    return {
+      char: char,
+      type: byteVal > 127 ? "Extended" : "Printable",
+      desc: `Character glyph (0x${byteVal.toString(16).toUpperCase().padStart(2, "0")})`,
     };
   } catch (_) {
     return { char: "?", type: "Unknown", desc: "Non-printable byte" };
@@ -77,7 +83,11 @@ const REFERENCE_CHART = Array.from({ length: 95 }, (_, i) => {
     char,
     hex: `0x${code.toString(16).toUpperCase().padStart(2, "0")}`,
     binary: code.toString(2).padStart(8, "0"),
-    type: /[a-zA-Z]/.test(char) ? "Letters" : /[0-9]/.test(char) ? "Numbers" : "Symbols"
+    type: /[a-zA-Z]/.test(char)
+      ? "Letters"
+      : /[0-9]/.test(char)
+        ? "Numbers"
+        : "Symbols",
   };
 });
 
@@ -121,11 +131,11 @@ function decodeBinaryToText(binaryStr, encoding, delimiter, customDelim) {
   if (!binaryStr.trim()) return "";
 
   let tokens = [];
-  
+
   if (delimiter === "none") {
     // Strip everything except 0 and 1, then chunk based on encoding width
     const cleanBin = binaryStr.replace(/[^01]/g, "");
-    const width = encoding === "ascii" ? 7 : (encoding === "utf16" ? 16 : 8);
+    const width = encoding === "ascii" ? 7 : encoding === "utf16" ? 16 : 8;
     for (let i = 0; i < cleanBin.length; i += width) {
       const chunk = cleanBin.slice(i, i + width);
       if (chunk.length > 0) tokens.push(chunk);
@@ -153,7 +163,7 @@ function decodeBinaryToText(binaryStr, encoding, delimiter, customDelim) {
         tokens.map((t) => {
           const val = parseInt(t, 2);
           return isNaN(val) ? 0 : val;
-        })
+        }),
       );
       const decoder = new TextDecoder("utf-8", { fatal: false });
       return decoder.decode(byteArray);
@@ -185,11 +195,27 @@ function decodeBinaryToText(binaryStr, encoding, delimiter, customDelim) {
 // Derive the converted output for the current inputs. Kept as an explicit
 // helper so every input-changing handler can recompute output directly instead
 // of doing so from a setState-in-effect.
-const computeOutputText = (text, currentMode, currentEncoding, currentDelimiter, currentCustomDelimiter) => {
+const computeOutputText = (
+  text,
+  currentMode,
+  currentEncoding,
+  currentDelimiter,
+  currentCustomDelimiter,
+) => {
   if (!text) return "";
   return currentMode === "encode"
-    ? encodeTextToBinary(text, currentEncoding, currentDelimiter, currentCustomDelimiter)
-    : decodeBinaryToText(text, currentEncoding, currentDelimiter, currentCustomDelimiter);
+    ? encodeTextToBinary(
+        text,
+        currentEncoding,
+        currentDelimiter,
+        currentCustomDelimiter,
+      )
+    : decodeBinaryToText(
+        text,
+        currentEncoding,
+        currentDelimiter,
+        currentCustomDelimiter,
+      );
 };
 
 export default function BinaryDecoder() {
@@ -197,12 +223,12 @@ export default function BinaryDecoder() {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
   const [copied, setCopied] = useState(false);
-  
+
   // Settings States
   const [encoding, setEncoding] = useState("utf8"); // "utf8" | "ascii" | "utf16"
   const [delimiter, setDelimiter] = useState("space"); // "space" | "none" | "comma" | "dash" | "custom"
   const [customDelimiter, setCustomDelimiter] = useState("/");
-  
+
   // Bit-level Editor State (holds 8 booleans representing bits of a single byte)
   const [editorBits, setEditorBits] = useState([0, 1, 0, 0, 1, 0, 0, 0]); // 'H' (72)
   const [activeChipIndex, setActiveChipIndex] = useState(-1);
@@ -217,7 +243,15 @@ export default function BinaryDecoder() {
     const newMode = mode === "encode" ? "decode" : "encode";
     setMode(newMode);
     setInputText(outputText);
-    setOutputText(computeOutputText(outputText, newMode, encoding, delimiter, customDelimiter));
+    setOutputText(
+      computeOutputText(
+        outputText,
+        newMode,
+        encoding,
+        delimiter,
+        customDelimiter,
+      ),
+    );
     setActiveChipIndex(-1);
   }, [mode, outputText, encoding, delimiter, customDelimiter]);
 
@@ -247,7 +281,8 @@ export default function BinaryDecoder() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = mode === "encode" ? "binary_encoded.txt" : "decoded_text.txt";
+    link.download =
+      mode === "encode" ? "binary_encoded.txt" : "decoded_text.txt";
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -258,13 +293,18 @@ export default function BinaryDecoder() {
     const newMode = type === "binary" ? "decode" : "encode";
     setMode(newMode);
     setInputText(text);
-    setOutputText(computeOutputText(text, newMode, encoding, delimiter, customDelimiter));
+    setOutputText(
+      computeOutputText(text, newMode, encoding, delimiter, customDelimiter),
+    );
     setActiveChipIndex(-1);
   };
 
   // ─── Bit Editor Handlers ──────────────────────────────────────────────────
   const editorByteVal = useMemo(() => {
-    return editorBits.reduce((acc, bit, idx) => acc + bit * Math.pow(2, 7 - idx), 0);
+    return editorBits.reduce(
+      (acc, bit, idx) => acc + bit * Math.pow(2, 7 - idx),
+      0,
+    );
   }, [editorBits]);
 
   const editorCharDetails = useMemo(() => {
@@ -295,7 +335,9 @@ export default function BinaryDecoder() {
       if (mode === "encode") {
         const next = inputText + charStr;
         setInputText(next);
-        setOutputText(computeOutputText(next, mode, encoding, delimiter, customDelimiter));
+        setOutputText(
+          computeOutputText(next, mode, encoding, delimiter, customDelimiter),
+        );
       } else {
         setOutputText((prev) => prev + charStr);
       }
@@ -310,7 +352,9 @@ export default function BinaryDecoder() {
       if (mode === "decode") {
         const next = inputText ? inputText + sep + binaryStr : binaryStr;
         setInputText(next);
-        setOutputText(computeOutputText(next, mode, encoding, delimiter, customDelimiter));
+        setOutputText(
+          computeOutputText(next, mode, encoding, delimiter, customDelimiter),
+        );
       } else {
         setOutputText((prev) => (prev ? prev + sep + binaryStr : binaryStr));
       }
@@ -350,7 +394,7 @@ export default function BinaryDecoder() {
       ones: ones,
       zeroes: zeroes,
       onesPct: totalBits > 0 ? Math.round((ones / totalBits) * 100) : 0,
-      zeroesPct: totalBits > 0 ? Math.round((zeroes / totalBits) * 100) : 0
+      zeroesPct: totalBits > 0 ? Math.round((zeroes / totalBits) * 100) : 0,
     };
   }, [inputText, outputText, mode]);
 
@@ -362,8 +406,10 @@ export default function BinaryDecoder() {
         item.code.toString().includes(refSearch) ||
         item.hex.toLowerCase().includes(refSearch.toLowerCase()) ||
         item.binary.includes(refSearch);
-      
-      const matchesGroup = activeGroup === "all" || item.type.toLowerCase() === activeGroup.toLowerCase();
+
+      const matchesGroup =
+        activeGroup === "all" ||
+        item.type.toLowerCase() === activeGroup.toLowerCase();
 
       return matchesSearch && matchesGroup;
     });
@@ -374,7 +420,9 @@ export default function BinaryDecoder() {
     if (mode === "encode") {
       const next = inputText + (item.code === 32 ? " " : item.char);
       setInputText(next);
-      setOutputText(computeOutputText(next, mode, encoding, delimiter, customDelimiter));
+      setOutputText(
+        computeOutputText(next, mode, encoding, delimiter, customDelimiter),
+      );
     } else {
       let sep = " ";
       if (delimiter === "none") sep = "";
@@ -383,32 +431,19 @@ export default function BinaryDecoder() {
       else if (delimiter === "custom") sep = customDelimiter || " ";
       const next = inputText ? inputText + sep + item.binary : item.binary;
       setInputText(next);
-      setOutputText(computeOutputText(next, mode, encoding, delimiter, customDelimiter));
+      setOutputText(
+        computeOutputText(next, mode, encoding, delimiter, customDelimiter),
+      );
     }
   };
 
   return (
     <ToolPageShell>
-      {/* Header Banner */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-sm font-semibold tracking-wider text-brandColor uppercase bg-brandColor/10 rounded-full">
-          <Binary size={14} />
-          Computer Systems
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
-          Binary Code{" "}
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-brandColor to-purple-400">
-            Decoder & Encoder
-          </span>
-        </h1>
-        <p className="mt-3 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Convert plain text to binary code bytes or decode machine signals back into readable sentences instantly.
-        </p>
-      </div>
-
       {/* Preset and Demo Buttons */}
       <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-        <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 mr-1 uppercase tracking-wider">Demo Presets:</span>
+        <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 mr-1 uppercase tracking-wider">
+          Demo Presets:
+        </span>
         <button
           onClick={() => loadPreset("hello")}
           className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700/80 border border-gray-200 dark:border-gray-800 rounded-lg transition-all"
@@ -447,13 +482,21 @@ export default function BinaryDecoder() {
               {[
                 { id: "utf8", label: "UTF-8 (8-bit)" },
                 { id: "ascii", label: "ASCII (7-bit)" },
-                { id: "utf16", label: "UTF-16 (16-bit)" }
+                { id: "utf16", label: "UTF-16 (16-bit)" },
               ].map((enc) => (
                 <button
                   key={enc.id}
                   onClick={() => {
                     setEncoding(enc.id);
-                    setOutputText(computeOutputText(inputText, mode, enc.id, delimiter, customDelimiter));
+                    setOutputText(
+                      computeOutputText(
+                        inputText,
+                        mode,
+                        enc.id,
+                        delimiter,
+                        customDelimiter,
+                      ),
+                    );
                   }}
                   className={`py-1.5 text-xs font-semibold rounded-lg transition-all ${
                     encoding === enc.id
@@ -478,13 +521,21 @@ export default function BinaryDecoder() {
                 { id: "none", label: "None" },
                 { id: "comma", label: "," },
                 { id: "dash", label: "-" },
-                { id: "custom", label: "Custom" }
+                { id: "custom", label: "Custom" },
               ].map((delim) => (
                 <button
                   key={delim.id}
                   onClick={() => {
                     setDelimiter(delim.id);
-                    setOutputText(computeOutputText(inputText, mode, encoding, delim.id, customDelimiter));
+                    setOutputText(
+                      computeOutputText(
+                        inputText,
+                        mode,
+                        encoding,
+                        delim.id,
+                        customDelimiter,
+                      ),
+                    );
                   }}
                   className={`py-1.5 text-xs font-semibold rounded-lg transition-all ${
                     delimiter === delim.id
@@ -511,7 +562,9 @@ export default function BinaryDecoder() {
               onChange={(e) => {
                 const next = e.target.value;
                 setCustomDelimiter(next);
-                setOutputText(computeOutputText(inputText, mode, encoding, delimiter, next));
+                setOutputText(
+                  computeOutputText(inputText, mode, encoding, delimiter, next),
+                );
               }}
               placeholder="e.g. /, \, _"
               className="px-4 py-2 text-sm text-gray-800 dark:text-gray-100 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl focus:outline-none focus:border-brandColor disabled:opacity-40 disabled:cursor-not-allowed font-mono transition-colors"
@@ -562,10 +615,13 @@ export default function BinaryDecoder() {
         <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 dark:border-gray-800">
             <span className="text-sm font-bold text-gray-700 dark:text-gray-300">
-              {mode === "encode" ? "📝 Plain Text Input" : "💻 Binary Stream Input"}
+              {mode === "encode"
+                ? "📝 Plain Text Input"
+                : "💻 Binary Stream Input"}
             </span>
             <span className="text-xs font-semibold text-gray-400 dark:text-gray-500">
-              {inputText.length} {mode === "encode" ? "characters" : "bits/chars"}
+              {inputText.length}{" "}
+              {mode === "encode" ? "characters" : "bits/chars"}
             </span>
           </div>
           <textarea
@@ -573,7 +629,15 @@ export default function BinaryDecoder() {
             onChange={(e) => {
               const next = e.target.value;
               setInputText(next);
-              setOutputText(computeOutputText(next, mode, encoding, delimiter, customDelimiter));
+              setOutputText(
+                computeOutputText(
+                  next,
+                  mode,
+                  encoding,
+                  delimiter,
+                  customDelimiter,
+                ),
+              );
               setActiveChipIndex(-1);
             }}
             placeholder={
@@ -599,10 +663,13 @@ export default function BinaryDecoder() {
         <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 dark:border-gray-800">
             <span className="text-sm font-bold text-gray-700 dark:text-gray-300">
-              {mode === "encode" ? "💻 Binary Output" : "📝 Decoded Text Output"}
+              {mode === "encode"
+                ? "💻 Binary Output"
+                : "📝 Decoded Text Output"}
             </span>
             <span className="text-xs font-semibold text-gray-400 dark:text-gray-500">
-              {outputText.length} {mode === "encode" ? "bits/chars" : "characters"}
+              {outputText.length}{" "}
+              {mode === "encode" ? "bits/chars" : "characters"}
             </span>
           </div>
           <div className="flex-1 px-5 py-4 text-base text-gray-800 dark:text-gray-100 font-mono leading-relaxed whitespace-pre-wrap break-all min-h-[200px] select-all bg-gray-50/50 dark:bg-gray-950/20">
@@ -620,7 +687,11 @@ export default function BinaryDecoder() {
               disabled={!outputText}
               className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
-              {copied ? <Check size={13} className="text-green-500" /> : <Copy size={13} />}
+              {copied ? (
+                <Check size={13} className="text-green-500" />
+              ) : (
+                <Copy size={13} />
+              )}
               {copied ? "Copied!" : "Copy Output"}
             </button>
             <button
@@ -690,7 +761,9 @@ export default function BinaryDecoder() {
           </div>
           {/* Presets */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mr-1">Load Preset:</span>
+            <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mr-1">
+              Load Preset:
+            </span>
             {BIT_PRESETS.map((preset) => (
               <button
                 key={preset.char}
@@ -731,7 +804,9 @@ export default function BinaryDecoder() {
                     </span>
                     <span
                       className={`text-2xl font-black font-mono transition-transform duration-200 group-hover:scale-110 ${
-                        isActive ? "text-brandColor" : "text-gray-300 dark:text-gray-700"
+                        isActive
+                          ? "text-brandColor"
+                          : "text-gray-300 dark:text-gray-700"
                       }`}
                     >
                       {bit}
@@ -757,25 +832,44 @@ export default function BinaryDecoder() {
               <div className="text-xs font-bold text-gray-700 dark:text-gray-300">
                 {editorCharDetails.type}
               </div>
-              <div className="text-[10px] text-gray-400 mt-0.5 max-w-[150px] truncate" title={editorCharDetails.desc}>
+              <div
+                className="text-[10px] text-gray-400 mt-0.5 max-w-[150px] truncate"
+                title={editorCharDetails.desc}
+              >
                 {editorCharDetails.desc}
               </div>
             </div>
 
             <div className="flex-1 flex flex-col justify-between gap-2">
               <div className="p-3 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl flex flex-col gap-1 font-mono text-xs text-gray-600 dark:text-gray-400">
-                <div>Dec: <span className="font-bold text-gray-900 dark:text-white">{editorByteVal}</span></div>
-                <div>Hex: <span className="font-bold text-gray-900 dark:text-white">0x{editorByteVal.toString(16).toUpperCase().padStart(2, "0")}</span></div>
-                <div>Bin: <span className="font-bold text-brandColor">{editorBits.join("")}</span></div>
+                <div>
+                  Dec:{" "}
+                  <span className="font-bold text-gray-900 dark:text-white">
+                    {editorByteVal}
+                  </span>
+                </div>
+                <div>
+                  Hex:{" "}
+                  <span className="font-bold text-gray-900 dark:text-white">
+                    0x
+                    {editorByteVal.toString(16).toUpperCase().padStart(2, "0")}
+                  </span>
+                </div>
+                <div>
+                  Bin:{" "}
+                  <span className="font-bold text-brandColor">
+                    {editorBits.join("")}
+                  </span>
+                </div>
               </div>
-              
+
               <button
                 onClick={() => insertEditorChar("char")}
                 className="w-full py-2 px-3 text-xs font-semibold text-white bg-brandColor hover:bg-brandColor/90 rounded-xl transition-all shadow-sm cursor-pointer text-center"
               >
                 Insert Glyph
               </button>
-              
+
               <button
                 onClick={() => insertEditorChar("binary")}
                 className="w-full py-2 px-3 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 rounded-xl transition-all shadow-xs cursor-pointer text-center"
@@ -790,13 +884,28 @@ export default function BinaryDecoder() {
       {/* Statistics Details Panel */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         {[
-          { label: "Character Length", value: stats.chars, icon: FileText, desc: "Total input characters" },
-          { label: "Data Capacity", value: `${stats.bytes} Bytes`, icon: Database, desc: "Size of UTF-8 byte array" },
-          { label: "Bit Dimension", value: `${stats.bits} Bits`, icon: Binary, desc: "Total number of binary symbols" },
-          { 
-            label: "Bit Weight (0s vs 1s)", 
-            value: `${stats.zeroes} / ${stats.ones}`, 
-            icon: Grid, 
+          {
+            label: "Character Length",
+            value: stats.chars,
+            icon: FileText,
+            desc: "Total input characters",
+          },
+          {
+            label: "Data Capacity",
+            value: `${stats.bytes} Bytes`,
+            icon: Database,
+            desc: "Size of UTF-8 byte array",
+          },
+          {
+            label: "Bit Dimension",
+            value: `${stats.bits} Bits`,
+            icon: Binary,
+            desc: "Total number of binary symbols",
+          },
+          {
+            label: "Bit Weight (0s vs 1s)",
+            value: `${stats.zeroes} / ${stats.ones}`,
+            icon: Grid,
             desc: "Ones vs Zeroes distribution",
             customNode: stats.bits > 0 && (
               <div className="mt-2.5 w-full flex flex-col gap-1 text-[10px]">
@@ -805,16 +914,27 @@ export default function BinaryDecoder() {
                   <span>1s: {stats.onesPct}%</span>
                 </div>
                 <div className="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden flex">
-                  <div className="bg-gray-400 dark:bg-gray-600 h-full" style={{ width: `${stats.zeroesPct}%` }} />
-                  <div className="bg-brandColor h-full" style={{ width: `${stats.onesPct}%` }} />
+                  <div
+                    className="bg-gray-400 dark:bg-gray-600 h-full"
+                    style={{ width: `${stats.zeroesPct}%` }}
+                  />
+                  <div
+                    className="bg-brandColor h-full"
+                    style={{ width: `${stats.onesPct}%` }}
+                  />
                 </div>
               </div>
-            )
-          }
+            ),
+          },
         ].map((item, idx) => (
-          <div key={idx} className="p-5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-xs">
+          <div
+            key={idx}
+            className="p-5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-xs"
+          >
             <div className="flex items-center justify-between gap-2 text-gray-400 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">{item.label}</span>
+              <span className="text-xs font-bold uppercase tracking-wider">
+                {item.label}
+              </span>
               <item.icon size={15} className="text-brandColor/80" />
             </div>
             <div className="text-2xl font-black text-gray-900 dark:text-white tracking-tight">
@@ -834,7 +954,13 @@ export default function BinaryDecoder() {
         >
           <BookOpen size={15} className="text-brandColor" />
           Printable ASCII Binary Reference Chart
-          <span className="ml-auto">{showReference ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</span>
+          <span className="ml-auto">
+            {showReference ? (
+              <ChevronUp size={15} />
+            ) : (
+              <ChevronDown size={15} />
+            )}
+          </span>
         </button>
 
         {showReference && (
@@ -846,7 +972,7 @@ export default function BinaryDecoder() {
                   { id: "all", label: "All Characters" },
                   { id: "letters", label: "Letters" },
                   { id: "numbers", label: "Numbers" },
-                  { id: "symbols", label: "Symbols" }
+                  { id: "symbols", label: "Symbols" },
                 ].map((g) => (
                   <button
                     key={g.id}
@@ -886,8 +1012,8 @@ export default function BinaryDecoder() {
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                   {filteredRefItems.length > 0 ? (
                     filteredRefItems.map((item) => (
-                      <tr 
-                        key={item.code} 
+                      <tr
+                        key={item.code}
                         className="hover:bg-brandColor/5 dark:hover:bg-brandColor/10 transition-colors"
                       >
                         <td className="p-3 font-bold text-gray-800 dark:text-gray-200">
@@ -895,7 +1021,9 @@ export default function BinaryDecoder() {
                         </td>
                         <td className="p-3 text-gray-500">{item.code}</td>
                         <td className="p-3 text-gray-500">{item.hex}</td>
-                        <td className="p-3 text-brandColor font-bold">{item.binary}</td>
+                        <td className="p-3 text-brandColor font-bold">
+                          {item.binary}
+                        </td>
                         <td className="p-3 text-right">
                           <button
                             onClick={() => handleRefRowClick(item)}
@@ -908,7 +1036,10 @@ export default function BinaryDecoder() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={5} className="p-6 text-center text-gray-400 dark:text-gray-600">
+                      <td
+                        colSpan={5}
+                        className="p-6 text-center text-gray-400 dark:text-gray-600"
+                      >
                         No characters match your search.
                       </td>
                     </tr>
@@ -918,7 +1049,8 @@ export default function BinaryDecoder() {
             </div>
 
             <p className="mt-4 flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-500">
-              <Info size={12} /> Click &quot;Insert&quot; to add that character or its binary representation into your input box.
+              <Info size={12} /> Click &quot;Insert&quot; to add that character
+              or its binary representation into your input box.
             </p>
           </div>
         )}
@@ -929,20 +1061,27 @@ export default function BinaryDecoder() {
         {[
           {
             title: "ASCII & UTF-8 Encoding",
-            desc: "ASCII encodes standard English glyphs using 7 or 8 bits. UTF-8 is a variable-width system covering all languages, symbols, and Emojis by grouping bytes together."
+            desc: "ASCII encodes standard English glyphs using 7 or 8 bits. UTF-8 is a variable-width system covering all languages, symbols, and Emojis by grouping bytes together.",
           },
           {
             title: "Byte Delimiters",
-            desc: "Separator flags (like spaces or commas) are commonly used to make long lists of 1s and 0s easier for humans to read. You can remove spacing entirely to copy raw streams."
+            desc: "Separator flags (like spaces or commas) are commonly used to make long lists of 1s and 0s easier for humans to read. You can remove spacing entirely to copy raw streams.",
           },
           {
             title: "How to use Bit Editor",
-            desc: "Toggle binary switches in the Byte Editor to view how flip-flopping a single bit updates character values. Great for understanding bits, decimal offsets, and byte boundaries."
-          }
+            desc: "Toggle binary switches in the Byte Editor to view how flip-flopping a single bit updates character values. Great for understanding bits, decimal offsets, and byte boundaries.",
+          },
         ].map((info, idx) => (
-          <div key={idx} className="p-4 bg-brandColor/5 border border-brandColor/15 rounded-xl">
-            <h4 className="text-xs font-bold text-brandColor mb-1">{info.title}</h4>
-            <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{info.desc}</p>
+          <div
+            key={idx}
+            className="p-4 bg-brandColor/5 border border-brandColor/15 rounded-xl"
+          >
+            <h4 className="text-xs font-bold text-brandColor mb-1">
+              {info.title}
+            </h4>
+            <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+              {info.desc}
+            </p>
           </div>
         ))}
       </div>

@@ -250,20 +250,10 @@ const AvifConverter = () => {
   const selectedFormatObj = formats.find((f) => f.id === selectedFormat);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 pb-10 pt-20 px-2">
+    <div className=" bg-gray-50 dark:bg-gray-950">
       <div className="max-w-7xl mx-auto">
         {/* Main Card */}
         <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm dark:shadow-gray-900/50 border border-gray-200 dark:border-gray-700 p-6 md:p-8">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-              AVIF Converter
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">
-              Convert AVIF images to PNG, JPEG, or WEBP format instantly
-            </p>
-          </div>
-
           {/* Error Alert */}
           {error && (
             <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 dark:border-red-400 rounded-lg animate-slideDown">

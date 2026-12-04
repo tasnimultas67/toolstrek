@@ -836,16 +836,7 @@ const CropPDF = () => {
           </div>
         )}
 
-        <div className="mx-auto w-full md:w-11/12">
-          <div className="mb-8 text-center">
-            <h1 className="mb-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              Crop PDF Tool
-            </h1>
-            <p className="text-lg text-slate-600 dark:text-slate-400">
-              Upload a PDF, choose a crop area, and export the trimmed result.
-            </p>
-          </div>
-
+        <div className="mx-auto w-full">
           <div className="overflow-hidden rounded-2xl bg-white shadow-xl dark:bg-slate-800">
             <div className="p-6 md:p-8">
               {!pdfDocument ? (

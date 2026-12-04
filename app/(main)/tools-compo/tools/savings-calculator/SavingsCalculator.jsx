@@ -23,7 +23,9 @@ export default function SavingsCalculator() {
 
   // Sync currency symbol
   const selectedCurrency = useMemo(() => {
-    return CURRENCIES.find((c) => c.code === selectedCurrencyCode) || CURRENCIES[0];
+    return (
+      CURRENCIES.find((c) => c.code === selectedCurrencyCode) || CURRENCIES[0]
+    );
   }, [selectedCurrencyCode]);
 
   // Calculations
@@ -113,7 +115,8 @@ export default function SavingsCalculator() {
         totalInterestGross,
         totalInterestNet,
         totalTaxPaid,
-        realBalance: finalBalance / Math.pow(1 + inflationRate / 100, termYears),
+        realBalance:
+          finalBalance / Math.pow(1 + inflationRate / 100, termYears),
       },
       yearlyData,
     };
@@ -145,42 +148,16 @@ export default function SavingsCalculator() {
     setAnnualIncrease(0);
   };
 
-  const hasInputs = parseFloat(initialDeposit) > 0 || parseFloat(contribution) > 0;
+  const hasInputs =
+    parseFloat(initialDeposit) > 0 || parseFloat(contribution) > 0;
 
   return (
     <ToolPageShell widthClassName="max-w-5xl">
       <div className="font-sans">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/30 overflow-hidden border border-gray-100 dark:border-gray-700">
-          
-          {/* ── Header Banner ── */}
-          <div className="bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-6 py-8 sm:px-8">
-            <div className="flex items-start gap-4">
-              <div className="p-3 bg-white/15 rounded-xl backdrop-blur-sm">
-                <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                  Savings Calculator
-                </h1>
-                <p className="text-violet-200 mt-1 text-base">
-                  Model compound interest, tax impact, inflation adjustments, and track your long-term wealth projection.
-                </p>
-              </div>
-            </div>
-          </div>
-
           <div className="p-6 sm:p-8 space-y-6">
-            
             {/* ── Main Form Inputs ── */}
             <div className="grid sm:grid-cols-2 gap-6">
-              
               {/* Initial Deposit */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
@@ -226,7 +203,9 @@ export default function SavingsCalculator() {
                 </label>
                 <select
                   value={contributionFrequency}
-                  onChange={(e) => setContributionFrequency(parseInt(e.target.value))}
+                  onChange={(e) =>
+                    setContributionFrequency(parseInt(e.target.value))
+                  }
                   className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-655 rounded-xl focus:ring-2 focus:ring-violet-500 dark:focus:ring-violet-400 bg-white dark:bg-gray-700 text-sm text-gray-800 dark:text-gray-200 shadow-sm transition-all duration-200 outline-none hover:border-gray-300 dark:hover:border-gray-550 cursor-pointer"
                 >
                   <option value={12}>Monthly</option>
@@ -274,7 +253,6 @@ export default function SavingsCalculator() {
                   </div>
                 </div>
               </div>
-
             </div>
 
             {/* ── Advanced Options Accordion Panel ── */}
@@ -327,10 +305,12 @@ export default function SavingsCalculator() {
             ) : (
               <div className="text-center py-12 text-gray-400 dark:text-gray-500 bg-gray-55/30 dark:bg-gray-800/10 rounded-2xl border border-dashed border-gray-200 dark:border-gray-700/60">
                 <div className="text-5xl mb-4">🐷</div>
-                <p className="text-base font-medium">Enter an initial deposit or regular contribution to see your projections.</p>
+                <p className="text-base font-medium">
+                  Enter an initial deposit or regular contribution to see your
+                  projections.
+                </p>
               </div>
             )}
-
           </div>
         </div>
       </div>

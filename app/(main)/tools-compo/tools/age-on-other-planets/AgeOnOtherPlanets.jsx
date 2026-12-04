@@ -99,7 +99,7 @@ function SectionCard({ title, icon: Icon, children, className }) {
     <section
       className={cn(
         "rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/70",
-        className
+        className,
       )}
     >
       {title ? (
@@ -138,7 +138,9 @@ function Field({ label, hint, error, htmlFor, children }) {
           <span>{error}</span>
         </p>
       ) : hint ? (
-        <p className="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">{hint}</p>
+        <p className="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+          {hint}
+        </p>
       ) : null}
     </div>
   );
@@ -165,7 +167,7 @@ function SegmentedControl({ options, value, onChange, ariaLabel }) {
               "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all",
               active
                 ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
-                : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
             )}
           >
             {Icon ? <Icon className="size-3.5" /> : null}
@@ -189,7 +191,7 @@ function ChipButton({ active, onClick, children, title, className }) {
         active
           ? "border-violet-300 bg-violet-50 text-violet-700 shadow-sm dark:border-violet-500/40 dark:bg-violet-500/15 dark:text-violet-200"
           : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white",
-        className
+        className,
       )}
     >
       {children}
@@ -201,12 +203,24 @@ function ToggleRow({ id, label, hint, checked, onCheckedChange }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 dark:border-slate-800 dark:bg-slate-900/60">
       <div>
-        <Label htmlFor={id} className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <Label
+          htmlFor={id}
+          className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-200"
+        >
           {label}
         </Label>
-        {hint ? <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">{hint}</p> : null}
+        {hint ? (
+          <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">
+            {hint}
+          </p>
+        ) : null}
       </div>
-      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} className="mt-0.5" />
+      <Switch
+        id={id}
+        checked={checked}
+        onCheckedChange={onCheckedChange}
+        className="mt-0.5"
+      />
     </div>
   );
 }
@@ -250,8 +264,9 @@ function EmptyState({ onPreset }) {
           Your cosmic birthday report is one date away
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-          Enter your date of birth and this page will show exactly how old you are on all eight
-          planets — plus Pluto — with birthdays, milestones, weight and jump heights included.
+          Enter your date of birth and this page will show exactly how old you
+          are on all eight planets — plus Pluto — with birthdays, milestones,
+          weight and jump heights included.
         </p>
         <div className="mt-6">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -259,7 +274,11 @@ function EmptyState({ onPreset }) {
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             {PRESET_DATES.map((preset) => (
-              <ChipButton key={preset.date} onClick={() => onPreset(preset.date)} title={preset.detail}>
+              <ChipButton
+                key={preset.date}
+                onClick={() => onPreset(preset.date)}
+                title={preset.detail}
+              >
                 {preset.label}
               </ChipButton>
             ))}
@@ -273,9 +292,15 @@ function EmptyState({ onPreset }) {
 function ResultHero({ report, name, planets }) {
   const list = planets && planets.length ? planets : report.planets;
   const earth = report.planets.find((planet) => planet.id === "earth");
-  const oldest = list.reduce((best, planet) => (planet.years > best.years ? planet : best));
-  const youngest = list.reduce((best, planet) => (planet.years < best.years ? planet : best));
-  const greeting = name?.trim() ? `Here's your life across the solar system, ${name.trim()}` : "Here's your life across the solar system";
+  const oldest = list.reduce((best, planet) =>
+    planet.years > best.years ? planet : best,
+  );
+  const youngest = list.reduce((best, planet) =>
+    planet.years < best.years ? planet : best,
+  );
+  const greeting = name?.trim()
+    ? `Here's your life across the solar system, ${name.trim()}`
+    : "Here's your life across the solar system";
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-gradient-to-br from-slate-950 via-[#150b38] to-[#041230] p-6 text-white shadow-2xl sm:p-8">
@@ -293,12 +318,17 @@ function ResultHero({ report, name, planets }) {
             <span className="bg-gradient-to-r from-white via-violet-100 to-sky-200 bg-clip-text text-5xl font-black tracking-tight text-transparent sm:text-6xl">
               {formatNumber(report.calendarYears, 1)}
             </span>
-            <span className="pb-2 text-lg font-bold text-slate-200">Earth years old</span>
+            <span className="pb-2 text-lg font-bold text-slate-200">
+              Earth years old
+            </span>
           </div>
           <p className="mt-2 text-sm text-slate-400">
-            {formatNumber(report.earthDaysWhole, 0)} days · {report.earthOrbits} full orbits of the
-            Sun · next Earth birthday {formatDateUTC(report.earthNextBirthday)}{" "}
-            <span className="text-slate-500">({formatDayCount(earth.nextInDays)})</span>
+            {formatNumber(report.earthDaysWhole, 0)} days · {report.earthOrbits}{" "}
+            full orbits of the Sun · next Earth birthday{" "}
+            {formatDateUTC(report.earthNextBirthday)}{" "}
+            <span className="text-slate-500">
+              ({formatDayCount(earth.nextInDays)})
+            </span>
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2 text-xs">
@@ -317,7 +347,8 @@ function ResultHero({ report, name, planets }) {
             {youngest.id !== oldest.id ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-semibold text-slate-200">
                 <Orbit className="size-3.5 text-emerald-300" />
-                Youngest on {youngest.name} ({formatNumber(youngest.years, 2)} yrs)
+                Youngest on {youngest.name} ({formatNumber(youngest.years, 2)}{" "}
+                yrs)
               </span>
             ) : null}
           </div>
@@ -338,8 +369,14 @@ function ResultHero({ report, name, planets }) {
               {stat.label}
             </p>
             <p className="mt-1 text-sm font-bold text-white">
-              {stat.id === "orbits" ? formatNumber(stat.value, 1) : formatCompact(stat.value, 1)}
-              {stat.approximate ? <span className="ml-1 text-[10px] font-semibold text-slate-400">approx</span> : null}
+              {stat.id === "orbits"
+                ? formatNumber(stat.value, 1)
+                : formatCompact(stat.value, 1)}
+              {stat.approximate ? (
+                <span className="ml-1 text-[10px] font-semibold text-slate-400">
+                  approx
+                </span>
+              ) : null}
             </p>
           </div>
         ))}
@@ -380,7 +417,7 @@ function FaqSection({ openFaq, setOpenFaq }) {
                 <ChevronDown
                   className={cn(
                     "size-4 shrink-0 text-slate-400 transition-transform duration-300",
-                    open && "rotate-180"
+                    open && "rotate-180",
                   )}
                 />
               </button>
@@ -452,23 +489,23 @@ export default function AgeOnOtherPlanets() {
     const nextDob = urlDobValid
       ? urlDob
       : typeof stored.dob === "string"
-      ? stored.dob
-      : "";
+        ? stored.dob
+        : "";
 
     const urlAs = params.get("as");
     const nextAsOf =
       urlAs && parseISODate(urlAs)
         ? urlAs
         : typeof stored.asOf === "string" && stored.asOf
-        ? stored.asOf
-        : todayISO();
+          ? stored.asOf
+          : todayISO();
 
     const nextUnits =
       params.get("u") === "i"
         ? UNITS.IMPERIAL
         : stored.units === UNITS.IMPERIAL
-        ? UNITS.IMPERIAL
-        : UNITS.METRIC;
+          ? UNITS.IMPERIAL
+          : UNITS.METRIC;
 
     const nextDecimals = params.has("d")
       ? clampInt(params.get("d"), DEFAULT_DECIMALS, 0, 3)
@@ -491,13 +528,16 @@ export default function AgeOnOtherPlanets() {
         .map((id) => id.trim().toLowerCase())
         .filter((id) => PLANET_IDS.includes(id));
       if (list.length > 0) {
-        nextEnabled = Object.fromEntries(PLANET_IDS.map((id) => [id, list.includes(id)]));
+        nextEnabled = Object.fromEntries(
+          PLANET_IDS.map((id) => [id, list.includes(id)]),
+        );
       }
     }
 
     const urlWeight = Number.parseFloat(params.get("w"));
     const urlJump = Number.parseFloat(params.get("j"));
-    const storedWeight = typeof stored.weightInput === "string" ? stored.weightInput : "";
+    const storedWeight =
+      typeof stored.weightInput === "string" ? stored.weightInput : "";
     const storedJump =
       typeof stored.jumpInput === "string" && stored.jumpInput
         ? stored.jumpInput
@@ -518,25 +558,31 @@ export default function AgeOnOtherPlanets() {
     const fromUrlJump = Number.isFinite(urlJump) && urlJump > 0;
     setWeightInput(
       fromUrlWeight
-        ? round1(nextUnits === UNITS.IMPERIAL ? urlWeight * KG_TO_LB : urlWeight)
-        : storedWeight
+        ? round1(
+            nextUnits === UNITS.IMPERIAL ? urlWeight * KG_TO_LB : urlWeight,
+          )
+        : storedWeight,
     );
     setJumpInput(
       fromUrlJump
         ? round1(nextUnits === UNITS.IMPERIAL ? urlJump * CM_TO_IN : urlJump)
-        : storedJump
+        : storedJump,
     );
     setShowWeight(
       (Number.isFinite(urlWeight) && urlWeight > 0) ||
         (params.has("j") && Number.isFinite(urlJump)) ||
-        stored.showWeight === true
+        stored.showWeight === true,
     );
     setShowFacts(stored.showFacts !== false);
 
     if (urlDob && !urlDobValid) {
-      toast.error("That share link's birth date wasn't valid — showing your saved settings instead.");
+      toast.error(
+        "That share link's birth date wasn't valid — showing your saved settings instead.",
+      );
     } else if (urlDobValid) {
-      toast.success("Shared cosmic report loaded — tweak anything to make it yours.");
+      toast.success(
+        "Shared cosmic report loaded — tweak anything to make it yours.",
+      );
     }
   }, []);
 
@@ -558,18 +604,37 @@ export default function AgeOnOtherPlanets() {
           showFacts,
           weightInput,
           jumpInput,
-        })
+        }),
       );
     } catch {
       // Storage being unavailable (private mode, quota) never breaks the tool.
     }
-  }, [hydrated, name, dob, asOf, units, decimals, milestone, enabled, showWeight, showFacts, weightInput, jumpInput]);
+  }, [
+    hydrated,
+    name,
+    dob,
+    asOf,
+    units,
+    decimals,
+    milestone,
+    enabled,
+    showWeight,
+    showFacts,
+    weightInput,
+    jumpInput,
+  ]);
 
   // ── Derived state ──────────────────────────────────────────────────────────
   const validation = useMemo(() => validateDates(dob, asOf), [dob, asOf]);
   const hasInput = Boolean(dob);
-  const dobError = hasInput && !validation.ok && validation.field === "dob" ? validation.message : "";
-  const asOfError = hasInput && !validation.ok && validation.field === "asOf" ? validation.message : "";
+  const dobError =
+    hasInput && !validation.ok && validation.field === "dob"
+      ? validation.message
+      : "";
+  const asOfError =
+    hasInput && !validation.ok && validation.field === "asOf"
+      ? validation.message
+      : "";
 
   const weightKg = useMemo(() => {
     const value = Number.parseFloat(weightInput);
@@ -595,15 +660,25 @@ export default function AgeOnOtherPlanets() {
   }, [hasInput, dob, asOf, milestone, showWeight, weightKg, jumpCm]);
 
   const visiblePlanets = useMemo(
-    () => (report?.ok ? report.planets.filter((planet) => enabled[planet.id]) : []),
-    [report, enabled]
+    () =>
+      report?.ok ? report.planets.filter((planet) => enabled[planet.id]) : [],
+    [report, enabled],
   );
 
-  const enabledIds = useMemo(() => PLANET_IDS.filter((id) => enabled[id]), [enabled]);
+  const enabledIds = useMemo(
+    () => PLANET_IDS.filter((id) => enabled[id]),
+    [enabled],
+  );
 
   const settings = useMemo(
-    () => ({ units, decimals, milestoneYears: milestone, showFacts, showWeightModule: showWeight }),
-    [units, decimals, milestone, showFacts, showWeight]
+    () => ({
+      units,
+      decimals,
+      milestoneYears: milestone,
+      showFacts,
+      showWeightModule: showWeight,
+    }),
+    [units, decimals, milestone, showFacts, showWeight],
   );
 
   // ── Handlers ───────────────────────────────────────────────────────────────
@@ -663,15 +738,26 @@ export default function AgeOnOtherPlanets() {
   };
 
   const exportReport = useMemo(
-    () => (report?.ok ? { ...report, planets: visiblePlanets.length ? visiblePlanets : report.planets } : report),
-    [report, visiblePlanets]
+    () =>
+      report?.ok
+        ? {
+            ...report,
+            planets: visiblePlanets.length ? visiblePlanets : report.planets,
+          }
+        : report,
+    [report, visiblePlanets],
   );
 
   const handleCopySummary = async () => {
     if (!requireReport()) return;
-    const ok = await copyText(buildShareText(exportReport, { units, milestone }));
+    const ok = await copyText(
+      buildShareText(exportReport, { units, milestone }),
+    );
     if (ok) toast.success("Text summary copied to your clipboard.");
-    else toast.error("The clipboard is unavailable in this browser — try the CSV or PNG export.");
+    else
+      toast.error(
+        "The clipboard is unavailable in this browser — try the CSV or PNG export.",
+      );
   };
 
   const handleCopyLink = async () => {
@@ -696,10 +782,16 @@ export default function AgeOnOtherPlanets() {
     if (!requireReport()) return;
     try {
       toast.info("Rendering your branded report card…");
-      const filename = await downloadPlanetCard(report, { enabledIds, name, units });
+      const filename = await downloadPlanetCard(report, {
+        enabledIds,
+        name,
+        units,
+      });
       toast.success(`Report card saved as ${filename}`);
     } catch {
-      toast.error("The PNG card could not be generated — try the CSV or JSON export instead.");
+      toast.error(
+        "The PNG card could not be generated — try the CSV or JSON export instead.",
+      );
     }
   };
 
@@ -708,7 +800,7 @@ export default function AgeOnOtherPlanets() {
     downloadText(
       `toolstrek-planet-age-${asOf || "report"}.csv`,
       buildCSV(exportReport, { units, milestone }),
-      "text/csv;charset=utf-8"
+      "text/csv;charset=utf-8",
     );
     toast.success("CSV export downloaded.");
   };
@@ -718,7 +810,7 @@ export default function AgeOnOtherPlanets() {
     downloadText(
       `toolstrek-planet-age-${asOf || "report"}.json`,
       buildJSON(exportReport, { units, decimals, weightKg, jumpCm }),
-      "application/json;charset=utf-8"
+      "application/json;charset=utf-8",
     );
     toast.success("JSON export downloaded.");
   };
@@ -734,28 +826,6 @@ export default function AgeOnOtherPlanets() {
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       <div className="mx-auto w-full max-w-7xl">
-        {/* Tool header */}
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
-              <Rocket className="size-3" />
-              Fun · Space calculator
-            </span>
-            <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              Age on Other Planets
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              Type your birth date and instantly see your exact age on Mercury, Venus, Earth, Mars,
-              Jupiter, Saturn, Uranus, Neptune and Pluto — with your next planetary birthday, a
-              milestone planner, weight and jump heights, and a shareable report card. Everything
-              runs 100% in your browser.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <FavoriteButton tool={TOOL_META} />
-          </div>
-        </header>
-
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           {/* ── Settings column ── */}
           <aside className="space-y-6 lg:col-span-4">
@@ -782,7 +852,11 @@ export default function AgeOnOtherPlanets() {
                   label="Date of birth"
                   htmlFor="planet-age-dob"
                   error={dobError}
-                  hint={!dobError ? "Everything is calculated from this date, in your local calendar." : undefined}
+                  hint={
+                    !dobError
+                      ? "Everything is calculated from this date, in your local calendar."
+                      : undefined
+                  }
                 >
                   <Input
                     id="planet-age-dob"
@@ -800,7 +874,11 @@ export default function AgeOnOtherPlanets() {
                   label="Calculate as of"
                   htmlFor="planet-age-asof"
                   error={asOfError}
-                  hint={!asOfError ? "Leave it on today — or move it into the future to project your cosmic age." : undefined}
+                  hint={
+                    !asOfError
+                      ? "Leave it on today — or move it into the future to project your cosmic age."
+                      : undefined
+                  }
                 >
                   <div className="flex gap-2">
                     <Input
@@ -911,7 +989,14 @@ export default function AgeOnOtherPlanets() {
                       max={MAX_MILESTONE}
                       value={milestone}
                       onChange={(event) =>
-                        setMilestone(clampInt(event.target.value, DEFAULT_MILESTONE, 1, MAX_MILESTONE))
+                        setMilestone(
+                          clampInt(
+                            event.target.value,
+                            DEFAULT_MILESTONE,
+                            1,
+                            MAX_MILESTONE,
+                          ),
+                        )
                       }
                       className="h-9 w-28"
                     />
@@ -934,7 +1019,9 @@ export default function AgeOnOtherPlanets() {
                       >
                         All
                       </button>
-                      <span className="text-[11px] text-slate-300 dark:text-slate-600">·</span>
+                      <span className="text-[11px] text-slate-300 dark:text-slate-600">
+                        ·
+                      </span>
                       <button
                         type="button"
                         onClick={() => setAllPlanets(false)}
@@ -998,7 +1085,9 @@ export default function AgeOnOtherPlanets() {
                         inputMode="decimal"
                         value={weightInput}
                         onChange={(event) => setWeightInput(event.target.value)}
-                        placeholder={units === UNITS.IMPERIAL ? "e.g. 155" : "e.g. 70"}
+                        placeholder={
+                          units === UNITS.IMPERIAL ? "e.g. 155" : "e.g. 70"
+                        }
                         className="h-10"
                       />
                     </Field>
@@ -1014,7 +1103,9 @@ export default function AgeOnOtherPlanets() {
                         inputMode="decimal"
                         value={jumpInput}
                         onChange={(event) => setJumpInput(event.target.value)}
-                        placeholder={units === UNITS.IMPERIAL ? "e.g. 20" : "e.g. 50"}
+                        placeholder={
+                          units === UNITS.IMPERIAL ? "e.g. 20" : "e.g. 50"
+                        }
                         className="h-10"
                       />
                     </Field>
@@ -1026,7 +1117,12 @@ export default function AgeOnOtherPlanets() {
                     <ShieldCheck className="size-3.5 text-emerald-500" />
                     Private by design — nothing leaves your device.
                   </p>
-                  <Button type="button" variant="outline" size="sm" onClick={handleReset}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleReset}
+                  >
                     <RefreshCw className="size-3.5" />
                     Reset
                   </Button>
@@ -1048,13 +1144,19 @@ export default function AgeOnOtherPlanets() {
                       We can&apos;t read that date yet
                     </h2>
                     <p className="mt-1 text-sm text-rose-600/90 dark:text-rose-200/80">
-                      {validation.ok ? "Something looks off." : validation.message}
+                      {validation.ok
+                        ? "Something looks off."
+                        : validation.message}
                     </p>
                   </div>
                 </div>
               </div>
             ) : (
-              <ResultHero report={report} name={name} planets={visiblePlanets} />
+              <ResultHero
+                report={report}
+                name={name}
+                planets={visiblePlanets}
+              />
             )}
 
             {isReady ? (
@@ -1067,28 +1169,53 @@ export default function AgeOnOtherPlanets() {
                         Your age on every world
                       </h2>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        {visiblePlanets.length} of {PLANET_IDS.length} worlds selected ·{" "}
-                        {formatNumber(report.calendarYears, 1)} Earth years old
+                        {visiblePlanets.length} of {PLANET_IDS.length} worlds
+                        selected · {formatNumber(report.calendarYears, 1)} Earth
+                        years old
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Button type="button" variant="outline" size="sm" onClick={handleCopySummary}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleCopySummary}
+                      >
                         <Copy className="size-3.5" />
                         Copy summary
                       </Button>
-                      <Button type="button" variant="outline" size="sm" onClick={handleCopyLink}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleCopyLink}
+                      >
                         <Link2 className="size-3.5" />
                         Share link
                       </Button>
-                      <Button type="button" variant="outline" size="sm" onClick={handleDownloadCSV}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleDownloadCSV}
+                      >
                         <FileSpreadsheet className="size-3.5" />
                         CSV
                       </Button>
-                      <Button type="button" variant="outline" size="sm" onClick={handleDownloadJSON}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleDownloadJSON}
+                      >
                         <FileJson className="size-3.5" />
                         JSON
                       </Button>
-                      <Button type="button" size="sm" onClick={handleDownloadCard}>
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={handleDownloadCard}
+                      >
                         <ImageDown className="size-3.5" />
                         PNG card
                       </Button>
@@ -1099,17 +1226,28 @@ export default function AgeOnOtherPlanets() {
                     <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
                       <Orbit className="mx-auto size-8 text-slate-300 dark:text-slate-600" />
                       <p className="mt-3 text-sm font-medium text-slate-500 dark:text-slate-400">
-                        Every planet is switched off — turn at least one back on to see your cosmic
-                        ages.
+                        Every planet is switched off — turn at least one back on
+                        to see your cosmic ages.
                       </p>
-                      <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setAllPlanets(true)}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="mt-4"
+                        onClick={() => setAllPlanets(true)}
+                      >
                         Select all planets
                       </Button>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                       {visiblePlanets.map((planet, index) => (
-                        <PlanetCard key={planet.id} planet={planet} settings={settings} index={index} />
+                        <PlanetCard
+                          key={planet.id}
+                          planet={planet}
+                          settings={settings}
+                          index={index}
+                        />
                       ))}
                     </div>
                   )}
@@ -1131,7 +1269,7 @@ export default function AgeOnOtherPlanets() {
                           "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
                           tab === "table"
                             ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
-                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
                         )}
                       >
                         <Table2 className="size-3.5" />
@@ -1146,7 +1284,7 @@ export default function AgeOnOtherPlanets() {
                           "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
                           tab === "milestones"
                             ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
-                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
                         )}
                       >
                         <Trophy className="size-3.5" />
@@ -1154,7 +1292,8 @@ export default function AgeOnOtherPlanets() {
                       </button>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Tracking your {ordinal(milestone)} planetary birthday on every selected world.
+                      Tracking your {ordinal(milestone)} planetary birthday on
+                      every selected world.
                     </p>
                   </div>
 
@@ -1173,7 +1312,10 @@ export default function AgeOnOtherPlanets() {
                           earthDays={report.earthDays}
                         />
                       ) : (
-                        <MilestoneGrid planets={visiblePlanets} settings={settings} />
+                        <MilestoneGrid
+                          planets={visiblePlanets}
+                          settings={settings}
+                        />
                       )}
                     </motion.div>
                   </AnimatePresence>
@@ -1181,9 +1323,10 @@ export default function AgeOnOtherPlanets() {
 
                 <p className="flex items-start gap-2 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-[11px] leading-relaxed text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
                   <Info className="mt-0.5 size-3.5 shrink-0 text-sky-500" />
-                  Orbital periods are mean sidereal values from NASA planetary fact sheets, and
-                  ages assume a constant orbital rate — perfect for fun, not for mission planning.
-                  Heartbeat, breath and sleep figures are friendly estimates.
+                  Orbital periods are mean sidereal values from NASA planetary
+                  fact sheets, and ages assume a constant orbital rate — perfect
+                  for fun, not for mission planning. Heartbeat, breath and sleep
+                  figures are friendly estimates.
                 </p>
               </>
             ) : hasInput ? null : (

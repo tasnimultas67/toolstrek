@@ -64,36 +64,14 @@ export default function PasswordFunc() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-gray-950 px-2 pb-10 pt-20 flex flex-col items-center justify-center font-sans">
+    <div className="min-h-screen pb-10 pt-5 flex flex-col items-center justify-center font-sans">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full md:w-11/12 mx-auto"
+        className="w-full"
       >
-        <Card className="bg-white dark:bg-gray-900 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-gray-100 dark:border-gray-800 overflow-hidden">
-          <CardHeader className="px-8 py-6 border-b border-gray-50 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 backdrop-blur-md">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-emerald-500 dark:bg-emerald-600 rounded-lg shadow-lg shadow-emerald-100 dark:shadow-emerald-900/30">
-                  <ShieldCheck className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl font-bold text-gray-800 dark:text-white">
-                    Password{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400">
-                      Generator
-                    </span>
-                  </CardTitle>
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 dark:text-gray-500">
-                    Secure Client-Side Encryption
-                  </p>
-                </div>
-              </div>
-              <Lock className="text-gray-200 dark:text-gray-700 w-8 h-8" />
-            </div>
-          </CardHeader>
-
+        <Card className="bg-white dark:bg-gray-900 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-gray-100 dark:border-gray-800 overflow-hidden">
           <CardContent className="p-8 space-y-8">
             {/* Password Output Area */}
             <div className="space-y-4">

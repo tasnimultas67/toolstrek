@@ -54,7 +54,11 @@ function CopyBtn({ text, label }) {
       onClick={handleCopy}
       className="flex-shrink-0 p-1 rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
     >
-      {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+      {copied ? (
+        <Check size={13} className="text-emerald-500" />
+      ) : (
+        <Copy size={13} />
+      )}
     </button>
   );
 }
@@ -64,16 +68,26 @@ function CopyBtn({ text, label }) {
 // ─────────────────────────────────────────────
 function DaysBadge({ days }) {
   if (days === null) return null;
-  let color = "text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-900/30";
-  if (days < 0) color = "text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/30";
-  else if (days < 14) color = "text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/30";
-  else if (days < 30) color = "text-orange-600 bg-orange-50 dark:text-orange-400 dark:bg-orange-900/30";
-  else if (days < 90) color = "text-yellow-600 bg-yellow-50 dark:text-yellow-400 dark:bg-yellow-900/30";
+  let color =
+    "text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-900/30";
+  if (days < 0)
+    color = "text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/30";
+  else if (days < 14)
+    color = "text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/30";
+  else if (days < 30)
+    color =
+      "text-orange-600 bg-orange-50 dark:text-orange-400 dark:bg-orange-900/30";
+  else if (days < 90)
+    color =
+      "text-yellow-600 bg-yellow-50 dark:text-yellow-400 dark:bg-yellow-900/30";
 
-  const label = days < 0 ? `Expired ${Math.abs(days)}d ago` : `${days}d remaining`;
+  const label =
+    days < 0 ? `Expired ${Math.abs(days)}d ago` : `${days}d remaining`;
 
   return (
-    <span className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full ${color}`}>
+    <span
+      className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full ${color}`}
+    >
       <Clock size={11} />
       {label}
     </span>
@@ -110,14 +124,22 @@ function InfoRow({ icon: Icon, label, value, copyable, mono }) {
 // ─────────────────────────────────────────────
 // Section card container
 // ─────────────────────────────────────────────
-function SectionCard({ title, icon: Icon, iconColor = "text-indigo-500", children, badge }) {
+function SectionCard({
+  title,
+  icon: Icon,
+  iconColor = "text-indigo-500",
+  children,
+  badge,
+}) {
   return (
     <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-5 shadow-sm flex flex-col gap-2">
       <div className="flex items-center gap-2 mb-2">
         <span className={`${iconColor}`}>
           <Icon size={16} />
         </span>
-        <h3 className="text-sm font-bold text-gray-800 dark:text-white flex-1">{title}</h3>
+        <h3 className="text-sm font-bold text-gray-800 dark:text-white flex-1">
+          {title}
+        </h3>
         {badge}
       </div>
       {children}
@@ -169,7 +191,10 @@ function calcSecurityScore(data) {
     score += 15;
     checks.push({ label: "More than 30 days until expiry", pass: true });
   } else {
-    checks.push({ label: "Less than 30 days until expiry", pass: data.daysRemaining >= 30 });
+    checks.push({
+      label: "Less than 30 days until expiry",
+      pass: data.daysRemaining >= 30,
+    });
   }
 
   // Chain depth indicates proper CA chain
@@ -183,31 +208,59 @@ function calcSecurityScore(data) {
   // Strong protocol
   const strongProtocols = ["TLSv1.2", "TLSv1.3"];
   const isStrongProtocol = strongProtocols.some((p) =>
-    (data.protocol || "").includes(p)
+    (data.protocol || "").includes(p),
   );
   if (isStrongProtocol) {
     score += 15;
     checks.push({ label: `Strong protocol (${data.protocol})`, pass: true });
   } else {
-    checks.push({ label: `Weak/outdated protocol (${data.protocol})`, pass: false });
+    checks.push({
+      label: `Weak/outdated protocol (${data.protocol})`,
+      pass: false,
+    });
   }
 
   // OV or EV cert
   if (data.certType !== "DV (Domain Validation)") {
     score += 10;
-    checks.push({ label: `Higher assurance certificate (${data.certType})`, pass: true });
+    checks.push({
+      label: `Higher assurance certificate (${data.certType})`,
+      pass: true,
+    });
   } else {
-    checks.push({ label: "Domain Validation only (lower assurance)", pass: false });
+    checks.push({
+      label: "Domain Validation only (lower assurance)",
+      pass: false,
+    });
   }
 
   return { score, checks };
 }
 
 function scoreColor(score) {
-  if (score >= 80) return { text: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-500", label: "Excellent" };
-  if (score >= 60) return { text: "text-yellow-600 dark:text-yellow-400", bg: "bg-yellow-500", label: "Good" };
-  if (score >= 40) return { text: "text-orange-600 dark:text-orange-400", bg: "bg-orange-500", label: "Fair" };
-  return { text: "text-red-600 dark:text-red-400", bg: "bg-red-500", label: "Poor" };
+  if (score >= 80)
+    return {
+      text: "text-emerald-600 dark:text-emerald-400",
+      bg: "bg-emerald-500",
+      label: "Excellent",
+    };
+  if (score >= 60)
+    return {
+      text: "text-yellow-600 dark:text-yellow-400",
+      bg: "bg-yellow-500",
+      label: "Good",
+    };
+  if (score >= 40)
+    return {
+      text: "text-orange-600 dark:text-orange-400",
+      bg: "bg-orange-500",
+      label: "Fair",
+    };
+  return {
+    text: "text-red-600 dark:text-red-400",
+    bg: "bg-red-500",
+    label: "Poor",
+  };
 }
 
 // ─────────────────────────────────────────────
@@ -272,27 +325,22 @@ export default function SSLChecker() {
   };
 
   // Examples
-  const examples = ["google.com", "github.com", "cloudflare.com", "letsencrypt.org"];
+  const examples = [
+    "google.com",
+    "github.com",
+    "cloudflare.com",
+    "letsencrypt.org",
+  ];
 
   return (
-    <ToolPageShell widthClassName="max-w-5xl" className="px-4 py-8">
+    <ToolPageShell widthClassName="max-w-5xl" className=" py-8">
       <div className="flex flex-col gap-8">
-        {/* ── Header ── */}
-        <div className="flex flex-col gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 self-start">
-            <Shield size={12} /> Security Tool
-          </div>
-          <h1 className="text-3xl md:text-5xl font-black tracking-tight text-gray-900 dark:text-white">
-            SSL Certificate Checker
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed">
-            Instantly inspect any domain&apos;s SSL/TLS certificate. View validity status, expiry dates, issuer details, Subject Alternative Names (SANs), and a full chain of trust — plus security scoring and protocol analysis in Advanced Options.
-          </p>
-        </div>
-
         {/* ── Search Form ── */}
         <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
-          <form onSubmit={handleCheck} className="flex flex-col sm:flex-row gap-3">
+          <form
+            onSubmit={handleCheck}
+            className="flex flex-col sm:flex-row gap-3"
+          >
             <div className="relative flex-1">
               <Globe
                 size={16}
@@ -308,7 +356,10 @@ export default function SSLChecker() {
               />
             </div>
             <div className="relative w-full sm:w-28">
-              <Server size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+              <Server
+                size={14}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              />
               <input
                 type="number"
                 value={port}
@@ -384,7 +435,10 @@ export default function SSLChecker() {
               className="flex flex-col gap-4"
             >
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-28 rounded-2xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+                <div
+                  key={i}
+                  className="h-28 rounded-2xl bg-gray-100 dark:bg-gray-800 animate-pulse"
+                />
               ))}
             </motion.div>
           )}
@@ -405,8 +459,8 @@ export default function SSLChecker() {
                   result.isExpired
                     ? "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900"
                     : result.isValid
-                    ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900"
-                    : "bg-orange-50 dark:bg-orange-950/20 border-orange-200 dark:border-orange-900"
+                      ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900"
+                      : "bg-orange-50 dark:bg-orange-950/20 border-orange-200 dark:border-orange-900"
                 }`}
               >
                 <div
@@ -414,16 +468,25 @@ export default function SSLChecker() {
                     result.isExpired
                       ? "bg-red-100 dark:bg-red-900/30"
                       : result.isValid
-                      ? "bg-emerald-100 dark:bg-emerald-900/30"
-                      : "bg-orange-100 dark:bg-orange-900/30"
+                        ? "bg-emerald-100 dark:bg-emerald-900/30"
+                        : "bg-orange-100 dark:bg-orange-900/30"
                   }`}
                 >
                   {result.isExpired ? (
-                    <ShieldX size={32} className="text-red-600 dark:text-red-400" />
+                    <ShieldX
+                      size={32}
+                      className="text-red-600 dark:text-red-400"
+                    />
                   ) : result.isValid ? (
-                    <ShieldCheck size={32} className="text-emerald-600 dark:text-emerald-400" />
+                    <ShieldCheck
+                      size={32}
+                      className="text-emerald-600 dark:text-emerald-400"
+                    />
                   ) : (
-                    <ShieldAlert size={32} className="text-orange-600 dark:text-orange-400" />
+                    <ShieldAlert
+                      size={32}
+                      className="text-orange-600 dark:text-orange-400"
+                    />
                   )}
                 </div>
 
@@ -447,15 +510,15 @@ export default function SSLChecker() {
                       result.isExpired
                         ? "text-red-700 dark:text-red-400"
                         : result.isValid
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-orange-700 dark:text-orange-400"
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-orange-700 dark:text-orange-400"
                     }`}
                   >
                     {result.isExpired
                       ? "⚠ Certificate has expired — site may not be secure!"
                       : result.isValid
-                      ? "✓ SSL certificate is valid and trusted"
-                      : `⚠ Certificate issue: ${result.authorizationError || "Untrusted"}`}
+                        ? "✓ SSL certificate is valid and trusted"
+                        : `⚠ Certificate issue: ${result.authorizationError || "Untrusted"}`}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mt-1">
@@ -477,9 +540,21 @@ export default function SSLChecker() {
               {/* ── Core Details Grid ── */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Validity */}
-                <SectionCard title="Validity Period" icon={Calendar} iconColor="text-emerald-500">
-                  <InfoRow icon={Calendar} label="Valid From" value={fmtDate(result.validFrom)} />
-                  <InfoRow icon={Calendar} label="Valid To" value={fmtDate(result.validTo)} />
+                <SectionCard
+                  title="Validity Period"
+                  icon={Calendar}
+                  iconColor="text-emerald-500"
+                >
+                  <InfoRow
+                    icon={Calendar}
+                    label="Valid From"
+                    value={fmtDate(result.validFrom)}
+                  />
+                  <InfoRow
+                    icon={Calendar}
+                    label="Valid To"
+                    value={fmtDate(result.validTo)}
+                  />
                   <InfoRow
                     icon={Clock}
                     label="Days Remaining"
@@ -494,26 +569,87 @@ export default function SSLChecker() {
                 </SectionCard>
 
                 {/* Issuer */}
-                <SectionCard title="Certificate Issuer" icon={Building2} iconColor="text-blue-500">
-                  <InfoRow icon={Building2} label="Issuer CN" value={result.issuerCN} />
-                  <InfoRow icon={Building2} label="Issuer Org" value={result.issuerOrg} />
-                  <InfoRow icon={FileKey} label="Cert Type" value={result.certType} />
+                <SectionCard
+                  title="Certificate Issuer"
+                  icon={Building2}
+                  iconColor="text-blue-500"
+                >
+                  <InfoRow
+                    icon={Building2}
+                    label="Issuer CN"
+                    value={result.issuerCN}
+                  />
+                  <InfoRow
+                    icon={Building2}
+                    label="Issuer Org"
+                    value={result.issuerOrg}
+                  />
+                  <InfoRow
+                    icon={FileKey}
+                    label="Cert Type"
+                    value={result.certType}
+                  />
                 </SectionCard>
 
                 {/* Subject */}
-                <SectionCard title="Subject" icon={Globe} iconColor="text-purple-500">
-                  <InfoRow icon={Globe} label="Common Name" value={result.commonName} />
-                  <InfoRow icon={Building2} label="Organization" value={result.organization} />
-                  <InfoRow icon={Building2} label="Org. Unit" value={result.organizationalUnit} />
-                  <InfoRow icon={Globe} label="Country" value={result.country} />
+                <SectionCard
+                  title="Subject"
+                  icon={Globe}
+                  iconColor="text-purple-500"
+                >
+                  <InfoRow
+                    icon={Globe}
+                    label="Common Name"
+                    value={result.commonName}
+                  />
+                  <InfoRow
+                    icon={Building2}
+                    label="Organization"
+                    value={result.organization}
+                  />
+                  <InfoRow
+                    icon={Building2}
+                    label="Org. Unit"
+                    value={result.organizationalUnit}
+                  />
+                  <InfoRow
+                    icon={Globe}
+                    label="Country"
+                    value={result.country}
+                  />
                 </SectionCard>
 
                 {/* Technical Info */}
-                <SectionCard title="Connection" icon={Lock} iconColor="text-indigo-500">
-                  <InfoRow icon={Network} label="Resolved IP" value={result.resolvedIp} copyable mono />
-                  <InfoRow icon={Wifi} label="Protocol" value={result.protocol} />
-                  <InfoRow icon={KeyRound} label="Cipher Suite" value={result.cipherName} mono />
-                  <InfoRow icon={Hash} label="Serial Number" value={result.serialNumber} mono copyable />
+                <SectionCard
+                  title="Connection"
+                  icon={Lock}
+                  iconColor="text-indigo-500"
+                >
+                  <InfoRow
+                    icon={Network}
+                    label="Resolved IP"
+                    value={result.resolvedIp}
+                    copyable
+                    mono
+                  />
+                  <InfoRow
+                    icon={Wifi}
+                    label="Protocol"
+                    value={result.protocol}
+                  />
+                  <InfoRow
+                    icon={KeyRound}
+                    label="Cipher Suite"
+                    value={result.cipherName}
+                    mono
+                  />
+                  <InfoRow
+                    icon={Hash}
+                    label="Serial Number"
+                    value={result.serialNumber}
+                    mono
+                    copyable
+                  />
                 </SectionCard>
               </div>
 
@@ -531,11 +667,17 @@ export default function SSLChecker() {
                 >
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {result.sans
-                      .slice(activeSanPage * SANS_PER_PAGE, (activeSanPage + 1) * SANS_PER_PAGE)
+                      .slice(
+                        activeSanPage * SANS_PER_PAGE,
+                        (activeSanPage + 1) * SANS_PER_PAGE,
+                      )
                       .map((san, i) => (
                         <button
                           key={i}
-                          onClick={() => { navigator.clipboard.writeText(san); toast.success("SAN copied!"); }}
+                          onClick={() => {
+                            navigator.clipboard.writeText(san);
+                            toast.success("SAN copied!");
+                          }}
                           className="text-xs font-mono bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                           title={`Click to copy: ${san}`}
                         >
@@ -546,22 +688,31 @@ export default function SSLChecker() {
                   {result.sans.length > SANS_PER_PAGE && (
                     <div className="flex gap-2 mt-3">
                       <button
-                        onClick={() => setActiveSanPage((p) => Math.max(0, p - 1))}
+                        onClick={() =>
+                          setActiveSanPage((p) => Math.max(0, p - 1))
+                        }
                         disabled={activeSanPage === 0}
                         className="text-xs px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 disabled:opacity-40 font-medium cursor-pointer"
                       >
                         ← Prev
                       </button>
                       <span className="text-xs text-gray-500 my-auto">
-                        Page {activeSanPage + 1} / {Math.ceil(result.sans.length / SANS_PER_PAGE)}
+                        Page {activeSanPage + 1} /{" "}
+                        {Math.ceil(result.sans.length / SANS_PER_PAGE)}
                       </span>
                       <button
                         onClick={() =>
                           setActiveSanPage((p) =>
-                            Math.min(Math.ceil(result.sans.length / SANS_PER_PAGE) - 1, p + 1)
+                            Math.min(
+                              Math.ceil(result.sans.length / SANS_PER_PAGE) - 1,
+                              p + 1,
+                            ),
                           )
                         }
-                        disabled={activeSanPage >= Math.ceil(result.sans.length / SANS_PER_PAGE) - 1}
+                        disabled={
+                          activeSanPage >=
+                          Math.ceil(result.sans.length / SANS_PER_PAGE) - 1
+                        }
                         className="text-xs px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 disabled:opacity-40 font-medium cursor-pointer"
                       >
                         Next →
@@ -582,10 +733,17 @@ export default function SSLChecker() {
                   </span>
                   Advanced Options
                   <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                    — Security Score · Fingerprints · Certificate Chain · Protocol Details
+                    — Security Score · Fingerprints · Certificate Chain ·
+                    Protocol Details
                   </span>
                 </span>
-                <span>{showAdvanced ? <ChevronUp size={20} /> : <ChevronDown size={20} />}</span>
+                <span>
+                  {showAdvanced ? (
+                    <ChevronUp size={20} />
+                  ) : (
+                    <ChevronDown size={20} />
+                  )}
+                </span>
               </button>
 
               {/* ── Advanced Panel ── */}
@@ -607,23 +765,32 @@ export default function SSLChecker() {
                           <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-5">
                               <Zap size={16} className="text-yellow-500" />
-                              <h3 className="text-sm font-bold text-gray-800 dark:text-white">Security Score</h3>
+                              <h3 className="text-sm font-bold text-gray-800 dark:text-white">
+                                Security Score
+                              </h3>
                             </div>
 
                             <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                               {/* Circular score */}
                               <div className="flex-shrink-0 flex flex-col items-center gap-2">
                                 <div className="relative w-24 h-24">
-                                  <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                  <svg
+                                    className="w-full h-full -rotate-90"
+                                    viewBox="0 0 100 100"
+                                  >
                                     <circle
-                                      cx="50" cy="50" r="42"
+                                      cx="50"
+                                      cy="50"
+                                      r="42"
                                       fill="none"
                                       stroke="currentColor"
                                       strokeWidth="10"
                                       className="text-gray-100 dark:text-gray-800"
                                     />
                                     <circle
-                                      cx="50" cy="50" r="42"
+                                      cx="50"
+                                      cy="50"
+                                      r="42"
                                       fill="none"
                                       strokeWidth="10"
                                       strokeLinecap="round"
@@ -631,25 +798,47 @@ export default function SSLChecker() {
                                       strokeDasharray={`${2 * Math.PI * 42}`}
                                       strokeDashoffset={`${2 * Math.PI * 42 * (1 - score / 100)}`}
                                       className={sc.text}
-                                      style={{ transition: "stroke-dashoffset 0.8s ease" }}
+                                      style={{
+                                        transition:
+                                          "stroke-dashoffset 0.8s ease",
+                                      }}
                                     />
                                   </svg>
                                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span className={`text-2xl font-black ${sc.text}`}>{score}</span>
-                                    <span className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider">/100</span>
+                                    <span
+                                      className={`text-2xl font-black ${sc.text}`}
+                                    >
+                                      {score}
+                                    </span>
+                                    <span className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider">
+                                      /100
+                                    </span>
                                   </div>
                                 </div>
-                                <span className={`text-sm font-bold ${sc.text}`}>{sc.label}</span>
+                                <span
+                                  className={`text-sm font-bold ${sc.text}`}
+                                >
+                                  {sc.label}
+                                </span>
                               </div>
 
                               {/* Checks list */}
                               <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {checks.map((c, i) => (
-                                  <div key={i} className="flex items-center gap-2 text-xs">
+                                  <div
+                                    key={i}
+                                    className="flex items-center gap-2 text-xs"
+                                  >
                                     {c.pass ? (
-                                      <CheckCircle2 size={14} className="text-emerald-500 flex-shrink-0" />
+                                      <CheckCircle2
+                                        size={14}
+                                        className="text-emerald-500 flex-shrink-0"
+                                      />
                                     ) : (
-                                      <XCircle size={14} className="text-red-500 flex-shrink-0" />
+                                      <XCircle
+                                        size={14}
+                                        className="text-red-500 flex-shrink-0"
+                                      />
                                     )}
                                     <span
                                       className={
@@ -670,45 +859,84 @@ export default function SSLChecker() {
 
                       {/* Protocol & Cipher Details */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <SectionCard title="TLS Protocol & Cipher" icon={Lock} iconColor="text-indigo-500">
-                          <InfoRow icon={Wifi} label="Protocol" value={result.protocol} />
-                          <InfoRow icon={KeyRound} label="Cipher Name" value={result.cipherName} mono copyable />
-                          <InfoRow icon={KeyRound} label="Cipher Version" value={result.cipherVersion} />
+                        <SectionCard
+                          title="TLS Protocol & Cipher"
+                          icon={Lock}
+                          iconColor="text-indigo-500"
+                        >
+                          <InfoRow
+                            icon={Wifi}
+                            label="Protocol"
+                            value={result.protocol}
+                          />
+                          <InfoRow
+                            icon={KeyRound}
+                            label="Cipher Name"
+                            value={result.cipherName}
+                            mono
+                            copyable
+                          />
+                          <InfoRow
+                            icon={KeyRound}
+                            label="Cipher Version"
+                            value={result.cipherVersion}
+                          />
                           {result.keyBits && (
-                            <InfoRow icon={KeyRound} label="Key Strength" value={`${result.keyBits}-bit`} />
+                            <InfoRow
+                              icon={KeyRound}
+                              label="Key Strength"
+                              value={`${result.keyBits}-bit`}
+                            />
                           )}
                           <div className="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 text-xs">
-                            {(result.protocol?.includes("TLSv1.3") || result.protocol?.includes("TLSv1.2")) ? (
+                            {result.protocol?.includes("TLSv1.3") ||
+                            result.protocol?.includes("TLSv1.2") ? (
                               <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                                <CheckCircle2 size={12} /> Strong protocol in use
+                                <CheckCircle2 size={12} /> Strong protocol in
+                                use
                               </span>
                             ) : (
                               <span className="text-red-600 dark:text-red-400 font-semibold flex items-center gap-1.5">
-                                <XCircle size={12} /> Outdated protocol — upgrade recommended
+                                <XCircle size={12} /> Outdated protocol —
+                                upgrade recommended
                               </span>
                             )}
                           </div>
                         </SectionCard>
 
                         {/* Fingerprints */}
-                        <SectionCard title="Certificate Fingerprints" icon={Hash} iconColor="text-orange-500">
+                        <SectionCard
+                          title="Certificate Fingerprints"
+                          icon={Hash}
+                          iconColor="text-orange-500"
+                        >
                           <div className="flex flex-col gap-3">
                             <div>
-                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">SHA-1</p>
+                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                SHA-1
+                              </p>
                               <div className="flex items-center gap-2">
                                 <span className="text-[11px] font-mono text-gray-700 dark:text-gray-300 break-all flex-1 leading-relaxed">
                                   {result.fingerprint}
                                 </span>
-                                <CopyBtn text={result.fingerprint} label="SHA-1 Fingerprint" />
+                                <CopyBtn
+                                  text={result.fingerprint}
+                                  label="SHA-1 Fingerprint"
+                                />
                               </div>
                             </div>
                             <div>
-                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">SHA-256</p>
+                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                SHA-256
+                              </p>
                               <div className="flex items-center gap-2">
                                 <span className="text-[11px] font-mono text-gray-700 dark:text-gray-300 break-all flex-1 leading-relaxed">
                                   {result.fingerprint256}
                                 </span>
-                                <CopyBtn text={result.fingerprint256} label="SHA-256 Fingerprint" />
+                                <CopyBtn
+                                  text={result.fingerprint256}
+                                  label="SHA-256 Fingerprint"
+                                />
                               </div>
                             </div>
                           </div>
@@ -737,11 +965,15 @@ export default function SSLChecker() {
                                       i === 0
                                         ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
                                         : i === result.chain.length - 1
-                                        ? "bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400"
-                                        : "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400"
+                                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400"
+                                          : "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400"
                                     }`}
                                   >
-                                    {i === 0 ? "🔒" : i === result.chain.length - 1 ? "⚓" : i + 1}
+                                    {i === 0
+                                      ? "🔒"
+                                      : i === result.chain.length - 1
+                                        ? "⚓"
+                                        : i + 1}
                                   </div>
                                   {i < result.chain.length - 1 && (
                                     <div className="w-0.5 flex-1 min-h-4 bg-gray-200 dark:bg-gray-700 mt-1" />
@@ -754,7 +986,11 @@ export default function SSLChecker() {
                                       {cert.cn}
                                     </span>
                                     <span className="text-[10px] text-gray-400 font-medium">
-                                      {i === 0 ? "End-Entity" : i === result.chain.length - 1 ? "Root CA" : "Intermediate CA"}
+                                      {i === 0
+                                        ? "End-Entity"
+                                        : i === result.chain.length - 1
+                                          ? "Root CA"
+                                          : "Intermediate CA"}
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-gray-500 dark:text-gray-400 font-mono break-all">
@@ -762,7 +998,13 @@ export default function SSLChecker() {
                                   </div>
                                   {cert.validFrom && cert.validTo && (
                                     <div className="text-[10px] text-gray-400 mt-1">
-                                      {new Date(cert.validFrom).toLocaleDateString()} → {new Date(cert.validTo).toLocaleDateString()}
+                                      {new Date(
+                                        cert.validFrom,
+                                      ).toLocaleDateString()}{" "}
+                                      →{" "}
+                                      {new Date(
+                                        cert.validTo,
+                                      ).toLocaleDateString()}
                                     </div>
                                   )}
                                 </div>
@@ -776,15 +1018,49 @@ export default function SSLChecker() {
                       <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm">
                         <div className="flex items-center gap-2 mb-4">
                           <Info size={16} className="text-gray-400" />
-                          <h3 className="text-sm font-bold text-gray-800 dark:text-white">Complete Subject Details</h3>
+                          <h3 className="text-sm font-bold text-gray-800 dark:text-white">
+                            Complete Subject Details
+                          </h3>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
-                          <InfoRow icon={Globe} label="Full Subject" value={result.subject} mono copyable />
-                          <InfoRow icon={Building2} label="Full Issuer" value={result.issuer} mono copyable />
-                          <InfoRow icon={Hash} label="Serial" value={result.serialNumber} mono copyable />
-                          <InfoRow icon={Network} label="Resolved IP" value={result.resolvedIp} mono copyable />
-                          <InfoRow icon={Server} label="Port" value={String(result.port)} />
-                          <InfoRow icon={ListChecks} label="SAN Count" value={String(result.sanCount)} />
+                          <InfoRow
+                            icon={Globe}
+                            label="Full Subject"
+                            value={result.subject}
+                            mono
+                            copyable
+                          />
+                          <InfoRow
+                            icon={Building2}
+                            label="Full Issuer"
+                            value={result.issuer}
+                            mono
+                            copyable
+                          />
+                          <InfoRow
+                            icon={Hash}
+                            label="Serial"
+                            value={result.serialNumber}
+                            mono
+                            copyable
+                          />
+                          <InfoRow
+                            icon={Network}
+                            label="Resolved IP"
+                            value={result.resolvedIp}
+                            mono
+                            copyable
+                          />
+                          <InfoRow
+                            icon={Server}
+                            label="Port"
+                            value={String(result.port)}
+                          />
+                          <InfoRow
+                            icon={ListChecks}
+                            label="SAN Count"
+                            value={String(result.sanCount)}
+                          />
                         </div>
                       </div>
                     </div>
@@ -799,7 +1075,8 @@ export default function SSLChecker() {
         {!result && !loading && (
           <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/50 dark:from-emerald-950/20 dark:to-teal-950/10 border border-emerald-100 dark:border-emerald-900/40 p-6 flex flex-col gap-4">
             <h2 className="text-base font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
-              <Info size={16} className="text-emerald-500" /> How the SSL Checker Works
+              <Info size={16} className="text-emerald-500" /> How the SSL
+              Checker Works
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
@@ -824,8 +1101,12 @@ export default function SSLChecker() {
                     <Icon size={16} />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">{title}</p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">{desc}</p>
+                    <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
+                      {title}
+                    </p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
+                      {desc}
+                    </p>
                   </div>
                 </div>
               ))}

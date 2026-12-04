@@ -3,11 +3,35 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Upload, Trash2, Edit3, Eye, FileSpreadsheet, Plus, HelpCircle,
-  Download, FileJson, Table, Settings, ArrowUpDown, ChevronLeft,
-  ChevronRight, BarChart2, RefreshCw, CheckCircle, Search, Filter,
-  Layers, Check, X, AlertCircle, Info, Calendar, FileText, CheckSquare,
-  Minus, Sparkles
+  Upload,
+  Trash2,
+  Edit3,
+  Eye,
+  FileSpreadsheet,
+  Plus,
+  HelpCircle,
+  Download,
+  FileJson,
+  Table,
+  Settings,
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+  BarChart2,
+  RefreshCw,
+  CheckCircle,
+  Search,
+  Filter,
+  Layers,
+  Check,
+  X,
+  AlertCircle,
+  Info,
+  Calendar,
+  FileText,
+  CheckSquare,
+  Minus,
+  Sparkles,
 } from "lucide-react";
 import ToolPageShell from "@/app/(main)/tools-compo/ToolPageShell";
 
@@ -33,7 +57,7 @@ const SAMPLES = {
 1006,Sophia Martinez,HR,68000,4.1,2024-09-15
 1007,Rajesh Kumar,Engineering,108000,4.5,2023-10-05
 1008,Zara El Amin,Marketing,87000,4.4,2023-02-28
-1009,Oliver Dupont,Sales,78000,3.7,2024-11-12`
+1009,Oliver Dupont,Sales,78000,3.7,2024-11-12`,
 };
 
 // CSV Parser algorithm logic (pure helper, hoisted to module scope)
@@ -66,7 +90,7 @@ function parseCSV(text, options) {
       currentRow.push(trimSpaces ? currentVal.trim() : currentVal);
       currentVal = "";
 
-      const isEmpty = currentRow.every(cell => cell === "");
+      const isEmpty = currentRow.every((cell) => cell === "");
       if (!skipEmptyLines || !isEmpty) {
         resultRows.push(currentRow);
       }
@@ -95,7 +119,7 @@ function parseCSV(text, options) {
   // Catch residual characters
   if (currentVal || currentRow.length > 0 || insideQuotes) {
     currentRow.push(trimSpaces ? currentVal.trim() : currentVal);
-    const isEmpty = currentRow.every(cell => cell === "");
+    const isEmpty = currentRow.every((cell) => cell === "");
     if (!skipEmptyLines || !isEmpty) {
       resultRows.push(currentRow);
     }
@@ -130,7 +154,10 @@ export default function CsvViewer() {
 
   // Interactive controls states
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortConfig, setSortConfig] = useState({ columnIdx: null, direction: null });
+  const [sortConfig, setSortConfig] = useState({
+    columnIdx: null,
+    direction: null,
+  });
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [hiddenColumns, setHiddenColumns] = useState(new Set());
@@ -156,14 +183,15 @@ export default function CsvViewer() {
 
   // Parse CSV trigger
   const handleTriggerParse = (textToParse = inputText, customName = "") => {
-    const activeDelimiter = delimiter === "custom" ? customDelimiter : delimiter;
+    const activeDelimiter =
+      delimiter === "custom" ? customDelimiter : delimiter;
 
     try {
       const { rows: parsedRows, parseTime } = parseCsvDocument(textToParse, {
         delimiter: activeDelimiter || ",",
         quoteChar: quoteChar || null,
         skipEmptyLines,
-        trimSpaces
+        trimSpaces,
       });
 
       if (parsedRows.length === 0) {
@@ -181,8 +209,11 @@ export default function CsvViewer() {
         parsedDataRows = parsedRows.slice(1);
       } else {
         // Auto-generate header names
-        const colCount = Math.max(...parsedRows.map(r => r.length), 0);
-        parsedHeaders = Array.from({ length: colCount }, (_, i) => `Column ${i + 1}`);
+        const colCount = Math.max(...parsedRows.map((r) => r.length), 0);
+        parsedHeaders = Array.from(
+          { length: colCount },
+          (_, i) => `Column ${i + 1}`,
+        );
         parsedDataRows = parsedRows;
       }
 
@@ -191,22 +222,25 @@ export default function CsvViewer() {
       if (customName) setFileName(customName);
       setParsingTime(parseTime);
       setCurrentPage(1);
-      
+
       // Auto-set Y-axis to first numeric column if possible
       const firstNumCol = parsedHeaders.findIndex((_, colIdx) => {
-        return parsedDataRows.some(row => !isNaN(parseFloat(row[colIdx])) && isFinite(row[colIdx]));
+        return parsedDataRows.some(
+          (row) => !isNaN(parseFloat(row[colIdx])) && isFinite(row[colIdx]),
+        );
       });
       if (firstNumCol !== -1) {
         setYAxisCol(firstNumCol);
         // Find a non-numeric column for X-axis
-        const firstTextCol = parsedHeaders.findIndex((_, colIdx) => colIdx !== firstNumCol);
+        const firstTextCol = parsedHeaders.findIndex(
+          (_, colIdx) => colIdx !== firstNumCol,
+        );
         if (firstTextCol !== -1) setXAxisCol(firstTextCol);
       }
     } catch (err) {
       alert("Error parsing CSV: " + err.message);
     }
   };
-
 
   // Load sample content helper
   const loadSample = (type) => {
@@ -269,35 +303,46 @@ export default function CsvViewer() {
   // Dynamic Theme definition
   const themes = {
     indigo: {
-      primary: "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600",
-      accent: "text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800",
+      primary:
+        "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600",
+      accent:
+        "text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800",
       bgLight: "bg-indigo-50 dark:bg-indigo-950/30",
-      badge: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300",
+      badge:
+        "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300",
       tableHeader: "bg-indigo-500/10 text-indigo-900 dark:text-indigo-100",
       border: "border-indigo-100 dark:border-indigo-950",
       glow: "shadow-indigo-500/10 dark:shadow-indigo-500/5",
     },
     emerald: {
-      primary: "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600",
-      accent: "text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800",
+      primary:
+        "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600",
+      accent:
+        "text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800",
       bgLight: "bg-emerald-50 dark:bg-emerald-950/30",
-      badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+      badge:
+        "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
       tableHeader: "bg-emerald-500/10 text-emerald-900 dark:text-emerald-100",
       border: "border-emerald-100 dark:border-emerald-950",
       glow: "shadow-emerald-500/10 dark:shadow-emerald-500/5",
     },
     violet: {
-      primary: "bg-violet-600 hover:bg-violet-700 dark:bg-violet-500 dark:hover:bg-violet-600",
-      accent: "text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-800",
+      primary:
+        "bg-violet-600 hover:bg-violet-700 dark:bg-violet-500 dark:hover:bg-violet-600",
+      accent:
+        "text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-800",
       bgLight: "bg-violet-50 dark:bg-violet-950/30",
-      badge: "bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300",
+      badge:
+        "bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300",
       tableHeader: "bg-violet-500/10 text-violet-900 dark:text-violet-100",
       border: "border-violet-100 dark:border-violet-950",
       glow: "shadow-violet-500/10 dark:shadow-violet-500/5",
     },
     blue: {
-      primary: "bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600",
-      accent: "text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800",
+      primary:
+        "bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600",
+      accent:
+        "text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800",
       bgLight: "bg-blue-50 dark:bg-blue-950/30",
       badge: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
       tableHeader: "bg-blue-500/10 text-blue-900 dark:text-blue-100",
@@ -305,14 +350,17 @@ export default function CsvViewer() {
       glow: "shadow-blue-500/10 dark:shadow-blue-500/5",
     },
     slate: {
-      primary: "bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-700",
-      accent: "text-slate-700 dark:text-slate-400 border-slate-300 dark:border-slate-700",
+      primary:
+        "bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-700",
+      accent:
+        "text-slate-700 dark:text-slate-400 border-slate-300 dark:border-slate-700",
       bgLight: "bg-slate-100 dark:bg-slate-800/40",
-      badge: "bg-slate-200 text-slate-800 dark:bg-slate-700/50 dark:text-slate-300",
+      badge:
+        "bg-slate-200 text-slate-800 dark:bg-slate-700/50 dark:text-slate-300",
       tableHeader: "bg-slate-500/10 text-slate-900 dark:text-slate-100",
       border: "border-slate-200 dark:border-slate-800",
       glow: "shadow-slate-500/5",
-    }
+    },
   };
 
   const currentTheme = themes[theme] || themes.indigo;
@@ -324,14 +372,14 @@ export default function CsvViewer() {
     // 1. Text Search Filter (matches any column value)
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      result = result.filter(row =>
-        row.some(cell => String(cell).toLowerCase().includes(q))
+      result = result.filter((row) =>
+        row.some((cell) => String(cell).toLowerCase().includes(q)),
       );
     }
 
     // 2. Advanced Condition Filters (SQL-like)
     if (filters.length > 0) {
-      result = result.filter(row => {
+      result = result.filter((row) => {
         const checkRule = (rule) => {
           const val = String(row[rule.colIdx] || "");
           const valLower = val.toLowerCase();
@@ -341,19 +389,32 @@ export default function CsvViewer() {
           const numTarget = parseFloat(target);
 
           switch (rule.condition) {
-            case "equals": return valLower === targetLower;
-            case "not_equals": return valLower !== targetLower;
-            case "contains": return valLower.includes(targetLower);
-            case "not_contains": return !valLower.includes(targetLower);
-            case "starts_with": return valLower.startsWith(targetLower);
-            case "ends_with": return valLower.endsWith(targetLower);
-            case "gt": return !isNaN(numVal) && !isNaN(numTarget) && numVal > numTarget;
-            case "lt": return !isNaN(numVal) && !isNaN(numTarget) && numVal < numTarget;
-            case "gte": return !isNaN(numVal) && !isNaN(numTarget) && numVal >= numTarget;
-            case "lte": return !isNaN(numVal) && !isNaN(numTarget) && numVal <= numTarget;
-            case "is_empty": return val.trim() === "";
-            case "is_not_empty": return val.trim() !== "";
-            default: return true;
+            case "equals":
+              return valLower === targetLower;
+            case "not_equals":
+              return valLower !== targetLower;
+            case "contains":
+              return valLower.includes(targetLower);
+            case "not_contains":
+              return !valLower.includes(targetLower);
+            case "starts_with":
+              return valLower.startsWith(targetLower);
+            case "ends_with":
+              return valLower.endsWith(targetLower);
+            case "gt":
+              return !isNaN(numVal) && !isNaN(numTarget) && numVal > numTarget;
+            case "lt":
+              return !isNaN(numVal) && !isNaN(numTarget) && numVal < numTarget;
+            case "gte":
+              return !isNaN(numVal) && !isNaN(numTarget) && numVal >= numTarget;
+            case "lte":
+              return !isNaN(numVal) && !isNaN(numTarget) && numVal <= numTarget;
+            case "is_empty":
+              return val.trim() === "";
+            case "is_not_empty":
+              return val.trim() !== "";
+            default:
+              return true;
           }
         };
 
@@ -369,18 +430,18 @@ export default function CsvViewer() {
     if (sortConfig.columnIdx !== null && sortConfig.direction !== null) {
       const idx = sortConfig.columnIdx;
       const isAsc = sortConfig.direction === "asc";
-      
+
       result.sort((a, b) => {
         const valA = a[idx] || "";
         const valB = b[idx] || "";
-        
+
         // Numerical sort if numeric
         const numA = parseFloat(valA);
         const numB = parseFloat(valB);
         if (!isNaN(numA) && !isNaN(numB)) {
           return isAsc ? numA - numB : numB - numA;
         }
-        
+
         // String locale sort
         return isAsc
           ? String(valA).localeCompare(String(valB))
@@ -403,9 +464,10 @@ export default function CsvViewer() {
   }, [processedRows, safePage, rowsPerPage]);
 
   const handleSort = (colIdx) => {
-    setSortConfig(prev => {
+    setSortConfig((prev) => {
       if (prev.columnIdx === colIdx) {
-        if (prev.direction === "asc") return { columnIdx: colIdx, direction: "desc" };
+        if (prev.direction === "asc")
+          return { columnIdx: colIdx, direction: "desc" };
         return { columnIdx: null, direction: null };
       }
       return { columnIdx: colIdx, direction: "asc" };
@@ -425,16 +487,22 @@ export default function CsvViewer() {
 
   // Add/Remove column helper
   const addColumn = () => {
-    const newColName = prompt("Enter column header name:", `New Column ${headers.length + 1}`);
+    const newColName = prompt(
+      "Enter column header name:",
+      `New Column ${headers.length + 1}`,
+    );
     if (newColName === null) return;
     setHeaders([...headers, newColName || `Column ${headers.length + 1}`]);
-    setRows(rows.map(row => [...row, ""]));
+    setRows(rows.map((row) => [...row, ""]));
   };
 
   const deleteColumn = (colIdx) => {
-    if (!confirm(`Are you sure you want to delete column "${headers[colIdx]}"?`)) return;
+    if (
+      !confirm(`Are you sure you want to delete column "${headers[colIdx]}"?`)
+    )
+      return;
     setHeaders(headers.filter((_, idx) => idx !== colIdx));
-    setRows(rows.map(row => row.filter((_, idx) => idx !== colIdx)));
+    setRows(rows.map((row) => row.filter((_, idx) => idx !== colIdx)));
     // Reset chart axes if they pointed to deleted column
     if (xAxisCol === colIdx) setXAxisCol(0);
     if (yAxisCol === colIdx) setYAxisCol(Math.max(0, colIdx - 1));
@@ -460,7 +528,7 @@ export default function CsvViewer() {
   const removeDuplicates = () => {
     const seen = new Set();
     const deduplicated = [];
-    rows.forEach(row => {
+    rows.forEach((row) => {
       const key = row.join("||");
       if (!seen.has(key)) {
         seen.add(key);
@@ -473,13 +541,16 @@ export default function CsvViewer() {
   };
 
   const convertColumnCase = (colIdx, mode) => {
-    const updated = rows.map(row => {
+    const updated = rows.map((row) => {
       const newRow = [...row];
       const val = newRow[colIdx] || "";
       if (mode === "upper") newRow[colIdx] = val.toUpperCase();
       else if (mode === "lower") newRow[colIdx] = val.toLowerCase();
       else if (mode === "title") {
-        newRow[colIdx] = val.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+        newRow[colIdx] = val.replace(
+          /\w\S*/g,
+          (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase(),
+        );
       }
       return newRow;
     });
@@ -487,7 +558,7 @@ export default function CsvViewer() {
   };
 
   const trimWhitespace = () => {
-    const updated = rows.map(row => row.map(cell => String(cell).trim()));
+    const updated = rows.map((row) => row.map((cell) => String(cell).trim()));
     setRows(updated);
     alert("Trimmed spaces from all fields.");
   };
@@ -495,15 +566,20 @@ export default function CsvViewer() {
   // Exporters formatting engines
   const generateExportData = (format) => {
     const visibleHeaders = headers.filter((_, idx) => !hiddenColumns.has(idx));
-    const exportRows = processedRows.map(row =>
-      row.filter((_, idx) => !hiddenColumns.has(idx))
+    const exportRows = processedRows.map((row) =>
+      row.filter((_, idx) => !hiddenColumns.has(idx)),
     );
 
     if (format === "csv") {
-      const activeDelimiter = delimiter === "custom" ? customDelimiter || "," : delimiter;
+      const activeDelimiter =
+        delimiter === "custom" ? customDelimiter || "," : delimiter;
       const escape = (val) => {
         const s = String(val === undefined || val === null ? "" : val);
-        const needsQuotes = s.includes(activeDelimiter) || s.includes("\n") || s.includes("\r") || (quoteChar && s.includes(quoteChar));
+        const needsQuotes =
+          s.includes(activeDelimiter) ||
+          s.includes("\n") ||
+          s.includes("\r") ||
+          (quoteChar && s.includes(quoteChar));
         if (needsQuotes && quoteChar) {
           return `${quoteChar}${s.split(quoteChar).join(quoteChar + quoteChar)}${quoteChar}`;
         }
@@ -513,19 +589,30 @@ export default function CsvViewer() {
       if (hasHeaders) {
         lines.push(visibleHeaders.map(escape).join(activeDelimiter));
       }
-      exportRows.forEach(row => lines.push(row.map(escape).join(activeDelimiter)));
-      return { content: lines.join("\n"), mime: "text/csv", filename: fileName || "data.csv" };
+      exportRows.forEach((row) =>
+        lines.push(row.map(escape).join(activeDelimiter)),
+      );
+      return {
+        content: lines.join("\n"),
+        mime: "text/csv",
+        filename: fileName || "data.csv",
+      };
     }
 
     if (format === "json") {
-      const objects = exportRows.map(row => {
+      const objects = exportRows.map((row) => {
         const obj = {};
         visibleHeaders.forEach((h, idx) => {
           obj[h] = row[idx];
         });
         return obj;
       });
-      return { content: JSON.stringify(objects, null, 2), mime: "application/json", filename: (fileName ? fileName.replace(/\.[^/.]+$/, "") : "data") + ".json" };
+      return {
+        content: JSON.stringify(objects, null, 2),
+        mime: "application/json",
+        filename:
+          (fileName ? fileName.replace(/\.[^/.]+$/, "") : "data") + ".json",
+      };
     }
 
     if (format === "markdown") {
@@ -535,21 +622,29 @@ export default function CsvViewer() {
       // Align separator
       lines.push("| " + visibleHeaders.map(() => "---").join(" | ") + " |");
       // Rows
-      exportRows.forEach(row => {
-        lines.push("| " + row.map(c => String(c).replace(/\|/g, "\\|")).join(" | ") + " |");
+      exportRows.forEach((row) => {
+        lines.push(
+          "| " +
+            row.map((c) => String(c).replace(/\|/g, "\\|")).join(" | ") +
+            " |",
+        );
       });
-      return { content: lines.join("\n"), mime: "text/markdown", filename: "table.md" };
+      return {
+        content: lines.join("\n"),
+        mime: "text/markdown",
+        filename: "table.md",
+      };
     }
 
     if (format === "html") {
       let html = `<table border="1">\n  <thead>\n    <tr>\n`;
-      visibleHeaders.forEach(h => {
+      visibleHeaders.forEach((h) => {
         html += `      <th>${h}</th>\n`;
       });
       html += `    </tr>\n  </thead>\n  <tbody>\n`;
-      exportRows.forEach(row => {
+      exportRows.forEach((row) => {
         html += `    <tr>\n`;
-        row.forEach(cell => {
+        row.forEach((cell) => {
           html += `      <td>${cell}</td>\n`;
         });
         html += `    </tr>\n`;
@@ -576,12 +671,15 @@ export default function CsvViewer() {
   // Data Profiler Engine
   const columnProfiles = useMemo(() => {
     if (headers.length === 0 || rows.length === 0) return [];
-    
+
     return headers.map((header, colIdx) => {
       const nonNullValues = rows
-        .map(row => row[colIdx])
-        .filter(val => val !== undefined && val !== null && String(val).trim() !== "");
-      
+        .map((row) => row[colIdx])
+        .filter(
+          (val) =>
+            val !== undefined && val !== null && String(val).trim() !== "",
+        );
+
       const totalCount = rows.length;
       const fillCount = nonNullValues.length;
       const emptyCount = totalCount - fillCount;
@@ -597,23 +695,33 @@ export default function CsvViewer() {
       if (fillCount === 0) {
         isNumeric = isBoolean = isDate = isEmail = false;
       } else {
-        nonNullValues.forEach(val => {
+        nonNullValues.forEach((val) => {
           const stringVal = String(val).trim();
-          
+
           // Numeric check
           if (isNaN(parseFloat(stringVal)) || !isFinite(stringVal)) {
             isNumeric = false;
           }
-          
+
           // Boolean check
           const lowerVal = stringVal.toLowerCase();
-          if (lowerVal !== "true" && lowerVal !== "false" && lowerVal !== "yes" && lowerVal !== "no" && lowerVal !== "1" && lowerVal !== "0") {
+          if (
+            lowerVal !== "true" &&
+            lowerVal !== "false" &&
+            lowerVal !== "yes" &&
+            lowerVal !== "no" &&
+            lowerVal !== "1" &&
+            lowerVal !== "0"
+          ) {
             isBoolean = false;
           }
 
           // Date check
           const timestamp = Date.parse(stringVal);
-          if (isNaN(timestamp) || !/^\d{4}[-/.]\d{2}[-/.]\d{2}/.test(stringVal)) {
+          if (
+            isNaN(timestamp) ||
+            !/^\d{4}[-/.]\d{2}[-/.]\d{2}/.test(stringVal)
+          ) {
             isDate = false;
           }
 
@@ -631,30 +739,34 @@ export default function CsvViewer() {
       else if (isEmail) inferredType = "Email";
 
       const uniqueValues = new Set(nonNullValues);
-      
+
       const stats = {
         name: header,
         type: inferredType,
         fillRate: ((fillCount / totalCount) * 100).toFixed(1),
         emptyCount,
-        uniqueCount: uniqueValues.size
+        uniqueCount: uniqueValues.size,
       };
 
       if (inferredType === "Numeric") {
-        const nums = nonNullValues.map(v => parseFloat(v));
+        const nums = nonNullValues.map((v) => parseFloat(v));
         const sum = nums.reduce((acc, curr) => acc + curr, 0);
         stats.min = Math.min(...nums);
         stats.max = Math.max(...nums);
         stats.sum = sum.toFixed(2);
         stats.avg = (sum / fillCount).toFixed(2);
       } else if (inferredType === "Text") {
-        const lengths = nonNullValues.map(v => String(v).length);
+        const lengths = nonNullValues.map((v) => String(v).length);
         stats.minLength = Math.min(...lengths);
         stats.maxLength = Math.max(...lengths);
       } else if (inferredType === "Date") {
-        const timestamps = nonNullValues.map(v => Date.parse(v));
-        stats.minDate = new Date(Math.min(...timestamps)).toISOString().split("T")[0];
-        stats.maxDate = new Date(Math.max(...timestamps)).toISOString().split("T")[0];
+        const timestamps = nonNullValues.map((v) => Date.parse(v));
+        stats.minDate = new Date(Math.min(...timestamps))
+          .toISOString()
+          .split("T")[0];
+        stats.maxDate = new Date(Math.max(...timestamps))
+          .toISOString()
+          .split("T")[0];
       }
 
       return stats;
@@ -664,10 +776,10 @@ export default function CsvViewer() {
   // Aggregated SVGs chart coordinates and paths calculations
   const chartData = useMemo(() => {
     if (rows.length === 0 || xAxisCol === null || yAxisCol === null) return [];
-    
+
     // Group values by independent variable X
     const groupings = {};
-    rows.forEach(row => {
+    rows.forEach((row) => {
       const xVal = String(row[xAxisCol] || "Empty").trim();
       const yVal = parseFloat(String(row[yAxisCol] || 0));
       const validY = isNaN(yVal) ? 0 : yVal;
@@ -682,17 +794,20 @@ export default function CsvViewer() {
     return Object.entries(groupings).map(([key, data]) => ({
       label: key,
       value: data.sum, // Aggregate values by sum
-      avg: parseFloat((data.sum / data.count).toFixed(2))
+      avg: parseFloat((data.sum / data.count).toFixed(2)),
     }));
   }, [rows, xAxisCol, yAxisCol]);
 
   // Visual SVG Chart configuration calculations
-  const { chartSvgWidth, chartSvgHeight } = { chartSvgWidth: 650, chartSvgHeight: 350 };
+  const { chartSvgWidth, chartSvgHeight } = {
+    chartSvgWidth: 650,
+    chartSvgHeight: 350,
+  };
   const chartPadding = 50;
 
   const chartScale = useMemo(() => {
     if (chartData.length === 0) return { maxVal: 0 };
-    const maxVal = Math.max(...chartData.map(d => d.value), 1);
+    const maxVal = Math.max(...chartData.map((d) => d.value), 1);
     return { maxVal };
   }, [chartData]);
 
@@ -715,20 +830,6 @@ export default function CsvViewer() {
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       <div className="w-full space-y-6 pb-20">
-        
-        {/* Core Header Hero */}
-        <div className="flex flex-col items-center text-center space-y-3 py-6">
-          <div className="p-3 bg-brandColor/10 dark:bg-brandColor/20 text-brandColor rounded-2xl shadow-inner animate-pulse">
-            <Table size={36} />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black tracking-tight text-gray-900 dark:text-white">
-            CSV Viewer & Editor
-          </h1>
-          <p className="max-w-2xl text-gray-500 dark:text-gray-400 text-sm md:text-base font-medium">
-            Analyze, clean, visualize and edit tabular data locally in your browser. Upload, paste or load sample data. Your files are never sent to a server.
-          </p>
-        </div>
-
         {/* Input & Dragzone Uploader Section */}
         {rows.length === 0 && (
           <motion.div
@@ -767,9 +868,10 @@ export default function CsvViewer() {
             {/* Paste Code Container & Samples */}
             <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-sm justify-between space-y-4">
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-3 justify-between">
                   <span className="text-sm font-bold text-gray-800 dark:text-gray-200 flex items-center gap-1.5">
-                    <FileText size={16} className="text-brandColor" /> Paste Raw CSV Text
+                    <FileText size={16} className="text-brandColor" /> Paste Raw
+                    CSV Text
                   </span>
                   <div className="flex items-center gap-1">
                     <button
@@ -793,7 +895,7 @@ export default function CsvViewer() {
                   onChange={(e) => setInputText(e.target.value)}
                 />
               </div>
-              
+
               <button
                 disabled={!inputText.trim()}
                 onClick={() => handleTriggerParse(inputText, "pasted_data.csv")}
@@ -820,7 +922,8 @@ export default function CsvViewer() {
                   CSV Parsing Options
                 </p>
                 <p className="text-xxs text-gray-400 dark:text-gray-500">
-                  Configure delimiter, quotes, whitespace cleanups, and header mapping.
+                  Configure delimiter, quotes, whitespace cleanups, and header
+                  mapping.
                 </p>
               </div>
             </div>
@@ -840,7 +943,9 @@ export default function CsvViewer() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
                   {/* Delimiter */}
                   <div className="space-y-1.5">
-                    <label className="font-bold text-gray-700 dark:text-gray-400">Delimiter</label>
+                    <label className="font-bold text-gray-700 dark:text-gray-400">
+                      Delimiter
+                    </label>
                     <select
                       className="w-full p-2.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl focus:outline-none"
                       value={delimiter}
@@ -866,7 +971,9 @@ export default function CsvViewer() {
 
                   {/* Quote String */}
                   <div className="space-y-1.5">
-                    <label className="font-bold text-gray-700 dark:text-gray-400">Quote Character</label>
+                    <label className="font-bold text-gray-700 dark:text-gray-400">
+                      Quote Character
+                    </label>
                     <select
                       className="w-full p-2.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl focus:outline-none"
                       value={quoteChar}
@@ -915,7 +1022,8 @@ export default function CsvViewer() {
                         onClick={() => handleTriggerParse(inputText)}
                         className="flex items-center justify-center gap-1 py-2 px-4 bg-brandColor hover:bg-brandColorHover text-white text-xs font-bold rounded-xl shadow-md transition-all active:scale-95"
                       >
-                        <RefreshCw size={14} className="animate-spin-hover" /> Re-parse CSV
+                        <RefreshCw size={14} className="animate-spin-hover" />{" "}
+                        Re-parse CSV
                       </button>
                     )}
                   </div>
@@ -932,10 +1040,8 @@ export default function CsvViewer() {
             animate={{ opacity: 1 }}
             className="w-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl shadow-lg overflow-hidden flex flex-col"
           >
-            
             {/* Control Bar Actions */}
             <div className="p-4 border-b border-gray-100 dark:border-gray-800/80 bg-gray-50/50 dark:bg-gray-900/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              
               {/* Tab Navigation */}
               <div className="flex items-center bg-gray-100/80 dark:bg-gray-900 border border-gray-200/50 dark:border-gray-800 p-1.5 rounded-2xl self-start">
                 <button
@@ -972,21 +1078,26 @@ export default function CsvViewer() {
 
               {/* Theme Customizer & Actions */}
               <div className="flex flex-wrap items-center gap-2.5">
-                
                 {/* Theme selection circles */}
                 <div className="flex items-center bg-gray-100 dark:bg-gray-900/50 px-2.5 py-1.5 rounded-2xl border border-gray-200/60 dark:border-gray-800">
-                  <span className="text-xxs font-bold text-gray-400 dark:text-gray-500 mr-2.5">Header Theme</span>
+                  <span className="text-xxs font-bold text-gray-400 dark:text-gray-500 mr-2.5">
+                    Header Theme
+                  </span>
                   <div className="flex items-center gap-1">
                     {Object.keys(themes).map((t) => (
                       <button
                         key={t}
                         onClick={() => setTheme(t)}
                         className={`w-3.5 h-3.5 rounded-full relative transition-transform ${
-                          t === "indigo" ? "bg-indigo-500"
-                          : t === "emerald" ? "bg-emerald-500"
-                          : t === "violet" ? "bg-violet-500"
-                          : t === "blue" ? "bg-blue-500"
-                          : "bg-slate-500"
+                          t === "indigo"
+                            ? "bg-indigo-500"
+                            : t === "emerald"
+                              ? "bg-emerald-500"
+                              : t === "violet"
+                                ? "bg-violet-500"
+                                : t === "blue"
+                                  ? "bg-blue-500"
+                                  : "bg-slate-500"
                         } hover:scale-125 ${theme === t ? "ring-2 ring-offset-2 ring-gray-400 dark:ring-offset-gray-900" : ""}`}
                       />
                     ))}
@@ -1016,25 +1127,29 @@ export default function CsvViewer() {
                       onClick={() => handleExport("csv")}
                       className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 flex items-center gap-2"
                     >
-                      <FileSpreadsheet size={13} className="text-emerald-500" /> Save as CSV
+                      <FileSpreadsheet size={13} className="text-emerald-500" />{" "}
+                      Save as CSV
                     </button>
                     <button
                       onClick={() => handleExport("json")}
                       className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 flex items-center gap-2"
                     >
-                      <FileJson size={13} className="text-indigo-500" /> Export to JSON
+                      <FileJson size={13} className="text-indigo-500" /> Export
+                      to JSON
                     </button>
                     <button
                       onClick={() => handleExport("markdown")}
                       className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 flex items-center gap-2"
                     >
-                      <FileText size={13} className="text-orange-500" /> Markdown Table
+                      <FileText size={13} className="text-orange-500" />{" "}
+                      Markdown Table
                     </button>
                     <button
                       onClick={() => handleExport("html")}
                       className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 flex items-center gap-2"
                     >
-                      <Table size={13} className="text-blue-500" /> HTML Web Table
+                      <Table size={13} className="text-blue-500" /> HTML Web
+                      Table
                     </button>
                   </div>
                 </div>
@@ -1055,21 +1170,21 @@ export default function CsvViewer() {
                 >
                   <Trash2 size={16} />
                 </button>
-
               </div>
             </div>
 
             {/* TAB CONTENT 1: TABLE VIEW */}
             {activeTab === "table" && (
               <div className="flex flex-col flex-1">
-                
                 {/* Search, Filter Rules, Column Visibility Toggle Controls */}
                 <div className="p-4 border-b border-gray-100 dark:border-gray-800/80 bg-gray-50/20 dark:bg-gray-900/10 space-y-3">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    
                     {/* General Search Input */}
                     <div className="relative flex-1 max-w-md">
-                      <Search size={16} className="absolute left-3 top-3 text-gray-400 dark:text-gray-500" />
+                      <Search
+                        size={16}
+                        className="absolute left-3 top-3 text-gray-400 dark:text-gray-500"
+                      />
                       <input
                         type="text"
                         placeholder="Search across all fields..."
@@ -1088,16 +1203,22 @@ export default function CsvViewer() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      
                       {/* Column Selector Checkbox Dropdown */}
                       <div className="relative group/cols">
                         <button className="flex items-center gap-1.5 px-3.5 py-2.5 bg-white dark:bg-gray-950 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800 rounded-2xl text-xs font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                          <Eye size={14} /> Columns ({headers.length - hiddenColumns.size}/{headers.length})
+                          <Eye size={14} /> Columns (
+                          {headers.length - hiddenColumns.size}/{headers.length}
+                          )
                         </button>
                         <div className="absolute right-0 top-full mt-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 w-56 max-h-60 overflow-y-auto rounded-2xl shadow-xl p-3 hidden group-hover/cols:block z-50 space-y-2">
-                          <p className="text-xxs font-black text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Show / Hide Columns</p>
+                          <p className="text-xxs font-black text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">
+                            Show / Hide Columns
+                          </p>
                           {headers.map((h, idx) => (
-                            <label key={idx} className="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-200 cursor-pointer select-none">
+                            <label
+                              key={idx}
+                              className="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-200 cursor-pointer select-none"
+                            >
                               <input
                                 type="checkbox"
                                 checked={!hiddenColumns.has(idx)}
@@ -1114,7 +1235,8 @@ export default function CsvViewer() {
                       <button
                         onClick={() => {
                           setShowFilterPanel(!showFilterPanel);
-                          if (filters.length === 0 && !showFilterPanel) addFilterRule();
+                          if (filters.length === 0 && !showFilterPanel)
+                            addFilterRule();
                         }}
                         className={`flex items-center gap-1.5 px-3.5 py-2.5 border rounded-2xl text-xs font-bold transition-all ${
                           filters.length > 0 || showFilterPanel
@@ -1122,7 +1244,8 @@ export default function CsvViewer() {
                             : "bg-white dark:bg-gray-950 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800"
                         }`}
                       >
-                        <Filter size={14} /> Filters {filters.length > 0 ? `(${filters.length})` : ""}
+                        <Filter size={14} /> Filters{" "}
+                        {filters.length > 0 ? `(${filters.length})` : ""}
                       </button>
 
                       {/* Spreadsheet actions (Only in editMode) */}
@@ -1142,7 +1265,6 @@ export default function CsvViewer() {
                           </button>
                         </>
                       )}
-
                     </div>
                   </div>
 
@@ -1157,7 +1279,9 @@ export default function CsvViewer() {
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-gray-800 dark:text-gray-200">Filter Rules</span>
+                            <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
+                              Filter Rules
+                            </span>
                             <div className="flex items-center bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-0.5 text-xxs font-bold">
                               <button
                                 onClick={() => setFilterOperator("and")}
@@ -1190,52 +1314,86 @@ export default function CsvViewer() {
                         </div>
 
                         {filters.length === 0 ? (
-                          <p className="text-xxs text-gray-400 dark:text-gray-500 font-medium">No filter conditions set. Rows are not filtered.</p>
+                          <p className="text-xxs text-gray-400 dark:text-gray-500 font-medium">
+                            No filter conditions set. Rows are not filtered.
+                          </p>
                         ) : (
                           <div className="space-y-2">
                             {filters.map((rule, idx) => (
-                              <div key={idx} className="flex flex-wrap items-center gap-2 text-xs bg-white dark:bg-gray-900 p-2 rounded-xl border border-gray-200/50 dark:border-gray-850">
+                              <div
+                                key={idx}
+                                className="flex flex-wrap items-center gap-2 text-xs bg-white dark:bg-gray-900 p-2 rounded-xl border border-gray-200/50 dark:border-gray-850"
+                              >
                                 {/* Choose Column */}
                                 <select
                                   value={rule.colIdx}
-                                  onChange={(e) => updateFilterRule(idx, { colIdx: parseInt(e.target.value) })}
+                                  onChange={(e) =>
+                                    updateFilterRule(idx, {
+                                      colIdx: parseInt(e.target.value),
+                                    })
+                                  }
                                   className="p-1.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none"
                                 >
                                   {headers.map((h, i) => (
-                                    <option key={i} value={i}>{h}</option>
+                                    <option key={i} value={i}>
+                                      {h}
+                                    </option>
                                   ))}
                                 </select>
 
                                 {/* Choose Condition */}
                                 <select
                                   value={rule.condition}
-                                  onChange={(e) => updateFilterRule(idx, { condition: e.target.value })}
+                                  onChange={(e) =>
+                                    updateFilterRule(idx, {
+                                      condition: e.target.value,
+                                    })
+                                  }
                                   className="p-1.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none"
                                 >
                                   <option value="contains">contains</option>
-                                  <option value="not_contains">does not contain</option>
+                                  <option value="not_contains">
+                                    does not contain
+                                  </option>
                                   <option value="equals">equals</option>
-                                  <option value="not_equals">does not equal</option>
-                                  <option value="starts_with">starts with</option>
+                                  <option value="not_equals">
+                                    does not equal
+                                  </option>
+                                  <option value="starts_with">
+                                    starts with
+                                  </option>
                                   <option value="ends_with">ends with</option>
-                                  <option value="gt">greater than (&gt;)</option>
+                                  <option value="gt">
+                                    greater than (&gt;)
+                                  </option>
                                   <option value="lt">less than (&lt;)</option>
-                                  <option value="gte">greater or equal (&gt;=)</option>
-                                  <option value="lte">less or equal (&lt;=)</option>
+                                  <option value="gte">
+                                    greater or equal (&gt;=)
+                                  </option>
+                                  <option value="lte">
+                                    less or equal (&lt;=)
+                                  </option>
                                   <option value="is_empty">is empty</option>
-                                  <option value="is_not_empty">is not empty</option>
+                                  <option value="is_not_empty">
+                                    is not empty
+                                  </option>
                                 </select>
 
                                 {/* Condition Value Input */}
-                                {rule.condition !== "is_empty" && rule.condition !== "is_not_empty" && (
-                                  <input
-                                    type="text"
-                                    placeholder="Enter value..."
-                                    className="p-1.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none text-xs flex-1 min-w-[120px]"
-                                    value={rule.value}
-                                    onChange={(e) => updateFilterRule(idx, { value: e.target.value })}
-                                  />
-                                )}
+                                {rule.condition !== "is_empty" &&
+                                  rule.condition !== "is_not_empty" && (
+                                    <input
+                                      type="text"
+                                      placeholder="Enter value..."
+                                      className="p-1.5 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none text-xs flex-1 min-w-[120px]"
+                                      value={rule.value}
+                                      onChange={(e) =>
+                                        updateFilterRule(idx, {
+                                          value: e.target.value,
+                                        })
+                                      }
+                                    />
+                                  )}
 
                                 {/* Remove Rule Trigger */}
                                 <button
@@ -1274,7 +1432,10 @@ export default function CsvViewer() {
                       {headers.map((h, idx) => {
                         if (hiddenColumns.has(idx)) return null;
                         return (
-                          <div key={idx} className="relative group/cases select-none">
+                          <div
+                            key={idx}
+                            className="relative group/cases select-none"
+                          >
                             <button className="px-2.5 py-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-xxs font-semibold text-gray-600 dark:text-gray-400 rounded-xl">
                               Case: {h}
                             </button>
@@ -1303,17 +1464,20 @@ export default function CsvViewer() {
                       })}
                     </div>
                   )}
-
                 </div>
 
                 {/* CSV Table Container */}
                 <div className="w-full overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs text-gray-600 dark:text-gray-300">
                     <thead>
-                      <tr className={`${currentTheme.tableHeader} border-b ${currentTheme.border}`}>
+                      <tr
+                        className={`${currentTheme.tableHeader} border-b ${currentTheme.border}`}
+                      >
                         {/* Empty spacing for index / row selectors */}
-                        <th className="p-3.5 w-12 font-bold text-center border-r border-gray-200/50 dark:border-gray-800/50">#</th>
-                        
+                        <th className="p-3.5 w-12 font-bold text-center border-r border-gray-200/50 dark:border-gray-800/50">
+                          #
+                        </th>
+
                         {headers.map((h, idx) => {
                           if (hiddenColumns.has(idx)) return null;
                           return (
@@ -1329,7 +1493,14 @@ export default function CsvViewer() {
                                     className="p-1 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-white"
                                     title="Sort Column"
                                   >
-                                    <ArrowUpDown size={11} className={sortConfig.columnIdx === idx ? "text-brandColor" : ""} />
+                                    <ArrowUpDown
+                                      size={11}
+                                      className={
+                                        sortConfig.columnIdx === idx
+                                          ? "text-brandColor"
+                                          : ""
+                                      }
+                                    />
                                   </button>
                                   {editMode && (
                                     <button
@@ -1345,25 +1516,39 @@ export default function CsvViewer() {
                             </th>
                           );
                         })}
-                        {editMode && <th className="p-3.5 w-12 text-center">Delete</th>}
+                        {editMode && (
+                          <th className="p-3.5 w-12 text-center">Delete</th>
+                        )}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800/80">
                       {paginatedRows.length === 0 ? (
                         <tr>
                           <td
-                            colSpan={headers.length + (editMode ? 2 : 1) - hiddenColumns.size}
+                            colSpan={
+                              headers.length +
+                              (editMode ? 2 : 1) -
+                              hiddenColumns.size
+                            }
                             className="p-12 text-center text-gray-400 dark:text-gray-500 font-medium"
                           >
-                            <AlertCircle size={24} className="mx-auto mb-2 opacity-50" />
-                            No matching data records found. Try modifying filters or search query.
+                            <AlertCircle
+                              size={24}
+                              className="mx-auto mb-2 opacity-50"
+                            />
+                            No matching data records found. Try modifying
+                            filters or search query.
                           </td>
                         </tr>
                       ) : (
                         paginatedRows.map((row, rowIdx) => {
-                          const displayIndex = (safePage - 1) * rowsPerPage + rowIdx + 1;
+                          const displayIndex =
+                            (safePage - 1) * rowsPerPage + rowIdx + 1;
                           return (
-                            <tr key={rowIdx} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/20 transition-colors">
+                            <tr
+                              key={rowIdx}
+                              className="hover:bg-gray-50/50 dark:hover:bg-gray-800/20 transition-colors"
+                            >
                               <td className="p-3 text-center border-r border-gray-100 dark:border-gray-800 text-gray-400 font-bold bg-gray-50/20 dark:bg-gray-900/10">
                                 {displayIndex}
                               </td>
@@ -1371,7 +1556,10 @@ export default function CsvViewer() {
                               {row.map((cell, colIdx) => {
                                 if (hiddenColumns.has(colIdx)) return null;
 
-                                const isEditing = editingCell?.rowIdx === ((safePage - 1) * rowsPerPage + rowIdx) && editingCell?.colIdx === colIdx;
+                                const isEditing =
+                                  editingCell?.rowIdx ===
+                                    (safePage - 1) * rowsPerPage + rowIdx &&
+                                  editingCell?.colIdx === colIdx;
 
                                 return (
                                   <td
@@ -1379,7 +1567,12 @@ export default function CsvViewer() {
                                     className="p-3 border-r border-gray-100 dark:border-gray-850 truncate max-w-[200px]"
                                     onDoubleClick={() => {
                                       if (editMode) {
-                                        setEditingCell({ rowIdx: ((safePage - 1) * rowsPerPage + rowIdx), colIdx });
+                                        setEditingCell({
+                                          rowIdx:
+                                            (safePage - 1) * rowsPerPage +
+                                            rowIdx,
+                                          colIdx,
+                                        });
                                         setEditingValue(cell);
                                       }
                                     }}
@@ -1390,13 +1583,23 @@ export default function CsvViewer() {
                                         type="text"
                                         className="w-full p-1 bg-white dark:bg-gray-950 border border-brandColor rounded focus:outline-none font-medium text-gray-800 dark:text-gray-250 focus:ring-1 focus:ring-brandColor"
                                         value={editingValue}
-                                        onChange={(e) => setEditingValue(e.target.value)}
+                                        onChange={(e) =>
+                                          setEditingValue(e.target.value)
+                                        }
                                         onBlur={saveCellEdit}
                                         onKeyDown={handleCellKeyDown}
                                       />
                                     ) : (
-                                      <span className={`${editMode ? "cursor-pointer hover:bg-gray-100/40 dark:hover:bg-gray-800/40 px-1 py-0.5 rounded border border-transparent hover:border-gray-200 dark:hover:border-gray-850" : ""}`}>
-                                        {cell === "" ? <span className="text-gray-300 dark:text-gray-700 italic">null</span> : cell}
+                                      <span
+                                        className={`${editMode ? "cursor-pointer hover:bg-gray-100/40 dark:hover:bg-gray-800/40 px-1 py-0.5 rounded border border-transparent hover:border-gray-200 dark:hover:border-gray-850" : ""}`}
+                                      >
+                                        {cell === "" ? (
+                                          <span className="text-gray-300 dark:text-gray-700 italic">
+                                            null
+                                          </span>
+                                        ) : (
+                                          cell
+                                        )}
                                       </span>
                                     )}
                                   </td>
@@ -1423,25 +1626,32 @@ export default function CsvViewer() {
 
                 {/* Table Footer Stats & Pagination controls */}
                 <div className="p-4 border-t border-gray-100 dark:border-gray-800/80 bg-gray-50/50 dark:bg-gray-900/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs font-semibold">
-                  
                   {/* Performance stats summary */}
                   <div className="flex flex-wrap items-center gap-4 text-gray-500 dark:text-gray-400">
                     <span className="flex items-center gap-1 text-xxs bg-gray-100 dark:bg-gray-800 px-2.5 py-1.5 rounded-xl border border-gray-200/50 dark:border-gray-700">
-                      Rows: <strong className="text-gray-850 dark:text-gray-200">{rows.length}</strong>
+                      Rows:{" "}
+                      <strong className="text-gray-850 dark:text-gray-200">
+                        {rows.length}
+                      </strong>
                     </span>
                     <span className="flex items-center gap-1 text-xxs bg-gray-100 dark:bg-gray-800 px-2.5 py-1.5 rounded-xl border border-gray-200/50 dark:border-gray-700">
-                      Columns: <strong className="text-gray-850 dark:text-gray-200">{headers.length}</strong>
+                      Columns:{" "}
+                      <strong className="text-gray-850 dark:text-gray-200">
+                        {headers.length}
+                      </strong>
                     </span>
                     {parsingTime > 0 && (
                       <span className="flex items-center gap-1 text-xxs bg-gray-100 dark:bg-gray-800 px-2.5 py-1.5 rounded-xl border border-gray-200/50 dark:border-gray-700">
-                        Parsed in: <strong className="text-gray-850 dark:text-gray-200">{parsingTime}ms</strong>
+                        Parsed in:{" "}
+                        <strong className="text-gray-850 dark:text-gray-200">
+                          {parsingTime}ms
+                        </strong>
                       </span>
                     )}
                   </div>
 
                   {/* Pagination controller */}
                   <div className="flex items-center gap-3.5 self-end">
-                    
                     {/* Rows per page selector */}
                     <div className="flex items-center gap-1.5 text-gray-500">
                       <span>Rows per page:</span>
@@ -1465,7 +1675,9 @@ export default function CsvViewer() {
                     {rowsPerPage !== -1 && (
                       <div className="flex items-center gap-1">
                         <button
-                          onClick={() => setCurrentPage(Math.max(safePage - 1, 1))}
+                          onClick={() =>
+                            setCurrentPage(Math.max(safePage - 1, 1))
+                          }
                           disabled={safePage === 1}
                           className="p-1.5 rounded-xl border border-gray-200 dark:border-gray-800 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                         >
@@ -1475,7 +1687,9 @@ export default function CsvViewer() {
                           Page {safePage} of {totalPages}
                         </span>
                         <button
-                          onClick={() => setCurrentPage(Math.min(safePage + 1, totalPages))}
+                          onClick={() =>
+                            setCurrentPage(Math.min(safePage + 1, totalPages))
+                          }
                           disabled={safePage === totalPages}
                           className="p-1.5 rounded-xl border border-gray-200 dark:border-gray-800 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                         >
@@ -1483,11 +1697,8 @@ export default function CsvViewer() {
                         </button>
                       </div>
                     )}
-
                   </div>
-
                 </div>
-
               </div>
             )}
 
@@ -1503,7 +1714,8 @@ export default function CsvViewer() {
                       Column-based Data Profiler
                     </h3>
                     <p className="text-xs text-gray-400 dark:text-gray-500 font-medium">
-                      Automatically inferred data types and basic statistics for each column in your dataset.
+                      Automatically inferred data types and basic statistics for
+                      each column in your dataset.
                     </p>
                   </div>
                 </div>
@@ -1516,16 +1728,26 @@ export default function CsvViewer() {
                     >
                       <div className="flex items-start justify-between">
                         <div className="truncate pr-2">
-                          <p className="text-xs text-gray-400 dark:text-gray-500 font-black uppercase tracking-wider">Column {idx + 1}</p>
-                          <h4 className="text-sm font-black text-gray-850 dark:text-gray-200 truncate">{col.name}</h4>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 font-black uppercase tracking-wider">
+                            Column {idx + 1}
+                          </p>
+                          <h4 className="text-sm font-black text-gray-850 dark:text-gray-200 truncate">
+                            {col.name}
+                          </h4>
                         </div>
-                        <span className={`px-2.5 py-1 text-xxs font-bold rounded-lg ${
-                          col.type === "Numeric" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
-                          : col.type === "Date" ? "bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
-                          : col.type === "Email" ? "bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300"
-                          : col.type === "Boolean" ? "bg-violet-100 text-violet-800 dark:bg-violet-950/40 dark:text-violet-300"
-                          : "bg-gray-200 text-gray-850 dark:bg-gray-800 dark:text-gray-300"
-                        }`}>
+                        <span
+                          className={`px-2.5 py-1 text-xxs font-bold rounded-lg ${
+                            col.type === "Numeric"
+                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                              : col.type === "Date"
+                                ? "bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                : col.type === "Email"
+                                  ? "bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300"
+                                  : col.type === "Boolean"
+                                    ? "bg-violet-100 text-violet-800 dark:bg-violet-950/40 dark:text-violet-300"
+                                    : "bg-gray-200 text-gray-850 dark:bg-gray-800 dark:text-gray-300"
+                          }`}
+                        >
                           {col.type}
                         </span>
                       </div>
@@ -1533,36 +1755,64 @@ export default function CsvViewer() {
                       {/* Stat Metrics List */}
                       <div className="space-y-2 border-t border-gray-200/50 dark:border-gray-800/50 pt-3 text-xs font-semibold">
                         <div className="flex justify-between">
-                          <span className="text-gray-400 dark:text-gray-500">Fill Rate</span>
-                          <span className="text-gray-700 dark:text-gray-300">{col.fillRate}%</span>
+                          <span className="text-gray-400 dark:text-gray-500">
+                            Fill Rate
+                          </span>
+                          <span className="text-gray-700 dark:text-gray-300">
+                            {col.fillRate}%
+                          </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400 dark:text-gray-500">Unique Values</span>
-                          <span className="text-gray-700 dark:text-gray-300">{col.uniqueCount}</span>
+                          <span className="text-gray-400 dark:text-gray-500">
+                            Unique Values
+                          </span>
+                          <span className="text-gray-700 dark:text-gray-300">
+                            {col.uniqueCount}
+                          </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400 dark:text-gray-500">Empty Cells</span>
-                          <span className="text-gray-750 dark:text-gray-300">{col.emptyCount}</span>
+                          <span className="text-gray-400 dark:text-gray-500">
+                            Empty Cells
+                          </span>
+                          <span className="text-gray-750 dark:text-gray-300">
+                            {col.emptyCount}
+                          </span>
                         </div>
 
                         {/* Numeric specific aggregations */}
                         {col.type === "Numeric" && (
                           <div className="space-y-2 border-t border-gray-200/30 dark:border-gray-800/30 pt-2 bg-emerald-500/5 p-2 rounded-xl border border-emerald-500/10">
                             <div className="flex justify-between">
-                              <span className="text-emerald-600/70 dark:text-emerald-400/60">Minimum</span>
-                              <span className="text-emerald-700 dark:text-emerald-450">{col.min}</span>
+                              <span className="text-emerald-600/70 dark:text-emerald-400/60">
+                                Minimum
+                              </span>
+                              <span className="text-emerald-700 dark:text-emerald-450">
+                                {col.min}
+                              </span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-emerald-600/70 dark:text-emerald-400/60">Maximum</span>
-                              <span className="text-emerald-700 dark:text-emerald-450">{col.max}</span>
+                              <span className="text-emerald-600/70 dark:text-emerald-400/60">
+                                Maximum
+                              </span>
+                              <span className="text-emerald-700 dark:text-emerald-450">
+                                {col.max}
+                              </span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-emerald-600/70 dark:text-emerald-400/60">Sum</span>
-                              <span className="text-emerald-750 dark:text-emerald-300">{col.sum}</span>
+                              <span className="text-emerald-600/70 dark:text-emerald-400/60">
+                                Sum
+                              </span>
+                              <span className="text-emerald-750 dark:text-emerald-300">
+                                {col.sum}
+                              </span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-emerald-600/70 dark:text-emerald-400/60">Average</span>
-                              <span className="text-emerald-750 dark:text-emerald-350">{col.avg}</span>
+                              <span className="text-emerald-600/70 dark:text-emerald-400/60">
+                                Average
+                              </span>
+                              <span className="text-emerald-750 dark:text-emerald-350">
+                                {col.avg}
+                              </span>
                             </div>
                           </div>
                         )}
@@ -1572,11 +1822,15 @@ export default function CsvViewer() {
                           <div className="space-y-2 border-t border-gray-200/30 dark:border-gray-800/30 pt-2 text-gray-500/90">
                             <div className="flex justify-between">
                               <span>Min length</span>
-                              <span className="text-gray-700 dark:text-gray-300">{col.minLength} chars</span>
+                              <span className="text-gray-700 dark:text-gray-300">
+                                {col.minLength} chars
+                              </span>
                             </div>
                             <div className="flex justify-between">
                               <span>Max length</span>
-                              <span className="text-gray-700 dark:text-gray-300">{col.maxLength} chars</span>
+                              <span className="text-gray-700 dark:text-gray-300">
+                                {col.maxLength} chars
+                              </span>
                             </div>
                           </div>
                         )}
@@ -1586,11 +1840,15 @@ export default function CsvViewer() {
                           <div className="space-y-2 border-t border-gray-200/30 dark:border-gray-800/30 pt-2 text-amber-600 dark:text-amber-400">
                             <div className="flex justify-between">
                               <span>Start Date</span>
-                              <span className="text-gray-700 dark:text-gray-300">{col.minDate}</span>
+                              <span className="text-gray-700 dark:text-gray-300">
+                                {col.minDate}
+                              </span>
                             </div>
                             <div className="flex justify-between">
                               <span>End Date</span>
-                              <span className="text-gray-700 dark:text-gray-300">{col.maxDate}</span>
+                              <span className="text-gray-700 dark:text-gray-300">
+                                {col.maxDate}
+                              </span>
                             </div>
                           </div>
                         )}
@@ -1604,41 +1862,54 @@ export default function CsvViewer() {
             {/* TAB CONTENT 3: VISUAL SVG CHART BUILDER */}
             {activeTab === "chart" && (
               <div className="p-6 space-y-6">
-                
                 {/* Axes Selectors Panel */}
                 <div className="bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-2xl p-5 shadow-sm space-y-4">
                   <div className="flex items-center gap-2">
                     <BarChart2 className="text-brandColor" size={18} />
-                    <h3 className="text-sm font-bold text-gray-800 dark:text-gray-200">SVG Chart Customizer</h3>
+                    <h3 className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                      SVG Chart Customizer
+                    </h3>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 text-xs">
-                    
                     {/* X-axis */}
                     <div className="space-y-1">
-                      <label className="font-bold text-gray-600 dark:text-gray-400">X-Axis Column (Label/Category)</label>
+                      <label className="font-bold text-gray-600 dark:text-gray-400">
+                        X-Axis Column (Label/Category)
+                      </label>
                       <select
                         className="w-full p-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:outline-none"
                         value={xAxisCol}
                         onChange={(e) => setXAxisCol(parseInt(e.target.value))}
                       >
                         {headers.map((h, i) => (
-                          <option key={i} value={i}>{h}</option>
+                          <option key={i} value={i}>
+                            {h}
+                          </option>
                         ))}
                       </select>
                     </div>
 
                     {/* Y-axis */}
                     <div className="space-y-1">
-                      <label className="font-bold text-gray-600 dark:text-gray-400">Y-Axis Column (Numeric value to sum)</label>
+                      <label className="font-bold text-gray-600 dark:text-gray-400">
+                        Y-Axis Column (Numeric value to sum)
+                      </label>
                       <select
                         className="w-full p-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:outline-none"
                         value={yAxisCol}
                         onChange={(e) => setYAxisCol(parseInt(e.target.value))}
                       >
                         {headers.map((h, i) => (
-                          <option key={i} value={i} disabled={columnProfiles[i]?.type !== "Numeric"}>
-                            {h} {columnProfiles[i]?.type !== "Numeric" ? "(Non-numeric)" : ""}
+                          <option
+                            key={i}
+                            value={i}
+                            disabled={columnProfiles[i]?.type !== "Numeric"}
+                          >
+                            {h}{" "}
+                            {columnProfiles[i]?.type !== "Numeric"
+                              ? "(Non-numeric)"
+                              : ""}
                           </option>
                         ))}
                       </select>
@@ -1646,7 +1917,9 @@ export default function CsvViewer() {
 
                     {/* Chart Type */}
                     <div className="space-y-1">
-                      <label className="font-bold text-gray-600 dark:text-gray-400">Visual Layout</label>
+                      <label className="font-bold text-gray-600 dark:text-gray-400">
+                        Visual Layout
+                      </label>
                       <div className="grid grid-cols-3 gap-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-0.5 rounded-xl">
                         <button
                           onClick={() => setChartType("bar")}
@@ -1681,7 +1954,6 @@ export default function CsvViewer() {
                         <span>Enable Color Gradients</span>
                       </label>
                     </div>
-
                   </div>
                 </div>
 
@@ -1689,32 +1961,105 @@ export default function CsvViewer() {
                 {chartData.length === 0 ? (
                   <div className="p-20 text-center border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-gray-400">
                     <BarChart2 className="mx-auto mb-2 opacity-30" size={32} />
-                    Invalid dataset coordinates. Select a Numeric Y-axis column to build charts.
+                    Invalid dataset coordinates. Select a Numeric Y-axis column
+                    to build charts.
                   </div>
                 ) : (
                   <div className="w-full flex flex-col items-center space-y-4">
-                    
                     <div className="w-full overflow-x-auto bg-gray-50 dark:bg-gray-950 rounded-3xl p-6 border border-gray-200 dark:border-gray-800 flex justify-center shadow-inner">
-                      
                       {/* SVG Canvas Graphic */}
-                      <svg width={chartSvgWidth} height={chartSvgHeight} className="overflow-visible select-none">
-                        
+                      <svg
+                        width={chartSvgWidth}
+                        height={chartSvgHeight}
+                        className="overflow-visible select-none"
+                      >
                         {/* Define Gradients */}
                         <defs>
-                          <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor={theme === "indigo" ? "#6366f1" : theme === "emerald" ? "#10b981" : theme === "violet" ? "#8b5cf6" : theme === "blue" ? "#3b82f6" : "#475569"} />
-                            <stop offset="100%" stopColor={theme === "indigo" ? "#4f46e5" : theme === "emerald" ? "#059669" : theme === "violet" ? "#7c3aed" : theme === "blue" ? "#2563eb" : "#1e293b"} stopOpacity={0.4} />
+                          <linearGradient
+                            id="barGrad"
+                            x1="0"
+                            y1="0"
+                            x2="0"
+                            y2="1"
+                          >
+                            <stop
+                              offset="0%"
+                              stopColor={
+                                theme === "indigo"
+                                  ? "#6366f1"
+                                  : theme === "emerald"
+                                    ? "#10b981"
+                                    : theme === "violet"
+                                      ? "#8b5cf6"
+                                      : theme === "blue"
+                                        ? "#3b82f6"
+                                        : "#475569"
+                              }
+                            />
+                            <stop
+                              offset="100%"
+                              stopColor={
+                                theme === "indigo"
+                                  ? "#4f46e5"
+                                  : theme === "emerald"
+                                    ? "#059669"
+                                    : theme === "violet"
+                                      ? "#7c3aed"
+                                      : theme === "blue"
+                                        ? "#2563eb"
+                                        : "#1e293b"
+                              }
+                              stopOpacity={0.4}
+                            />
                           </linearGradient>
-                          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor={theme === "indigo" ? "#6366f1" : theme === "emerald" ? "#10b981" : theme === "violet" ? "#8b5cf6" : theme === "blue" ? "#3b82f6" : "#475569"} stopOpacity={0.6} />
-                            <stop offset="100%" stopColor={theme === "indigo" ? "#4f46e5" : theme === "emerald" ? "#059669" : theme === "violet" ? "#7c3aed" : theme === "blue" ? "#2563eb" : "#1e293b"} stopOpacity={0.0} />
+                          <linearGradient
+                            id="areaGrad"
+                            x1="0"
+                            y1="0"
+                            x2="0"
+                            y2="1"
+                          >
+                            <stop
+                              offset="0%"
+                              stopColor={
+                                theme === "indigo"
+                                  ? "#6366f1"
+                                  : theme === "emerald"
+                                    ? "#10b981"
+                                    : theme === "violet"
+                                      ? "#8b5cf6"
+                                      : theme === "blue"
+                                        ? "#3b82f6"
+                                        : "#475569"
+                              }
+                              stopOpacity={0.6}
+                            />
+                            <stop
+                              offset="100%"
+                              stopColor={
+                                theme === "indigo"
+                                  ? "#4f46e5"
+                                  : theme === "emerald"
+                                    ? "#059669"
+                                    : theme === "violet"
+                                      ? "#7c3aed"
+                                      : theme === "blue"
+                                        ? "#2563eb"
+                                        : "#1e293b"
+                              }
+                              stopOpacity={0.0}
+                            />
                           </linearGradient>
                         </defs>
 
                         {/* Y-axis grid helper lines */}
                         {[0, 0.25, 0.5, 0.75, 1].map((ratio, idx) => {
-                          const y = chartPadding + (chartSvgHeight - chartPadding * 2) * (1 - ratio);
-                          const gridVal = (chartScale.maxVal * ratio).toFixed(0);
+                          const y =
+                            chartPadding +
+                            (chartSvgHeight - chartPadding * 2) * (1 - ratio);
+                          const gridVal = (chartScale.maxVal * ratio).toFixed(
+                            0,
+                          );
                           return (
                             <g key={idx}>
                               <line
@@ -1741,16 +2086,19 @@ export default function CsvViewer() {
 
                         {/* Chart Render paths (Bars, Lines, Areas) */}
                         {chartData.map((d, idx) => {
-                          const colWidth = (chartSvgWidth - chartPadding * 2) / chartData.length;
-                          const x = chartPadding + colWidth * idx + colWidth / 2;
+                          const colWidth =
+                            (chartSvgWidth - chartPadding * 2) /
+                            chartData.length;
+                          const x =
+                            chartPadding + colWidth * idx + colWidth / 2;
                           const heightRatio = d.value / chartScale.maxVal;
-                          const yHeight = (chartSvgHeight - chartPadding * 2) * heightRatio;
+                          const yHeight =
+                            (chartSvgHeight - chartPadding * 2) * heightRatio;
                           const y = chartSvgHeight - chartPadding - yHeight;
                           const barWidth = Math.min(50, colWidth * 0.6);
 
                           return (
                             <g key={idx} className="group/item">
-                              
                               {/* RENDER TYPE 1: BAR CHART */}
                               {chartType === "bar" && (
                                 <rect
@@ -1759,7 +2107,9 @@ export default function CsvViewer() {
                                   width={barWidth}
                                   height={yHeight}
                                   rx={4}
-                                  fill={chartGradient ? "url(#barGrad)" : "#6366f1"}
+                                  fill={
+                                    chartGradient ? "url(#barGrad)" : "#6366f1"
+                                  }
                                   className="transition-all duration-200 hover:opacity-85 hover:stroke-brandColor"
                                   strokeWidth={1}
                                 />
@@ -1768,21 +2118,31 @@ export default function CsvViewer() {
                               {/* RENDER TYPE 2: LINE CHART POINTS & CONNECTOR */}
                               {chartType === "line" && (
                                 <>
-                                  {idx < chartData.length - 1 && (() => {
-                                    const nextRatio = chartData[idx + 1].value / chartScale.maxVal;
-                                    const nextY = chartSvgHeight - chartPadding - (chartSvgHeight - chartPadding * 2) * nextRatio;
-                                    const nextX = chartPadding + colWidth * (idx + 1) + colWidth / 2;
-                                    return (
-                                      <line
-                                        x1={x}
-                                        y1={y}
-                                        x2={nextX}
-                                        y2={nextY}
-                                        className="stroke-indigo-500 dark:stroke-indigo-400"
-                                        strokeWidth={3.5}
-                                      />
-                                    );
-                                  })()}
+                                  {idx < chartData.length - 1 &&
+                                    (() => {
+                                      const nextRatio =
+                                        chartData[idx + 1].value /
+                                        chartScale.maxVal;
+                                      const nextY =
+                                        chartSvgHeight -
+                                        chartPadding -
+                                        (chartSvgHeight - chartPadding * 2) *
+                                          nextRatio;
+                                      const nextX =
+                                        chartPadding +
+                                        colWidth * (idx + 1) +
+                                        colWidth / 2;
+                                      return (
+                                        <line
+                                          x1={x}
+                                          y1={y}
+                                          x2={nextX}
+                                          y2={nextY}
+                                          className="stroke-indigo-500 dark:stroke-indigo-400"
+                                          strokeWidth={3.5}
+                                        />
+                                      );
+                                    })()}
                                   <circle
                                     cx={x}
                                     cy={y}
@@ -1796,27 +2156,37 @@ export default function CsvViewer() {
                               {/* RENDER TYPE 3: AREA CHART GLOW */}
                               {chartType === "area" && (
                                 <>
-                                  {idx < chartData.length - 1 && (() => {
-                                    const nextRatio = chartData[idx + 1].value / chartScale.maxVal;
-                                    const nextY = chartSvgHeight - chartPadding - (chartSvgHeight - chartPadding * 2) * nextRatio;
-                                    const nextX = chartPadding + colWidth * (idx + 1) + colWidth / 2;
-                                    return (
-                                      <g>
-                                        <path
-                                          d={`M ${x} ${y} L ${nextX} ${nextY} L ${nextX} ${chartSvgHeight - chartPadding} L ${x} ${chartSvgHeight - chartPadding} Z`}
-                                          fill="url(#areaGrad)"
-                                        />
-                                        <line
-                                          x1={x}
-                                          y1={y}
-                                          x2={nextX}
-                                          y2={nextY}
-                                          className="stroke-indigo-500 dark:stroke-indigo-400"
-                                          strokeWidth={2.5}
-                                        />
-                                      </g>
-                                    );
-                                  })()}
+                                  {idx < chartData.length - 1 &&
+                                    (() => {
+                                      const nextRatio =
+                                        chartData[idx + 1].value /
+                                        chartScale.maxVal;
+                                      const nextY =
+                                        chartSvgHeight -
+                                        chartPadding -
+                                        (chartSvgHeight - chartPadding * 2) *
+                                          nextRatio;
+                                      const nextX =
+                                        chartPadding +
+                                        colWidth * (idx + 1) +
+                                        colWidth / 2;
+                                      return (
+                                        <g>
+                                          <path
+                                            d={`M ${x} ${y} L ${nextX} ${nextY} L ${nextX} ${chartSvgHeight - chartPadding} L ${x} ${chartSvgHeight - chartPadding} Z`}
+                                            fill="url(#areaGrad)"
+                                          />
+                                          <line
+                                            x1={x}
+                                            y1={y}
+                                            x2={nextX}
+                                            y2={nextY}
+                                            className="stroke-indigo-500 dark:stroke-indigo-400"
+                                            strokeWidth={2.5}
+                                          />
+                                        </g>
+                                      );
+                                    })()}
                                   <circle
                                     cx={x}
                                     cy={y}
@@ -1836,7 +2206,9 @@ export default function CsvViewer() {
                                 fontSize="9.5"
                                 transform={`rotate(-15, ${x}, ${chartSvgHeight - chartPadding + 18})`}
                               >
-                                {d.label.length > 12 ? d.label.substring(0, 10) + ".." : d.label}
+                                {d.label.length > 12
+                                  ? d.label.substring(0, 10) + ".."
+                                  : d.label}
                               </text>
 
                               {/* Tooltip on Hover */}
@@ -1859,7 +2231,6 @@ export default function CsvViewer() {
                                   {d.label}: {d.value}
                                 </text>
                               </g>
-
                             </g>
                           );
                         })}
@@ -1873,17 +2244,21 @@ export default function CsvViewer() {
                           className="stroke-gray-300 dark:stroke-gray-700"
                           strokeWidth={2}
                         />
-
                       </svg>
                     </div>
 
                     {/* Expose SVG chart print download */}
                     <button
                       onClick={() => {
-                        const svgElement = document.querySelector(".w-full svg");
+                        const svgElement =
+                          document.querySelector(".w-full svg");
                         if (!svgElement) return;
-                        const svgString = new XMLSerializer().serializeToString(svgElement);
-                        const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+                        const svgString = new XMLSerializer().serializeToString(
+                          svgElement,
+                        );
+                        const svgBlob = new Blob([svgString], {
+                          type: "image/svg+xml;charset=utf-8",
+                        });
                         const svgUrl = URL.createObjectURL(svgBlob);
                         const downloadLink = document.createElement("a");
                         downloadLink.href = svgUrl;
@@ -1896,15 +2271,12 @@ export default function CsvViewer() {
                     >
                       <Download size={14} /> Download SVG Chart
                     </button>
-
                   </div>
                 )}
               </div>
             )}
-
           </motion.div>
         )}
-
       </div>
     </ToolPageShell>
   );

@@ -51,7 +51,6 @@ import {
   CopyButton,
   FaqAccordion,
   Field,
-  Hero,
   SectionCard,
   SliderRow,
   fieldClass,
@@ -78,12 +77,22 @@ const getIsServer = () => false;
 
 const FALLBACK = { r: 0, g: 0, b: 0, a: 1 };
 
-function ColorInput({ label, value, onChange, color, onPick, canEyeDrop, hint }) {
+function ColorInput({
+  label,
+  value,
+  onChange,
+  color,
+  onPick,
+  canEyeDrop,
+  hint,
+}) {
   const pickerValue = color ? toHex(color) : "#000000";
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/30">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{label}</span>
+        <span className="text-sm font-bold text-slate-700 dark:text-slate-300">
+          {label}
+        </span>
         {canEyeDrop && (
           <button
             type="button"
@@ -133,11 +142,15 @@ function ContrastPreview({ fg, bg, fontSize, fontWeight, label }) {
       style={{ backgroundColor: toHex(bg), color: toHex(fg) }}
     >
       <p className="text-sm font-semibold opacity-80">{label}</p>
-      <p className="mt-1 font-black leading-tight" style={{ fontSize: `${fontSize}px`, fontWeight }}>
+      <p
+        className="mt-1 font-black leading-tight"
+        style={{ fontSize: `${fontSize}px`, fontWeight }}
+      >
         The quick brown fox jumps over the lazy dog
       </p>
       <p className="mt-2 text-sm leading-relaxed" style={{ fontSize: "14px" }}>
-        Normal body copy at 14px. This is the size where contrast matters most for long reading sessions.
+        Normal body copy at 14px. This is the size where contrast matters most
+        for long reading sessions.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span
@@ -161,8 +174,12 @@ function SuggestionCard({ title, suggestion, onApply }) {
   if (!suggestion) {
     return (
       <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/30">
-        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{title}</p>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">No adjustment reaches this target.</p>
+        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+          {title}
+        </p>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          No adjustment reaches this target.
+        </p>
       </div>
     );
   }
@@ -173,13 +190,17 @@ function SuggestionCard({ title, suggestion, onApply }) {
       className="group w-full rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-violet-300 hover:bg-violet-50/50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-800 dark:hover:bg-violet-950/20"
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{title}</p>
+        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+          {title}
+        </p>
         <span
           className="h-6 w-6 rounded-md border border-slate-200 dark:border-slate-700"
           style={{ backgroundColor: suggestion.hex }}
         />
       </div>
-      <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-white">{suggestion.hex}</p>
+      <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-white">
+        {suggestion.hex}
+      </p>
       <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
         {formatRatio(suggestion.ratio)} · click to apply
       </p>
@@ -198,8 +219,13 @@ export default function ColorContrastChecker() {
   const [showVision, setShowVision] = useState(true);
   const [showLadder, setShowLadder] = useState(true);
 
-  const isClient = useSyncExternalStore(emptySubscribe, getIsClient, getIsServer);
-  const canEyeDrop = isClient && typeof window !== "undefined" && "EyeDropper" in window;
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getIsClient,
+    getIsServer,
+  );
+  const canEyeDrop =
+    isClient && typeof window !== "undefined" && "EyeDropper" in window;
 
   const fg = parseColor(fgInput);
   const bg = parseColor(bgInput);
@@ -212,8 +238,12 @@ export default function ColorContrastChecker() {
   const apca = valid ? apcaContrast(foreground, background) : 0;
   const apcaInfo = apcaUsage(apca);
   const checklist = ratio ? wcagChecklist(ratio, large) : [];
-  const foregroundSuggestions = valid ? suggestForeground(foreground, background, target) : null;
-  const backgroundSuggestion = valid ? suggestBackground(foreground, background, target) : null;
+  const foregroundSuggestions = valid
+    ? suggestForeground(foreground, background, target)
+    : null;
+  const backgroundSuggestion = valid
+    ? suggestBackground(foreground, background, target)
+    : null;
   const readable = valid ? readableTextOn(background) : null;
 
   useEffect(() => {
@@ -261,7 +291,10 @@ export default function ColorContrastChecker() {
       `Relative luminance (foreground): ${relativeLuminance(foreground).toFixed(4)}`,
       `Relative luminance (background): ${relativeLuminance(background).toFixed(4)}`,
       "",
-      ...checklist.map((item) => `${item.pass ? "PASS" : "FAIL"} · ${item.label} (needs ${item.threshold}:1)`),
+      ...checklist.map(
+        (item) =>
+          `${item.pass ? "PASS" : "FAIL"} · ${item.label} (needs ${item.threshold}:1)`,
+      ),
     ].join("\n");
     downloadText(report, "color-contrast-report.txt");
     toast.success("Contrast report downloaded.");
@@ -273,23 +306,7 @@ export default function ColorContrastChecker() {
   };
 
   return (
-    <div className="mx-auto w-full space-y-6 pb-12 lg:w-11/12">
-      <Hero
-        tone={TONE}
-        eyebrow="Accessibility color lab"
-        icon={Contrast}
-        title="Color Contrast Checker"
-        description="Test any text and background pair against WCAG 2.2 AA and AAA, preview real interface text, score APCA contrast, simulate color-vision deficiency and generate accessible color fixes without leaving your browser."
-        badges={[
-          "WCAG 2.2 AA & AAA",
-          "APCA Lc score",
-          "Automatic fixes",
-          "Color-vision simulation",
-          "Live text preview",
-          "Hex · RGB · HSL",
-        ]}
-      />
-
+    <div className="mx-auto w-full space-y-6">
       <div
         role="tablist"
         aria-label="Color contrast sections"
@@ -308,7 +325,10 @@ export default function ColorContrastChecker() {
                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             }`}
           >
-            <Icon className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+            <Icon
+              className="hidden h-4 w-4 shrink-0 sm:block"
+              aria-hidden="true"
+            />
             <span className="truncate">{label}</span>
           </button>
         ))}
@@ -355,17 +375,24 @@ export default function ColorContrastChecker() {
 
             {!valid && (
               <div className="mt-3">
-                <Callout tone="amber" variant="warning" title="Check the color values">
+                <Callout
+                  tone="amber"
+                  variant="warning"
+                  title="Check the color values"
+                >
                   {!fg && <span>Foreground is not valid. </span>}
                   {!bg && <span>Background is not valid. </span>}
-                  Use a hex value such as #1e293b, an rgb() value, an hsl() value or a named color.
+                  Use a hex value such as #1e293b, an rgb() value, an hsl()
+                  value or a named color.
                 </Callout>
               </div>
             )}
 
             <div className="mt-4">
               <div className="flex flex-wrap gap-2">
-                <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">Presets:</span>
+                <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  Presets:
+                </span>
                 {PRESET_PAIRS.map((preset) => (
                   <button
                     key={preset.label}
@@ -376,8 +403,14 @@ export default function ColorContrastChecker() {
                     }}
                     className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-bold text-slate-600 transition hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-violet-800 dark:hover:bg-violet-950/40 dark:hover:text-violet-300"
                   >
-                    <span className="h-3 w-3 rounded-full border border-slate-200" style={{ backgroundColor: preset.fg }} />
-                    <span className="h-3 w-3 rounded-full border border-slate-200" style={{ backgroundColor: preset.bg }} />
+                    <span
+                      className="h-3 w-3 rounded-full border border-slate-200"
+                      style={{ backgroundColor: preset.fg }}
+                    />
+                    <span
+                      className="h-3 w-3 rounded-full border border-slate-200"
+                      style={{ backgroundColor: preset.bg }}
+                    />
                     {preset.label}
                   </button>
                 ))}
@@ -394,7 +427,11 @@ export default function ColorContrastChecker() {
                 description="WCAG 2.2 ratio for the selected pair at the current text size and weight."
                 actions={
                   <>
-                    <CopyButton text={copyValuePair(foreground, background)} tone={TONE} label="Copy CSS" />
+                    <CopyButton
+                      text={copyValuePair(foreground, background)}
+                      tone={TONE}
+                      label="Copy CSS"
+                    />
                     <ActionButton icon={Download} onClick={copyReport}>
                       Report
                     </ActionButton>
@@ -403,29 +440,41 @@ export default function ColorContrastChecker() {
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/30">
-                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">WCAG contrast ratio</p>
+                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                      WCAG contrast ratio
+                    </p>
                     <p className="mt-1 text-4xl font-black tabular-nums tracking-tight text-slate-900 dark:text-white">
                       {ratio ? formatRatio(ratio) : "—"}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {grade && <Chip tone={grade.tone}>{grade.label}</Chip>}
-                      <Chip tone={large ? "amber" : "sky"}>{large ? "large text" : "normal text"}</Chip>
+                      <Chip tone={large ? "amber" : "sky"}>
+                        {large ? "large text" : "normal text"}
+                      </Chip>
                     </div>
                     <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                      {grade ? grade.detail : "Enter two valid colors to see the score."}
+                      {grade
+                        ? grade.detail
+                        : "Enter two valid colors to see the score."}
                     </p>
                   </div>
 
                   <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/30">
-                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">APCA Lc</p>
+                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                      APCA Lc
+                    </p>
                     <p className="mt-1 text-4xl font-black tabular-nums tracking-tight text-slate-900 dark:text-white">
                       {valid ? apca.toFixed(1) : "—"}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Chip tone={apcaInfo.tone}>{apcaInfo.label}</Chip>
-                      <Chip tone="sky">{apca < 0 ? "light on dark" : "dark on light"}</Chip>
+                      <Chip tone="sky">
+                        {apca < 0 ? "light on dark" : "dark on light"}
+                      </Chip>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{apcaInfo.detail}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                      {apcaInfo.detail}
+                    </p>
                   </div>
                 </div>
 
@@ -440,7 +489,9 @@ export default function ColorContrastChecker() {
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{item.label}</p>
+                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                          {item.label}
+                        </p>
                         {item.pass ? (
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                         ) : (
@@ -448,15 +499,23 @@ export default function ColorContrastChecker() {
                         )}
                       </div>
                       <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
-                        needs {item.threshold}:1 {item.pass ? "· pass" : "· fail"}
+                        needs {item.threshold}:1{" "}
+                        {item.pass ? "· pass" : "· fail"}
                       </p>
-                      <p className="mt-0.5 text-sm text-slate-400 dark:text-slate-500">{item.hint}</p>
+                      <p className="mt-0.5 text-sm text-slate-400 dark:text-slate-500">
+                        {item.hint}
+                      </p>
                     </div>
                   ))}
                 </div>
               </SectionCard>
 
-              <SectionCard tone={TONE} icon={Eye} title="Live preview" description="The same pair applied to real interface elements at 14px and at your selected size.">
+              <SectionCard
+                tone={TONE}
+                icon={Eye}
+                title="Live preview"
+                description="The same pair applied to real interface elements at 14px and at your selected size."
+              >
                 <ContrastPreview
                   fg={foreground}
                   bg={background}
@@ -468,7 +527,12 @@ export default function ColorContrastChecker() {
             </div>
 
             <div className="space-y-6 xl:col-span-5">
-              <SectionCard tone={TONE} icon={Target} title="Text requirements" description="Size and weight decide whether the large-text thresholds apply.">
+              <SectionCard
+                tone={TONE}
+                icon={Target}
+                title="Text requirements"
+                description="Size and weight decide whether the large-text thresholds apply."
+              >
                 <div className="space-y-4">
                   <SliderRow
                     tone={TONE}
@@ -482,11 +546,17 @@ export default function ColorContrastChecker() {
                     hint="WCAG treats 24px regular or 18.66px bold as large text."
                     onReset={() => setFontSize(18)}
                   />
-                  <Field label="Font weight" htmlFor="contrast-weight" hint="700 and above counts as bold">
+                  <Field
+                    label="Font weight"
+                    htmlFor="contrast-weight"
+                    hint="700 and above counts as bold"
+                  >
                     <select
                       id="contrast-weight"
                       value={fontWeight}
-                      onChange={(event) => setFontWeight(Number(event.target.value))}
+                      onChange={(event) =>
+                        setFontWeight(Number(event.target.value))
+                      }
                       className={fieldClass(false, TONE)}
                     >
                       <option value={400}>400 — regular</option>
@@ -496,9 +566,13 @@ export default function ColorContrastChecker() {
                       <option value={800}>800 — extrabold</option>
                     </select>
                   </Field>
-                  <div className={`rounded-xl border p-3 ${large ? "border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/20" : "border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/20"}`}>
+                  <div
+                    className={`rounded-xl border p-3 ${large ? "border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/20" : "border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/20"}`}
+                  >
                     <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                      {large ? "Large text thresholds apply" : "Normal text thresholds apply"}
+                      {large
+                        ? "Large text thresholds apply"
+                        : "Normal text thresholds apply"}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                       {large
@@ -515,10 +589,18 @@ export default function ColorContrastChecker() {
                     { label: "Foreground", color: foreground },
                     { label: "Background", color: background },
                   ].map((item) => (
-                    <div key={item.label} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/30">
+                    <div
+                      key={item.label}
+                      className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/30"
+                    >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{item.label}</p>
-                        <span className="h-6 w-10 rounded-md border border-slate-200 dark:border-slate-700" style={{ backgroundColor: toHex(item.color) }} />
+                        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                          {item.label}
+                        </p>
+                        <span
+                          className="h-6 w-10 rounded-md border border-slate-200 dark:border-slate-700"
+                          style={{ backgroundColor: toHex(item.color) }}
+                        />
                       </div>
                       <div className="mt-2 grid gap-1 font-mono text-sm text-slate-600 dark:text-slate-300">
                         <p>{toHex(item.color)}</p>
@@ -532,7 +614,9 @@ export default function ColorContrastChecker() {
                   ))}
                   {readable && (
                     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/30">
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Best text on this background</p>
+                      <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                        Best text on this background
+                      </p>
                       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                         {readable.hex} at {formatRatio(readable.ratio)}
                       </p>
@@ -541,10 +625,17 @@ export default function ColorContrastChecker() {
                 </div>
               </SectionCard>
 
-              <SectionCard tone={TONE} icon={Sparkles} title="Quick accessibility tips">
+              <SectionCard
+                tone={TONE}
+                icon={Sparkles}
+                title="Quick accessibility tips"
+              >
                 <ul className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   <li>• Aim for 4.5:1 for body text and 3:1 for large text.</li>
-                  <li>• Borders and icons also need 3:1 against their surroundings.</li>
+                  <li>
+                    • Borders and icons also need 3:1 against their
+                    surroundings.
+                  </li>
                   <li>• Never use color alone to communicate meaning.</li>
                   <li>• Check focus rings and disabled states separately.</li>
                   <li>• Test the final design in both light and dark mode.</li>
@@ -563,7 +654,11 @@ export default function ColorContrastChecker() {
             title="Find an accessible color"
             description="Choose a target ratio. The tool changes only lightness, keeping the hue and saturation of your palette."
             actions={
-              <ActionButton icon={RotateCcw} variant="ghost" onClick={() => setTarget(4.5)}>
+              <ActionButton
+                icon={RotateCcw}
+                variant="ghost"
+                onClick={() => setTarget(4.5)}
+              >
                 Reset target
               </ActionButton>
             }
@@ -586,9 +681,21 @@ export default function ColorContrastChecker() {
                   Adjust foreground · current {ratio ? formatRatio(ratio) : "—"}
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-3">
-                  <SuggestionCard title="Closest" suggestion={foregroundSuggestions?.nearest} onApply={applySuggestion} />
-                  <SuggestionCard title="Darker" suggestion={foregroundSuggestions?.darker} onApply={applySuggestion} />
-                  <SuggestionCard title="Lighter" suggestion={foregroundSuggestions?.lighter} onApply={applySuggestion} />
+                  <SuggestionCard
+                    title="Closest"
+                    suggestion={foregroundSuggestions?.nearest}
+                    onApply={applySuggestion}
+                  />
+                  <SuggestionCard
+                    title="Darker"
+                    suggestion={foregroundSuggestions?.darker}
+                    onApply={applySuggestion}
+                  />
+                  <SuggestionCard
+                    title="Lighter"
+                    suggestion={foregroundSuggestions?.lighter}
+                    onApply={applySuggestion}
+                  />
                 </div>
               </div>
               <div>
@@ -604,8 +711,8 @@ export default function ColorContrastChecker() {
                   }}
                 />
                 <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-sm leading-relaxed text-slate-500 dark:border-slate-800 dark:bg-slate-800/30 dark:text-slate-400">
-                  Suggestions preserve hue and saturation. If no lightness reaches the target, try a different hue or
-                  reduce the target.
+                  Suggestions preserve hue and saturation. If no lightness
+                  reaches the target, try a different hue or reduce the target.
                 </div>
               </div>
             </div>
@@ -618,31 +725,66 @@ export default function ColorContrastChecker() {
               title="Color-vision simulation"
               description="Approximate how the pair looks with protanopia, deuteranopia and tritanopia (Machado 2009)."
               actions={
-                <ActionButton icon={X} variant="ghost" onClick={() => setShowVision(false)}>
+                <ActionButton
+                  icon={X}
+                  variant="ghost"
+                  onClick={() => setShowVision(false)}
+                >
                   Hide
                 </ActionButton>
               }
             >
               <div className="grid gap-4 lg:grid-cols-3">
                 {COLOR_VISION_TYPES.map((type) => {
-                  const simulatedFg = simulateColorVision(foreground, type.value);
-                  const simulatedBg = simulateColorVision(background, type.value);
-                  const simulatedRatio = contrastRatio(simulatedFg, simulatedBg);
+                  const simulatedFg = simulateColorVision(
+                    foreground,
+                    type.value,
+                  );
+                  const simulatedBg = simulateColorVision(
+                    background,
+                    type.value,
+                  );
+                  const simulatedRatio = contrastRatio(
+                    simulatedFg,
+                    simulatedBg,
+                  );
                   return (
-                    <div key={type.value} className="rounded-2xl border border-slate-200 p-3.5 dark:border-slate-800">
+                    <div
+                      key={type.value}
+                      className="rounded-2xl border border-slate-200 p-3.5 dark:border-slate-800"
+                    >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-slate-900 dark:text-white">{type.label}</p>
-                        <Chip tone={simulatedRatio >= 4.5 ? "emerald" : simulatedRatio >= 3 ? "amber" : "rose"}>
+                        <p className="text-sm font-bold text-slate-900 dark:text-white">
+                          {type.label}
+                        </p>
+                        <Chip
+                          tone={
+                            simulatedRatio >= 4.5
+                              ? "emerald"
+                              : simulatedRatio >= 3
+                                ? "amber"
+                                : "rose"
+                          }
+                        >
                           {formatRatio(simulatedRatio)}
                         </Chip>
                       </div>
-                      <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{type.detail}</p>
+                      <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+                        {type.detail}
+                      </p>
                       <div
                         className="mt-3 rounded-xl p-3"
-                        style={{ backgroundColor: toHex(simulatedBg), color: toHex(simulatedFg) }}
+                        style={{
+                          backgroundColor: toHex(simulatedBg),
+                          color: toHex(simulatedFg),
+                        }}
                       >
-                        <p className="text-base font-bold">Readable text sample</p>
-                        <p className="mt-1 text-sm">Body copy at 14px on the simulated background.</p>
+                        <p className="text-base font-bold">
+                          Readable text sample
+                        </p>
+                        <p className="mt-1 text-sm">
+                          Body copy at 14px on the simulated background.
+                        </p>
                       </div>
                       <div className="mt-2 flex gap-2">
                         <span className="flex-1 rounded-lg border border-slate-200 px-2 py-1 text-center font-mono text-sm dark:border-slate-700">
@@ -657,7 +799,8 @@ export default function ColorContrastChecker() {
                 })}
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                Simulation is a guide, not a replacement for testing with assistive technology and real users.
+                Simulation is a guide, not a replacement for testing with
+                assistive technology and real users.
               </p>
             </SectionCard>
           )}
@@ -675,7 +818,11 @@ export default function ColorContrastChecker() {
               title="Background luminance ladder"
               description="The same hue at 10% lightness steps, with the current foreground. Use it to find a safe surface shade."
               actions={
-                <ActionButton icon={X} variant="ghost" onClick={() => setShowLadder(false)}>
+                <ActionButton
+                  icon={X}
+                  variant="ghost"
+                  onClick={() => setShowLadder(false)}
+                >
                   Hide
                 </ActionButton>
               }
@@ -683,7 +830,9 @@ export default function ColorContrastChecker() {
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
                 {luminanceLadder(background).map((hex, index) => {
                   const shade = parseColor(hex);
-                  const shadeRatio = shade ? contrastRatio(foreground, shade) : 0;
+                  const shadeRatio = shade
+                    ? contrastRatio(foreground, shade)
+                    : 0;
                   return (
                     <button
                       key={hex}
@@ -695,7 +844,9 @@ export default function ColorContrastChecker() {
                     >
                       <p className="text-sm font-black">{index * 10}%</p>
                       <p className="mt-6 font-mono text-sm">{hex}</p>
-                      <p className="text-sm font-bold">{formatRatio(shadeRatio)}</p>
+                      <p className="text-sm font-bold">
+                        {formatRatio(shadeRatio)}
+                      </p>
                     </button>
                   );
                 })}
@@ -715,8 +866,16 @@ export default function ColorContrastChecker() {
                 {copyValuePair(foreground, background)}
               </pre>
               <div className="mt-3 flex flex-wrap gap-2">
-                <CopyButton text={copyValuePair(foreground, background)} tone={TONE} label="Copy CSS variables" />
-                <CopyButton text={`background-color: ${toHex(background)}; color: ${toHex(foreground)};`} tone={TONE} label="Copy declaration" />
+                <CopyButton
+                  text={copyValuePair(foreground, background)}
+                  tone={TONE}
+                  label="Copy CSS variables"
+                />
+                <CopyButton
+                  text={`background-color: ${toHex(background)}; color: ${toHex(foreground)};`}
+                  tone={TONE}
+                  label="Copy declaration"
+                />
               </div>
             </SectionCard>
 
@@ -729,9 +888,16 @@ export default function ColorContrastChecker() {
                   ["3:1", "WCAG AA large text & UI"],
                   ["1:1", "No contrast — invisible"],
                 ].map(([value, label]) => (
-                  <div key={value} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/30">
-                    <span className="text-sm font-black tabular-nums text-slate-900 dark:text-white">{value}</span>
-                    <span className="text-sm text-slate-500 dark:text-slate-400">{label}</span>
+                  <div
+                    key={value}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/30"
+                  >
+                    <span className="text-sm font-black tabular-nums text-slate-900 dark:text-white">
+                      {value}
+                    </span>
+                    <span className="text-sm text-slate-500 dark:text-slate-400">
+                      {label}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -748,12 +914,18 @@ export default function ColorContrastChecker() {
                 (L1 + 0.05) / (L2 + 0.05)
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                L1 and L2 are relative luminances. Each sRGB channel is linearised before weighting: red 0.2126,
-                green 0.7152 and blue 0.0722.
+                L1 and L2 are relative luminances. Each sRGB channel is
+                linearised before weighting: red 0.2126, green 0.7152 and blue
+                0.0722.
               </p>
             </SectionCard>
 
-            <SectionCard tone={TONE} icon={Target} title="Thresholds at a glance" className="lg:col-span-2">
+            <SectionCard
+              tone={TONE}
+              icon={Target}
+              title="Thresholds at a glance"
+              className="lg:col-span-2"
+            >
               <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full min-w-[480px] border-collapse text-left text-sm">
                   <thead className="bg-slate-50 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
@@ -771,9 +943,15 @@ export default function ColorContrastChecker() {
                       ["Focus indicators", "3:1", "—"],
                     ].map(([content, aa, aaa]) => (
                       <tr key={content}>
-                        <td className="px-3.5 py-2.5 text-slate-700 dark:text-slate-200">{content}</td>
-                        <td className="px-3.5 py-2.5 font-bold text-slate-900 dark:text-white">{aa}</td>
-                        <td className="px-3.5 py-2.5 text-slate-500 dark:text-slate-400">{aaa}</td>
+                        <td className="px-3.5 py-2.5 text-slate-700 dark:text-slate-200">
+                          {content}
+                        </td>
+                        <td className="px-3.5 py-2.5 font-bold text-slate-900 dark:text-white">
+                          {aa}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-slate-500 dark:text-slate-400">
+                          {aaa}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -788,20 +966,32 @@ export default function ColorContrastChecker() {
                 Lc = f(text luminance, background luminance, polarity)
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                APCA models perceived lightness contrast instead of a raw ratio. It accounts for polarity — dark text
-                on a light background behaves differently from light text on a dark background — and returns a signed
-                Lc value. The draft guidance suggests |Lc| 75+ for body text and 60+ for large or bold text. APCA is
+                APCA models perceived lightness contrast instead of a raw ratio.
+                It accounts for polarity — dark text on a light background
+                behaves differently from light text on a dark background — and
+                returns a signed Lc value. The draft guidance suggests |Lc| 75+
+                for body text and 60+ for large or bold text. APCA is
                 informative today and is being developed for WCAG 3.
               </p>
             </SectionCard>
 
-            <SectionCard tone={TONE} icon={Eye} title="Designing beyond the ratio">
+            <SectionCard
+              tone={TONE}
+              icon={Eye}
+              title="Designing beyond the ratio"
+            >
               <ul className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                <li>• Contrast is necessary but not sufficient for readability.</li>
-                <li>• Avoid thin fonts and very small sizes on busy backgrounds.</li>
+                <li>
+                  • Contrast is necessary but not sufficient for readability.
+                </li>
+                <li>
+                  • Avoid thin fonts and very small sizes on busy backgrounds.
+                </li>
                 <li>• Give links a second cue such as an underline.</li>
                 <li>• Test hover, focus, active and disabled states.</li>
-                <li>• Check both themes if your interface supports dark mode.</li>
+                <li>
+                  • Check both themes if your interface supports dark mode.
+                </li>
                 <li>• Use tools and real user testing, not color alone.</li>
               </ul>
             </SectionCard>
@@ -809,20 +999,33 @@ export default function ColorContrastChecker() {
 
           <div className="grid gap-6 lg:grid-cols-3">
             <Callout tone={TONE} variant="tip" title="Start with content">
-              Pick text and background colors from your brand, then adjust the lighter or darker shade until the
-              ratio passes. The Fix tab does this automatically.
+              Pick text and background colors from your brand, then adjust the
+              lighter or darker shade until the ratio passes. The Fix tab does
+              this automatically.
             </Callout>
-            <Callout tone="amber" variant="warning" title="Large text is not a loophole">
-              3:1 is allowed for large text because size improves legibility, but body copy and form labels still
-              need 4.5:1.
+            <Callout
+              tone="amber"
+              variant="warning"
+              title="Large text is not a loophole"
+            >
+              3:1 is allowed for large text because size improves legibility,
+              but body copy and form labels still need 4.5:1.
             </Callout>
-            <Callout tone="emerald" variant="success" title="One pair at a time">
-              Check every foreground/background combination that appears in the interface, including muted text,
-              placeholders and borders.
+            <Callout
+              tone="emerald"
+              variant="success"
+              title="One pair at a time"
+            >
+              Check every foreground/background combination that appears in the
+              interface, including muted text, placeholders and borders.
             </Callout>
           </div>
 
-          <FaqAccordion items={COLOR_CONTRAST_FAQS} tone={TONE} title="Color contrast questions, answered" />
+          <FaqAccordion
+            items={COLOR_CONTRAST_FAQS}
+            tone={TONE}
+            title="Color contrast questions, answered"
+          />
         </div>
       )}
     </div>

@@ -26,7 +26,7 @@ import {
   Instagram,
   Youtube,
   Linkedin,
-  FileSpreadsheet
+  FileSpreadsheet,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 import { toast } from "sonner";
@@ -40,10 +40,20 @@ const SOCIAL_PRESETS = [
     presets: [
       { name: "Square Post (1:1)", width: 1080, height: 1080, ratio: "1:1" },
       { name: "Portrait Post (4:5)", width: 1080, height: 1350, ratio: "4:5" },
-      { name: "Landscape Post (1.91:1)", width: 1080, height: 566, ratio: "1.91:1" },
-      { name: "Instagram Story (9:16)", width: 1080, height: 1920, ratio: "9:16" },
+      {
+        name: "Landscape Post (1.91:1)",
+        width: 1080,
+        height: 566,
+        ratio: "1.91:1",
+      },
+      {
+        name: "Instagram Story (9:16)",
+        width: 1080,
+        height: 1920,
+        ratio: "9:16",
+      },
       { name: "Profile Photo (1:1)", width: 320, height: 320, ratio: "1:1" },
-    ]
+    ],
   },
   {
     platform: "YouTube",
@@ -52,19 +62,39 @@ const SOCIAL_PRESETS = [
     presets: [
       { name: "Thumbnail (16:9)", width: 1280, height: 720, ratio: "16:9" },
       { name: "Banner Image", width: 2560, height: 1440, ratio: "16:9" },
-      { name: "Channel Profile Picture (1:1)", width: 800, height: 800, ratio: "1:1" },
-    ]
+      {
+        name: "Channel Profile Picture (1:1)",
+        width: 800,
+        height: 800,
+        ratio: "1:1",
+      },
+    ],
   },
   {
     platform: "Facebook",
     icon: Facebook,
     color: "from-blue-600 to-blue-700",
     presets: [
-      { name: "Post Image (1.91:1)", width: 1200, height: 630, ratio: "1.91:1" },
-      { name: "Cover Photo (820x312)", width: 820, height: 312, ratio: "2.63:1" },
+      {
+        name: "Post Image (1.91:1)",
+        width: 1200,
+        height: 630,
+        ratio: "1.91:1",
+      },
+      {
+        name: "Cover Photo (820x312)",
+        width: 820,
+        height: 312,
+        ratio: "2.63:1",
+      },
       { name: "Story (9:16)", width: 1080, height: 1920, ratio: "9:16" },
-      { name: "Page Profile Picture (1:1)", width: 180, height: 180, ratio: "1:1" },
-    ]
+      {
+        name: "Page Profile Picture (1:1)",
+        width: 180,
+        height: 180,
+        ratio: "1:1",
+      },
+    ],
   },
   {
     platform: "Twitter / X",
@@ -74,18 +104,28 @@ const SOCIAL_PRESETS = [
       { name: "Post Image (16:9)", width: 1600, height: 900, ratio: "16:9" },
       { name: "Header Photo (3:1)", width: 1500, height: 500, ratio: "3:1" },
       { name: "Profile Photo (1:1)", width: 400, height: 400, ratio: "1:1" },
-    ]
+    ],
   },
   {
     platform: "LinkedIn",
     icon: Linkedin,
     color: "from-blue-700 to-blue-800",
     presets: [
-      { name: "Post Image (1.91:1)", width: 1200, height: 627, ratio: "1.91:1" },
+      {
+        name: "Post Image (1.91:1)",
+        width: 1200,
+        height: 627,
+        ratio: "1.91:1",
+      },
       { name: "Profile Banner (4:1)", width: 1584, height: 396, ratio: "4:1" },
       { name: "Profile Photo (1:1)", width: 400, height: 400, ratio: "1:1" },
-      { name: "Company Cover (1128x191)", width: 1128, height: 191, ratio: "5.9:1" },
-    ]
+      {
+        name: "Company Cover (1128x191)",
+        width: 1128,
+        height: 191,
+        ratio: "5.9:1",
+      },
+    ],
   },
   {
     platform: "Pinterest",
@@ -94,8 +134,8 @@ const SOCIAL_PRESETS = [
     presets: [
       { name: "Standard Pin (2:3)", width: 1000, height: 1500, ratio: "2:3" },
       { name: "Profile Photo (1:1)", width: 165, height: 165, ratio: "1:1" },
-    ]
-  }
+    ],
+  },
 ];
 
 export default function ImageResizer() {
@@ -107,7 +147,7 @@ export default function ImageResizer() {
     type: "",
     width: 0,
     height: 0,
-    aspectRatio: 1
+    aspectRatio: 1,
   });
 
   // Resizing options
@@ -124,7 +164,7 @@ export default function ImageResizer() {
   const [customBgColor, setCustomBgColor] = useState("#ffffff");
   const [outputFormat, setOutputFormat] = useState("original"); // "original" | "png" | "jpeg" | "webp"
   const [quality, setQuality] = useState(90);
-  
+
   // Transformations
   const [rotation, setRotation] = useState(0); // 0 | 90 | 180 | 270
   const [flipH, setFlipH] = useState(false);
@@ -133,7 +173,7 @@ export default function ImageResizer() {
   // Processing status
   const [isProcessing, setIsProcessing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  
+
   // DOM References
   const fileInputRef = useRef(null);
   const imgRef = useRef(null);
@@ -163,19 +203,19 @@ export default function ImageResizer() {
 
     setIsProcessing(true);
     const objectUrl = URL.createObjectURL(file);
-    
+
     const img = new Image();
     img.onload = () => {
       setImageFile(file);
       setImageSrc(objectUrl);
-      
+
       const meta = {
         name: file.name,
         size: file.size,
         type: file.type.split("/")[1]?.toUpperCase() || "UNKNOWN",
         width: img.naturalWidth,
         height: img.naturalHeight,
-        aspectRatio: img.naturalWidth / img.naturalHeight
+        aspectRatio: img.naturalWidth / img.naturalHeight,
       };
       setImageMeta(meta);
 
@@ -184,12 +224,12 @@ export default function ImageResizer() {
       setTargetHeight(img.naturalHeight.toString());
       setPercentage(100);
       setResizeUnit("px");
-      
+
       // Reset transformations
       setRotation(0);
       setFlipH(false);
       setFlipV(false);
-      
+
       setIsProcessing(false);
       toast.success("Image loaded successfully!");
     };
@@ -229,8 +269,10 @@ export default function ImageResizer() {
       // Calculate height based on current transformations
       // If rotated 90 or 270 deg, aspect ratio is inverted
       const isRotated = rotation === 90 || rotation === 270;
-      const currentRatio = isRotated ? 1 / imageMeta.aspectRatio : imageMeta.aspectRatio;
-      
+      const currentRatio = isRotated
+        ? 1 / imageMeta.aspectRatio
+        : imageMeta.aspectRatio;
+
       const newHeight = Math.round(parseFloat(val) / currentRatio);
       setTargetHeight(isNaN(newHeight) ? "" : newHeight.toString());
     }
@@ -242,7 +284,9 @@ export default function ImageResizer() {
 
     if (lockAspectRatio && imageMeta.aspectRatio) {
       const isRotated = rotation === 90 || rotation === 270;
-      const currentRatio = isRotated ? 1 / imageMeta.aspectRatio : imageMeta.aspectRatio;
+      const currentRatio = isRotated
+        ? 1 / imageMeta.aspectRatio
+        : imageMeta.aspectRatio;
 
       const newWidth = Math.round(parseFloat(val) * currentRatio);
       setTargetWidth(isNaN(newWidth) ? "" : newWidth.toString());
@@ -290,7 +334,9 @@ export default function ImageResizer() {
     setLockAspectRatio(false); // Disable lock to allow custom preset dimensions
     setTargetWidth(preset.width.toString());
     setTargetHeight(preset.height.toString());
-    toast.success(`Preset "${preset.name}" applied: ${preset.width}x${preset.height}`);
+    toast.success(
+      `Preset "${preset.name}" applied: ${preset.width}x${preset.height}`,
+    );
   };
 
   // Reset tool state
@@ -303,7 +349,7 @@ export default function ImageResizer() {
       type: "",
       width: 0,
       height: 0,
-      aspectRatio: 1
+      aspectRatio: 1,
     });
     setTargetWidth("");
     setTargetHeight("");
@@ -430,7 +476,7 @@ export default function ImageResizer() {
         // Step 3: Export format and download
         let exportFormat = "image/png";
         let extension = "png";
-        
+
         if (outputFormat === "png") {
           exportFormat = "image/png";
           extension = "png";
@@ -445,7 +491,10 @@ export default function ImageResizer() {
           const origType = imageFile.type;
           if (["image/jpeg", "image/png", "image/webp"].includes(origType)) {
             exportFormat = origType;
-            extension = origType.split("/")[1] === "jpeg" ? "jpg" : origType.split("/")[1];
+            extension =
+              origType.split("/")[1] === "jpeg"
+                ? "jpg"
+                : origType.split("/")[1];
           } else {
             // fallback
             exportFormat = "image/png";
@@ -455,10 +504,12 @@ export default function ImageResizer() {
 
         const qVal = quality / 100;
         const dataUrl = finalCanvas.toDataURL(exportFormat, qVal);
-        
+
         // Trigger download
         const link = document.createElement("a");
-        const originalBaseName = imageMeta.name.substring(0, imageMeta.name.lastIndexOf(".")) || imageMeta.name;
+        const originalBaseName =
+          imageMeta.name.substring(0, imageMeta.name.lastIndexOf(".")) ||
+          imageMeta.name;
         link.download = `${originalBaseName}_resized_${w}x${h}.${extension}`;
         link.href = dataUrl;
         document.body.appendChild(link);
@@ -491,18 +542,7 @@ export default function ImageResizer() {
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-6xl" className="py-6 px-4">
-      {/* Header Info */}
-      <div className="text-center mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white flex items-center justify-center gap-2">
-          <ImageIcon className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
-          Image Resizer
-        </h1>
-        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-xl mx-auto">
-          Professionally resize, crop, rotate and convert your images. All operations run 100% in your browser for absolute privacy and maximum speed.
-        </p>
-      </div>
-
+    <ToolPageShell widthClassName="max-w-6xl" className="py-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Image Upload & Preview (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
@@ -579,7 +619,7 @@ export default function ImageResizer() {
                     transform: `rotate(${rotation}deg) scaleX(${flipH ? -1 : 1}) scaleY(${flipV ? -1 : 1})`,
                     transition: "transform 0.3s ease",
                     maxHeight: "350px",
-                    objectFit: "contain"
+                    objectFit: "contain",
                   }}
                   className="rounded shadow-sm max-w-full"
                 />
@@ -645,7 +685,6 @@ export default function ImageResizer() {
         {/* Right Column: Settings & Configuration (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm space-y-6">
-            
             {/* Dimensions Section */}
             <div>
               <div className="flex justify-between items-center mb-3">
@@ -711,7 +750,11 @@ export default function ImageResizer() {
                           ? "bg-indigo-50 border-indigo-200 text-indigo-600 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-400"
                           : "bg-gray-50 border-gray-200 text-gray-400 dark:bg-gray-900 dark:border-gray-700 hover:text-gray-600"
                       }`}
-                      title={lockAspectRatio ? "Unlock aspect ratio" : "Lock aspect ratio"}
+                      title={
+                        lockAspectRatio
+                          ? "Unlock aspect ratio"
+                          : "Lock aspect ratio"
+                      }
                     >
                       {lockAspectRatio ? (
                         <Lock className="w-4 h-4" />
@@ -752,7 +795,9 @@ export default function ImageResizer() {
                     max="200"
                     disabled={!imageSrc}
                     value={percentage}
-                    onChange={(e) => handlePercentageChange(parseInt(e.target.value))}
+                    onChange={(e) =>
+                      handlePercentageChange(parseInt(e.target.value))
+                    }
                     className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-600 dark:accent-indigo-400 disabled:opacity-50"
                   />
                   <div className="grid grid-cols-4 gap-2">
@@ -782,14 +827,16 @@ export default function ImageResizer() {
                 <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 Social Media Presets
               </h3>
-              
+
               <div className="space-y-3 max-h-[220px] overflow-y-auto pr-1 border border-gray-100 dark:border-gray-700 rounded-xl p-3 bg-gray-50/50 dark:bg-gray-900/30">
                 {SOCIAL_PRESETS.map((group) => {
                   const PlatformIcon = group.icon;
                   return (
                     <div key={group.platform} className="space-y-1.5">
                       <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
-                        <span className={`p-1 rounded text-white bg-gradient-to-tr ${group.color}`}>
+                        <span
+                          className={`p-1 rounded text-white bg-gradient-to-tr ${group.color}`}
+                        >
                           <PlatformIcon className="w-3.5 h-3.5" />
                         </span>
                         {group.platform}
@@ -838,7 +885,9 @@ export default function ImageResizer() {
 
               <div
                 className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                  showAdvanced ? "max-h-[800px] border-t border-gray-150 dark:border-gray-700 p-4 space-y-5" : "max-h-0"
+                  showAdvanced
+                    ? "max-h-[800px] border-t border-gray-150 dark:border-gray-700 p-4 space-y-5"
+                    : "max-h-0"
                 }`}
               >
                 {/* Scale Mode */}
@@ -848,9 +897,21 @@ export default function ImageResizer() {
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     {[
-                      { id: "fill", name: "Fill & Crop", desc: "Zoom & crop center" },
-                      { id: "fit", name: "Fit (Pad)", desc: "Maintain ratio with margins" },
-                      { id: "stretch", name: "Stretch", desc: "Forced exact sizes" }
+                      {
+                        id: "fill",
+                        name: "Fill & Crop",
+                        desc: "Zoom & crop center",
+                      },
+                      {
+                        id: "fit",
+                        name: "Fit (Pad)",
+                        desc: "Maintain ratio with margins",
+                      },
+                      {
+                        id: "stretch",
+                        name: "Stretch",
+                        desc: "Forced exact sizes",
+                      },
                     ].map((mode) => (
                       <button
                         key={mode.id}
@@ -862,7 +923,9 @@ export default function ImageResizer() {
                             : "bg-white dark:bg-gray-800 border-gray-250 dark:border-gray-700 hover:bg-gray-50"
                         }`}
                       >
-                        <span className="text-[12px] sm:text-[13px] font-semibold block">{mode.name}</span>
+                        <span className="text-[12px] sm:text-[13px] font-semibold block">
+                          {mode.name}
+                        </span>
                         <span className="text-[10px] sm:text-[11px] text-gray-400 block mt-0.5 leading-tight">
                           {mode.desc}
                         </span>
@@ -945,7 +1008,7 @@ export default function ImageResizer() {
                       { id: "original", name: "Original" },
                       { id: "png", name: "PNG" },
                       { id: "jpeg", name: "JPEG" },
-                      { id: "webp", name: "WebP" }
+                      { id: "webp", name: "WebP" },
                     ].map((fmt) => (
                       <button
                         key={fmt.id}
@@ -964,7 +1027,11 @@ export default function ImageResizer() {
                 </div>
 
                 {/* Compression Quality Slider */}
-                {(outputFormat === "jpeg" || outputFormat === "webp" || (outputFormat === "original" && imageFile && ["image/jpeg", "image/webp"].includes(imageFile.type))) && (
+                {(outputFormat === "jpeg" ||
+                  outputFormat === "webp" ||
+                  (outputFormat === "original" &&
+                    imageFile &&
+                    ["image/jpeg", "image/webp"].includes(imageFile.type))) && (
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
                       <label className="text-[12px] sm:text-[13px] font-semibold text-gray-600 dark:text-gray-400">
@@ -983,7 +1050,8 @@ export default function ImageResizer() {
                       className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-600 dark:accent-indigo-400"
                     />
                     <p className="text-[11px] sm:text-[12px] text-gray-400">
-                      Lower quality results in smaller file sizes, higher quality preserves details.
+                      Lower quality results in smaller file sizes, higher
+                      quality preserves details.
                     </p>
                   </div>
                 )}
@@ -1009,7 +1077,6 @@ export default function ImageResizer() {
                 </>
               )}
             </button>
-
           </div>
         </div>
       </div>
@@ -1022,16 +1089,35 @@ export default function ImageResizer() {
         </h3>
         <div className="grid md:grid-cols-3 gap-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
           <div className="space-y-1">
-            <span className="font-semibold text-gray-800 dark:text-gray-300 block">Aspect Ratio Lock</span>
-            <p>Keep the lock closed to prevent stretching/distortion. If you must set exact different dimensions, choose Fill & Crop or Fit (Pad) under Advanced Options.</p>
+            <span className="font-semibold text-gray-800 dark:text-gray-300 block">
+              Aspect Ratio Lock
+            </span>
+            <p>
+              Keep the lock closed to prevent stretching/distortion. If you must
+              set exact different dimensions, choose Fill & Crop or Fit (Pad)
+              under Advanced Options.
+            </p>
           </div>
           <div className="space-y-1">
-            <span className="font-semibold text-gray-800 dark:text-gray-300 block">Scaling Modes</span>
-            <p><strong>Fill & Crop</strong> is perfect for social media posts where you want the photo to fill the exact size without black borders. <strong>Fit (Pad)</strong> ensures no parts of the photo are cut off.</p>
+            <span className="font-semibold text-gray-800 dark:text-gray-300 block">
+              Scaling Modes
+            </span>
+            <p>
+              <strong>Fill & Crop</strong> is perfect for social media posts
+              where you want the photo to fill the exact size without black
+              borders. <strong>Fit (Pad)</strong> ensures no parts of the photo
+              are cut off.
+            </p>
           </div>
           <div className="space-y-1">
-            <span className="font-semibold text-gray-800 dark:text-gray-300 block">Optimizing Output</span>
-            <p>Convert PNGs with heavy graphics to WebP or JPEG with 80-90% quality to dramatically reduce web payload sizes without noticeable losses.</p>
+            <span className="font-semibold text-gray-800 dark:text-gray-300 block">
+              Optimizing Output
+            </span>
+            <p>
+              Convert PNGs with heavy graphics to WebP or JPEG with 80-90%
+              quality to dramatically reduce web payload sizes without
+              noticeable losses.
+            </p>
           </div>
         </div>
       </div>

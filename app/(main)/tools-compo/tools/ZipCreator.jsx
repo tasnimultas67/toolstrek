@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import JSZip from "jszip";
 import ToolPageShell from "../ToolPageShell";
 import { toast } from "sonner";
@@ -51,7 +57,7 @@ import {
   Cpu,
   HelpCircle,
   Edit3,
-  ExternalLink
+  ExternalLink,
 } from "lucide-react";
 
 // Formatting helpers
@@ -60,7 +66,7 @@ function formatBytes(bytes) {
   const units = ["B", "KB", "MB", "GB", "TB"];
   const index = Math.min(
     Math.floor(Math.log(bytes) / Math.log(1024)),
-    units.length - 1
+    units.length - 1,
   );
   const value = bytes / 1024 ** index;
   return `${value.toFixed(value >= 10 || index === 0 ? 0 : 2)} ${units[index]}`;
@@ -73,28 +79,96 @@ function formatDuration(ms) {
 
 function getFileCategory(filename) {
   const ext = filename.split(".").pop()?.toLowerCase() || "";
-  if (["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "ico", "avif"].includes(ext)) {
-    return { name: "Image", color: "text-amber-500 bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/40", icon: FileImage };
+  if (
+    ["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "ico", "avif"].includes(
+      ext,
+    )
+  ) {
+    return {
+      name: "Image",
+      color:
+        "text-amber-500 bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/40",
+      icon: FileImage,
+    };
   }
   if (["pdf", "doc", "docx", "txt", "rtf", "odt", "md"].includes(ext)) {
-    return { name: "Document", color: "text-blue-500 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800/40", icon: FileText };
+    return {
+      name: "Document",
+      color:
+        "text-blue-500 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800/40",
+      icon: FileText,
+    };
   }
-  if (["js", "jsx", "ts", "tsx", "html", "css", "json", "py", "java", "cpp", "c", "cs", "php", "rb", "go", "rs", "sql", "sh", "yml", "yaml", "xml"].includes(ext)) {
-    return { name: "Code", color: "text-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/40", icon: FileCode };
+  if (
+    [
+      "js",
+      "jsx",
+      "ts",
+      "tsx",
+      "html",
+      "css",
+      "json",
+      "py",
+      "java",
+      "cpp",
+      "c",
+      "cs",
+      "php",
+      "rb",
+      "go",
+      "rs",
+      "sql",
+      "sh",
+      "yml",
+      "yaml",
+      "xml",
+    ].includes(ext)
+  ) {
+    return {
+      name: "Code",
+      color:
+        "text-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/40",
+      icon: FileCode,
+    };
   }
   if (["mp3", "wav", "ogg", "flac", "aac", "m4a"].includes(ext)) {
-    return { name: "Audio", color: "text-purple-500 bg-purple-50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800/40", icon: FileAudio };
+    return {
+      name: "Audio",
+      color:
+        "text-purple-500 bg-purple-50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800/40",
+      icon: FileAudio,
+    };
   }
   if (["mp4", "webm", "mkv", "mov", "avi", "wmv"].includes(ext)) {
-    return { name: "Video", color: "text-rose-500 bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/40", icon: FileVideo };
+    return {
+      name: "Video",
+      color:
+        "text-rose-500 bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/40",
+      icon: FileVideo,
+    };
   }
   if (["csv", "xlsx", "xls", "tsv", "ods"].includes(ext)) {
-    return { name: "Spreadsheet", color: "text-teal-500 bg-teal-50 dark:bg-teal-950/30 border-teal-200 dark:border-teal-800/40", icon: FileSpreadsheet };
+    return {
+      name: "Spreadsheet",
+      color:
+        "text-teal-500 bg-teal-50 dark:bg-teal-950/30 border-teal-200 dark:border-teal-800/40",
+      icon: FileSpreadsheet,
+    };
   }
   if (["zip", "rar", "7z", "tar", "gz"].includes(ext)) {
-    return { name: "Archive", color: "text-orange-500 bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800/40", icon: FolderArchive };
+    return {
+      name: "Archive",
+      color:
+        "text-orange-500 bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800/40",
+      icon: FolderArchive,
+    };
   }
-  return { name: "Other", color: "text-slate-500 bg-slate-50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-700/40", icon: File };
+  return {
+    name: "Other",
+    color:
+      "text-slate-500 bg-slate-50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-700/40",
+    icon: File,
+  };
 }
 
 // Read entry recursively from drag & drop FileSystem API
@@ -103,26 +177,41 @@ async function readFileSystemEntry(entry, currentPath = "") {
     return new Promise((resolve) => {
       entry.file(
         (file) => {
-          const relativePath = currentPath ? `${currentPath}/${file.name}` : file.name;
-          resolve([{ file, path: relativePath, size: file.size, lastModified: file.lastModified }]);
+          const relativePath = currentPath
+            ? `${currentPath}/${file.name}`
+            : file.name;
+          resolve([
+            {
+              file,
+              path: relativePath,
+              size: file.size,
+              lastModified: file.lastModified,
+            },
+          ]);
         },
-        () => resolve([])
+        () => resolve([]),
       );
     });
   } else if (entry.isDirectory) {
     const dirReader = entry.createReader();
     const readAllEntries = async () => {
       const all = [];
-      let batch = await new Promise((resolve) => dirReader.readEntries(resolve, () => resolve([])));
+      let batch = await new Promise((resolve) =>
+        dirReader.readEntries(resolve, () => resolve([])),
+      );
       while (batch && batch.length > 0) {
         all.push(...batch);
-        batch = await new Promise((resolve) => dirReader.readEntries(resolve, () => resolve([])));
+        batch = await new Promise((resolve) =>
+          dirReader.readEntries(resolve, () => resolve([])),
+        );
       }
       return all;
     };
     const entries = await readAllEntries();
     const subPath = currentPath ? `${currentPath}/${entry.name}` : entry.name;
-    const nested = await Promise.all(entries.map((e) => readFileSystemEntry(e, subPath)));
+    const nested = await Promise.all(
+      entries.map((e) => readFileSystemEntry(e, subPath)),
+    );
     return nested.flat();
   }
   return [];
@@ -135,7 +224,8 @@ const COMPRESSION_LEVELS = [
     level: 0,
     type: "STORE",
     badge: "0% CPU",
-    description: "Fastest. Packs files instantly without recompressing. Ideal for already compressed photos, videos & mp3s."
+    description:
+      "Fastest. Packs files instantly without recompressing. Ideal for already compressed photos, videos & mp3s.",
   },
   {
     id: "FAST",
@@ -143,7 +233,8 @@ const COMPRESSION_LEVELS = [
     level: 1,
     type: "DEFLATE",
     badge: "Fast",
-    description: "Lightweight compression with minimum CPU processing time. Great for large batches of text and docs."
+    description:
+      "Lightweight compression with minimum CPU processing time. Great for large batches of text and docs.",
   },
   {
     id: "BALANCED",
@@ -151,7 +242,8 @@ const COMPRESSION_LEVELS = [
     level: 6,
     type: "DEFLATE",
     badge: "Optimal",
-    description: "Balanced setting for excellent compression ratio and fast speed. Recommended for general daily use."
+    description:
+      "Balanced setting for excellent compression ratio and fast speed. Recommended for general daily use.",
   },
   {
     id: "MAXIMUM",
@@ -159,13 +251,14 @@ const COMPRESSION_LEVELS = [
     level: 9,
     type: "DEFLATE",
     badge: "Max Save",
-    description: "Deepest deflate compression algorithm. Squeezes maximum byte reduction for code, logs, and documents."
-  }
+    description:
+      "Deepest deflate compression algorithm. Squeezes maximum byte reduction for code, logs, and documents.",
+  },
 ];
 
 export default function ZipCreator() {
   const [activeTab, setActiveTab] = useState("create"); // "create" | "extract"
-  
+
   // Create Tab States
   const [filesQueue, setFilesQueue] = useState([]);
   const [zipName, setZipName] = useState("archive");
@@ -175,7 +268,7 @@ export default function ZipCreator() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
-  
+
   // Results & Stats
   const [resultZip, setResultZip] = useState(null); // { blob, url, name, originalSize, compressedSize, savings, durationMs, fileCount }
   const [isDragging, setIsDragging] = useState(false);
@@ -259,46 +352,52 @@ export default function ZipCreator() {
   }, [filesQueue, searchQuery, categoryFilter, sortBy]);
 
   // Helper to add new files to queue
-  const addItemsToQueue = useCallback((newItems) => {
-    if (!newItems || newItems.length === 0) return;
-    
-    setFilesQueue((prev) => {
-      const existingPaths = new Set(prev.map((i) => i.path));
-      const filtered = [];
-      
-      newItems.forEach((item) => {
-        let finalPath = item.path || item.file.name;
-        let counter = 1;
-        while (existingPaths.has(finalPath)) {
-          const parts = item.path.split(".");
-          if (parts.length > 1) {
-            const ext = parts.pop();
-            finalPath = `${parts.join(".")}_(${counter}).${ext}`;
-          } else {
-            finalPath = `${item.path}_(${counter})`;
+  const addItemsToQueue = useCallback(
+    (newItems) => {
+      if (!newItems || newItems.length === 0) return;
+
+      setFilesQueue((prev) => {
+        const existingPaths = new Set(prev.map((i) => i.path));
+        const filtered = [];
+
+        newItems.forEach((item) => {
+          let finalPath = item.path || item.file.name;
+          let counter = 1;
+          while (existingPaths.has(finalPath)) {
+            const parts = item.path.split(".");
+            if (parts.length > 1) {
+              const ext = parts.pop();
+              finalPath = `${parts.join(".")}_(${counter}).${ext}`;
+            } else {
+              finalPath = `${item.path}_(${counter})`;
+            }
+            counter++;
           }
-          counter++;
-        }
-        existingPaths.add(finalPath);
-        filtered.push({
-          id: `${finalPath}-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-          file: item.file,
-          path: finalPath,
-          size: item.size || item.file.size,
-          lastModified: item.lastModified || item.file.lastModified || Date.now(),
-          isTextNote: item.isTextNote || false,
-          textContent: item.textContent || null
+          existingPaths.add(finalPath);
+          filtered.push({
+            id: `${finalPath}-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+            file: item.file,
+            path: finalPath,
+            size: item.size || item.file.size,
+            lastModified:
+              item.lastModified || item.file.lastModified || Date.now(),
+            isTextNote: item.isTextNote || false,
+            textContent: item.textContent || null,
+          });
         });
+
+        toast.success(
+          `Added ${filtered.length} file${filtered.length === 1 ? "" : "s"} to queue`,
+        );
+        return [...prev, ...filtered];
       });
 
-      toast.success(`Added ${filtered.length} file${filtered.length === 1 ? "" : "s"} to queue`);
-      return [...prev, ...filtered];
-    });
-
-    if (resultZip) {
-      setResultZip(null);
-    }
-  }, [resultZip]);
+      if (resultZip) {
+        setResultZip(null);
+      }
+    },
+    [resultZip],
+  );
 
   // Handle standard file picker
   const handleFilesSelect = (e) => {
@@ -308,7 +407,7 @@ export default function ZipCreator() {
       file,
       path: file.name,
       size: file.size,
-      lastModified: file.lastModified
+      lastModified: file.lastModified,
     }));
     addItemsToQueue(items);
     if (fileInputRef.current) fileInputRef.current.value = "";
@@ -322,7 +421,7 @@ export default function ZipCreator() {
       file,
       path: file.webkitRelativePath || file.name,
       size: file.size,
-      lastModified: file.lastModified
+      lastModified: file.lastModified,
     }));
     addItemsToQueue(items);
     if (folderInputRef.current) folderInputRef.current.value = "";
@@ -348,7 +447,12 @@ export default function ZipCreator() {
         } else if (item.kind === "file") {
           const file = item.getAsFile();
           if (file) {
-            allFiles.push({ file, path: file.name, size: file.size, lastModified: file.lastModified });
+            allFiles.push({
+              file,
+              path: file.name,
+              size: file.size,
+              lastModified: file.lastModified,
+            });
           }
         }
       }
@@ -360,7 +464,7 @@ export default function ZipCreator() {
         file: f,
         path: f.name,
         size: f.size,
-        lastModified: f.lastModified
+        lastModified: f.lastModified,
       }));
       addItemsToQueue(files);
     }
@@ -388,18 +492,25 @@ export default function ZipCreator() {
     setFilesQueue((prev) => {
       return prev.map((item) => {
         const cat = getFileCategory(item.path);
-        const folderName = cat.name === "Image" ? "Images"
-          : cat.name === "Document" ? "Documents"
-          : cat.name === "Code" ? "Code"
-          : cat.name === "Audio" ? "Audio"
-          : cat.name === "Video" ? "Videos"
-          : cat.name === "Spreadsheet" ? "Spreadsheets"
-          : "Other";
-        
+        const folderName =
+          cat.name === "Image"
+            ? "Images"
+            : cat.name === "Document"
+              ? "Documents"
+              : cat.name === "Code"
+                ? "Code"
+                : cat.name === "Audio"
+                  ? "Audio"
+                  : cat.name === "Video"
+                    ? "Videos"
+                    : cat.name === "Spreadsheet"
+                      ? "Spreadsheets"
+                      : "Other";
+
         const filename = item.path.split("/").pop();
         return {
           ...item,
-          path: `${folderName}/${filename}`
+          path: `${folderName}/${filename}`,
         };
       });
     });
@@ -414,9 +525,14 @@ export default function ZipCreator() {
 
   const saveEditedPath = (id) => {
     if (!editedPath.trim()) return;
-    let cleanPath = editedPath.trim().replace(/^[\/\\]+/, "").replace(/[\/\\]+/g, "/");
+    let cleanPath = editedPath
+      .trim()
+      .replace(/^[\/\\]+/, "")
+      .replace(/[\/\\]+/g, "/");
     setFilesQueue((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, path: cleanPath } : item))
+      prev.map((item) =>
+        item.id === id ? { ...item, path: cleanPath } : item,
+      ),
     );
     setEditingFileId(null);
     setEditedPath("");
@@ -429,21 +545,27 @@ export default function ZipCreator() {
       toast.error("Please provide a valid file name");
       return;
     }
-    const cleanName = noteFilename.trim().endsWith(".txt") || noteFilename.includes(".") 
-      ? noteFilename.trim() 
-      : `${noteFilename.trim()}.txt`;
-    
+    const cleanName =
+      noteFilename.trim().endsWith(".txt") || noteFilename.includes(".")
+        ? noteFilename.trim()
+        : `${noteFilename.trim()}.txt`;
+
     const blob = new Blob([noteContent], { type: "text/plain;charset=utf-8" });
-    const file = new window.File([blob], cleanName, { type: "text/plain", lastModified: Date.now() });
-    
-    addItemsToQueue([{
-      file,
-      path: cleanName,
-      size: blob.size,
+    const file = new window.File([blob], cleanName, {
+      type: "text/plain",
       lastModified: Date.now(),
-      isTextNote: true,
-      textContent: noteContent
-    }]);
+    });
+
+    addItemsToQueue([
+      {
+        file,
+        path: cleanName,
+        size: blob.size,
+        lastModified: Date.now(),
+        isTextNote: true,
+        textContent: noteContent,
+      },
+    ]);
 
     setShowNoteModal(false);
     setNoteFilename("README.txt");
@@ -456,10 +578,19 @@ export default function ZipCreator() {
     if (cat.name === "Image") {
       const url = URL.createObjectURL(item.file);
       setPreviewFile({ name: item.path, url, type: "image" });
-    } else if (cat.name === "Document" || cat.name === "Code" || cat.name === "Spreadsheet" || item.isTextNote) {
+    } else if (
+      cat.name === "Document" ||
+      cat.name === "Code" ||
+      cat.name === "Spreadsheet" ||
+      item.isTextNote
+    ) {
       try {
-        const text = item.textContent || await item.file.text();
-        setPreviewFile({ name: item.path, textContent: text.slice(0, 50000), type: "text" });
+        const text = item.textContent || (await item.file.text());
+        setPreviewFile({
+          name: item.path,
+          textContent: text.slice(0, 50000),
+          type: "text",
+        });
       } catch (err) {
         toast.error("Could not preview text content");
       }
@@ -490,13 +621,17 @@ export default function ZipCreator() {
 
     try {
       const zip = new JSZip();
-      const selectedLevelConfig = COMPRESSION_LEVELS.find((c) => c.id === compressionMode) || COMPRESSION_LEVELS[2];
-      
+      const selectedLevelConfig =
+        COMPRESSION_LEVELS.find((c) => c.id === compressionMode) ||
+        COMPRESSION_LEVELS[2];
+
       // Add all files into zip with their relative paths
       for (let i = 0; i < filesQueue.length; i++) {
         const item = filesQueue[i];
-        setProgressMessage(`Adding ${item.path} (${i + 1}/${filesQueue.length})...`);
-        
+        setProgressMessage(
+          `Adding ${item.path} (${i + 1}/${filesQueue.length})...`,
+        );
+
         if (item.isTextNote && item.textContent !== null) {
           zip.file(item.path, item.textContent);
         } else {
@@ -513,16 +648,18 @@ export default function ZipCreator() {
           type: "blob",
           compression: selectedLevelConfig.type,
           compressionOptions: {
-            level: selectedLevelConfig.level
+            level: selectedLevelConfig.level,
           },
-          comment: zipComment.trim() || undefined
+          comment: zipComment.trim() || undefined,
         },
         (metadata) => {
           setProgress(Math.round(metadata.percent));
           if (metadata.currentFile) {
-            setProgressMessage(`Packing: ${metadata.currentFile} (${Math.round(metadata.percent)}%)`);
+            setProgressMessage(
+              `Packing: ${metadata.currentFile} (${Math.round(metadata.percent)}%)`,
+            );
           }
-        }
+        },
       );
 
       const endTime = performance.now();
@@ -547,7 +684,8 @@ export default function ZipCreator() {
       const compressedSize = zipBlob.size;
       const originalSize = totalQueueBytes;
       const savingsBytes = Math.max(0, originalSize - compressedSize);
-      const savingsPercent = originalSize > 0 ? ((savingsBytes / originalSize) * 100).toFixed(1) : 0;
+      const savingsPercent =
+        originalSize > 0 ? ((savingsBytes / originalSize) * 100).toFixed(1) : 0;
 
       setResultZip({
         blob: zipBlob,
@@ -559,7 +697,7 @@ export default function ZipCreator() {
         savingsPercent,
         durationMs,
         fileCount: filesQueue.length,
-        compressionMode: selectedLevelConfig.name
+        compressionMode: selectedLevelConfig.name,
       });
 
       setProgress(100);
@@ -596,11 +734,13 @@ export default function ZipCreator() {
       return;
     }
     try {
-      const file = new window.File([resultZip.blob], resultZip.name, { type: "application/zip" });
+      const file = new window.File([resultZip.blob], resultZip.name, {
+        type: "application/zip",
+      });
       await navigator.share({
         title: resultZip.name,
         text: "Created with ToolsTrek ZIP Creator",
-        files: [file]
+        files: [file],
       });
     } catch (err) {
       if (err.name !== "AbortError") {
@@ -613,11 +753,15 @@ export default function ZipCreator() {
   const handleExtractZipUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".zip") && file.type !== "application/zip" && file.type !== "application/x-zip-compressed") {
+    if (
+      !file.name.toLowerCase().endsWith(".zip") &&
+      file.type !== "application/zip" &&
+      file.type !== "application/x-zip-compressed"
+    ) {
       toast.error("Please upload a valid .zip file");
       return;
     }
-    
+
     setIsExtracting(true);
     setExtractedZipFile(file);
     setExtractedEntries([]);
@@ -633,7 +777,7 @@ export default function ZipCreator() {
           isDir: zipEntry.dir,
           comment: zipEntry.comment || "",
           date: zipEntry.date,
-          entryRef: zipEntry
+          entryRef: zipEntry,
         });
       });
 
@@ -647,7 +791,9 @@ export default function ZipCreator() {
       toast.success(`Loaded ${entries.length} items from ${file.name}`);
     } catch (err) {
       console.error("ZIP read error:", err);
-      toast.error("Could not parse ZIP file. It might be password-protected or corrupted.");
+      toast.error(
+        "Could not parse ZIP file. It might be password-protected or corrupted.",
+      );
     } finally {
       setIsExtracting(false);
       if (extractFileInputRef.current) extractFileInputRef.current.value = "";
@@ -705,28 +851,9 @@ export default function ZipCreator() {
   }, [extractedEntries, extractSearch]);
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-2 sm:px-4 pt-16 pb-16">
-      {/* Background Decorative Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-brandColor/15 blur-3xl dark:bg-brandColor/20" />
-        <div className="absolute right-0 top-60 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl dark:bg-indigo-500/15" />
-      </div>
-
+    <ToolPageShell widthClassName="max-w-7xl">
       {/* Hero Header Section */}
-      <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-3xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brandColor/30 bg-brandColor/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brandColor dark:border-brandColor/40 dark:bg-brandColor/20 dark:text-purple-300">
-            <FolderArchive className="h-3.5 w-3.5" />
-            <span>Archive &amp; Compressor Tool</span>
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl lg:text-5xl">
-            ZIP File <span className="bg-gradient-to-r from-brandColor to-indigo-600 bg-clip-text text-transparent dark:from-purple-400 dark:to-indigo-300">Creator &amp; Compressor</span>
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Easily bundle unlimited files and entire folders into a fast, compressed <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">.zip</code> archive directly in your browser. Complete privacy, zero server uploads, custom folders, and full compression controls.
-          </p>
-        </div>
-
+      <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-end">
         {/* Feature Pill Stats */}
         <div className="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-xs backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/60">
@@ -734,21 +861,27 @@ export default function ZipCreator() {
               <ShieldCheck className="h-4 w-4 text-emerald-500" />
               <span>100%</span>
             </div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Private &amp; Offline</div>
+            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Private &amp; Offline
+            </div>
           </div>
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-xs backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/60">
             <div className="flex items-center justify-center gap-1 text-lg font-bold text-slate-900 dark:text-slate-100">
               <Zap className="h-4 w-4 text-amber-500" />
               <span>Instant</span>
             </div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Client Engine</div>
+            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Client Engine
+            </div>
           </div>
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-xs backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/60">
             <div className="flex items-center justify-center gap-1 text-lg font-bold text-slate-900 dark:text-slate-100">
               <FolderTree className="h-4 w-4 text-brandColor" />
               <span>Folders</span>
             </div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Preserved</div>
+            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Preserved
+            </div>
           </div>
         </div>
       </div>
@@ -838,7 +971,8 @@ export default function ZipCreator() {
                 Drop your files or folders here
               </h2>
               <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                Drag and drop documents, images, videos, codebases, or full directories. Nested subfolders will automatically be preserved!
+                Drag and drop documents, images, videos, codebases, or full
+                directories. Nested subfolders will automatically be preserved!
               </p>
 
               {/* Action Buttons inside Dropzone */}
@@ -872,11 +1006,17 @@ export default function ZipCreator() {
 
               {/* Supported formats hint */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">Any file type</span>
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+                  Any file type
+                </span>
                 <span>•</span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">No file count limits</span>
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+                  No file count limits
+                </span>
                 <span>•</span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">Zero server upload</span>
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+                  Zero server upload
+                </span>
               </div>
             </div>
 
@@ -889,7 +1029,8 @@ export default function ZipCreator() {
                       Files Queue
                     </h3>
                     <span className="rounded-full bg-brandColor/15 px-2.5 py-0.5 text-xs font-bold text-brandColor dark:bg-brandColor/25 dark:text-purple-300">
-                      {filesQueue.length} {filesQueue.length === 1 ? "file" : "files"}
+                      {filesQueue.length}{" "}
+                      {filesQueue.length === 1 ? "file" : "files"}
                     </span>
                     {filesQueue.length > 0 && (
                       <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -898,7 +1039,8 @@ export default function ZipCreator() {
                     )}
                   </div>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Review and customize target folder hierarchy before archiving
+                    Review and customize target folder hierarchy before
+                    archiving
                   </p>
                 </div>
 
@@ -990,7 +1132,8 @@ export default function ZipCreator() {
                       No files selected yet
                     </p>
                     <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
-                      Upload files or whole folders above to start creating your ZIP archive
+                      Upload files or whole folders above to start creating your
+                      ZIP archive
                     </p>
                   </div>
                 ) : processedQueue.length === 0 ? (
@@ -1023,10 +1166,14 @@ export default function ZipCreator() {
                                   <input
                                     type="text"
                                     value={editedPath}
-                                    onChange={(e) => setEditedPath(e.target.value)}
+                                    onChange={(e) =>
+                                      setEditedPath(e.target.value)
+                                    }
                                     onKeyDown={(e) => {
-                                      if (e.key === "Enter") saveEditedPath(item.id);
-                                      if (e.key === "Escape") setEditingFileId(null);
+                                      if (e.key === "Enter")
+                                        saveEditedPath(item.id);
+                                      if (e.key === "Escape")
+                                        setEditingFileId(null);
                                     }}
                                     autoFocus
                                     className="w-full rounded-lg border border-brandColor bg-white px-2 py-1 text-xs text-slate-900 focus:outline-hidden dark:bg-slate-900 dark:text-slate-100"
@@ -1073,7 +1220,10 @@ export default function ZipCreator() {
                           {/* Item actions */}
                           <div className="flex items-center justify-end gap-1.5 shrink-0">
                             {/* Preview button */}
-                            {(category.name === "Image" || category.name === "Document" || category.name === "Code" || item.isTextNote) && (
+                            {(category.name === "Image" ||
+                              category.name === "Document" ||
+                              category.name === "Code" ||
+                              item.isTextNote) && (
                               <button
                                 type="button"
                                 onClick={() => handlePreview(item)}
@@ -1186,7 +1336,9 @@ export default function ZipCreator() {
                                 : "border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800"
                             }`}
                           >
-                            {isSelected && <div className="h-1.5 w-1.5 rounded-full bg-white" />}
+                            {isSelected && (
+                              <div className="h-1.5 w-1.5 rounded-full bg-white" />
+                            )}
                           </div>
 
                           <div className="min-w-0 flex-1">
@@ -1297,25 +1449,34 @@ export default function ZipCreator() {
                 {/* Compression Metrics Grid */}
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                   <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-3 dark:border-slate-800 dark:bg-slate-800/60">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Original Size</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Original Size
+                    </div>
                     <div className="mt-0.5 font-bold text-slate-800 dark:text-slate-200">
                       {formatBytes(resultZip.originalSize)}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/40">
-                    <div className="text-[11px] text-emerald-700 dark:text-emerald-300">ZIP File Size</div>
+                    <div className="text-[11px] text-emerald-700 dark:text-emerald-300">
+                      ZIP File Size
+                    </div>
                     <div className="mt-0.5 font-bold text-emerald-800 dark:text-emerald-200">
                       {formatBytes(resultZip.compressedSize)}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-3 dark:border-slate-800 dark:bg-slate-800/60">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Space Saved</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Space Saved
+                    </div>
                     <div className="mt-0.5 font-bold text-purple-600 dark:text-purple-300">
-                      {resultZip.savingsPercent}% ({formatBytes(resultZip.savingsBytes)})
+                      {resultZip.savingsPercent}% (
+                      {formatBytes(resultZip.savingsBytes)})
                     </div>
                   </div>
                   <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-3 dark:border-slate-800 dark:bg-slate-800/60">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Process Time</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Process Time
+                    </div>
                     <div className="mt-0.5 font-bold text-slate-800 dark:text-slate-200">
                       {formatDuration(resultZip.durationMs)}
                     </div>
@@ -1365,13 +1526,25 @@ export default function ZipCreator() {
               </div>
               <ul className="mt-3 space-y-2 list-disc list-inside leading-relaxed">
                 <li>
-                  <strong className="text-slate-800 dark:text-slate-200">Text &amp; Code:</strong> Compresses up to 70-90% smaller.
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    Text &amp; Code:
+                  </strong>{" "}
+                  Compresses up to 70-90% smaller.
                 </li>
                 <li>
-                  <strong className="text-slate-800 dark:text-slate-200">Images &amp; Videos:</strong> Already compressed formats (JPG, MP4) compress minimally — use <span className="font-semibold text-brandColor">STORE</span> mode for fastest packing.
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    Images &amp; Videos:
+                  </strong>{" "}
+                  Already compressed formats (JPG, MP4) compress minimally — use{" "}
+                  <span className="font-semibold text-brandColor">STORE</span>{" "}
+                  mode for fastest packing.
                 </li>
                 <li>
-                  <strong className="text-slate-800 dark:text-slate-200">Folder Hierarchy:</strong> Preserved seamlessly on all Windows, macOS, Linux, and mobile unpackers.
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    Folder Hierarchy:
+                  </strong>{" "}
+                  Preserved seamlessly on all Windows, macOS, Linux, and mobile
+                  unpackers.
                 </li>
               </ul>
             </div>
@@ -1399,7 +1572,8 @@ export default function ZipCreator() {
               Select or Drop a .ZIP File to Inspect &amp; Extract
             </h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Read any archive directly in your browser without uploading to any server
+              Read any archive directly in your browser without uploading to any
+              server
             </p>
           </div>
 
@@ -1417,7 +1591,8 @@ export default function ZipCreator() {
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                    Source: {extractedZipFile?.name} ({formatBytes(extractedZipFile?.size)})
+                    Source: {extractedZipFile?.name} (
+                    {formatBytes(extractedZipFile?.size)})
                   </p>
                 </div>
 
@@ -1621,7 +1796,8 @@ export default function ZipCreator() {
             How to Create &amp; Compress ZIP Folders
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
-            Three simple steps to combine hundreds of files into one neat archive
+            Three simple steps to combine hundreds of files into one neat
+            archive
           </p>
         </div>
 
@@ -1634,7 +1810,9 @@ export default function ZipCreator() {
               Upload Files &amp; Folders
             </h3>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Drag and drop any combination of files, images, documents, or entire directory trees. You can even write custom notes or README files.
+              Drag and drop any combination of files, images, documents, or
+              entire directory trees. You can even write custom notes or README
+              files.
             </p>
           </div>
 
@@ -1646,7 +1824,9 @@ export default function ZipCreator() {
               Organize &amp; Configure
             </h3>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Rename files, set custom archive paths, pick your preferred DEFLATE compression level, or 1-click auto-organize items by file category.
+              Rename files, set custom archive paths, pick your preferred
+              DEFLATE compression level, or 1-click auto-organize items by file
+              category.
             </p>
           </div>
 
@@ -1658,7 +1838,9 @@ export default function ZipCreator() {
               Download ZIP Instantly
             </h3>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Click &quot;Create &amp; Compress ZIP&quot; to compile your archive in milliseconds and download your ready-to-share standard <code className="font-mono text-xs">.zip</code> package.
+              Click &quot;Create &amp; Compress ZIP&quot; to compile your
+              archive in milliseconds and download your ready-to-share standard{" "}
+              <code className="font-mono text-xs">.zip</code> package.
             </p>
           </div>
         </div>
@@ -1675,7 +1857,8 @@ export default function ZipCreator() {
             Frequently Asked Questions
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400">
-            Everything you need to know about creating and compressing ZIP archives on ToolsTrek
+            Everything you need to know about creating and compressing ZIP
+            archives on ToolsTrek
           </p>
         </div>
 
@@ -1683,28 +1866,28 @@ export default function ZipCreator() {
           {[
             {
               q: "Is there any file size limit or file count limit?",
-              a: "There are no arbitrary server limits because everything runs client-side inside your browser engine. You can bundle hundreds of files seamlessly. For optimal performance, archiving collections up to several gigabytes is smooth on modern computers."
+              a: "There are no arbitrary server limits because everything runs client-side inside your browser engine. You can bundle hundreds of files seamlessly. For optimal performance, archiving collections up to several gigabytes is smooth on modern computers.",
             },
             {
               q: "Are my files uploaded to any external server?",
-              a: "No! 100% of the compression and zip creation is executed directly inside your web browser via JavaScript. Your files never leave your device, ensuring maximum privacy and enterprise-grade data security."
+              a: "No! 100% of the compression and zip creation is executed directly inside your web browser via JavaScript. Your files never leave your device, ensuring maximum privacy and enterprise-grade data security.",
             },
             {
               q: "Can I preserve folder structures when creating a ZIP?",
-              a: "Yes. When you drag and drop folders or use the 'Choose Entire Folder' button, the full directory structure with nested subfolders is preserved exactly as it is on your computer."
+              a: "Yes. When you drag and drop folders or use the 'Choose Entire Folder' button, the full directory structure with nested subfolders is preserved exactly as it is on your computer.",
             },
             {
               q: "What is the difference between Store and Deflate compression levels?",
-              a: "STORE (0% compression) simply packs files into the archive container without recalculating bytes, which is fastest for already compressed files like JPEGs, MP4s, or existing archives. DEFLATE (Levels 1-9) applies lossless data compression algorithms to shrink text, source code, JSON, logs, and PDFs to a fraction of their original size."
+              a: "STORE (0% compression) simply packs files into the archive container without recalculating bytes, which is fastest for already compressed files like JPEGs, MP4s, or existing archives. DEFLATE (Levels 1-9) applies lossless data compression algorithms to shrink text, source code, JSON, logs, and PDFs to a fraction of their original size.",
             },
             {
               q: "Will the generated ZIP file open on Windows, Mac, and Linux?",
-              a: "Yes. ToolsTrek generates fully compliant PKZIP-standard .zip archives that are natively compatible with Windows Explorer, macOS Archive Utility, Linux unzip/tar, 7-Zip, WinRAR, iOS Files, and Android."
+              a: "Yes. ToolsTrek generates fully compliant PKZIP-standard .zip archives that are natively compatible with Windows Explorer, macOS Archive Utility, Linux unzip/tar, 7-Zip, WinRAR, iOS Files, and Android.",
             },
             {
               q: "Can I inspect and extract existing ZIP files with this tool?",
-              a: "Yes! Switch to the 'Inspect & Extract ZIP' tab to preview existing .zip files, view their file lists, read text/code files, preview images, and extract individual files or all files directly in your browser."
-            }
+              a: "Yes! Switch to the 'Inspect & Extract ZIP' tab to preview existing .zip files, view their file lists, read text/code files, preview images, and extract individual files or all files directly in your browser.",
+            },
           ].map((item, idx) => (
             <details
               key={idx}

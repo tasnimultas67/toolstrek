@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useState, useCallback, useRef, useSyncExternalStore } from "react";
+import React, {
+  useState,
+  useCallback,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 import {
   Film,
   Music,
@@ -122,7 +127,17 @@ const AUDIO_FORMATS = [
 ];
 
 const ALL_INPUT_EXTS = [
-  ".mp4", ".webm", ".mkv", ".mov", ".avi", ".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac",
+  ".mp4",
+  ".webm",
+  ".mkv",
+  ".mov",
+  ".avi",
+  ".mp3",
+  ".wav",
+  ".ogg",
+  ".flac",
+  ".m4a",
+  ".aac",
 ];
 
 /* ─────────────────────────── Helpers ─────────────────────────── */
@@ -140,7 +155,8 @@ function formatDuration(secs) {
   const h = Math.floor(secs / 3600);
   const m = Math.floor((secs % 3600) / 60);
   const s = Math.floor(secs % 60);
-  if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  if (h > 0)
+    return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
@@ -168,9 +184,10 @@ function FormatCard({ fmt, selected, onClick, disabled }) {
       className={`
         relative flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-all duration-200 text-center
         cursor-pointer select-none
-        ${selected
-          ? "border-[var(--fmt-color)] bg-[var(--fmt-color)]/5 dark:bg-[var(--fmt-color)]/10 shadow-md shadow-[var(--fmt-color)]/10 dark:shadow-[0_0_16px_0_var(--fmt-color)/30]"
-          : "border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:border-gray-300 dark:hover:border-white/20 hover:bg-gray-50 dark:hover:bg-white/8 text-gray-800 dark:text-white"
+        ${
+          selected
+            ? "border-[var(--fmt-color)] bg-[var(--fmt-color)]/5 dark:bg-[var(--fmt-color)]/10 shadow-md shadow-[var(--fmt-color)]/10 dark:shadow-[0_0_16px_0_var(--fmt-color)/30]"
+            : "border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:border-gray-300 dark:hover:border-white/20 hover:bg-gray-50 dark:hover:bg-white/8 text-gray-800 dark:text-white"
         }
         ${disabled ? "opacity-40 cursor-not-allowed" : ""}
       `}
@@ -181,19 +198,32 @@ function FormatCard({ fmt, selected, onClick, disabled }) {
         </div>
       )}
       <span className="text-2xl">{fmt.icon}</span>
-      <span className="text-sm font-bold text-gray-900 dark:text-white">{fmt.label}</span>
-      <span className="text-[10px] text-gray-500 dark:text-white/40 leading-tight">{fmt.description}</span>
+      <span className="text-sm font-bold text-gray-900 dark:text-white">
+        {fmt.label}
+      </span>
+      <span className="text-[10px] text-gray-500 dark:text-white/40 leading-tight">
+        {fmt.description}
+      </span>
     </button>
   );
 }
 
-function StatBadge({ icon: Icon, label, value, color = "text-gray-600 dark:text-white/60" }) {
+function StatBadge({
+  icon: Icon,
+  label,
+  value,
+  color = "text-gray-600 dark:text-white/60",
+}) {
   return (
     <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/8">
       <Icon className={`w-3.5 h-3.5 ${color} shrink-0`} />
       <div className="min-w-0">
-        <p className="text-[10px] text-gray-400 dark:text-white/40 font-medium uppercase tracking-wide">{label}</p>
-        <p className="text-xs text-gray-800 dark:text-white/80 font-semibold truncate">{value}</p>
+        <p className="text-[10px] text-gray-400 dark:text-white/40 font-medium uppercase tracking-wide">
+          {label}
+        </p>
+        <p className="text-xs text-gray-800 dark:text-white/80 font-semibold truncate">
+          {value}
+        </p>
       </div>
     </div>
   );
@@ -214,9 +244,11 @@ function AnimatedProgress({ progress, color = "#6366f1" }) {
       <div
         className="absolute inset-0 rounded-full"
         style={{
-          background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%)",
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%)",
           backgroundSize: "200% 100%",
-          animation: progress > 0 && progress < 100 ? "shimmer 1.5s infinite" : "none",
+          animation:
+            progress > 0 && progress < 100 ? "shimmer 1.5s infinite" : "none",
         }}
       />
     </div>
@@ -227,12 +259,15 @@ function DropZone({ onFileSelect, fileType }) {
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef(null);
 
-  const handleDrop = useCallback((e) => {
-    e.preventDefault();
-    setDragOver(false);
-    const file = e.dataTransfer.files[0];
-    if (file) onFileSelect(file);
-  }, [onFileSelect]);
+  const handleDrop = useCallback(
+    (e) => {
+      e.preventDefault();
+      setDragOver(false);
+      const file = e.dataTransfer.files[0];
+      if (file) onFileSelect(file);
+    },
+    [onFileSelect],
+  );
 
   const handleDragOver = useCallback((e) => {
     e.preventDefault();
@@ -251,9 +286,10 @@ function DropZone({ onFileSelect, fileType }) {
         relative flex flex-col items-center justify-center gap-4 
         min-h-[220px] rounded-2xl border-2 border-dashed cursor-pointer
         transition-all duration-300 overflow-hidden
-        ${dragOver
-          ? "border-indigo-450 bg-indigo-50 dark:bg-indigo-500/10 scale-[1.01]"
-          : "border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/3 hover:border-gray-300 dark:hover:border-white/25 hover:bg-gray-100 dark:hover:bg-white/5"
+        ${
+          dragOver
+            ? "border-indigo-450 bg-indigo-50 dark:bg-indigo-500/10 scale-[1.01]"
+            : "border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/3 hover:border-gray-300 dark:hover:border-white/25 hover:bg-gray-100 dark:hover:bg-white/5"
         }
       `}
     >
@@ -261,7 +297,8 @@ function DropZone({ onFileSelect, fileType }) {
       <div
         className="absolute inset-0 opacity-[0.03] dark:opacity-[0.03]"
         style={{
-          backgroundImage: "linear-gradient(rgba(0,0,0,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.2) 1px, transparent 1px)",
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.2) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />
@@ -272,7 +309,9 @@ function DropZone({ onFileSelect, fileType }) {
         style={{ background: "radial-gradient(circle, #6366f1, transparent)" }}
       />
 
-      <div className={`relative flex flex-col items-center gap-3 transition-transform duration-300 ${dragOver ? "scale-105" : ""}`}>
+      <div
+        className={`relative flex flex-col items-center gap-3 transition-transform duration-300 ${dragOver ? "scale-105" : ""}`}
+      >
         <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20 border border-gray-200 dark:border-white/10 flex items-center justify-center">
           <Upload className="w-7 h-7 text-indigo-500 dark:text-indigo-400" />
         </div>
@@ -281,7 +320,10 @@ function DropZone({ onFileSelect, fileType }) {
             {dragOver ? "Drop your file here" : "Drop media file here"}
           </p>
           <p className="text-sm text-gray-500 dark:text-white/40 mt-1">
-            or <span className="text-indigo-500 dark:text-indigo-400 font-medium">browse files</span>
+            or{" "}
+            <span className="text-indigo-500 dark:text-indigo-400 font-medium">
+              browse files
+            </span>
           </p>
           <p className="text-xs text-gray-400 dark:text-white/25 mt-2">
             MP4, WebM, MKV, MOV, MP3, WAV, OGG, FLAC, M4A, AAC
@@ -356,65 +398,73 @@ export default function MediaFormatConverter() {
     setLogs((prev) => [...prev.slice(-19), { msg, type, ts: Date.now() }]);
   }, []);
 
-  const handleFileSelect = useCallback((f) => {
-    const type = getFileType(f);
-    setFile(f);
-    setFileType(type);
-    setActiveTab(type === "audio" ? "audio" : "video");
-    setSelectedFormat(null);
-    setStatus("idle");
-    setProgress(0);
-    setOutputBlob(null);
-    setOutputSize(null);
-    setConversionTime(null);
-    setErrorMsg("");
-    setLogs([]);
+  const handleFileSelect = useCallback(
+    (f) => {
+      const type = getFileType(f);
+      setFile(f);
+      setFileType(type);
+      setActiveTab(type === "audio" ? "audio" : "video");
+      setSelectedFormat(null);
+      setStatus("idle");
+      setProgress(0);
+      setOutputBlob(null);
+      setOutputSize(null);
+      setConversionTime(null);
+      setErrorMsg("");
+      setLogs([]);
 
-    // Reset advanced options
-    setTrimStart("");
-    setTrimEnd("");
-    setVideoResolution("original");
-    setCustomWidth("");
-    setCustomHeight("");
-    setVideoBitrate("default");
-    setVideoFrameRate("original");
-    setVideoRotation("0");
-    setAudioChannels("original");
-    setAudioBitrate("default");
-    setMuteAudio(false);
-    setMuteVideo(false);
+      // Reset advanced options
+      setTrimStart("");
+      setTrimEnd("");
+      setVideoResolution("original");
+      setCustomWidth("");
+      setCustomHeight("");
+      setVideoBitrate("default");
+      setVideoFrameRate("original");
+      setVideoRotation("0");
+      setAudioChannels("original");
+      setAudioBitrate("default");
+      setMuteAudio(false);
+      setMuteVideo(false);
 
-    // Preview URL
-    const url = URL.createObjectURL(f);
-    setPreviewUrl(url);
+      // Preview URL
+      const url = URL.createObjectURL(f);
+      setPreviewUrl(url);
 
-    // Extract basic metadata
-    const media = document.createElement(type === "audio" ? "audio" : "video");
-    media.src = url;
-    media.onloadedmetadata = () => {
-      setFileMeta({
-        duration: media.duration,
-        width: media.videoWidth || null,
-        height: media.videoHeight || null,
-      });
-      setTrimEnd(media.duration.toFixed(2));
-    };
+      // Extract basic metadata
+      const media = document.createElement(
+        type === "audio" ? "audio" : "video",
+      );
+      media.src = url;
+      media.onloadedmetadata = () => {
+        setFileMeta({
+          duration: media.duration,
+          width: media.videoWidth || null,
+          height: media.videoHeight || null,
+        });
+        setTrimEnd(media.duration.toFixed(2));
+      };
 
-    addLog(`📂 File loaded: ${f.name} (${formatBytes(f.size)})`, "info");
-  }, [addLog]);
+      addLog(`📂 File loaded: ${f.name} (${formatBytes(f.size)})`, "info");
+    },
+    [addLog],
+  );
 
-  const captureCurrentTime = useCallback((target) => {
-    if (previewPlayerRef.current) {
-      const time = previewPlayerRef.current.currentTime.toFixed(2);
-      if (target === "start") {
-        setTrimStart(time);
-        addLog(`⏱️ Captured trim start time: ${time}s`, "info");
-      } else {
-        setTrimEnd(time);
-        addLog(`⏱️ Captured trim end time: ${time}s`, "info");
+  const captureCurrentTime = useCallback(
+    (target) => {
+      if (previewPlayerRef.current) {
+        const time = previewPlayerRef.current.currentTime.toFixed(2);
+        if (target === "start") {
+          setTrimStart(time);
+          addLog(`⏱️ Captured trim start time: ${time}s`, "info");
+        } else {
+          setTrimEnd(time);
+          addLog(`⏱️ Captured trim end time: ${time}s`, "info");
+        }
       }
-    }
-  }, [addLog]);
+    },
+    [addLog],
+  );
 
   const handleConvert = useCallback(async () => {
     if (!file || !selectedFormat) return;
@@ -457,7 +507,8 @@ export default function MediaFormatConverter() {
         // MP3 is never supported by WebCodecs — always use WASM encoder
         const nativeSupport = await canEncodeAudio("mp3").catch(() => false);
         if (!nativeSupport) {
-          const { registerMp3Encoder } = await import("@mediabunny/mp3-encoder");
+          const { registerMp3Encoder } =
+            await import("@mediabunny/mp3-encoder");
           registerMp3Encoder();
           addLog("🎵 MP3 WASM encoder registered", "info");
         }
@@ -465,7 +516,8 @@ export default function MediaFormatConverter() {
         // FLAC is not supported by WebCodecs — always use WASM encoder
         const nativeSupport = await canEncodeAudio("flac").catch(() => false);
         if (!nativeSupport) {
-          const { registerFlacEncoder } = await import("@mediabunny/flac-encoder");
+          const { registerFlacEncoder } =
+            await import("@mediabunny/flac-encoder");
           registerFlacEncoder();
           addLog("💎 FLAC WASM encoder registered", "info");
         }
@@ -475,10 +527,13 @@ export default function MediaFormatConverter() {
         const nativeSupport = await canEncodeAudio("opus").catch(() => false);
         if (!nativeSupport) {
           throw new Error(
-            "OGG (Opus) encoding is not supported in this browser. Please use Chrome or Edge for OGG output."
+            "OGG (Opus) encoding is not supported in this browser. Please use Chrome or Edge for OGG output.",
           );
         }
-        addLog("🔊 OGG/Opus encoder: native WebCodecs support confirmed", "info");
+        addLog(
+          "🔊 OGG/Opus encoder: native WebCodecs support confirmed",
+          "info",
+        );
       }
 
       const source = new BlobSource(file);
@@ -513,7 +568,10 @@ export default function MediaFormatConverter() {
       // Apply trimming
       const tStart = parseFloat(trimStart);
       const tEnd = parseFloat(trimEnd);
-      if ((!isNaN(tStart) && tStart > 0) || (!isNaN(tEnd) && tEnd < (fileMeta?.duration || Infinity))) {
+      if (
+        (!isNaN(tStart) && tStart > 0) ||
+        (!isNaN(tEnd) && tEnd < (fileMeta?.duration || Infinity))
+      ) {
         conversionOptions.trim = {};
         if (!isNaN(tStart) && tStart > 0) {
           conversionOptions.trim.start = tStart;
@@ -521,7 +579,10 @@ export default function MediaFormatConverter() {
         if (!isNaN(tEnd) && tEnd > 0) {
           conversionOptions.trim.end = tEnd;
         }
-        addLog(`✂️ Applied trimming: ${trimStart || "0"}s to ${trimEnd || "end"}s`, "info");
+        addLog(
+          `✂️ Applied trimming: ${trimStart || "0"}s to ${trimEnd || "end"}s`,
+          "info",
+        );
       }
 
       // Configure video track options
@@ -554,7 +615,10 @@ export default function MediaFormatConverter() {
               if (!isNaN(h) && h > 0) videoOpts.height = h;
             }
             videoOpts.fit = "contain";
-            addLog(`📐 Resize video: ${videoOpts.width || "auto"}x${videoOpts.height || "auto"}`, "info");
+            addLog(
+              `📐 Resize video: ${videoOpts.width || "auto"}x${videoOpts.height || "auto"}`,
+              "info",
+            );
           }
 
           // Rotation
@@ -583,7 +647,10 @@ export default function MediaFormatConverter() {
                 videoOpts.bitrate = b * 1000; // kbps to bps
               }
             }
-            addLog(`📊 Video bitrate set: ${videoBitrate === "custom" ? customVideoBitrate + " kbps" : videoBitrate}`, "info");
+            addLog(
+              `📊 Video bitrate set: ${videoBitrate === "custom" ? customVideoBitrate + " kbps" : videoBitrate}`,
+              "info",
+            );
           }
         }
 
@@ -602,7 +669,10 @@ export default function MediaFormatConverter() {
         // Channels
         if (audioChannels !== "original") {
           audioOpts.numberOfChannels = parseInt(audioChannels);
-          addLog(`🔊 Audio channels: ${audioChannels === "1" ? "Mono" : "Stereo"}`, "info");
+          addLog(
+            `🔊 Audio channels: ${audioChannels === "1" ? "Mono" : "Stereo"}`,
+            "info",
+          );
         }
 
         // Bitrate
@@ -627,7 +697,7 @@ export default function MediaFormatConverter() {
         throw new Error(
           reasons
             ? `Conversion not supported: ${reasons}`
-            : "This conversion configuration is not supported. The input stream layout is incompatible with the options selected."
+            : "This conversion configuration is not supported. The input stream layout is incompatible with the options selected.",
         );
       }
 
@@ -638,7 +708,10 @@ export default function MediaFormatConverter() {
       // Bind dynamic onProgress handler for live precision feedback
       conversion.onProgress = (p, processedTime) => {
         setProgress(Math.round(p * 100));
-        addLog(`⏳ Processing: ${Math.round(p * 100)}% (${processedTime.toFixed(1)}s processed)`, "info");
+        addLog(
+          `⏳ Processing: ${Math.round(p * 100)}% (${processedTime.toFixed(1)}s processed)`,
+          "info",
+        );
       };
 
       await conversion.execute();
@@ -693,7 +766,10 @@ export default function MediaFormatConverter() {
     a.download = `${baseName}_converted.${selectedFormat.ext}`;
     a.click();
     URL.revokeObjectURL(url);
-    addLog(`⬇️ Downloaded: ${baseName}_converted.${selectedFormat.ext}`, "info");
+    addLog(
+      `⬇️ Downloaded: ${baseName}_converted.${selectedFormat.ext}`,
+      "info",
+    );
   }, [outputBlob, file, selectedFormat, addLog]);
 
   const handleReset = useCallback(() => {
@@ -712,13 +788,14 @@ export default function MediaFormatConverter() {
     setPreviewUrl(null);
   }, [previewUrl]);
 
-  const availableFormats = activeTab === "video" ? VIDEO_FORMATS : AUDIO_FORMATS;
+  const availableFormats =
+    activeTab === "video" ? VIDEO_FORMATS : AUDIO_FORMATS;
   const isConverting = status === "converting";
   const isDone = status === "done";
   const isError = status === "error";
 
   return (
-    <div className="relative max-w-5xl mx-auto px-4 py-8 sm:px-6 sm:py-12 text-gray-900 dark:text-white transition-colors duration-200">
+    <div className="relative max-w-5xl mx-auto text-gray-900 dark:text-white transition-colors duration-200">
       <style>{`
         @keyframes shimmer {
           0% { background-position: 200% center; }
@@ -744,21 +821,6 @@ export default function MediaFormatConverter() {
         .dark .log-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
       `}</style>
 
-      {/* Header */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/20 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 text-xs font-medium mb-4">
-          <Sparkles className="w-3.5 h-3.5" />
-          Powered by MediaBunny · WebCodecs Accelerated
-        </div>
-        <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-br from-gray-900 via-gray-800 to-gray-600 dark:from-white dark:via-white/90 dark:to-white/50 bg-clip-text text-transparent mb-3">
-          Media Format Converter
-        </h1>
-        <p className="text-gray-500 dark:text-white/45 text-base max-w-xl mx-auto">
-          Convert, trim, rotate, and scale video & audio files directly in your browser.
-          Hardware-accelerated with WebCodecs, 100% private.
-        </p>
-      </div>
-
       {/* Browser Support Warning */}
       {!isBrowserSupported && (
         <div className="mb-6 flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-300">
@@ -766,7 +828,8 @@ export default function MediaFormatConverter() {
           <div>
             <p className="font-semibold text-sm">Limited Browser Support</p>
             <p className="text-xs text-amber-600/80 dark:text-amber-400/70 mt-0.5">
-              WebCodecs API not detected. Some conversions may be limited. Use Chrome/Edge/Opera 94+ for best results.
+              WebCodecs API not detected. Some conversions may be limited. Use
+              Chrome/Edge/Opera 94+ for best results.
             </p>
           </div>
         </div>
@@ -780,7 +843,9 @@ export default function MediaFormatConverter() {
             <div className="rounded-2xl border border-gray-200 dark:border-white/8 bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none overflow-hidden">
               <div className="px-5 py-4 border-b border-gray-200 dark:border-white/8 flex items-center gap-2">
                 <Upload className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-                <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">Upload Media File</h2>
+                <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">
+                  Upload Media File
+                </h2>
               </div>
               <div className="p-5">
                 <DropZone onFileSelect={handleFileSelect} />
@@ -795,7 +860,9 @@ export default function MediaFormatConverter() {
                   ) : (
                     <FileAudio className="w-4 h-4 text-pink-500 dark:text-pink-400" />
                   )}
-                  <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">Source File</h2>
+                  <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">
+                    Source File
+                  </h2>
                 </div>
                 <button
                   onClick={handleReset}
@@ -809,7 +876,9 @@ export default function MediaFormatConverter() {
               <div className="p-5 space-y-4">
                 {/* File name */}
                 <div className="flex items-center gap-3 p-3.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/8">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${fileType === "video" ? "bg-indigo-500/10 dark:bg-indigo-500/15" : "bg-pink-500/10 dark:bg-pink-500/15"}`}>
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${fileType === "video" ? "bg-indigo-500/10 dark:bg-indigo-500/15" : "bg-pink-500/10 dark:bg-pink-500/15"}`}
+                  >
                     {fileType === "video" ? (
                       <Film className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
                     ) : (
@@ -817,7 +886,9 @@ export default function MediaFormatConverter() {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gray-800 dark:text-white truncate">{file.name}</p>
+                    <p className="text-sm font-semibold text-gray-800 dark:text-white truncate">
+                      {file.name}
+                    </p>
                     <p className="text-xs text-gray-400 dark:text-white/40 mt-0.5 font-mono">
                       {file.type || "Unknown MIME type"}
                     </p>
@@ -826,12 +897,27 @@ export default function MediaFormatConverter() {
 
                 {/* File stats */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  <StatBadge icon={HardDrive} label="File Size" value={formatBytes(file.size)} color="text-indigo-500 dark:text-indigo-400" />
+                  <StatBadge
+                    icon={HardDrive}
+                    label="File Size"
+                    value={formatBytes(file.size)}
+                    color="text-indigo-500 dark:text-indigo-400"
+                  />
                   {fileMeta?.duration && (
-                    <StatBadge icon={Clock} label="Duration" value={formatDuration(fileMeta.duration)} color="text-purple-500 dark:text-purple-400" />
+                    <StatBadge
+                      icon={Clock}
+                      label="Duration"
+                      value={formatDuration(fileMeta.duration)}
+                      color="text-purple-500 dark:text-purple-400"
+                    />
                   )}
                   {fileMeta?.width && fileMeta?.height && (
-                    <StatBadge icon={Activity} label="Resolution" value={`${fileMeta.width}×${fileMeta.height}`} color="text-cyan-500 dark:text-cyan-400" />
+                    <StatBadge
+                      icon={Activity}
+                      label="Resolution"
+                      value={`${fileMeta.width}×${fileMeta.height}`}
+                      color="text-cyan-500 dark:text-cyan-400"
+                    />
                   )}
                 </div>
 
@@ -851,9 +937,16 @@ export default function MediaFormatConverter() {
                           <div className="w-10 h-10 rounded-xl bg-pink-500/10 dark:bg-pink-500/15 flex items-center justify-center shrink-0 float-anim">
                             <Music className="w-5 h-5 text-pink-500 dark:text-pink-400" />
                           </div>
-                          <span className="text-xs text-gray-600 dark:text-white/60 truncate">{file.name}</span>
+                          <span className="text-xs text-gray-600 dark:text-white/60 truncate">
+                            {file.name}
+                          </span>
                         </div>
-                        <audio ref={previewPlayerRef} src={previewUrl} controls className="w-full h-8 mt-1" />
+                        <audio
+                          ref={previewPlayerRef}
+                          src={previewUrl}
+                          controls
+                          className="w-full h-8 mt-1"
+                        />
                       </div>
                     )}
                   </div>
@@ -869,7 +962,9 @@ export default function MediaFormatConverter() {
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-amber-500" />
-                    <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">Output Format</h2>
+                    <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">
+                      Output Format
+                    </h2>
                   </div>
                   {/* Tab switcher */}
                   <div className="flex p-1 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/8">
@@ -886,7 +981,11 @@ export default function MediaFormatConverter() {
                             : "text-gray-500 dark:text-white/40 hover:text-gray-800 dark:hover:text-white/60"
                         }`}
                       >
-                        {tab === "video" ? <Film className="w-3 h-3" /> : <Music className="w-3 h-3" />}
+                        {tab === "video" ? (
+                          <Film className="w-3 h-3" />
+                        ) : (
+                          <Music className="w-3 h-3" />
+                        )}
                         {tab.charAt(0).toUpperCase() + tab.slice(1)}
                       </button>
                     ))}
@@ -907,13 +1006,17 @@ export default function MediaFormatConverter() {
                 </div>
 
                 {selectedFormat && (
-                  <div className="mt-4 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--sel-color)]/5 dark:bg-[var(--sel-color)]/8 border border-[var(--sel-color)]/10 dark:border-[var(--sel-color)]/20 text-sm"
+                  <div
+                    className="mt-4 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--sel-color)]/5 dark:bg-[var(--sel-color)]/8 border border-[var(--sel-color)]/10 dark:border-[var(--sel-color)]/20 text-sm"
                     style={{ "--sel-color": selectedFormat.color }}
                   >
                     <Info className="w-3.5 h-3.5 text-[var(--sel-color)]" />
                     <span className="text-gray-600 dark:text-white/60">
-                      Converting to <span className="font-semibold text-gray-900 dark:text-white/90">{selectedFormat.label}</span>
-                      {" "}— {selectedFormat.description}
+                      Converting to{" "}
+                      <span className="font-semibold text-gray-900 dark:text-white/90">
+                        {selectedFormat.label}
+                      </span>{" "}
+                      — {selectedFormat.description}
                     </span>
                   </div>
                 )}
@@ -930,9 +1033,15 @@ export default function MediaFormatConverter() {
               >
                 <div className="flex items-center gap-2">
                   <Settings2 className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-                  <span className="text-sm font-semibold text-gray-800 dark:text-white/80">Advanced Settings & Adjustments</span>
+                  <span className="text-sm font-semibold text-gray-800 dark:text-white/80">
+                    Advanced Settings & Adjustments
+                  </span>
                 </div>
-                {showAdvanced ? <ChevronUp className="w-4 h-4 text-gray-400 dark:text-white/40" /> : <ChevronDown className="w-4 h-4 text-gray-400 dark:text-white/40" />}
+                {showAdvanced ? (
+                  <ChevronUp className="w-4 h-4 text-gray-400 dark:text-white/40" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-gray-400 dark:text-white/40" />
+                )}
               </button>
 
               {showAdvanced && (
@@ -945,7 +1054,9 @@ export default function MediaFormatConverter() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Start Position (seconds)</label>
+                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                          Start Position (seconds)
+                        </label>
                         <div className="flex gap-2">
                           <input
                             type="number"
@@ -969,13 +1080,17 @@ export default function MediaFormatConverter() {
                       </div>
 
                       <div>
-                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">End Position (seconds)</label>
+                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                          End Position (seconds)
+                        </label>
                         <div className="flex gap-2">
                           <input
                             type="number"
                             min={trimStart || 0}
                             step="0.01"
-                            placeholder={fileMeta?.duration?.toFixed(2) || "End"}
+                            placeholder={
+                              fileMeta?.duration?.toFixed(2) || "End"
+                            }
                             value={trimEnd}
                             onChange={(e) => setTrimEnd(e.target.value)}
                             className="flex-1 px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-gray-900 dark:text-white"
@@ -994,128 +1109,253 @@ export default function MediaFormatConverter() {
                   </div>
 
                   {/* Video adjustments */}
-                  {fileType === "video" && !selectedFormat.mime.startsWith("audio/") && (
-                    <div className="space-y-4 border-t border-gray-200 dark:border-white/5 pt-4">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-gray-700 dark:text-white/65">
-                        <Film className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
-                        <span>Video Processing & Adjustments</span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Resolution */}
-                        <div>
-                          <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Resolution / Scale</label>
-                          <select
-                            value={videoResolution}
-                            onChange={(e) => setVideoResolution(e.target.value)}
-                            className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
-                          >
-                            <option value="original" className="bg-white dark:bg-[#0e0e14]">Original ({fileMeta?.width ? `${fileMeta.width}x${fileMeta.height}` : "Auto"})</option>
-                            <option value="1080p" className="bg-white dark:bg-[#0e0e14]">1080p Full HD (1920x1080)</option>
-                            <option value="720p" className="bg-white dark:bg-[#0e0e14]">720p HD (1280x720)</option>
-                            <option value="480p" className="bg-white dark:bg-[#0e0e14]">480p SD (854x480)</option>
-                            <option value="360p" className="bg-white dark:bg-[#0e0e14]">360p Mobile (640x360)</option>
-                            <option value="custom" className="bg-white dark:bg-[#0e0e14]">Custom dimensions...</option>
-                          </select>
-
-                          {videoResolution === "custom" && (
-                            <div className="grid grid-cols-2 gap-2 mt-2">
-                              <input
-                                type="number"
-                                placeholder="Width"
-                                value={customWidth}
-                                onChange={(e) => setCustomWidth(e.target.value)}
-                                className="px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-xs font-mono text-gray-900 dark:text-white placeholder-gray-400"
-                              />
-                              <input
-                                type="number"
-                                placeholder="Height"
-                                value={customHeight}
-                                onChange={(e) => setCustomHeight(e.target.value)}
-                                className="px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-xs font-mono text-gray-900 dark:text-white placeholder-gray-400"
-                              />
-                            </div>
-                          )}
+                  {fileType === "video" &&
+                    !selectedFormat.mime.startsWith("audio/") && (
+                      <div className="space-y-4 border-t border-gray-200 dark:border-white/5 pt-4">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-gray-700 dark:text-white/65">
+                          <Film className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
+                          <span>Video Processing & Adjustments</span>
                         </div>
 
-                        {/* Rotation */}
-                        <div>
-                          <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Rotation</label>
-                          <select
-                            value={videoRotation}
-                            onChange={(e) => setVideoRotation(e.target.value)}
-                            className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
-                          >
-                            <option value="0" className="bg-white dark:bg-[#0e0e14]">No Rotation</option>
-                            <option value="90" className="bg-white dark:bg-[#0e0e14]">Rotate 90° Clockwise</option>
-                            <option value="180" className="bg-white dark:bg-[#0e0e14]">Rotate 180°</option>
-                            <option value="270" className="bg-white dark:bg-[#0e0e14]">Rotate 270° Clockwise (90° CCW)</option>
-                          </select>
-                        </div>
-
-                        {/* Frame rate */}
-                        <div>
-                          <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Frame Rate (FPS)</label>
-                          <select
-                            value={videoFrameRate}
-                            onChange={(e) => setVideoFrameRate(e.target.value)}
-                            className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
-                          >
-                            <option value="original" className="bg-white dark:bg-[#0e0e14]">Keep Original FPS</option>
-                            <option value="60" className="bg-white dark:bg-[#0e0e14]">60 FPS (Ultra Smooth)</option>
-                            <option value="30" className="bg-white dark:bg-[#0e0e14]">30 FPS (Standard)</option>
-                            <option value="24" className="bg-white dark:bg-[#0e0e14]">24 FPS (Cinematic)</option>
-                          </select>
-                        </div>
-
-                        {/* Video Bitrate */}
-                        <div>
-                          <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Video Bitrate</label>
-                          <select
-                            value={videoBitrate}
-                            onChange={(e) => setVideoBitrate(e.target.value)}
-                            className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
-                          >
-                            <option value="default" className="bg-white dark:bg-[#0e0e14]">Default (Auto Match)</option>
-                            <option value="high" className="bg-white dark:bg-[#0e0e14]">High Quality (4 Mbps)</option>
-                            <option value="medium" className="bg-white dark:bg-[#0e0e14]">Optimized (1.5 Mbps)</option>
-                            <option value="low" className="bg-white dark:bg-[#0e0e14]">Compact Size (600 kbps)</option>
-                            <option value="custom" className="bg-white dark:bg-[#0e0e14]">Custom Bitrate...</option>
-                          </select>
-
-                          {videoBitrate === "custom" && (
-                            <div className="flex items-center gap-2 mt-2">
-                              <input
-                                type="number"
-                                placeholder="Bitrate"
-                                value={customVideoBitrate}
-                                onChange={(e) => setCustomVideoBitrate(e.target.value)}
-                                className="flex-1 px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-xs font-mono text-gray-900 dark:text-white placeholder-gray-400"
-                              />
-                              <span className="text-xs text-gray-500 dark:text-white/40 font-medium">kbps</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Mute video switch */}
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/8 shadow-sm dark:shadow-none">
-                        <div className="flex items-center gap-2">
-                          <VideoOff className="w-4 h-4 text-rose-500 shrink-0" />
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {/* Resolution */}
                           <div>
-                            <p className="text-xs font-semibold text-gray-800 dark:text-white/80">Discard Video Track</p>
-                            <p className="text-[10px] text-gray-450 dark:text-white/40">Convert to audio-only container or strip video frames</p>
+                            <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                              Resolution / Scale
+                            </label>
+                            <select
+                              value={videoResolution}
+                              onChange={(e) =>
+                                setVideoResolution(e.target.value)
+                              }
+                              className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
+                            >
+                              <option
+                                value="original"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Original (
+                                {fileMeta?.width
+                                  ? `${fileMeta.width}x${fileMeta.height}`
+                                  : "Auto"}
+                                )
+                              </option>
+                              <option
+                                value="1080p"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                1080p Full HD (1920x1080)
+                              </option>
+                              <option
+                                value="720p"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                720p HD (1280x720)
+                              </option>
+                              <option
+                                value="480p"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                480p SD (854x480)
+                              </option>
+                              <option
+                                value="360p"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                360p Mobile (640x360)
+                              </option>
+                              <option
+                                value="custom"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Custom dimensions...
+                              </option>
+                            </select>
+
+                            {videoResolution === "custom" && (
+                              <div className="grid grid-cols-2 gap-2 mt-2">
+                                <input
+                                  type="number"
+                                  placeholder="Width"
+                                  value={customWidth}
+                                  onChange={(e) =>
+                                    setCustomWidth(e.target.value)
+                                  }
+                                  className="px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-xs font-mono text-gray-900 dark:text-white placeholder-gray-400"
+                                />
+                                <input
+                                  type="number"
+                                  placeholder="Height"
+                                  value={customHeight}
+                                  onChange={(e) =>
+                                    setCustomHeight(e.target.value)
+                                  }
+                                  className="px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-xs font-mono text-gray-900 dark:text-white placeholder-gray-400"
+                                />
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Rotation */}
+                          <div>
+                            <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                              Rotation
+                            </label>
+                            <select
+                              value={videoRotation}
+                              onChange={(e) => setVideoRotation(e.target.value)}
+                              className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
+                            >
+                              <option
+                                value="0"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                No Rotation
+                              </option>
+                              <option
+                                value="90"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Rotate 90° Clockwise
+                              </option>
+                              <option
+                                value="180"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Rotate 180°
+                              </option>
+                              <option
+                                value="270"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Rotate 270° Clockwise (90° CCW)
+                              </option>
+                            </select>
+                          </div>
+
+                          {/* Frame rate */}
+                          <div>
+                            <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                              Frame Rate (FPS)
+                            </label>
+                            <select
+                              value={videoFrameRate}
+                              onChange={(e) =>
+                                setVideoFrameRate(e.target.value)
+                              }
+                              className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
+                            >
+                              <option
+                                value="original"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Keep Original FPS
+                              </option>
+                              <option
+                                value="60"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                60 FPS (Ultra Smooth)
+                              </option>
+                              <option
+                                value="30"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                30 FPS (Standard)
+                              </option>
+                              <option
+                                value="24"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                24 FPS (Cinematic)
+                              </option>
+                            </select>
+                          </div>
+
+                          {/* Video Bitrate */}
+                          <div>
+                            <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                              Video Bitrate
+                            </label>
+                            <select
+                              value={videoBitrate}
+                              onChange={(e) => setVideoBitrate(e.target.value)}
+                              className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
+                            >
+                              <option
+                                value="default"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Default (Auto Match)
+                              </option>
+                              <option
+                                value="high"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                High Quality (4 Mbps)
+                              </option>
+                              <option
+                                value="medium"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Optimized (1.5 Mbps)
+                              </option>
+                              <option
+                                value="low"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Compact Size (600 kbps)
+                              </option>
+                              <option
+                                value="custom"
+                                className="bg-white dark:bg-[#0e0e14]"
+                              >
+                                Custom Bitrate...
+                              </option>
+                            </select>
+
+                            {videoBitrate === "custom" && (
+                              <div className="flex items-center gap-2 mt-2">
+                                <input
+                                  type="number"
+                                  placeholder="Bitrate"
+                                  value={customVideoBitrate}
+                                  onChange={(e) =>
+                                    setCustomVideoBitrate(e.target.value)
+                                  }
+                                  className="flex-1 px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-xs font-mono text-gray-900 dark:text-white placeholder-gray-400"
+                                />
+                                <span className="text-xs text-gray-500 dark:text-white/40 font-medium">
+                                  kbps
+                                </span>
+                              </div>
+                            )}
                           </div>
                         </div>
-                        <input
-                          type="checkbox"
-                          checked={muteVideo}
-                          onChange={(e) => setMuteVideo(e.target.checked)}
-                          className="w-4 h-4 border-gray-300 dark:border-white/10 rounded bg-gray-50 dark:bg-white/5 checked:bg-indigo-500 cursor-pointer"
-                        />
+
+                        {/* Mute video switch */}
+                        <div className="flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/8 shadow-sm dark:shadow-none">
+                          <div className="flex items-center gap-2">
+                            <VideoOff className="w-4 h-4 text-rose-500 shrink-0" />
+                            <div>
+                              <p className="text-xs font-semibold text-gray-800 dark:text-white/80">
+                                Discard Video Track
+                              </p>
+                              <p className="text-[10px] text-gray-450 dark:text-white/40">
+                                Convert to audio-only container or strip video
+                                frames
+                              </p>
+                            </div>
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={muteVideo}
+                            onChange={(e) => setMuteVideo(e.target.checked)}
+                            className="w-4 h-4 border-gray-300 dark:border-white/10 rounded bg-gray-50 dark:bg-white/5 checked:bg-indigo-500 cursor-pointer"
+                          />
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
                   {/* Audio Adjustments */}
                   <div className="space-y-4 border-t border-gray-200 dark:border-white/5 pt-4">
@@ -1127,33 +1367,77 @@ export default function MediaFormatConverter() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Audio Channels */}
                       <div>
-                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Audio Channels</label>
+                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                          Audio Channels
+                        </label>
                         <select
                           value={audioChannels}
                           disabled={muteAudio}
                           onChange={(e) => setAudioChannels(e.target.value)}
                           className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                         >
-                          <option value="original" className="bg-white dark:bg-[#0e0e14]">Original Layout</option>
-                          <option value="2" className="bg-white dark:bg-[#0e0e14]">Stereo (2 channels)</option>
-                          <option value="1" className="bg-white dark:bg-[#0e0e14]">Mono (1 channel)</option>
+                          <option
+                            value="original"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Original Layout
+                          </option>
+                          <option
+                            value="2"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Stereo (2 channels)
+                          </option>
+                          <option
+                            value="1"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Mono (1 channel)
+                          </option>
                         </select>
                       </div>
 
                       {/* Audio Bitrate */}
                       <div>
-                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">Audio Bitrate</label>
+                        <label className="text-[10px] text-gray-455 dark:text-white/40 block mb-1">
+                          Audio Bitrate
+                        </label>
                         <select
                           value={audioBitrate}
                           disabled={muteAudio}
                           onChange={(e) => setAudioBitrate(e.target.value)}
                           className="w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                         >
-                          <option value="default" className="bg-white dark:bg-[#0e0e14]">Default (Auto Match)</option>
-                          <option value="320" className="bg-white dark:bg-[#0e0e14]">High Quality (320 kbps)</option>
-                          <option value="192" className="bg-white dark:bg-[#0e0e14]">Optimized (192 kbps)</option>
-                          <option value="128" className="bg-white dark:bg-[#0e0e14]">Standard (128 kbps)</option>
-                          <option value="64" className="bg-white dark:bg-[#0e0e14]">Low Size (64 kbps)</option>
+                          <option
+                            value="default"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Default (Auto Match)
+                          </option>
+                          <option
+                            value="320"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            High Quality (320 kbps)
+                          </option>
+                          <option
+                            value="192"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Optimized (192 kbps)
+                          </option>
+                          <option
+                            value="128"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Standard (128 kbps)
+                          </option>
+                          <option
+                            value="64"
+                            className="bg-white dark:bg-[#0e0e14]"
+                          >
+                            Low Size (64 kbps)
+                          </option>
                         </select>
                       </div>
                     </div>
@@ -1163,8 +1447,12 @@ export default function MediaFormatConverter() {
                       <div className="flex items-center gap-2">
                         <VolumeX className="w-4 h-4 text-rose-500 shrink-0" />
                         <div>
-                          <p className="text-xs font-semibold text-gray-800 dark:text-white/80">Mute Audio Track</p>
-                          <p className="text-[10px] text-gray-450 dark:text-white/40">Convert file with no sound output</p>
+                          <p className="text-xs font-semibold text-gray-800 dark:text-white/80">
+                            Mute Audio Track
+                          </p>
+                          <p className="text-[10px] text-gray-450 dark:text-white/40">
+                            Convert file with no sound output
+                          </p>
                         </div>
                       </div>
                       <input
@@ -1191,7 +1479,9 @@ export default function MediaFormatConverter() {
                   background: isConverting
                     ? "linear-gradient(135deg, #4338ca, #7c3aed)"
                     : "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                  boxShadow: isConverting ? "none" : "0 0 30px rgba(99,102,241,0.25)",
+                  boxShadow: isConverting
+                    ? "none"
+                    : "0 0 30px rgba(99,102,241,0.25)",
                 }}
               >
                 {isConverting ? (
@@ -1227,9 +1517,15 @@ export default function MediaFormatConverter() {
           {status !== "idle" && (
             <div className="rounded-2xl border border-gray-200 dark:border-white/8 bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none overflow-hidden">
               <div className="px-5 py-4 border-b border-gray-200 dark:border-white/8 flex items-center gap-2">
-                <Activity className={`w-4 h-4 ${isConverting ? "text-amber-500 spin-slow" : isDone ? "text-emerald-500" : "text-red-500"}`} />
+                <Activity
+                  className={`w-4 h-4 ${isConverting ? "text-amber-500 spin-slow" : isDone ? "text-emerald-500" : "text-red-500"}`}
+                />
                 <h2 className="text-sm font-semibold text-gray-800 dark:text-white/80">
-                  {isConverting ? "Converting…" : isDone ? "Conversion Complete" : "Error"}
+                  {isConverting
+                    ? "Converting…"
+                    : isDone
+                      ? "Conversion Complete"
+                      : "Error"}
                 </h2>
               </div>
 
@@ -1239,11 +1535,15 @@ export default function MediaFormatConverter() {
                   <div className="space-y-2">
                     <div className="flex justify-between text-xs text-gray-500 dark:text-white/50">
                       <span>Progress</span>
-                      <span className="font-mono font-semibold text-gray-700 dark:text-white/70">{progress}%</span>
+                      <span className="font-mono font-semibold text-gray-700 dark:text-white/70">
+                        {progress}%
+                      </span>
                     </div>
                     <AnimatedProgress
                       progress={progress}
-                      color={isDone ? "#10b981" : selectedFormat?.color || "#6366f1"}
+                      color={
+                        isDone ? "#10b981" : selectedFormat?.color || "#6366f1"
+                      }
                     />
                   </div>
                 )}
@@ -1252,7 +1552,9 @@ export default function MediaFormatConverter() {
                 {isError && (
                   <div className="flex items-start gap-2.5 p-3 rounded-xl bg-red-500/5 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20">
                     <AlertCircle className="w-4 h-4 text-red-550 dark:text-red-400 shrink-0 mt-0.5" />
-                    <p className="text-xs text-red-700 dark:text-red-300 leading-relaxed">{errorMsg}</p>
+                    <p className="text-xs text-red-700 dark:text-red-300 leading-relaxed">
+                      {errorMsg}
+                    </p>
                   </div>
                 )}
 
@@ -1260,10 +1562,20 @@ export default function MediaFormatConverter() {
                 {isDone && (
                   <div className="grid grid-cols-2 gap-2">
                     {conversionTime && (
-                      <StatBadge icon={Clock} label="Time" value={`${conversionTime}s`} color="text-emerald-550 dark:text-emerald-400" />
+                      <StatBadge
+                        icon={Clock}
+                        label="Time"
+                        value={`${conversionTime}s`}
+                        color="text-emerald-550 dark:text-emerald-400"
+                      />
                     )}
                     {outputSize && (
-                      <StatBadge icon={HardDrive} label="Output" value={formatBytes(outputSize)} color="text-cyan-550 dark:text-cyan-400" />
+                      <StatBadge
+                        icon={HardDrive}
+                        label="Output"
+                        value={formatBytes(outputSize)}
+                        color="text-cyan-550 dark:text-cyan-400"
+                      />
                     )}
                     {outputSize && file?.size && (
                       <StatBadge
@@ -1280,7 +1592,9 @@ export default function MediaFormatConverter() {
                 {isDone && (
                   <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="w-4.5 h-4.5" />
-                    <span className="text-xs font-medium">Ready to download!</span>
+                    <span className="text-xs font-medium">
+                      Ready to download!
+                    </span>
                   </div>
                 )}
 
@@ -1301,19 +1615,29 @@ export default function MediaFormatConverter() {
             <div className="rounded-2xl border border-gray-200 dark:border-white/8 bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none overflow-hidden">
               <div className="px-5 py-3.5 border-b border-gray-200 dark:border-white/8 flex items-center gap-2">
                 <Cpu className="w-4 h-4 text-gray-400 dark:text-white/40" />
-                <h2 className="text-sm font-semibold text-gray-500 dark:text-white/60">Process Log</h2>
+                <h2 className="text-sm font-semibold text-gray-500 dark:text-white/60">
+                  Process Log
+                </h2>
               </div>
               <div className="p-3 max-h-52 overflow-y-auto log-scroll space-y-1 bg-gray-50/50 dark:bg-black/10">
                 {logs.map((log, i) => (
-                  <div key={i} className={`flex items-start gap-2 text-[10px] rounded-lg px-2 py-1.5 font-mono ${
-                    log.type === "error"
-                      ? "bg-red-500/5 dark:bg-red-500/8 text-red-650 dark:text-red-400"
-                      : log.type === "success"
-                        ? "bg-emerald-500/5 dark:bg-emerald-500/8 text-emerald-650 dark:text-emerald-400"
-                        : "text-gray-600 dark:text-white/45"
-                  }`}>
+                  <div
+                    key={i}
+                    className={`flex items-start gap-2 text-[10px] rounded-lg px-2 py-1.5 font-mono ${
+                      log.type === "error"
+                        ? "bg-red-500/5 dark:bg-red-500/8 text-red-650 dark:text-red-400"
+                        : log.type === "success"
+                          ? "bg-emerald-500/5 dark:bg-emerald-500/8 text-emerald-650 dark:text-emerald-400"
+                          : "text-gray-600 dark:text-white/45"
+                    }`}
+                  >
                     <span className="shrink-0 text-gray-400 dark:text-white/20 text-[9px] mt-0.5">
-                      {new Date(log.ts).toLocaleTimeString("en", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                      {new Date(log.ts).toLocaleTimeString("en", {
+                        hour12: false,
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                      })}
                     </span>
                     <span className="leading-relaxed">{log.msg}</span>
                   </div>
@@ -1326,21 +1650,47 @@ export default function MediaFormatConverter() {
           {status === "idle" && !file && (
             <div className="rounded-2xl border border-gray-200 dark:border-white/8 bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none overflow-hidden">
               <div className="px-5 py-4 border-b border-gray-200 dark:border-white/8">
-                <h2 className="text-sm font-semibold text-gray-550 dark:text-white/60">Why MediaBunny?</h2>
+                <h2 className="text-sm font-semibold text-gray-550 dark:text-white/60">
+                  Why ToolsTrek?
+                </h2>
               </div>
               <div className="p-5 space-y-3.5">
                 {[
-                  { icon: "⚡", title: "WebCodecs Powered", desc: "Hardware-accelerated in the browser" },
-                  { icon: "🔒", title: "100% Private", desc: "Files never leave your device" },
-                  { icon: "🌊", title: "Streaming I/O", desc: "Handles files of any size" },
-                  { icon: "🎯", title: "Microsecond Precise", desc: "Frame-accurate operations" },
-                  { icon: "📦", title: "No Dependencies", desc: "Zero server-side processing" },
+                  {
+                    icon: "⚡",
+                    title: "WebCodecs Powered",
+                    desc: "Hardware-accelerated in the browser",
+                  },
+                  {
+                    icon: "🔒",
+                    title: "100% Private",
+                    desc: "Files never leave your device",
+                  },
+                  {
+                    icon: "🌊",
+                    title: "Streaming I/O",
+                    desc: "Handles files of any size",
+                  },
+                  {
+                    icon: "🎯",
+                    title: "Microsecond Precise",
+                    desc: "Frame-accurate operations",
+                  },
+                  {
+                    icon: "📦",
+                    title: "No Dependencies",
+                    desc: "Zero server-side processing",
+                  },
                 ].map((f) => (
                   <div key={f.title} className="flex items-start gap-3">
                     <span className="text-lg shrink-0">{f.icon}</span>
                     <div>
-                      <p className="text-sm font-semibold text-gray-800 dark:text-white/80">{f.title}</p>
-                      <p className="text-xs text-gray-500 dark:text-white/35">{f.desc}</p>
+                      <p className="text-sm font-semibold text-gray-800 dark:text-white/80">
+                        {f.title}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-white/35">
+                        {f.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -1352,30 +1702,40 @@ export default function MediaFormatConverter() {
           {file && !selectedFormat && (
             <div className="rounded-2xl border border-gray-200 dark:border-white/8 bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none overflow-hidden">
               <div className="px-5 py-4 border-b border-gray-200 dark:border-white/8">
-                <h2 className="text-sm font-semibold text-gray-550 dark:text-white/60">Supported Conversions</h2>
+                <h2 className="text-sm font-semibold text-gray-550 dark:text-white/60">
+                  Supported Conversions
+                </h2>
               </div>
               <div className="p-5 space-y-2.5">
-                {(fileType === "video" ? VIDEO_FORMATS : AUDIO_FORMATS).map((fmt) => (
-                  <div key={fmt.id} className="flex items-center gap-3">
-                    <span className="text-base w-6 text-center">{fmt.icon}</span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-semibold text-gray-700 dark:text-white/70">{fmt.label}</span>
-                        <span className="text-[10px] text-gray-400 dark:text-white/30">{fmt.description}</span>
-                      </div>
-                      <div className="h-1 rounded-full bg-gray-200 dark:bg-white/8 overflow-hidden">
-                        <div
-                          className="h-full rounded-full"
-                          style={{
-                            width: "85%",
-                            background: fmt.color,
-                            opacity: 0.6,
-                          }}
-                        />
+                {(fileType === "video" ? VIDEO_FORMATS : AUDIO_FORMATS).map(
+                  (fmt) => (
+                    <div key={fmt.id} className="flex items-center gap-3">
+                      <span className="text-base w-6 text-center">
+                        {fmt.icon}
+                      </span>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-xs font-semibold text-gray-700 dark:text-white/70">
+                            {fmt.label}
+                          </span>
+                          <span className="text-[10px] text-gray-400 dark:text-white/30">
+                            {fmt.description}
+                          </span>
+                        </div>
+                        <div className="h-1 rounded-full bg-gray-200 dark:bg-white/8 overflow-hidden">
+                          <div
+                            className="h-full rounded-full"
+                            style={{
+                              width: "85%",
+                              background: fmt.color,
+                              opacity: 0.6,
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ),
+                )}
                 <p className="text-[10px] text-gray-400 dark:text-white/25 pt-1">
                   Select an output format above to start converting.
                 </p>
@@ -1396,8 +1756,9 @@ export default function MediaFormatConverter() {
             className="text-indigo-650 dark:text-indigo-400/60 hover:text-indigo-800 dark:hover:text-indigo-400 transition-colors font-medium"
           >
             MediaBunny
-          </a>
-          {" "}— FFmpeg for the browser. All processing happens locally on your device.
+          </a>{" "}
+          — FFmpeg for the browser. All processing happens locally on your
+          device.
         </p>
       </div>
     </div>

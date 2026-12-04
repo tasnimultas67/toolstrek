@@ -68,7 +68,8 @@ const CURRENCIES = [
 
 // Helper to format currency
 function formatMoney(amount, symbol = "৳") {
-  if (isNaN(amount) || amount === null || amount === undefined) return `${symbol}0`;
+  if (isNaN(amount) || amount === null || amount === undefined)
+    return `${symbol}0`;
   return `${symbol}${Number(amount).toLocaleString("en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
@@ -91,7 +92,7 @@ function ModernCurrencySelect({ value, onChange }) {
       (c) =>
         c.code.toLowerCase().includes(term) ||
         c.name.toLowerCase().includes(term) ||
-        c.symbol.toLowerCase().includes(term)
+        c.symbol.toLowerCase().includes(term),
     );
   }, [search]);
 
@@ -221,7 +222,7 @@ export default function SmokingCostCalculator() {
   const [currencyCode, setCurrencyCode] = useState("BDT");
   const currency = useMemo(
     () => CURRENCIES.find((c) => c.code === currencyCode) || CURRENCIES[0],
-    [currencyCode]
+    [currencyCode],
   );
 
   // Core Inputs
@@ -241,7 +242,9 @@ export default function SmokingCostCalculator() {
 
   // Tab 4: Other Tobacco mode
   const [dailyTobaccoSpend, setDailyTobaccoSpend] = useState("100");
-  const [tobaccoItemName, setTobaccoItemName] = useState("Shisha / Paan / Cigar");
+  const [tobaccoItemName, setTobaccoItemName] = useState(
+    "Shisha / Paan / Cigar",
+  );
 
   // Advanced Options
   const [yearsSmokedPast, setYearsSmokedPast] = useState("3");
@@ -253,7 +256,8 @@ export default function SmokingCostCalculator() {
     addRecentTool({
       title: "Smoking Cost Calculator",
       link: "/tools/smoking-cost-calculator",
-      description: "Calculate cigarette, vape & tobacco costs with lifetime investment projection.",
+      description:
+        "Calculate cigarette, vape & tobacco costs with lifetime investment projection.",
       icon: "CigaretteOff",
       category: "Calculator",
     });
@@ -338,7 +342,7 @@ export default function SmokingCostCalculator() {
 
       // Investment compound growth if quit and saved:
       // FV = PMT * (((1 + r)^n - 1) / r)
-      const totalMonths = (tf.days / 30.4167);
+      const totalMonths = tf.days / 30.4167;
       let investedValue = cost;
       if (rate > 0 && totalMonths >= 1) {
         investedValue =
@@ -398,9 +402,9 @@ export default function SmokingCostCalculator() {
 • Daily Expense: ${formatMoney(calculations.dailyCost, s)}
 • 1 Month Expense: ${formatMoney(calculations.monthlyCost, s)}
 • 1 Year Expense: ${formatMoney(calculations.yearlyCost, s)}
-• 5 Years Expense: ${formatMoney(calculations.resultsMatrix.find(r => r.id === '5y')?.cost, s)}
-• 10 Years Expense: ${formatMoney(calculations.resultsMatrix.find(r => r.id === '10y')?.cost, s)}
-• Potential 10-Yr Invested Growth (at ${annualReturnRate}% return): ${formatMoney(calculations.resultsMatrix.find(r => r.id === '10y')?.investedValue, s)}
+• 5 Years Expense: ${formatMoney(calculations.resultsMatrix.find((r) => r.id === "5y")?.cost, s)}
+• 10 Years Expense: ${formatMoney(calculations.resultsMatrix.find((r) => r.id === "10y")?.cost, s)}
+• Potential 10-Yr Invested Growth (at ${annualReturnRate}% return): ${formatMoney(calculations.resultsMatrix.find((r) => r.id === "10y")?.investedValue, s)}
 
 Calculated via ToolsTrek Smoking Cost Calculator`;
 
@@ -420,7 +424,11 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
   // ─── DOWNLOAD HIGH-QUALITY PROFESSIONAL PDF REPORT ───────────────────────
   const handleDownloadPDF = () => {
     try {
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4",
+      });
       const PW = doc.internal.pageSize.getWidth(); // 210mm
       const PH = doc.internal.pageSize.getHeight(); // 297mm
       const ML = 14; // Margin left
@@ -478,7 +486,7 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
             day: "numeric",
           })} | ToolsTrek Calculator`,
           ML,
-          22
+          22,
         );
 
         doc.setFont("helvetica", "bold");
@@ -489,7 +497,12 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
         doc.setFont("helvetica", "normal");
         doc.setFontSize(7.5);
         doc.setTextColor(...C.blueLight);
-        safeText(`Currency: ${currency.code} | Mode: ${activeTab.toUpperCase()}`, PW - MR, 22, { align: "right" });
+        safeText(
+          `Currency: ${currency.code} | Mode: ${activeTab.toUpperCase()}`,
+          PW - MR,
+          22,
+          { align: "right" },
+        );
       };
 
       // Page break check helper
@@ -523,10 +536,10 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
         activeTab === "pack"
           ? "Cigarettes Per Pack"
           : activeTab === "pcs"
-          ? "Cigarettes Per Piece"
-          : activeTab === "vape"
-          ? "Vape & Pods"
-          : "Other Tobacco"
+            ? "Cigarettes Per Piece"
+            : activeTab === "vape"
+              ? "Vape & Pods"
+              : "Other Tobacco"
       }`;
 
       let configCol2 = "";
@@ -560,11 +573,19 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
       safeText("DAILY SPENDING", ML + 4, y + 5);
       doc.setFontSize(11);
       doc.setTextColor(...C.gray900);
-      safeText(fmtPDFMoney(calculations.dailyCost, currency.code), ML + 4, y + 13);
+      safeText(
+        fmtPDFMoney(calculations.dailyCost, currency.code),
+        ML + 4,
+        y + 13,
+      );
       doc.setFontSize(7);
       doc.setFont("helvetica", "normal");
       doc.setTextColor(...C.gray600);
-      safeText(`~${fmtPDFMoney(calculations.monthlyCost, currency.code)} / month`, ML + 4, y + 19);
+      safeText(
+        `~${fmtPDFMoney(calculations.monthlyCost, currency.code)} / month`,
+        ML + 4,
+        y + 19,
+      );
 
       // Card 2: 1-Year Cost
       doc.setFillColor(...C.amberLight);
@@ -576,14 +597,20 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
       safeText("1-YEAR EXPENSE (365d)", ML + cardW + 4, y + 5);
       doc.setFontSize(11);
       doc.setTextColor(...C.gray900);
-      safeText(fmtPDFMoney(calculations.yearlyCost, currency.code), ML + cardW + 4, y + 13);
+      safeText(
+        fmtPDFMoney(calculations.yearlyCost, currency.code),
+        ML + cardW + 4,
+        y + 13,
+      );
       doc.setFontSize(7);
       doc.setFont("helvetica", "normal");
       doc.setTextColor(...C.gray600);
       safeText("Direct annual cash burned", ML + cardW + 4, y + 19);
 
       // Card 3: 10-Year Invested Potential
-      const val10y = calculations.resultsMatrix.find((r) => r.id === "10y")?.investedValue || 0;
+      const val10y =
+        calculations.resultsMatrix.find((r) => r.id === "10y")?.investedValue ||
+        0;
       doc.setFillColor(...C.emeraldLight);
       doc.setDrawColor(...C.emerald);
       doc.roundedRect(ML + (cardW + 4) * 2, y, cardW, 24, 3, 3, "FD");
@@ -593,11 +620,19 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
       safeText(`10-YR INVESTED WEALTH`, ML + (cardW + 4) * 2 + 4, y + 5);
       doc.setFontSize(11);
       doc.setTextColor(...C.emerald);
-      safeText(fmtPDFMoney(val10y, currency.code), ML + (cardW + 4) * 2 + 4, y + 13);
+      safeText(
+        fmtPDFMoney(val10y, currency.code),
+        ML + (cardW + 4) * 2 + 4,
+        y + 13,
+      );
       doc.setFontSize(7);
       doc.setFont("helvetica", "normal");
       doc.setTextColor(...C.gray700);
-      safeText(`If quit & invested @ ${annualReturnRate}%`, ML + (cardW + 4) * 2 + 4, y + 19);
+      safeText(
+        `If quit & invested @ ${annualReturnRate}%`,
+        ML + (cardW + 4) * 2 + 4,
+        y + 19,
+      );
 
       y += 30;
 
@@ -660,7 +695,7 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
             ? `${r.totalSticks.toLocaleString()} sticks`
             : "N/A",
           ML + 145,
-          y + 5
+          y + 5,
         );
 
         // Life impact formatting
@@ -724,7 +759,11 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
         doc.setFont("helvetica", "bold");
         doc.setFontSize(8);
         doc.setTextColor(...C.blueDark);
-        safeText(`${b.period} (${fmtPDFMoney(b.cost, currency.code)}):`, ML + 3, y + 5.5);
+        safeText(
+          `${b.period} (${fmtPDFMoney(b.cost, currency.code)}):`,
+          ML + 3,
+          y + 5.5,
+        );
 
         doc.setFont("helvetica", "normal");
         doc.setTextColor(...C.gray800);
@@ -750,12 +789,35 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
       y += 6;
 
       const healthMilestones = [
-        { time: "20 Minutes", detail: "Blood pressure and pulse rate drop back to normal levels." },
-        { time: "12 Hours", detail: "Carbon monoxide level in blood drops to normal, raising oxygen levels." },
-        { time: "2 Wks - 3 Mos", detail: "Circulation improves and lung function increases by up to 30%." },
-        { time: "1 Year", detail: "Excess risk of coronary heart disease drops by 50% compared to a smoker." },
-        { time: "5 Years", detail: "Stroke risk is reduced to that of a non-smoker 5 to 15 years after quitting." },
-        { time: "10 Years", detail: "Lung cancer death rate drops by 50% compared to continuing smokers." },
+        {
+          time: "20 Minutes",
+          detail: "Blood pressure and pulse rate drop back to normal levels.",
+        },
+        {
+          time: "12 Hours",
+          detail:
+            "Carbon monoxide level in blood drops to normal, raising oxygen levels.",
+        },
+        {
+          time: "2 Wks - 3 Mos",
+          detail:
+            "Circulation improves and lung function increases by up to 30%.",
+        },
+        {
+          time: "1 Year",
+          detail:
+            "Excess risk of coronary heart disease drops by 50% compared to a smoker.",
+        },
+        {
+          time: "5 Years",
+          detail:
+            "Stroke risk is reduced to that of a non-smoker 5 to 15 years after quitting.",
+        },
+        {
+          time: "10 Years",
+          detail:
+            "Lung cancer death rate drops by 50% compared to continuing smokers.",
+        },
       ];
 
       healthMilestones.forEach((m) => {
@@ -783,8 +845,14 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
         doc.setDrawColor(...C.gray200);
         doc.line(ML, PH - 12, ML + CW, PH - 12);
 
-        safeText("ToolsTrek Free Online Calculators | https://toolstrek.vercel.app", ML, PH - 7);
-        safeText(`Page ${p} of ${totalPages}`, PW - MR, PH - 7, { align: "right" });
+        safeText(
+          "ToolsTrek Free Online Calculators | https://toolstrek.vercel.app",
+          ML,
+          PH - 7,
+        );
+        safeText(`Page ${p} of ${totalPages}`, PW - MR, PH - 7, {
+          align: "right",
+        });
       }
 
       doc.save(`Smoking_Cost_Report_${currency.code}_ToolsTrek.pdf`);
@@ -797,26 +865,10 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="pt-6 pb-16 px-3 sm:px-6">
-        
-        {/* HEADER SECTION */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 text-xs font-semibold uppercase tracking-wider mb-4">
-            <CigaretteOff className="w-4 h-4" />
-            Financial & Health Impact Calculator
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-            Smoking Cost Calculator
-          </h1>
-          <p className="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-            Calculate the exact money spent on cigarettes, vape, or tobacco over time. See how much wealth you could build if you quit today!
-          </p>
-        </div>
-
+      <div className="">
         {/* TOP CONFIGURATION BAR: CURRENCY SELECT + TAB SWITCHER */}
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-4 sm:p-6 shadow-xl mb-8 transition-all">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
-            
             {/* Currency Select */}
             <div className="md:col-span-1">
               <ModernCurrencySelect
@@ -889,7 +941,6 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
 
         {/* INPUT & ACTION GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-          
           {/* INPUT FORM PANEL (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 shadow-xl">
@@ -1210,16 +1261,13 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                   <RotateCcw className="w-5 h-5" />
                 </button>
               </div>
-
             </div>
           </div>
 
           {/* RESULTS DISPLAY PANEL (7 Cols) */}
           <div className="lg:col-span-7 space-y-6">
-            
             {/* KEY METRICS TOP HIGHLIGHT CARDS */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              
               <div className="bg-gradient-to-br from-red-500/10 to-orange-500/10 border border-red-500/20 dark:border-red-500/30 rounded-3xl p-5 shadow-lg relative overflow-hidden">
                 <div className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
                   Daily Cost
@@ -1228,7 +1276,8 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                   {formatMoney(calculations.dailyCost, currency.symbol)}
                 </div>
                 <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  ~{formatMoney(calculations.monthlyCost, currency.symbol)} per month
+                  ~{formatMoney(calculations.monthlyCost, currency.symbol)} per
+                  month
                 </div>
               </div>
 
@@ -1252,14 +1301,13 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                   {formatMoney(
                     calculations.resultsMatrix.find((r) => r.id === "10y")
                       ?.investedValue,
-                    currency.symbol
+                    currency.symbol,
                   )}
                 </div>
                 <div className="text-xs text-emerald-700 dark:text-emerald-300 mt-1 font-medium">
                   If quit & invested @ {annualReturnRate}% return
                 </div>
               </div>
-
             </div>
 
             {/* FULL RESULTS TIMEFRAME MATRIX */}
@@ -1281,7 +1329,9 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                     <tr className="border-b border-gray-200 dark:border-gray-800 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">
                       <th className="py-3 px-3">Timeframe</th>
                       <th className="py-3 px-3">Smoking Expense</th>
-                      <th className="py-3 px-3">Invested Wealth (@{annualReturnRate}%)</th>
+                      <th className="py-3 px-3">
+                        Invested Wealth (@{annualReturnRate}%)
+                      </th>
                       {(activeTab === "pack" || activeTab === "pcs") && (
                         <th className="py-3 px-3 text-right">Sticks Smoked</th>
                       )}
@@ -1335,13 +1385,11 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                 </div>
               </div>
             )}
-
           </div>
         </div>
 
         {/* ─── SHOW OTHERS INFORMATION: OPPORTUNITY COST & HEALTH BENEFITS ─── */}
         <div className="space-y-8 mt-12">
-          
           {/* SECTION 1: WHAT YOU COULD BUY INSTEAD */}
           <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8 shadow-xl">
             <div className="mb-6">
@@ -1350,64 +1398,71 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                 What You Could Buy Instead (Opportunity Cost)
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                See real-world items you can afford by redirecting your smoking expenses into savings!
+                See real-world items you can afford by redirecting your smoking
+                expenses into savings!
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              
               {/* 1 Month */}
               <div className="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 hover:border-brandColor/50 transition-all">
                 <div className="text-xs font-bold text-brandColor uppercase tracking-wider">
-                  In 1 Month ({formatMoney(calculations.monthlyCost, currency.symbol)})
+                  In 1 Month (
+                  {formatMoney(calculations.monthlyCost, currency.symbol)})
                 </div>
                 <div className="text-lg font-bold text-gray-900 dark:text-white mt-2">
                   🍲 Premium Dining & Groceries
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Enjoy multiple gourmet family dinners or stock up on 1 month of high-quality organic groceries.
+                  Enjoy multiple gourmet family dinners or stock up on 1 month
+                  of high-quality organic groceries.
                 </p>
               </div>
 
               {/* 6 Months */}
               <div className="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 hover:border-brandColor/50 transition-all">
                 <div className="text-xs font-bold text-indigo-500 uppercase tracking-wider">
-                  In 6 Months ({formatMoney(calculations.monthlyCost * 6, currency.symbol)})
+                  In 6 Months (
+                  {formatMoney(calculations.monthlyCost * 6, currency.symbol)})
                 </div>
                 <div className="text-lg font-bold text-gray-900 dark:text-white mt-2">
                   🎧 Flagship Tech Gadgets
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Buy noise-canceling wireless earbuds, a smartwatch, or a modern tablet computer.
+                  Buy noise-canceling wireless earbuds, a smartwatch, or a
+                  modern tablet computer.
                 </p>
               </div>
 
               {/* 1 Year */}
               <div className="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 hover:border-brandColor/50 transition-all">
                 <div className="text-xs font-bold text-purple-500 uppercase tracking-wider">
-                  In 1 Year ({formatMoney(calculations.yearlyCost, currency.symbol)})
+                  In 1 Year (
+                  {formatMoney(calculations.yearlyCost, currency.symbol)})
                 </div>
                 <div className="text-lg font-bold text-gray-900 dark:text-white mt-2">
                   📱 iPhone / Laptop / Vacation
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Upgrade to a brand new flagship Smartphone, a high-end laptop, or take a domestic holiday trip.
+                  Upgrade to a brand new flagship Smartphone, a high-end laptop,
+                  or take a domestic holiday trip.
                 </p>
               </div>
 
               {/* 5 Years */}
               <div className="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 hover:border-brandColor/50 transition-all">
                 <div className="text-xs font-bold text-emerald-500 uppercase tracking-wider">
-                  In 5 Years ({formatMoney(calculations.yearlyCost * 5, currency.symbol)})
+                  In 5 Years (
+                  {formatMoney(calculations.yearlyCost * 5, currency.symbol)})
                 </div>
                 <div className="text-lg font-bold text-gray-900 dark:text-white mt-2">
                   🏍️ Motorbike / Luxury Tour
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Buy a brand-new motorcycle or enjoy an all-inclusive luxury international vacation with family!
+                  Buy a brand-new motorcycle or enjoy an all-inclusive luxury
+                  international vacation with family!
                 </p>
               </div>
-
             </div>
           </div>
 
@@ -1419,12 +1474,13 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                 Health Recovery & Life Saved Timeline
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Medical studies show each cigarette stick reduces life expectancy by ~11 minutes. Here is how your body recovers when you quit!
+                Medical studies show each cigarette stick reduces life
+                expectancy by ~11 minutes. Here is how your body recovers when
+                you quit!
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              
               <div className="p-4 rounded-2xl bg-red-500/5 border border-red-500/10 flex items-start gap-3">
                 <Zap className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
                 <div>
@@ -1432,7 +1488,8 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                     20 Minutes After Quitting
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    Pulse rate and blood pressure drop back to healthy normal levels.
+                    Pulse rate and blood pressure drop back to healthy normal
+                    levels.
                   </div>
                 </div>
               </div>
@@ -1444,7 +1501,8 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                     12 Hours After Quitting
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    Carbon monoxide level in your blood drops to normal, raising oxygen levels.
+                    Carbon monoxide level in your blood drops to normal, raising
+                    oxygen levels.
                   </div>
                 </div>
               </div>
@@ -1468,7 +1526,8 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                     1 Year After Quitting
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    Excess risk of coronary heart disease drops by 50% compared to a smoker.
+                    Excess risk of coronary heart disease drops by 50% compared
+                    to a smoker.
                   </div>
                 </div>
               </div>
@@ -1480,7 +1539,8 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                     5 Years After Quitting
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    Stroke risk is reduced to that of a non-smoker 5 to 15 years after quitting.
+                    Stroke risk is reduced to that of a non-smoker 5 to 15 years
+                    after quitting.
                   </div>
                 </div>
               </div>
@@ -1492,11 +1552,11 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                     10 Years After Quitting
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    Lung cancer death rate drops by ~50% compared to continuing smokers.
+                    Lung cancer death rate drops by ~50% compared to continuing
+                    smokers.
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
 
@@ -1511,7 +1571,11 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                   How does the Smoking Cost Calculator compute results?
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
-                  Our calculator takes your daily consumption rate and price per pack or piece, then multiplies across standard intervals (1 day, 7 days, 30 days, 365 days up to 20 years). Additionally, it calculates compound interest growth if you deposit those daily savings into an investment account.
+                  Our calculator takes your daily consumption rate and price per
+                  pack or piece, then multiplies across standard intervals (1
+                  day, 7 days, 30 days, 365 days up to 20 years). Additionally,
+                  it calculates compound interest growth if you deposit those
+                  daily savings into an investment account.
                 </p>
               </div>
 
@@ -1520,7 +1584,10 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                   Why is BDT set as the default currency?
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
-                  Bangladeshi Taka (BDT ৳) is configured as the default currency for fast local calculations, but you can seamlessly switch to any of 30+ global currencies using our modern searchable dropdown menu!
+                  Bangladeshi Taka (BDT ৳) is configured as the default currency
+                  for fast local calculations, but you can seamlessly switch to
+                  any of 30+ global currencies using our modern searchable
+                  dropdown menu!
                 </p>
               </div>
 
@@ -1529,14 +1596,16 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
                   What is the compound interest return feature?
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
-                  Instead of simply hoarding cash in a piggy bank, quitting smoking allows you to invest your unspent daily cigarette money into stocks, mutual funds, or high-yield savings. Over 10 to 20 years, compound interest significantly amplifies your total wealth.
+                  Instead of simply hoarding cash in a piggy bank, quitting
+                  smoking allows you to invest your unspent daily cigarette
+                  money into stocks, mutual funds, or high-yield savings. Over
+                  10 to 20 years, compound interest significantly amplifies your
+                  total wealth.
                 </p>
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </ToolPageShell>
   );

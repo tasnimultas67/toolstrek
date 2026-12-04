@@ -89,7 +89,8 @@ const createId = (prefix = "id") =>
   `${prefix}-${Date.now().toString(36)}-${idCounter++}`;
 
 const DEFAULT_DATASET =
-  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) || SAMPLE_DATASETS[0];
+  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) ||
+  SAMPLE_DATASETS[0];
 
 // Deterministic, SSR-safe ids for the *initial* dataset. React must render the
 // exact same id on the server and the client or hydration fails, so these are
@@ -138,7 +139,7 @@ export default function LineChartGenerator() {
   // ── Data ───────────────────────────────────────────────────────────────────
   const initial = useMemo(
     () => makeFromDataset(DEFAULT_DATASET, DEFAULT_PALETTE_ID),
-    []
+    [],
   );
   const [categories, setCategories] = useState(initial.categories);
   const [series, setSeries] = useState(initial.series);
@@ -219,7 +220,7 @@ export default function LineChartGenerator() {
   // ── Ordered data (sort) ────────────────────────────────────────────────────
   const { orderedCategories, orderedSeries } = useMemo(() => {
     const totals = categories.map((_, i) =>
-      series.reduce((a, s) => a + num(s.values[i]), 0)
+      series.reduce((a, s) => a + num(s.values[i]), 0),
     );
     const indices = categories.map((_, i) => i);
     if (sortMode === "desc") indices.sort((a, b) => totals[b] - totals[a]);
@@ -235,12 +236,16 @@ export default function LineChartGenerator() {
 
   const visibleSeries = useMemo(
     () => orderedSeries.filter((s) => s.visible !== false),
-    [orderedSeries]
+    [orderedSeries],
   );
 
   const grandTotal = useMemo(
-    () => visibleSeries.reduce((sum, s) => sum + s.values.reduce((a, v) => a + num(v), 0), 0),
-    [visibleSeries]
+    () =>
+      visibleSeries.reduce(
+        (sum, s) => sum + s.values.reduce((a, v) => a + num(v), 0),
+        0,
+      ),
+    [visibleSeries],
   );
 
   const peakValue = useMemo(() => {
@@ -249,7 +254,7 @@ export default function LineChartGenerator() {
       s.values.forEach((v) => {
         const n = toNum(v);
         if (n !== null && n > max) max = n;
-      })
+      }),
     );
     return max === -Infinity ? 0 : max;
   }, [visibleSeries]);
@@ -264,19 +269,19 @@ export default function LineChartGenerator() {
           sum += n;
           count += 1;
         }
-      })
+      }),
     );
     return count ? sum / count : 0;
   }, [visibleSeries]);
 
   const seriesTotals = useMemo(
     () => orderedSeries.map((s) => s.values.reduce((a, v) => a + num(v), 0)),
-    [orderedSeries]
+    [orderedSeries],
   );
 
   const fmtOptions = useMemo(
     () => ({ thousands: useThousands, compact, prefix, suffix }),
-    [useThousands, compact, prefix, suffix]
+    [useThousands, compact, prefix, suffix],
   );
 
   // ── Derived chart config ───────────────────────────────────────────────────
@@ -296,18 +301,18 @@ export default function LineChartGenerator() {
           ? formatValue(seriesTotals[index], { ...fmtOptions, decimals })
           : undefined,
       })),
-    [orderedSeries, seriesTotals, showLegendValues, fmtOptions, decimals]
+    [orderedSeries, seriesTotals, showLegendValues, fmtOptions, decimals],
   );
 
   const formatTick = useCallback(
     (value) => formatValue(value, { ...fmtOptions, decimals }),
-    [fmtOptions, decimals]
+    [fmtOptions, decimals],
   );
 
   const formatLabel = useCallback(
     (value) =>
       getPointLabelText(value, labelFormat, decimals, grandTotal, fmtOptions),
-    [labelFormat, decimals, grandTotal, fmtOptions]
+    [labelFormat, decimals, grandTotal, fmtOptions],
   );
 
   const getExportOptions = useCallback(
@@ -338,7 +343,7 @@ export default function LineChartGenerator() {
       transparentBg,
       textColor,
       mutedColor,
-    ]
+    ],
   );
 
   // ── Data handlers ──────────────────────────────────────────────────────────
@@ -351,9 +356,7 @@ export default function LineChartGenerator() {
       ...prev,
       { id: createId("cat"), label: `Point ${prev.length + 1}` },
     ]);
-    setSeries((prev) =>
-      prev.map((s) => ({ ...s, values: [...s.values, 10] }))
-    );
+    setSeries((prev) => prev.map((s) => ({ ...s, values: [...s.values, 10] })));
     toast.success("Data point added");
   };
 
@@ -364,13 +367,16 @@ export default function LineChartGenerator() {
     }
     setCategories((prev) => prev.filter((_, i) => i !== index));
     setSeries((prev) =>
-      prev.map((s) => ({ ...s, values: s.values.filter((_, i) => i !== index) }))
+      prev.map((s) => ({
+        ...s,
+        values: s.values.filter((_, i) => i !== index),
+      })),
     );
   };
 
   const updateCategoryLabel = (index, label) => {
     setCategories((prev) =>
-      prev.map((c, i) => (i === index ? { ...c, label } : c))
+      prev.map((c, i) => (i === index ? { ...c, label } : c)),
     );
   };
 
@@ -413,7 +419,9 @@ export default function LineChartGenerator() {
 
   const toggleSeriesVisible = (id) =>
     setSeries((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, visible: s.visible === false } : s))
+      prev.map((s) =>
+        s.id === id ? { ...s, visible: s.visible === false } : s,
+      ),
     );
 
   const updateSeriesValue = (id, index, value) =>
@@ -423,13 +431,13 @@ export default function LineChartGenerator() {
         const values = [...s.values];
         values[index] = value;
         return { ...s, values };
-      })
+      }),
     );
 
   const applyPalette = useCallback((id) => {
     setPaletteId(id);
     setSeries((prev) =>
-      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) }))
+      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) })),
     );
   }, []);
 
@@ -463,16 +471,18 @@ export default function LineChartGenerator() {
           dash: "solid",
           visible: true,
           values: s.values,
-        }))
+        })),
       );
-      const baseName = String(fileName || "").replace(/\.[^.]+$/, "").trim();
+      const baseName = String(fileName || "")
+        .replace(/\.[^.]+$/, "")
+        .trim();
       setTitle(baseName || `${labels.length} categories`);
       setSubtitle(
-        `${labels.length} categories · ${importedSeries.length} series · imported`
+        `${labels.length} categories · ${importedSeries.length} series · imported`,
       );
       setSortMode("none");
     },
-    [paletteId]
+    [paletteId],
   );
 
   const handleRandomize = () => {
@@ -623,7 +633,7 @@ export default function LineChartGenerator() {
       dataToCsv(orderedCategories, orderedSeries),
       "text/csv;charset=utf-8",
       "line-chart-data.csv",
-      "CSV downloaded"
+      "CSV downloaded",
     );
   };
 
@@ -648,7 +658,7 @@ export default function LineChartGenerator() {
       JSON.stringify(payload, null, 2),
       "application/json",
       "line-chart-data.json",
-      "JSON downloaded"
+      "JSON downloaded",
     );
   };
 
@@ -663,16 +673,8 @@ export default function LineChartGenerator() {
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-6 w-full mx-auto mb-8">
+      <div className="flex flex-col gap-6 w-full mx-auto mb-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
-            <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">
-              Design &amp; Data Viz Tools
-            </span>
-          </div>
-
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
@@ -728,23 +730,6 @@ export default function LineChartGenerator() {
             />
           </div>
         </div>
-
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <ChartSpline className="w-3.5 h-3.5 text-brandColor" />
-            <span>Line &amp; Area Chart Studio</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            Line Chart Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Turn plain numbers into clean, presentation-ready line and area
-            charts. Add multiple series, switch between straight, smooth and
-            step lines, toggle markers and area fills, stack your series,
-            fine-tune axes, gridlines, labels and legends, then export a crisp
-            PNG or scalable SVG — all 100% in your browser.
-          </p>
-        </div>
       </div>
 
       {/* ── Workspace ──────────────────────────────────────────────────────── */}
@@ -760,8 +745,9 @@ export default function LineChartGenerator() {
                   Live Preview
                 </span>
                 <span className="ml-auto text-[11px] text-gray-400">
-                  {activeLineStyle?.label} · {stacked ? "Stacked area" : "Overlaid"}{" "}
-                  · {visibleSeries.length}{" "}
+                  {activeLineStyle?.label} ·{" "}
+                  {stacked ? "Stacked area" : "Overlaid"} ·{" "}
+                  {visibleSeries.length}{" "}
                   {visibleSeries.length === 1 ? "series" : "series"}
                 </span>
               </div>
@@ -868,7 +854,10 @@ export default function LineChartGenerator() {
               <StatCell
                 icon={ChartNoAxesCombined}
                 label="Average"
-                value={formatValue(averageValue, { ...fmtOptions, decimals: 1 })}
+                value={formatValue(averageValue, {
+                  ...fmtOptions,
+                  decimals: 1,
+                })}
               />
             </div>
           </div>
@@ -1234,7 +1223,11 @@ function MarkerShape({ shape, cx, cy, size, fill, stroke, strokeWidth }) {
       );
     case "cross":
       return (
-        <g stroke={stroke} strokeWidth={Math.max(1, strokeWidth)} strokeLinecap="round">
+        <g
+          stroke={stroke}
+          strokeWidth={Math.max(1, strokeWidth)}
+          strokeLinecap="round"
+        >
           <line x1={cx - s} y1={cy} x2={cx + s} y2={cy} />
           <line x1={cx} y1={cy - s} x2={cx} y2={cy + s} />
         </g>
@@ -1530,9 +1523,7 @@ function DataPanel({
                     key={s.id}
                     type="number"
                     value={s.values[i] ?? ""}
-                    onChange={(e) =>
-                      updateSeriesValue(s.id, i, e.target.value)
-                    }
+                    onChange={(e) => updateSeriesValue(s.id, i, e.target.value)}
                     className="w-full px-2 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs font-mono text-right text-gray-800 dark:text-gray-100 outline-none focus:border-brandColor"
                     title={`${s.name} · ${cat.label}`}
                   />
@@ -1555,7 +1546,9 @@ function DataPanel({
             {categories.length} points × {series.length}{" "}
             {series.length === 1 ? "series" : "series"}
           </span>
-          <span className="text-gray-400">Leave a cell empty to break the line</span>
+          <span className="text-gray-400">
+            Leave a cell empty to break the line
+          </span>
         </div>
       </div>
     </div>
@@ -1847,7 +1840,11 @@ function StylePanel({
             disabled={transparentBg}
           />
           <ColorField label="Text" value={textColor} onChange={setTextColor} />
-          <ColorField label="Gridlines" value={gridColor} onChange={setGridColor} />
+          <ColorField
+            label="Gridlines"
+            value={gridColor}
+            onChange={setGridColor}
+          />
           <ColorField label="Axis" value={axisColor} onChange={setAxisColor} />
         </div>
         <label className="mt-2 flex items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400 cursor-pointer">
@@ -2137,16 +2134,18 @@ function LabelsPanel({
         </div>
         {labelFormat !== "none" && (
           <p className="mt-2 text-[11px] text-gray-400 leading-relaxed">
-            Tip: value labels can get crowded on dense time series. They show for
-            every point, and only the hovered point while you are inspecting the
-            chart.
+            Tip: value labels can get crowded on dense time series. They show
+            for every point, and only the hovered point while you are inspecting
+            the chart.
           </p>
         )}
       </div>
 
       {labelFormat !== "none" && (
         <div>
-          <SectionLabel icon={ChartNoAxesCombined}>Label placement</SectionLabel>
+          <SectionLabel icon={ChartNoAxesCombined}>
+            Label placement
+          </SectionLabel>
           <div className="grid grid-cols-3 gap-2">
             {LABEL_POSITIONS.map((pos) => {
               const active = labelPosition === pos.id;
@@ -2271,9 +2270,9 @@ function LegendPanel({
 
       <div className="rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-3 text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
         <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />
-        The legend mirrors each series&apos; colour, dash pattern and visibility.
-        Place it on the top or bottom for short labels and on the side when names
-        are long.
+        The legend mirrors each series&apos; colour, dash pattern and
+        visibility. Place it on the top or bottom for short labels and on the
+        side when names are long.
       </div>
     </div>
   );

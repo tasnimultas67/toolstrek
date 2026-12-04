@@ -33,18 +33,18 @@ import ToolPageShell from "./ToolPageShell";
 //  Conversion config
 // ─────────────────────────────────────────────────────────────
 const TIME_UNITS = [
-  { key: "ns",  label: "Nanosecond",   symbol: "ns",  toSeconds: 1e-9 },
-  { key: "us",  label: "Microsecond",  symbol: "µs",  toSeconds: 1e-6 },
-  { key: "ms",  label: "Millisecond",  symbol: "ms",  toSeconds: 0.001 },
-  { key: "s",   label: "Second",       symbol: "s",   toSeconds: 1 },
-  { key: "min", label: "Minute",       symbol: "min", toSeconds: 60 },
-  { key: "h",   label: "Hour",         symbol: "h",   toSeconds: 3600 },
-  { key: "d",   label: "Day",          symbol: "d",   toSeconds: 86400 },
-  { key: "wk",  label: "Week",         symbol: "wk",  toSeconds: 604800 },
-  { key: "mo",  label: "Month (avg)",  symbol: "mo",  toSeconds: 2629800 },
-  { key: "yr",  label: "Year",         symbol: "yr",  toSeconds: 31557600 },
-  { key: "dec", label: "Decade",       symbol: "dec", toSeconds: 315576000 },
-  { key: "cen", label: "Century",      symbol: "cen", toSeconds: 3155760000 },
+  { key: "ns", label: "Nanosecond", symbol: "ns", toSeconds: 1e-9 },
+  { key: "us", label: "Microsecond", symbol: "µs", toSeconds: 1e-6 },
+  { key: "ms", label: "Millisecond", symbol: "ms", toSeconds: 0.001 },
+  { key: "s", label: "Second", symbol: "s", toSeconds: 1 },
+  { key: "min", label: "Minute", symbol: "min", toSeconds: 60 },
+  { key: "h", label: "Hour", symbol: "h", toSeconds: 3600 },
+  { key: "d", label: "Day", symbol: "d", toSeconds: 86400 },
+  { key: "wk", label: "Week", symbol: "wk", toSeconds: 604800 },
+  { key: "mo", label: "Month (avg)", symbol: "mo", toSeconds: 2629800 },
+  { key: "yr", label: "Year", symbol: "yr", toSeconds: 31557600 },
+  { key: "dec", label: "Decade", symbol: "dec", toSeconds: 315576000 },
+  { key: "cen", label: "Century", symbol: "cen", toSeconds: 3155760000 },
 ];
 
 const UNIT_MAP = Object.fromEntries(TIME_UNITS.map((u) => [u.key, u]));
@@ -120,12 +120,12 @@ function clearRecentStore() {
 //  Popular quick-converts
 // ─────────────────────────────────────────────────────────────
 const POPULAR = [
-  { label: "Min → Sec",  from: "min", to: "s",   amount: "1" },
-  { label: "Hr → Min",   from: "h",   to: "min", amount: "1" },
-  { label: "Hr → Sec",   from: "h",   to: "s",   amount: "1" },
-  { label: "Day → Hr",   from: "d",   to: "h",   amount: "1" },
-  { label: "Sec → Min",  from: "s",   to: "min", amount: "60" },
-  { label: "Week → Day", from: "wk",  to: "d",   amount: "1" },
+  { label: "Min → Sec", from: "min", to: "s", amount: "1" },
+  { label: "Hr → Min", from: "h", to: "min", amount: "1" },
+  { label: "Hr → Sec", from: "h", to: "s", amount: "1" },
+  { label: "Day → Hr", from: "d", to: "h", amount: "1" },
+  { label: "Sec → Min", from: "s", to: "min", amount: "60" },
+  { label: "Week → Day", from: "wk", to: "d", amount: "1" },
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -141,7 +141,7 @@ function TimeUnitDropdown({ value, onChange, id, label }) {
   const filtered = TIME_UNITS.filter(
     (u) =>
       u.label.toLowerCase().includes(search.toLowerCase()) ||
-      u.symbol.toLowerCase().includes(search.toLowerCase())
+      u.symbol.toLowerCase().includes(search.toLowerCase()),
   );
 
   useEffect(() => {
@@ -287,7 +287,7 @@ export default function TimeConverter() {
   const recent = useSyncExternalStore(
     subscribeRecent,
     getRecentSnapshot,
-    getRecentServerSnapshot
+    getRecentServerSnapshot,
   );
   // Save recent conversion
   useEffect(() => {
@@ -312,7 +312,7 @@ export default function TimeConverter() {
               r.fromUnit === fromUnit &&
               r.toUnit === toUnit &&
               r.amount === amount
-            )
+            ),
         ),
       ].slice(0, 6);
       writeRecent(deduped);
@@ -337,8 +337,7 @@ export default function TimeConverter() {
   };
 
   const handleShare = () => {
-    const url =
-      typeof window !== "undefined" ? window.location.href : "";
+    const url = typeof window !== "undefined" ? window.location.href : "";
     if (navigator.share) {
       navigator
         .share({
@@ -375,9 +374,7 @@ export default function TimeConverter() {
 
   const formulaRatio =
     fromU && toU
-      ? parseFloat(
-          (fromU.toSeconds / toU.toSeconds).toPrecision(6)
-        ).toString()
+      ? parseFloat((fromU.toSeconds / toU.toSeconds).toPrecision(6)).toString()
       : "";
 
   const inputSeconds = parseFloat(amount) * (fromU?.toSeconds || 1);
@@ -385,18 +382,18 @@ export default function TimeConverter() {
   function humanBreakdown(totalSeconds) {
     const s = Math.abs(totalSeconds);
     const sign = totalSeconds < 0 ? "-" : "";
-    const years   = Math.floor(s / 31557600);
-    const days    = Math.floor((s % 31557600) / 86400);
-    const hours   = Math.floor((s % 86400) / 3600);
+    const years = Math.floor(s / 31557600);
+    const days = Math.floor((s % 31557600) / 86400);
+    const hours = Math.floor((s % 86400) / 3600);
     const minutes = Math.floor((s % 3600) / 60);
-    const secs    = Math.floor(s % 60);
-    const ms      = Math.round((s % 1) * 1000);
+    const secs = Math.floor(s % 60);
+    const ms = Math.round((s % 1) * 1000);
     const parts = [];
-    if (years)   parts.push(`${years}yr`);
-    if (days)    parts.push(`${days}d`);
-    if (hours)   parts.push(`${hours}h`);
+    if (years) parts.push(`${years}yr`);
+    if (days) parts.push(`${days}d`);
+    if (hours) parts.push(`${hours}h`);
     if (minutes) parts.push(`${minutes}min`);
-    if (secs)    parts.push(`${secs}s`);
+    if (secs) parts.push(`${secs}s`);
     if (ms && parts.length === 0) parts.push(`${ms}ms`);
     return parts.length > 0 ? sign + parts.join(" ") : "0s";
   }
@@ -405,25 +402,7 @@ export default function TimeConverter() {
     !isNaN(inputSeconds) && amount ? humanBreakdown(inputSeconds) : null;
 
   return (
-    <ToolPageShell widthClassName="max-w-4xl" className="py-8 px-4">
-      {/* ── Header ── */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandColor/10 border border-brandColor/20 text-brandColor text-xs font-bold uppercase tracking-widest mb-4">
-          <Clock className="w-3.5 h-3.5" />
-          Time Converter
-        </div>
-        <h1 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight leading-none mb-4">
-          Convert{" "}
-          <span className="bg-gradient-to-r from-brandColor to-violet-500 bg-clip-text text-transparent">
-            Time Units
-          </span>
-        </h1>
-        <p className="text-muted-foreground text-md md:text-lg max-w-xl mx-auto">
-          Instantly convert between nanoseconds, seconds, minutes, hours, days,
-          weeks, months, years, and more.
-        </p>
-      </div>
-
+    <ToolPageShell widthClassName="max-w-4xl" className="">
       {/* ── Quick Presets ── */}
       <div className="flex flex-wrap gap-2 justify-center mb-8">
         {POPULAR.map((p) => (
@@ -693,19 +672,23 @@ export default function TimeConverter() {
                     <div className="flex flex-wrap gap-3">
                       {(() => {
                         const s = Math.abs(inputSeconds);
-                        const years   = Math.floor(s / 31557600);
-                        const days    = Math.floor((s % 31557600) / 86400);
-                        const hours   = Math.floor((s % 86400) / 3600);
+                        const years = Math.floor(s / 31557600);
+                        const days = Math.floor((s % 31557600) / 86400);
+                        const hours = Math.floor((s % 86400) / 3600);
                         const minutes = Math.floor((s % 3600) / 60);
-                        const secs    = Math.floor(s % 60);
-                        const ms      = Math.round((s % 1) * 1000);
+                        const secs = Math.floor(s % 60);
+                        const ms = Math.round((s % 1) * 1000);
                         return [
-                          { label: "Years",    value: years,   icon: CalendarDays },
-                          { label: "Days",     value: days,    icon: CalendarDays },
-                          { label: "Hours",    value: hours,   icon: Clock },
-                          { label: "Minutes",  value: minutes, icon: AlarmClock },
-                          { label: "Seconds",  value: secs,    icon: Timer },
-                          { label: "Millisec", value: ms,      icon: Zap },
+                          { label: "Years", value: years, icon: CalendarDays },
+                          { label: "Days", value: days, icon: CalendarDays },
+                          { label: "Hours", value: hours, icon: Clock },
+                          {
+                            label: "Minutes",
+                            value: minutes,
+                            icon: AlarmClock,
+                          },
+                          { label: "Seconds", value: secs, icon: Timer },
+                          { label: "Millisec", value: ms, icon: Zap },
                         ]
                           .filter((item) => item.value > 0)
                           .map(({ label, value, icon: Icon }) => (
@@ -797,7 +780,7 @@ export default function TimeConverter() {
 function PrecisionPanel({ amount, fromUnit, toUnit }) {
   const [precision, setPrecision] = useState(6);
   const fromU = UNIT_MAP[fromUnit];
-  const toU   = UNIT_MAP[toUnit];
+  const toU = UNIT_MAP[toUnit];
 
   const val = parseFloat(amount);
   const raw =
@@ -859,16 +842,16 @@ function PrecisionPanel({ amount, fromUnit, toUnit }) {
 //  Quick Reference Table
 // ─────────────────────────────────────────────────────────────
 const REFERENCE_ROWS = [
-  { from: "1 minute",    to: "60 seconds" },
-  { from: "1 hour",      to: "60 minutes = 3,600 seconds" },
-  { from: "1 day",       to: "24 hours = 1,440 min = 86,400 sec" },
-  { from: "1 week",      to: "7 days = 168 hours = 604,800 sec" },
-  { from: "1 month",     to: "≈ 30.44 days = ≈ 2,629,800 sec" },
-  { from: "1 year",      to: "365.25 days = 8,766 hours = 31,557,600 sec" },
-  { from: "1 decade",    to: "10 years = ≈ 315,576,000 sec" },
-  { from: "1 century",   to: "100 years = ≈ 3,155,760,000 sec" },
-  { from: "1 millisec",  to: "0.001 seconds = 1,000 microseconds" },
-  { from: "1 microsec",  to: "0.000001 seconds = 1,000 nanoseconds" },
+  { from: "1 minute", to: "60 seconds" },
+  { from: "1 hour", to: "60 minutes = 3,600 seconds" },
+  { from: "1 day", to: "24 hours = 1,440 min = 86,400 sec" },
+  { from: "1 week", to: "7 days = 168 hours = 604,800 sec" },
+  { from: "1 month", to: "≈ 30.44 days = ≈ 2,629,800 sec" },
+  { from: "1 year", to: "365.25 days = 8,766 hours = 31,557,600 sec" },
+  { from: "1 decade", to: "10 years = ≈ 315,576,000 sec" },
+  { from: "1 century", to: "100 years = ≈ 3,155,760,000 sec" },
+  { from: "1 millisec", to: "0.001 seconds = 1,000 microseconds" },
+  { from: "1 microsec", to: "0.000001 seconds = 1,000 nanoseconds" },
 ];
 
 function QuickReferenceTable() {

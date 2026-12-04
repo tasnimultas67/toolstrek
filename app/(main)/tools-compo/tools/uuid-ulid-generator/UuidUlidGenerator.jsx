@@ -74,7 +74,9 @@ function Toggle({ checked, onChange, label, description }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/40">
       <div>
-        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">{label}</div>
+        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+          {label}
+        </div>
         <p className="mt-0.5 text-[10px] leading-snug text-slate-500 dark:text-slate-400">
           {description}
         </p>
@@ -132,8 +134,12 @@ function downloadFileName(mode, quantity, extension) {
 function OutputMetric({ label, value, sub }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
-      <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{label}</p>
-      <p className="mt-1 break-words text-[13px] font-black text-cyan-200">{value}</p>
+      <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+        {label}
+      </p>
+      <p className="mt-1 break-words text-[13px] font-black text-cyan-200">
+        {value}
+      </p>
       {sub && <p className="mt-0.5 text-[9px] text-slate-500">{sub}</p>}
     </div>
   );
@@ -142,9 +148,12 @@ function OutputMetric({ label, value, sub }) {
 function AnatomyChip({ children, tone }) {
   const tones = {
     time: "bg-cyan-100 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300",
-    version: "bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950/60 dark:text-fuchsia-300",
-    variant: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
-    random: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300",
+    version:
+      "bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950/60 dark:text-fuchsia-300",
+    variant:
+      "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+    random:
+      "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300",
   };
   return (
     <span className={`rounded px-1 py-0.5 font-black ${tones[tone]}`}>
@@ -156,7 +165,9 @@ function AnatomyChip({ children, tone }) {
 function InspectorRow({ label, children }) {
   return (
     <div className="flex items-start justify-between gap-3 border-b border-slate-100 py-2 last:border-0 dark:border-slate-800">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</span>
+      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+        {label}
+      </span>
       <span className="max-w-[65%] text-right text-[11px] font-semibold text-slate-700 dark:text-slate-200">
         {children}
       </span>
@@ -215,7 +226,10 @@ export default function UuidUlidGenerator() {
   const formattedValues = useMemo(
     () =>
       result.values.map((value) =>
-        formatIdentifier(value, { ...options, mode: result.mode || options.mode }),
+        formatIdentifier(value, {
+          ...options,
+          mode: result.mode || options.mode,
+        }),
       ),
     [result.values, result.mode, options],
   );
@@ -223,7 +237,10 @@ export default function UuidUlidGenerator() {
     () => buildOutput(formattedValues, options),
     [formattedValues, options],
   );
-  const inspection = useMemo(() => inspectIdentifier(inspectValue), [inspectValue]);
+  const inspection = useMemo(
+    () => inspectIdentifier(inspectValue),
+    [inspectValue],
+  );
 
   const runGeneration = async (nextOptions, announce = false) => {
     const request = requestRef.current + 1;
@@ -236,7 +253,9 @@ export default function UuidUlidGenerator() {
     if (next.error) {
       toast.error(next.error);
     } else if (announce) {
-      toast.success(`${next.quantity} secure ${next.quantity === 1 ? "identifier" : "identifiers"} generated.`);
+      toast.success(
+        `${next.quantity} secure ${next.quantity === 1 ? "identifier" : "identifiers"} generated.`,
+      );
     }
   };
 
@@ -273,7 +292,9 @@ export default function UuidUlidGenerator() {
       }
       toast.success("Identifiers copied to clipboard.");
     } catch {
-      toast.error("Copy failed. Your browser may be blocking clipboard access.");
+      toast.error(
+        "Copy failed. Your browser may be blocking clipboard access.",
+      );
     }
   };
 
@@ -305,51 +326,7 @@ export default function UuidUlidGenerator() {
 
   return (
     <ToolPageShell widthClassName="max-w-none">
-      <div className="mx-auto w-full space-y-7 pb-12 lg:w-11/12">
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-6 text-white shadow-xl shadow-indigo-500/15 sm:p-9">
-          <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.15)_1px,transparent_1px)] [background-size:34px_34px]" />
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-300/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-indigo-300/20 blur-3xl" />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-cyan-50 backdrop-blur-sm">
-              <Fingerprint className="h-3.5 w-3.5" aria-hidden="true" />
-              Identity engineering lab
-            </span>
-            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              UUID / ULID Generator
-            </h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-cyan-50/95 sm:text-base">
-              Generate cryptographically secure UUID v4, v7, v1 and v5 values, sortable
-              ULIDs or compact NanoIDs. Format a whole batch, inspect any identifier and
-              understand exactly what is inside it — without sending a byte anywhere.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "6 identifier formats",
-                "Up to 1,000 at once",
-                "CSPRNG only",
-                "Built-in inspector",
-                "100% private",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-cyan-50 backdrop-blur-sm"
-                >
-                  <CheckCircle2 className="h-3 w-3 text-cyan-100" aria-hidden="true" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="pointer-events-none absolute right-8 top-8 hidden w-64 rotate-3 rounded-2xl border border-white/15 bg-slate-950/30 p-4 font-mono text-[10px] leading-relaxed text-cyan-100/80 shadow-2xl backdrop-blur-sm xl:block">
-            <p><span className="text-cyan-300/60">const</span> id = <span className="text-lime-300">&quot;0198c5d0-7a3b-7c4d-8e9f-a1b2c3d4e5f6&quot;</span>;</p>
-            <p className="mt-2 text-slate-400">{"// 48-bit time · 74-bit random"}</p>
-            <p className="mt-2"><span className="text-cyan-300/60">crypto</span>.randomUUID()</p>
-            <p className="mt-1 text-lime-300/80">{"✓ 122 bits of entropy"}</p>
-          </div>
-        </section>
-
+      <div className="mx-auto w-full space-y-7">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-6 lg:col-span-7">
             <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
@@ -363,7 +340,8 @@ export default function UuidUlidGenerator() {
                       Choose an identifier
                     </h2>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 lg:text-xs">
-                      Every value comes from the browser&apos;s secure random generator.
+                      Every value comes from the browser&apos;s secure random
+                      generator.
                     </p>
                   </div>
                 </div>
@@ -403,11 +381,22 @@ export default function UuidUlidGenerator() {
                         >
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
-                        {selected && <Check className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300" aria-hidden="true" />}
+                        {selected && (
+                          <Check
+                            className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300"
+                            aria-hidden="true"
+                          />
+                        )}
                       </div>
-                      <p className="mt-2 text-xs font-black text-slate-900 dark:text-white">{item.label}</p>
-                      <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">{item.tagline}</p>
-                      <p className="mt-1 line-clamp-2 text-[9px] leading-snug text-slate-500 dark:text-slate-400">{item.description}</p>
+                      <p className="mt-2 text-xs font-black text-slate-900 dark:text-white">
+                        {item.label}
+                      </p>
+                      <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+                        {item.tagline}
+                      </p>
+                      <p className="mt-1 line-clamp-2 text-[9px] leading-snug text-slate-500 dark:text-slate-400">
+                        {item.description}
+                      </p>
                     </button>
                   );
                 })}
@@ -415,10 +404,16 @@ export default function UuidUlidGenerator() {
 
               <div className="mt-4 rounded-2xl border border-cyan-100 bg-cyan-50/60 p-3 dark:border-cyan-900/50 dark:bg-cyan-950/20">
                 <p className="flex items-start gap-1.5 text-[10px] leading-relaxed text-cyan-900 dark:text-cyan-200">
-                  <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <Info
+                    className="mt-px h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>
-                    <strong className="font-extrabold">{mode.label}:</strong> {mode.description}{" "}
-                    {mode.timeOrdered ? "This format embeds a creation timestamp." : "No timestamp is embedded."}
+                    <strong className="font-extrabold">{mode.label}:</strong>{" "}
+                    {mode.description}{" "}
+                    {mode.timeOrdered
+                      ? "This format embeds a creation timestamp."
+                      : "No timestamp is embedded."}
                   </span>
                 </p>
               </div>
@@ -432,7 +427,12 @@ export default function UuidUlidGenerator() {
                     <select
                       id="uuid-namespace"
                       value={options.namespace}
-                      onChange={(event) => setOptions((current) => ({ ...current, namespace: event.target.value }))}
+                      onChange={(event) =>
+                        setOptions((current) => ({
+                          ...current,
+                          namespace: event.target.value,
+                        }))
+                      }
                       className={fieldClass(false)}
                     >
                       {UUID_NAMESPACES.map((item) => (
@@ -442,20 +442,32 @@ export default function UuidUlidGenerator() {
                       ))}
                     </select>
                     <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400">
-                      {UUID_NAMESPACES.find((item) => item.id === options.namespace)?.hint}
+                      {
+                        UUID_NAMESPACES.find(
+                          (item) => item.id === options.namespace,
+                        )?.hint
+                      }
                     </p>
                   </div>
 
                   {options.namespace === "custom" && (
                     <div>
-                      <label htmlFor="uuid-custom-namespace" className={INPUT_LABEL}>
+                      <label
+                        htmlFor="uuid-custom-namespace"
+                        className={INPUT_LABEL}
+                      >
                         Custom namespace UUID
                       </label>
                       <input
                         id="uuid-custom-namespace"
                         type="text"
                         value={options.customNamespace}
-                        onChange={(event) => setOptions((current) => ({ ...current, customNamespace: event.target.value }))}
+                        onChange={(event) =>
+                          setOptions((current) => ({
+                            ...current,
+                            customNamespace: event.target.value,
+                          }))
+                        }
                         placeholder="e.g. 6ba7b810-9dad-11d1-80b4-00c04fd430c8"
                         spellCheck={false}
                         className={`${fieldClass(false)} font-mono`}
@@ -472,18 +484,28 @@ export default function UuidUlidGenerator() {
                       type="text"
                       value={options.name}
                       maxLength={2048}
-                      onChange={(event) => setOptions((current) => ({ ...current, name: event.target.value }))}
+                      onChange={(event) =>
+                        setOptions((current) => ({
+                          ...current,
+                          name: event.target.value,
+                        }))
+                      }
                       placeholder="e.g. example.com"
                       className={fieldClass(false)}
                     />
                     <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                      The same namespace and exact name always produce the same UUID. Press Generate UUID when ready.
+                      The same namespace and exact name always produce the same
+                      UUID. Press Generate UUID when ready.
                     </p>
                   </div>
 
                   <p className="flex items-start gap-1.5 rounded-xl bg-amber-50 px-3 py-2 text-[10px] leading-relaxed text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
-                    <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    UUID v5 is deterministic and predictable. Never use it as a secret, password-reset token or session ID.
+                    <AlertTriangle
+                      className="mt-px h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    UUID v5 is deterministic and predictable. Never use it as a
+                    secret, password-reset token or session ID.
                   </p>
                 </div>
               )}
@@ -502,7 +524,12 @@ export default function UuidUlidGenerator() {
                       step="1"
                       inputMode="numeric"
                       value={options.nanoLength}
-                      onChange={(event) => setOptions((current) => ({ ...current, nanoLength: event.target.value }))}
+                      onChange={(event) =>
+                        setOptions((current) => ({
+                          ...current,
+                          nanoLength: event.target.value,
+                        }))
+                      }
                       className={fieldClass(false)}
                     />
                   </div>
@@ -514,17 +541,28 @@ export default function UuidUlidGenerator() {
                       id="nano-alphabet"
                       type="text"
                       value={options.nanoAlphabet}
-                      onChange={(event) => setOptions((current) => ({ ...current, nanoAlphabet: event.target.value }))}
+                      onChange={(event) =>
+                        setOptions((current) => ({
+                          ...current,
+                          nanoAlphabet: event.target.value,
+                        }))
+                      }
                       spellCheck={false}
                       className={`${fieldClass(false)} font-mono`}
                     />
                     <div className="mt-1.5 flex items-center justify-between gap-2">
                       <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                        Duplicate characters are ignored. At least two unique characters are required.
+                        Duplicate characters are ignored. At least two unique
+                        characters are required.
                       </p>
                       <button
                         type="button"
-                        onClick={() => setOptions((current) => ({ ...current, nanoAlphabet: NANOID_DEFAULT_ALPHABET }))}
+                        onClick={() =>
+                          setOptions((current) => ({
+                            ...current,
+                            nanoAlphabet: NANOID_DEFAULT_ALPHABET,
+                          }))
+                        }
                         className="shrink-0 text-[10px] font-bold text-cyan-700 hover:underline dark:text-cyan-300"
                       >
                         Restore URL-safe
@@ -537,7 +575,10 @@ export default function UuidUlidGenerator() {
               <div className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_auto]">
                 {!isV5 && (
                   <div>
-                    <label htmlFor="identifier-quantity" className={INPUT_LABEL}>
+                    <label
+                      htmlFor="identifier-quantity"
+                      className={INPUT_LABEL}
+                    >
                       How many identifiers?
                     </label>
                     <input
@@ -548,7 +589,12 @@ export default function UuidUlidGenerator() {
                       step="1"
                       inputMode="numeric"
                       value={options.quantity}
-                      onChange={(event) => setOptions((current) => ({ ...current, quantity: event.target.value }))}
+                      onChange={(event) =>
+                        setOptions((current) => ({
+                          ...current,
+                          quantity: event.target.value,
+                        }))
+                      }
                       className={fieldClass(false)}
                     />
                     <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400">
@@ -562,8 +608,15 @@ export default function UuidUlidGenerator() {
                   disabled={generating}
                   className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 px-5 text-xs font-black text-white shadow-lg shadow-cyan-500/20 transition hover:from-cyan-500 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-60 sm:min-w-[180px]"
                 >
-                  <RefreshCw className={`h-4 w-4 ${generating ? "animate-spin" : ""}`} aria-hidden="true" />
-                  {generating ? "Generating…" : isV5 ? "Generate UUID" : "Generate IDs"}
+                  <RefreshCw
+                    className={`h-4 w-4 ${generating ? "animate-spin" : ""}`}
+                    aria-hidden="true"
+                  />
+                  {generating
+                    ? "Generating…"
+                    : isV5
+                      ? "Generate UUID"
+                      : "Generate IDs"}
                 </button>
               </div>
             </section>
@@ -596,25 +649,43 @@ export default function UuidUlidGenerator() {
               </button>
 
               {showAdvanced && (
-                <div id="id-format-panel" className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
+                <div
+                  id="id-format-panel"
+                  className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5"
+                >
                   <div className="grid gap-3 sm:grid-cols-2">
                     {isUuid && (
                       <>
                         <Toggle
                           checked={Boolean(options.uppercase)}
-                          onChange={(checked) => setOptions((current) => ({ ...current, uppercase: checked }))}
+                          onChange={(checked) =>
+                            setOptions((current) => ({
+                              ...current,
+                              uppercase: checked,
+                            }))
+                          }
                           label="Uppercase hex"
                           description="Display UUID letters A–F in uppercase."
                         />
                         <Toggle
                           checked={Boolean(options.hyphens)}
-                          onChange={(checked) => setOptions((current) => ({ ...current, hyphens: checked }))}
+                          onChange={(checked) =>
+                            setOptions((current) => ({
+                              ...current,
+                              hyphens: checked,
+                            }))
+                          }
                           label="Include hyphens"
                           description="Use the standard 8-4-4-4-12 UUID layout."
                         />
                         <Toggle
                           checked={Boolean(options.braces)}
-                          onChange={(checked) => setOptions((current) => ({ ...current, braces: checked }))}
+                          onChange={(checked) =>
+                            setOptions((current) => ({
+                              ...current,
+                              braces: checked,
+                            }))
+                          }
                           label="Wrap in braces"
                           description="Add {curly braces} around each UUID."
                         />
@@ -623,7 +694,12 @@ export default function UuidUlidGenerator() {
                     {isUlid && (
                       <Toggle
                         checked={Boolean(options.monotonic)}
-                        onChange={(checked) => setOptions((current) => ({ ...current, monotonic: checked }))}
+                        onChange={(checked) =>
+                          setOptions((current) => ({
+                            ...current,
+                            monotonic: checked,
+                          }))
+                        }
                         label="Monotonic ULIDs"
                         description="Increment the random tail within the same millisecond so the batch sorts."
                       />
@@ -637,7 +713,12 @@ export default function UuidUlidGenerator() {
                     <select
                       id="id-separator"
                       value={options.separator}
-                      onChange={(event) => setOptions((current) => ({ ...current, separator: event.target.value }))}
+                      onChange={(event) =>
+                        setOptions((current) => ({
+                          ...current,
+                          separator: event.target.value,
+                        }))
+                      }
                       className={fieldClass(false)}
                     >
                       <option value="newline">One per line</option>
@@ -646,14 +727,19 @@ export default function UuidUlidGenerator() {
                       <option value="json">JSON array</option>
                     </select>
                     <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                      Layout changes apply instantly to the current batch. Regenerate to create new values.
+                      Layout changes apply instantly to the current batch.
+                      Regenerate to create new values.
                     </p>
                   </div>
 
                   {isUlid && (
                     <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-cyan-50 px-3 py-2 text-[10px] leading-relaxed text-cyan-900 dark:bg-cyan-950/30 dark:text-cyan-200">
-                      <ListOrdered className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      ULIDs are canonically uppercase and are always emitted that way. Lowercase input is accepted by the inspector.
+                      <ListOrdered
+                        className="mt-px h-3.5 w-3.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      ULIDs are canonically uppercase and are always emitted
+                      that way. Lowercase input is accepted by the inspector.
                     </p>
                   )}
                 </div>
@@ -667,7 +753,10 @@ export default function UuidUlidGenerator() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-white">
-                      <ScanLine className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                      <ScanLine
+                        className="h-4 w-4 text-cyan-300"
+                        aria-hidden="true"
+                      />
                       Generated output
                     </h2>
                     <p className="mt-0.5 text-[10px] text-slate-400">
@@ -685,12 +774,20 @@ export default function UuidUlidGenerator() {
 
               <div className="p-3 sm:p-4">
                 {result.error ? (
-                  <div role="alert" className="mb-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3">
+                  <div
+                    role="alert"
+                    className="mb-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3"
+                  >
                     <p className="flex items-center gap-1.5 text-xs font-extrabold text-rose-300">
-                      <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <AlertTriangle
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                       Could not generate
                     </p>
-                    <p className="mt-1 text-[10px] leading-relaxed text-rose-200/80">{result.error}</p>
+                    <p className="mt-1 text-[10px] leading-relaxed text-rose-200/80">
+                      {result.error}
+                    </p>
                   </div>
                 ) : null}
 
@@ -708,7 +805,11 @@ export default function UuidUlidGenerator() {
                     aria-label="Generated identifiers"
                     readOnly
                     value={output}
-                    placeholder={generating ? "Generating secure identifiers…" : "Your identifiers will appear here."}
+                    placeholder={
+                      generating
+                        ? "Generating secure identifiers…"
+                        : "Your identifiers will appear here."
+                    }
                     rows={12}
                     spellCheck={false}
                     className="block min-h-[240px] w-full resize-y bg-transparent px-3 py-3 font-mono text-[11px] leading-relaxed text-lime-200 outline-none placeholder:text-slate-600 sm:text-xs"
@@ -731,7 +832,10 @@ export default function UuidUlidGenerator() {
                     disabled={generating}
                     className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2 py-2 text-[10px] font-bold text-slate-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <RefreshCw className={`h-3 w-3 ${generating ? "animate-spin" : ""}`} aria-hidden="true" />
+                    <RefreshCw
+                      className={`h-3 w-3 ${generating ? "animate-spin" : ""}`}
+                      aria-hidden="true"
+                    />
                     Regenerate
                   </button>
                   <button
@@ -770,7 +874,11 @@ export default function UuidUlidGenerator() {
                   <OutputMetric
                     label="Entropy"
                     value={`${result.entropyBits || 0} bits`}
-                    sub={result.timeOrdered ? "Time-ordered format" : "Random format"}
+                    sub={
+                      result.timeOrdered
+                        ? "Time-ordered format"
+                        : "Random format"
+                    }
                   />
                   <OutputMetric
                     label="Batch collision risk"
@@ -781,31 +889,50 @@ export default function UuidUlidGenerator() {
 
                 <div className="mt-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Generated</span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                      Generated
+                    </span>
                     <span className="text-[10px] font-semibold text-slate-300">
                       {formatGeneratedAt(result.generatedAt)}
                     </span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Source</span>
-                    <span className="text-[10px] font-semibold text-cyan-300">crypto.getRandomValues()</span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                      Source
+                    </span>
+                    <span className="text-[10px] font-semibold text-cyan-300">
+                      crypto.getRandomValues()
+                    </span>
                   </div>
                 </div>
 
                 <p className="mt-3 flex items-start gap-1.5 text-[9px] leading-relaxed text-slate-500">
-                  <ShieldCheck className="mt-px h-3 w-3 shrink-0 text-emerald-400/70" aria-hidden="true" />
-                  Values are generated locally. Nothing is sent to a server, saved or logged.
+                  <ShieldCheck
+                    className="mt-px h-3 w-3 shrink-0 text-emerald-400/70"
+                    aria-hidden="true"
+                  />
+                  Values are generated locally. Nothing is sent to a server,
+                  saved or logged.
                 </p>
               </div>
             </section>
 
             <section className="rounded-3xl border border-cyan-100 bg-cyan-50/60 p-4 dark:border-cyan-900/40 dark:bg-cyan-950/20 sm:p-5">
               <div className="flex items-start gap-2">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+                <Info
+                  className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"
+                  aria-hidden="true"
+                />
                 <div>
-                  <h2 className="text-xs font-extrabold text-cyan-900 dark:text-cyan-100">Which format should I choose?</h2>
+                  <h2 className="text-xs font-extrabold text-cyan-900 dark:text-cyan-100">
+                    Which format should I choose?
+                  </h2>
                   <p className="mt-1 text-[10px] leading-relaxed text-cyan-800/80 dark:text-cyan-200/80">
-                    Choose <strong>v4</strong> for opaque public IDs, <strong>v7</strong> or <strong>ULID</strong> for sortable database keys, and <strong>v5</strong> only for repeatable mappings. Use NanoID when you need a specific length and alphabet.
+                    Choose <strong>v4</strong> for opaque public IDs,{" "}
+                    <strong>v7</strong> or <strong>ULID</strong> for sortable
+                    database keys, and <strong>v5</strong> only for repeatable
+                    mappings. Use NanoID when you need a specific length and
+                    alphabet.
                   </p>
                 </div>
               </div>
@@ -820,9 +947,12 @@ export default function UuidUlidGenerator() {
                 <Search className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Inspect an identifier</h2>
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+                  Inspect an identifier
+                </h2>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Paste a UUID or ULID to reveal its version, timestamp and structure.
+                  Paste a UUID or ULID to reveal its version, timestamp and
+                  structure.
                 </p>
               </div>
             </div>
@@ -843,7 +973,9 @@ export default function UuidUlidGenerator() {
               <div className="mt-2 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => setInspectValue("cfbff0d1-9375-5685-968c-48ce8b15ae17")}
+                  onClick={() =>
+                    setInspectValue("cfbff0d1-9375-5685-968c-48ce8b15ae17")
+                  }
                   className="rounded-lg border border-slate-200 px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-800"
                 >
                   Sample UUID
@@ -867,7 +999,9 @@ export default function UuidUlidGenerator() {
                 )}
               </div>
               <p className="mt-3 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                The inspector accepts UUIDs with or without hyphens or braces, and ULIDs in upper or lower case. Values are checked locally and never stored.
+                The inspector accepts UUIDs with or without hyphens or braces,
+                and ULIDs in upper or lower case. Values are checked locally and
+                never stored.
               </p>
             </div>
           </div>
@@ -878,19 +1012,27 @@ export default function UuidUlidGenerator() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-slate-400 shadow-sm dark:bg-slate-800">
                   <Fingerprint className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <p className="mt-3 text-xs font-extrabold text-slate-700 dark:text-slate-200">Nothing to inspect yet</p>
+                <p className="mt-3 text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                  Nothing to inspect yet
+                </p>
                 <p className="mt-1 max-w-xs text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Paste an identifier or try one of the samples to see its version, variant and embedded time.
+                  Paste an identifier or try one of the samples to see its
+                  version, variant and embedded time.
                 </p>
               </div>
             )}
 
             {inspection.status === "invalid" && (
-              <div role="status" className="flex h-full min-h-[190px] flex-col items-center justify-center text-center">
+              <div
+                role="status"
+                className="flex h-full min-h-[190px] flex-col items-center justify-center text-center"
+              >
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300">
                   <AlertTriangle className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <p className="mt-3 text-xs font-extrabold text-rose-700 dark:text-rose-300">Not a valid UUID or ULID</p>
+                <p className="mt-3 text-xs font-extrabold text-rose-700 dark:text-rose-300">
+                  Not a valid UUID or ULID
+                </p>
                 <p className="mt-1 max-w-xs text-[10px] leading-relaxed text-rose-600/80 dark:text-rose-300/80">
                   {inspection.message}
                 </p>
@@ -912,7 +1054,9 @@ export default function UuidUlidGenerator() {
                 </div>
 
                 <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Canonical form</p>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    Canonical form
+                  </p>
                   <p className="mt-1 break-all font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100">
                     {inspection.canonical}
                   </p>
@@ -920,20 +1064,38 @@ export default function UuidUlidGenerator() {
 
                 <div className="mt-3">
                   <InspectorRow label="Kind">{inspection.kind}</InspectorRow>
-                  {inspection.versionLabel && <InspectorRow label="Version">{inspection.versionLabel}</InspectorRow>}
-                  <InspectorRow label="Variant">{inspection.variant}</InspectorRow>
+                  {inspection.versionLabel && (
+                    <InspectorRow label="Version">
+                      {inspection.versionLabel}
+                    </InspectorRow>
+                  )}
+                  <InspectorRow label="Variant">
+                    {inspection.variant}
+                  </InspectorRow>
                   {inspection.timestamp && (
-                    <InspectorRow label="Embedded time">{formatInspectDate(inspection.timestamp)}</InspectorRow>
+                    <InspectorRow label="Embedded time">
+                      {formatInspectDate(inspection.timestamp)}
+                    </InspectorRow>
                   )}
                   <InspectorRow label="Random bits">
-                    {inspection.randomBits === 0 ? "Deterministic" : inspection.randomBits ? `${inspection.randomBits} bits` : "—"}
+                    {inspection.randomBits === 0
+                      ? "Deterministic"
+                      : inspection.randomBits
+                        ? `${inspection.randomBits} bits`
+                        : "—"}
                   </InspectorRow>
                 </div>
 
                 <ul className="mt-3 space-y-1.5">
                   {inspection.notes.map((note) => (
-                    <li key={note} className="flex gap-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-cyan-500" aria-hidden="true" />
+                    <li
+                      key={note}
+                      className="flex gap-1.5 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400"
+                    >
+                      <Check
+                        className="mt-0.5 h-3 w-3 shrink-0 text-cyan-500"
+                        aria-hidden="true"
+                      />
                       {note}
                     </li>
                   ))}
@@ -949,7 +1111,9 @@ export default function UuidUlidGenerator() {
               <ScanLine className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white">What&apos;s inside an identifier?</h2>
+              <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+                What&apos;s inside an identifier?
+              </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Colour-coded anatomy of time-ordered UUIDs and ULIDs.
               </p>
@@ -959,8 +1123,12 @@ export default function UuidUlidGenerator() {
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/30">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-extrabold text-slate-900 dark:text-white">UUID v7</p>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">128 bits · 36 chars</span>
+                <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  UUID v7
+                </p>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  128 bits · 36 chars
+                </span>
               </div>
               <p className="mt-3 break-all font-mono text-sm font-bold leading-loose">
                 <AnatomyChip tone="time">0198c5d0-7a3b</AnatomyChip>
@@ -969,31 +1137,55 @@ export default function UuidUlidGenerator() {
                 <AnatomyChip tone="random">c4d</AnatomyChip>
                 <span className="text-slate-300 dark:text-slate-600">-</span>
                 <AnatomyChip tone="variant">8</AnatomyChip>
-                <span className="text-slate-300 dark:text-slate-600">e9f-a1b2c3d4e5f6</span>
+                <span className="text-slate-300 dark:text-slate-600">
+                  e9f-a1b2c3d4e5f6
+                </span>
               </p>
               <div className="mt-3 flex flex-wrap gap-2 text-[9px] font-semibold text-slate-500 dark:text-slate-400">
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-cyan-400" /> 48-bit timestamp</span>
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-fuchsia-400" /> version</span>
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" /> variant</span>
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-indigo-400" /> 74-bit random</span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-cyan-400" /> 48-bit
+                  timestamp
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-fuchsia-400" />{" "}
+                  version
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-amber-400" /> variant
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-indigo-400" /> 74-bit
+                  random
+                </span>
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/30">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-extrabold text-slate-900 dark:text-white">ULID</p>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">128 bits · 26 chars</span>
+                <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  ULID
+                </p>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  128 bits · 26 chars
+                </span>
               </div>
               <p className="mt-3 break-all font-mono text-sm font-bold leading-loose">
                 <AnatomyChip tone="time">01ARZ3NDEK</AnatomyChip>
                 <AnatomyChip tone="random">TSV4RRFFQ69G5FAV</AnatomyChip>
               </p>
               <div className="mt-3 flex flex-wrap gap-2 text-[9px] font-semibold text-slate-500 dark:text-slate-400">
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-cyan-400" /> 10-char timestamp</span>
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-indigo-400" /> 16-char random tail</span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-cyan-400" /> 10-char
+                  timestamp
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-indigo-400" />{" "}
+                  16-char random tail
+                </span>
               </div>
               <p className="mt-3 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                Crockford Base32 avoids I, L, O and U so the value is easier to read aloud and less likely to be mistyped.
+                Crockford Base32 avoids I, L, O and U so the value is easier to
+                read aloud and less likely to be mistyped.
               </p>
             </div>
           </div>
@@ -1021,10 +1213,17 @@ export default function UuidUlidGenerator() {
             ].map((card) => {
               const Icon = card.icon;
               return (
-                <div key={card.title} className="rounded-2xl border border-slate-100 p-3 dark:border-slate-800">
+                <div
+                  key={card.title}
+                  className="rounded-2xl border border-slate-100 p-3 dark:border-slate-800"
+                >
                   <Icon className={`h-4 w-4 ${card.tone}`} aria-hidden="true" />
-                  <p className="mt-1.5 text-[11px] font-extrabold text-slate-900 dark:text-white">{card.title}</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">{card.body}</p>
+                  <p className="mt-1.5 text-[11px] font-extrabold text-slate-900 dark:text-white">
+                    {card.title}
+                  </p>
+                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    {card.body}
+                  </p>
                 </div>
               );
             })}
@@ -1036,13 +1235,18 @@ export default function UuidUlidGenerator() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300">
               <Search className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">UUID / ULID Generator FAQ</h2>
+            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+              UUID / ULID Generator FAQ
+            </h2>
           </div>
           <div className="mt-4 space-y-2">
             {ID_FAQS.map((faq, index) => {
               const expanded = openFaq === index;
               return (
-                <div key={faq.question} className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-800">
+                <div
+                  key={faq.question}
+                  className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-800"
+                >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(expanded ? null : index)}
@@ -1057,7 +1261,10 @@ export default function UuidUlidGenerator() {
                     />
                   </button>
                   {expanded && (
-                    <p id={`id-faq-${index}`} className="bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-900 dark:text-slate-300 sm:text-xs">
+                    <p
+                      id={`id-faq-${index}`}
+                      className="bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-900 dark:text-slate-300 sm:text-xs"
+                    >
                       {faq.answer}
                     </p>
                   )}
@@ -1068,9 +1275,16 @@ export default function UuidUlidGenerator() {
         </section>
 
         <div className="flex items-center justify-center gap-2 text-center text-[11px] font-semibold text-slate-400">
-          <ShieldCheck className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
-          All identifiers are generated and inspected in your browser. No uploads, accounts or tracking.
-          <ArrowRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" />
+          <ShieldCheck
+            className="h-3.5 w-3.5 text-cyan-500"
+            aria-hidden="true"
+          />
+          All identifiers are generated and inspected in your browser. No
+          uploads, accounts or tracking.
+          <ArrowRight
+            className="hidden h-3.5 w-3.5 sm:block"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </ToolPageShell>

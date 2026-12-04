@@ -37,7 +37,6 @@ import {
   Chip,
   FaqAccordion,
   Field,
-  Hero,
   SectionCard,
   SliderRow,
   Stat,
@@ -117,7 +116,10 @@ export default function FreelanceRateCalculator() {
 
   useEffect(() => {
     if (!hydrated) return undefined;
-    const timer = window.setTimeout(() => writeStored(FREELANCE_STORAGE_KEY, state), 500);
+    const timer = window.setTimeout(
+      () => writeStored(FREELANCE_STORAGE_KEY, state),
+      500,
+    );
     return () => window.clearTimeout(timer);
   }, [state, hydrated]);
 
@@ -174,7 +176,10 @@ export default function FreelanceRateCalculator() {
       hoursNum: toNumber(phase.hours, 0) || 0,
       multiplierNum: toNumber(phase.multiplier, 1) || 0,
     }));
-    const totalHours = phases.reduce((total, phase) => total + phase.hoursNum, 0);
+    const totalHours = phases.reduce(
+      (total, phase) => total + phase.hoursNum,
+      0,
+    );
     const weightedHours = phases.reduce(
       (total, phase) => total + phase.hoursNum * phase.multiplierNum,
       0,
@@ -247,7 +252,11 @@ export default function FreelanceRateCalculator() {
       ...quote.phases
         .filter((phase) => phase.hoursNum > 0)
         .map((phase) => {
-          const amount = phase.hoursNum * phase.multiplierNum * model.hourly * (1 + quote.buffer / 100);
+          const amount =
+            phase.hoursNum *
+            phase.multiplierNum *
+            model.hourly *
+            (1 + quote.buffer / 100);
           return `${phase.name || "Untitled phase"}: ${formatNumber(phase.hoursNum, 1)}h × ${phase.multiplierNum} = ${hourly(amount)}`;
         }),
       "",
@@ -301,7 +310,10 @@ export default function FreelanceRateCalculator() {
       ["Day rate", model.dayRate.toFixed(2)],
       ["Week rate", model.weekRate.toFixed(2)],
       ["Monthly retainer", model.monthlyRetainer.toFixed(2)],
-      ["Project total", Number.isFinite(quote.total) ? quote.total.toFixed(2) : ""],
+      [
+        "Project total",
+        Number.isFinite(quote.total) ? quote.total.toFixed(2) : "",
+      ],
     ];
     downloadText(
       rows.map((row) => row.map((cell) => `"${cell}"`).join(",")).join("\n"),
@@ -326,7 +338,11 @@ export default function FreelanceRateCalculator() {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(100, 116, 139);
-    doc.text("Generated with ToolsTrek — private, browser-based pricing maths", 14, 29);
+    doc.text(
+      "Generated with ToolsTrek — private, browser-based pricing maths",
+      14,
+      29,
+    );
 
     doc.setTextColor(15, 23, 42);
     doc.setFont("helvetica", "bold");
@@ -389,11 +405,18 @@ export default function FreelanceRateCalculator() {
         .forEach((phase) => {
           doc.setFont("helvetica", "normal");
           doc.setTextColor(100, 116, 139);
-          doc.text(`${phase.name || "Untitled phase"} — ${phase.hoursNum}h × ${phase.multiplierNum}`, 14, y);
+          doc.text(
+            `${phase.name || "Untitled phase"} — ${phase.hoursNum}h × ${phase.multiplierNum}`,
+            14,
+            y,
+          );
           doc.setFont("helvetica", "bold");
           doc.setTextColor(15, 23, 42);
           const amount =
-            phase.hoursNum * phase.multiplierNum * model.hourly * (1 + quote.buffer / 100);
+            phase.hoursNum *
+            phase.multiplierNum *
+            model.hourly *
+            (1 + quote.buffer / 100);
           doc.text(hourly(amount), 140, y);
           y += 6;
         });
@@ -407,14 +430,27 @@ export default function FreelanceRateCalculator() {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184);
-    doc.text("Estimates only. Confirm tax, insurance and pension rules with a qualified adviser.", 14, 285);
+    doc.text(
+      "Estimates only. Confirm tax, insurance and pension rules with a qualified adviser.",
+      14,
+      285,
+    );
     doc.save("toolstrek-freelance-rate.pdf");
     toast.success("PDF rate plan downloaded");
   };
 
   const exportJson = () => {
     downloadText(
-      JSON.stringify({ app: "toolstrek-freelance-rate", version: 1, exportedAt: new Date().toISOString(), state }, null, 2),
+      JSON.stringify(
+        {
+          app: "toolstrek-freelance-rate",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          state,
+        },
+        null,
+        2,
+      ),
       "toolstrek-freelance-rate-plan.json",
       "application/json",
     );
@@ -459,13 +495,18 @@ export default function FreelanceRateCalculator() {
 
   const addPhase = () => {
     update({
-      phases: [...state.phases, { id: uid("phase"), name: "", hours: "", multiplier: "1" }],
+      phases: [
+        ...state.phases,
+        { id: uid("phase"), name: "", hours: "", multiplier: "1" },
+      ],
     });
   };
 
   const updatePhase = (id, patch) => {
     update({
-      phases: state.phases.map((phase) => (phase.id === id ? { ...phase, ...patch } : phase)),
+      phases: state.phases.map((phase) =>
+        phase.id === id ? { ...phase, ...patch } : phase,
+      ),
     });
   };
 
@@ -496,16 +537,6 @@ export default function FreelanceRateCalculator() {
   return (
     <div className="freelance-tool space-y-6 pb-10">
       <style>{`.freelance-tool .text-xs { font-size: 13px !important; }`}</style>
-
-      <Hero
-        tone={TONE}
-        eyebrow="Freelance pricing"
-        icon={BadgeDollarSign}
-        title="Freelance / Hourly Rate Calculator"
-        description="Work out the hourly, day and project rate your business actually needs — after expenses, tax, retirement, insurance and unbillable time. Model market positioning, utilisation sensitivity and phase-based quotes, then export a rate card."
-        badges={["Blank by default", "Expense & phase CRUD", "Utilisation sensitivity", "No uploads"]}
-      />
-
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <SectionCard
@@ -520,7 +551,9 @@ export default function FreelanceRateCalculator() {
                 <Field label="Currency">
                   <select
                     value={state.currency}
-                    onChange={(event) => update({ currency: event.target.value })}
+                    onChange={(event) =>
+                      update({ currency: event.target.value })
+                    }
                     className={fieldClass(false, TONE)}
                   >
                     {CURRENCIES.map((item) => (
@@ -530,24 +563,34 @@ export default function FreelanceRateCalculator() {
                     ))}
                   </select>
                 </Field>
-                <Field label="Target take-home income" hint="Your desired personal income per year, before tax.">
+                <Field
+                  label="Target take-home income"
+                  hint="Your desired personal income per year, before tax."
+                >
                   <input
                     type="number"
                     min="0"
                     step="100"
                     value={state.targetIncome}
-                    onChange={(event) => update({ targetIncome: event.target.value })}
+                    onChange={(event) =>
+                      update({ targetIncome: event.target.value })
+                    }
                     placeholder="e.g. 72000"
                     className={fieldClass(false, TONE)}
                   />
                 </Field>
-                <Field label="Insurance & fixed cover" hint="Health, liability, professional indemnity — per year.">
+                <Field
+                  label="Insurance & fixed cover"
+                  hint="Health, liability, professional indemnity — per year."
+                >
                   <input
                     type="number"
                     min="0"
                     step="100"
                     value={state.insurance}
-                    onChange={(event) => update({ insurance: event.target.value })}
+                    onChange={(event) =>
+                      update({ insurance: event.target.value })
+                    }
                     placeholder="e.g. 4800"
                     className={fieldClass(false, TONE)}
                   />
@@ -573,7 +616,9 @@ export default function FreelanceRateCalculator() {
                   max={30}
                   step={0.5}
                   tone={TONE}
-                  onChange={(value) => update({ retirementRate: String(value) })}
+                  onChange={(value) =>
+                    update({ retirementRate: String(value) })
+                  }
                   format={(value) => `${value}% of income`}
                   hint="Nobody matches a freelancer's pension — budget for it yourself."
                 />
@@ -582,9 +627,12 @@ export default function FreelanceRateCalculator() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Business expenses</p>
+                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                      Business expenses
+                    </p>
                     <p className="text-[13px] text-slate-500 dark:text-slate-400">
-                      Software, equipment, accounting, coworking, marketing and anything else you deduct.
+                      Software, equipment, accounting, coworking, marketing and
+                      anything else you deduct.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -592,7 +640,12 @@ export default function FreelanceRateCalculator() {
                       Add expense
                     </ActionButton>
                     {state.expenses.length > 0 && (
-                      <ActionButton tone="rose" variant="danger" icon={Trash2} onClick={resetExpenses}>
+                      <ActionButton
+                        tone="rose"
+                        variant="danger"
+                        icon={Trash2}
+                        onClick={resetExpenses}
+                      >
                         Clear
                       </ActionButton>
                     )}
@@ -602,7 +655,8 @@ export default function FreelanceRateCalculator() {
                 <div className="mt-3 space-y-2">
                   {state.expenses.length === 0 ? (
                     <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4 text-[13px] text-slate-500 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-400">
-                      No expenses yet. Add your first line item — nothing is pre-filled.
+                      No expenses yet. Add your first line item — nothing is
+                      pre-filled.
                     </div>
                   ) : (
                     state.expenses.map((expense) => (
@@ -615,7 +669,11 @@ export default function FreelanceRateCalculator() {
                             <input
                               type="text"
                               value={expense.label}
-                              onChange={(event) => updateExpense(expense.id, { label: event.target.value })}
+                              onChange={(event) =>
+                                updateExpense(expense.id, {
+                                  label: event.target.value,
+                                })
+                              }
                               placeholder="Expense name"
                               aria-label="Expense name"
                               className={fieldClass(false, TONE)}
@@ -627,7 +685,11 @@ export default function FreelanceRateCalculator() {
                               min="0"
                               step="1"
                               value={expense.amount}
-                              onChange={(event) => updateExpense(expense.id, { amount: event.target.value })}
+                              onChange={(event) =>
+                                updateExpense(expense.id, {
+                                  amount: event.target.value,
+                                })
+                              }
                               placeholder={`Amount (${currency})`}
                               aria-label="Expense amount"
                               className={fieldClass(false, TONE)}
@@ -636,7 +698,11 @@ export default function FreelanceRateCalculator() {
                           <div className="sm:col-span-3">
                             <select
                               value={expense.frequency}
-                              onChange={(event) => updateExpense(expense.id, { frequency: event.target.value })}
+                              onChange={(event) =>
+                                updateExpense(expense.id, {
+                                  frequency: event.target.value,
+                                })
+                              }
                               aria-label="Expense frequency"
                               className={fieldClass(false, TONE)}
                             >
@@ -671,7 +737,12 @@ export default function FreelanceRateCalculator() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-                <ActionButton tone={TONE} variant="primary" icon={Wand2} onClick={loadDemo}>
+                <ActionButton
+                  tone={TONE}
+                  variant="primary"
+                  icon={Wand2}
+                  onClick={loadDemo}
+                >
                   Load demo data
                 </ActionButton>
                 <ActionButton tone={TONE} icon={RotateCcw} onClick={clearAll}>
@@ -680,7 +751,11 @@ export default function FreelanceRateCalculator() {
                 <ActionButton tone={TONE} icon={FileJson} onClick={exportJson}>
                   Export plan
                 </ActionButton>
-                <ActionButton tone={TONE} icon={Upload} onClick={() => jsonRef.current?.click()}>
+                <ActionButton
+                  tone={TONE}
+                  icon={Upload}
+                  onClick={() => jsonRef.current?.click()}
+                >
                   Import plan
                 </ActionButton>
                 <input
@@ -706,7 +781,11 @@ export default function FreelanceRateCalculator() {
             tone={TONE}
             title="2 · Real capacity"
             description="You cannot bill every hour you work. Model the hours you can realistically sell."
-            actions={<Chip tone={TONE}>{formatNumber(billableHoursPerWeek, 1)} billable h/wk</Chip>}
+            actions={
+              <Chip tone={TONE}>
+                {formatNumber(billableHoursPerWeek, 1)} billable h/wk
+              </Chip>
+            }
           >
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -786,8 +865,10 @@ export default function FreelanceRateCalculator() {
               </div>
 
               <Callout tone={TONE} variant="tip" title="The utilisation trap">
-                Quoting a rate based on a 40-hour billable week is the most common freelancer pricing mistake. At 70%
-                utilisation, you need roughly <strong>43% more per hour</strong> than the same income at 100%.
+                Quoting a rate based on a 40-hour billable week is the most
+                common freelancer pricing mistake. At 70% utilisation, you need
+                roughly <strong>43% more per hour</strong> than the same income
+                at 100%.
               </Callout>
             </div>
           </SectionCard>
@@ -822,7 +903,9 @@ export default function FreelanceRateCalculator() {
                       min="0"
                       step="1"
                       value={state.marketRate}
-                      onChange={(event) => update({ marketRate: event.target.value })}
+                      onChange={(event) =>
+                        update({ marketRate: event.target.value })
+                      }
                       placeholder={`e.g. 95 ${currency}/h`}
                       className={fieldClass(false, TONE)}
                     />
@@ -840,7 +923,11 @@ export default function FreelanceRateCalculator() {
                 <Callout
                   tone={marketGap > 20 ? "amber" : "emerald"}
                   variant={marketGap > 20 ? "warning" : "success"}
-                  title={marketGap > 0 ? "Your floor is above the market" : "Your floor fits the market"}
+                  title={
+                    marketGap > 0
+                      ? "Your floor is above the market"
+                      : "Your floor fits the market"
+                  }
                 >
                   {marketGap > 20
                     ? `Your required rate is ${marketGap.toFixed(0)}% above the comparison. Either raise your prices with a stronger offer, cut overheads, or accept a lower profit margin.`
@@ -871,7 +958,10 @@ export default function FreelanceRateCalculator() {
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {ladder.length === 0 ? (
                       <tr>
-                        <td colSpan={4} className="px-3 py-4 text-[13px] text-slate-500 dark:text-slate-400">
+                        <td
+                          colSpan={4}
+                          className="px-3 py-4 text-[13px] text-slate-500 dark:text-slate-400"
+                        >
                           Add income and capacity to build the ladder.
                         </td>
                       </tr>
@@ -879,9 +969,15 @@ export default function FreelanceRateCalculator() {
                       ladder.map((row) => (
                         <tr
                           key={row.margin}
-                          className={row.margin === toNumber(state.margin, 0) ? "bg-emerald-50/70 dark:bg-emerald-950/30" : ""}
+                          className={
+                            row.margin === toNumber(state.margin, 0)
+                              ? "bg-emerald-50/70 dark:bg-emerald-950/30"
+                              : ""
+                          }
                         >
-                          <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-100">{row.margin}%</td>
+                          <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-100">
+                            {row.margin}%
+                          </td>
                           <td className="px-3 py-2 tabular-nums text-slate-600 dark:text-slate-300">
                             {hourly(row.revenue)}
                           </td>
@@ -889,7 +985,9 @@ export default function FreelanceRateCalculator() {
                             {hourly(row.hourly)}
                           </td>
                           <td className="px-3 py-2 tabular-nums text-slate-600 dark:text-slate-300">
-                            {hourly(row.hourly * toNumber(state.hoursPerDay, 8))}
+                            {hourly(
+                              row.hourly * toNumber(state.hoursPerDay, 8),
+                            )}
                           </td>
                         </tr>
                       ))
@@ -898,8 +996,9 @@ export default function FreelanceRateCalculator() {
                 </table>
               </div>
               <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                Your current margin of <strong>{state.margin}%</strong> is highlighted. A higher margin is not greed —
-                it is the buffer that keeps a solo business solvent through quiet months.
+                Your current margin of <strong>{state.margin}%</strong> is
+                highlighted. A higher margin is not greed — it is the buffer
+                that keeps a solo business solvent through quiet months.
               </p>
             </div>
           </SectionCard>
@@ -915,7 +1014,12 @@ export default function FreelanceRateCalculator() {
                   Add phase
                 </ActionButton>
                 {state.phases.length > 0 && (
-                  <ActionButton tone="rose" variant="danger" icon={Trash2} onClick={resetPhases}>
+                  <ActionButton
+                    tone="rose"
+                    variant="danger"
+                    icon={Trash2}
+                    onClick={resetPhases}
+                  >
                     Clear
                   </ActionButton>
                 )}
@@ -924,29 +1028,40 @@ export default function FreelanceRateCalculator() {
           >
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Field label="Risk buffer" hint="Extra percentage for unclear scope, revisions and unknowns.">
+                <Field
+                  label="Risk buffer"
+                  hint="Extra percentage for unclear scope, revisions and unknowns."
+                >
                   <input
                     type="number"
                     min="0"
                     max="100"
                     step="1"
                     value={state.riskBuffer}
-                    onChange={(event) => update({ riskBuffer: event.target.value })}
+                    onChange={(event) =>
+                      update({ riskBuffer: event.target.value })
+                    }
                     placeholder="e.g. 15"
                     className={fieldClass(false, TONE)}
                   />
                 </Field>
                 <div className="rounded-xl bg-slate-50 p-3 text-[13px] leading-relaxed text-slate-600 dark:bg-slate-800/40 dark:text-slate-300">
                   Hourly rate used for quoting:{" "}
-                  <strong>{valid ? hourly(model.hourly) : "add income and capacity first"}</strong>. Multipliers let you
-                  charge more for specialist or high-risk phases.
+                  <strong>
+                    {valid
+                      ? hourly(model.hourly)
+                      : "add income and capacity first"}
+                  </strong>
+                  . Multipliers let you charge more for specialist or high-risk
+                  phases.
                 </div>
               </div>
 
               <div className="space-y-2">
                 {state.phases.length === 0 ? (
                   <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4 text-[13px] text-slate-500 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-400">
-                    No phases yet. Add discovery, design, build and handover phases — or your own workflow.
+                    No phases yet. Add discovery, design, build and handover
+                    phases — or your own workflow.
                   </div>
                 ) : (
                   state.phases.map((phase, index) => {
@@ -965,7 +1080,11 @@ export default function FreelanceRateCalculator() {
                             <input
                               type="text"
                               value={phase.name}
-                              onChange={(event) => updatePhase(phase.id, { name: event.target.value })}
+                              onChange={(event) =>
+                                updatePhase(phase.id, {
+                                  name: event.target.value,
+                                })
+                              }
                               placeholder={`Phase ${index + 1} name`}
                               aria-label={`Phase ${index + 1} name`}
                               className={fieldClass(false, TONE)}
@@ -977,7 +1096,11 @@ export default function FreelanceRateCalculator() {
                               min="0"
                               step="0.5"
                               value={phase.hours}
-                              onChange={(event) => updatePhase(phase.id, { hours: event.target.value })}
+                              onChange={(event) =>
+                                updatePhase(phase.id, {
+                                  hours: event.target.value,
+                                })
+                              }
                               placeholder="Hours"
                               aria-label={`Phase ${index + 1} hours`}
                               className={fieldClass(false, TONE)}
@@ -989,7 +1112,11 @@ export default function FreelanceRateCalculator() {
                               min="0"
                               step="0.05"
                               value={phase.multiplier}
-                              onChange={(event) => updatePhase(phase.id, { multiplier: event.target.value })}
+                              onChange={(event) =>
+                                updatePhase(phase.id, {
+                                  multiplier: event.target.value,
+                                })
+                              }
                               placeholder="×1"
                               aria-label={`Phase ${index + 1} multiplier`}
                               className={fieldClass(false, TONE)}
@@ -1023,15 +1150,24 @@ export default function FreelanceRateCalculator() {
                   <ActionButton tone={TONE} icon={FileText} onClick={exportPdf}>
                     PDF quote
                   </ActionButton>
-                  <ActionButton tone={TONE} icon={Printer} onClick={() => window.print()}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={Printer}
+                    onClick={() => window.print()}
+                  >
                     Print
                   </ActionButton>
                 </div>
               )}
 
-              <Callout tone="amber" variant="warning" title="Fixed-price discipline">
-                State the number of revision rounds and what is out of scope in the proposal. The risk buffer protects
-                you, but a written boundary protects the relationship too.
+              <Callout
+                tone="amber"
+                variant="warning"
+                title="Fixed-price discipline"
+              >
+                State the number of revision rounds and what is out of scope in
+                the proposal. The risk buffer protects you, but a written
+                boundary protects the relationship too.
               </Callout>
             </div>
           </SectionCard>
@@ -1048,34 +1184,65 @@ export default function FreelanceRateCalculator() {
               {!valid ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-6 text-center dark:border-slate-700 dark:bg-slate-800/30">
                   <BadgeDollarSign className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" />
-                  <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">No rate yet</p>
+                  <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">
+                    No rate yet
+                  </p>
                   <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
-                    Add a target income and billable hours, or load the demo plan to see how it works.
+                    Add a target income and billable hours, or load the demo
+                    plan to see how it works.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   <div className="rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-5 text-white shadow-lg shadow-emerald-500/20">
-                    <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-white/80">Hourly rate</p>
-                    <p className="mt-1 text-4xl font-black tracking-tight">{hourly(model.hourly)}</p>
+                    <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-white/80">
+                      Hourly rate
+                    </p>
+                    <p className="mt-1 text-4xl font-black tracking-tight">
+                      {hourly(model.hourly)}
+                    </p>
                     <p className="mt-1 text-sm font-semibold text-white/85">
                       {currency} · {state.margin}% profit · {taxRate}% tax
                     </p>
                     <p className="mt-2 text-[13px] text-white/75">
-                      {formatNumber(model.billableHours)} billable hours per year
+                      {formatNumber(model.billableHours)} billable hours per
+                      year
                     </p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <Stat tone={TONE} label="Day rate" value={hourly(model.dayRate)} icon={Briefcase} />
-                    <Stat tone={TONE} label="Week rate" value={hourly(model.weekRate)} icon={Clock} />
-                    <Stat tone={TONE} label="Monthly retainer" value={hourly(model.monthlyRetainer)} icon={Receipt} />
-                    <Stat tone={TONE} label="Annual revenue" value={hourly(model.revenue)} icon={TrendingUp} />
+                    <Stat
+                      tone={TONE}
+                      label="Day rate"
+                      value={hourly(model.dayRate)}
+                      icon={Briefcase}
+                    />
+                    <Stat
+                      tone={TONE}
+                      label="Week rate"
+                      value={hourly(model.weekRate)}
+                      icon={Clock}
+                    />
+                    <Stat
+                      tone={TONE}
+                      label="Monthly retainer"
+                      value={hourly(model.monthlyRetainer)}
+                      icon={Receipt}
+                    />
+                    <Stat
+                      tone={TONE}
+                      label="Annual revenue"
+                      value={hourly(model.revenue)}
+                      icon={TrendingUp}
+                    />
                   </div>
 
                   <div className="space-y-1.5 text-[13px]">
                     {[
-                      ["Take-home target", hourly(toNumber(state.targetIncome, 0))],
+                      [
+                        "Take-home target",
+                        hourly(toNumber(state.targetIncome, 0)),
+                      ],
                       ["Expenses", hourly(model.annualExpenses)],
                       ["Retirement", hourly(model.retirement)],
                       ["Insurance", hourly(toNumber(state.insurance, 0))],
@@ -1085,23 +1252,43 @@ export default function FreelanceRateCalculator() {
                         key={label}
                         className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 px-3 py-2 dark:border-slate-800"
                       >
-                        <span className="font-semibold text-slate-500 dark:text-slate-400">{label}</span>
-                        <span className="font-bold tabular-nums text-slate-800 dark:text-slate-100">{value}</span>
+                        <span className="font-semibold text-slate-500 dark:text-slate-400">
+                          {label}
+                        </span>
+                        <span className="font-bold tabular-nums text-slate-800 dark:text-slate-100">
+                          {value}
+                        </span>
                       </div>
                     ))}
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    <ActionButton tone={TONE} icon={Copy} onClick={copyRateCard}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={Copy}
+                      onClick={copyRateCard}
+                    >
                       Copy
                     </ActionButton>
-                    <ActionButton tone={TONE} icon={Download} onClick={exportCsv}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={Download}
+                      onClick={exportCsv}
+                    >
                       CSV
                     </ActionButton>
-                    <ActionButton tone={TONE} icon={FileText} onClick={exportPdf}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={FileText}
+                      onClick={exportPdf}
+                    >
                       PDF
                     </ActionButton>
-                    <ActionButton tone={TONE} icon={Printer} onClick={() => window.print()}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={Printer}
+                      onClick={() => window.print()}
+                    >
                       Print
                     </ActionButton>
                   </div>
@@ -1125,7 +1312,8 @@ export default function FreelanceRateCalculator() {
                       {hourly(quote.total)}
                     </p>
                     <p className="mt-1 text-[13px] text-emerald-700/80 dark:text-emerald-300/80">
-                      {formatNumber(quote.totalHours, 1)} h · {formatNumber(quote.weightedHours, 1)} weighted ·{" "}
+                      {formatNumber(quote.totalHours, 1)} h ·{" "}
+                      {formatNumber(quote.weightedHours, 1)} weighted ·{" "}
                       {quote.buffer}% buffer
                     </p>
                   </div>
@@ -1142,7 +1330,11 @@ export default function FreelanceRateCalculator() {
                     <ActionButton tone={TONE} icon={Copy} onClick={copyQuote}>
                       Copy quote
                     </ActionButton>
-                    <ActionButton tone={TONE} icon={FileText} onClick={exportPdf}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={FileText}
+                      onClick={exportPdf}
+                    >
                       PDF
                     </ActionButton>
                   </div>
@@ -1174,7 +1366,10 @@ export default function FreelanceRateCalculator() {
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {sensitivity.length === 0 ? (
                       <tr>
-                        <td colSpan={3} className="px-3 py-3 text-[13px] text-slate-500 dark:text-slate-400">
+                        <td
+                          colSpan={3}
+                          className="px-3 py-3 text-[13px] text-slate-500 dark:text-slate-400"
+                        >
                           Add capacity to see sensitivity.
                         </td>
                       </tr>
@@ -1183,10 +1378,14 @@ export default function FreelanceRateCalculator() {
                         <tr
                           key={row.level}
                           className={
-                            row.level === utilisation ? "bg-emerald-50/70 dark:bg-emerald-950/30" : ""
+                            row.level === utilisation
+                              ? "bg-emerald-50/70 dark:bg-emerald-950/30"
+                              : ""
                           }
                         >
-                          <td className="px-3 py-2 font-bold text-slate-700 dark:text-slate-200">{row.level}%</td>
+                          <td className="px-3 py-2 font-bold text-slate-700 dark:text-slate-200">
+                            {row.level}%
+                          </td>
                           <td className="px-3 py-2 tabular-nums text-slate-600 dark:text-slate-300">
                             {formatNumber(row.hours)}
                           </td>
@@ -1201,7 +1400,8 @@ export default function FreelanceRateCalculator() {
               </div>
               <p className="mt-2 flex items-start gap-1.5 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                Every unbillable hour has to be paid for by the hours you do bill.
+                Every unbillable hour has to be paid for by the hours you do
+                bill.
               </p>
             </SectionCard>
 
@@ -1213,7 +1413,8 @@ export default function FreelanceRateCalculator() {
                 </li>
                 <li className="flex gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  Have you included software, hardware replacement and accounting?
+                  Have you included software, hardware replacement and
+                  accounting?
                 </li>
                 <li className="flex gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
@@ -1233,7 +1434,11 @@ export default function FreelanceRateCalculator() {
         </div>
       </div>
 
-      <FaqAccordion tone={TONE} items={RATE_FAQS} title="Freelance rate questions" />
+      <FaqAccordion
+        tone={TONE}
+        items={RATE_FAQS}
+        title="Freelance rate questions"
+      />
     </div>
   );
 }

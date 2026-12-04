@@ -505,49 +505,7 @@ export default function FlightDurationCalculator() {
 
   return (
     <ToolPageShell>
-      <div className="mx-auto w-full space-y-7 pb-12">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-600 p-6 text-white shadow-xl shadow-sky-500/10 sm:p-9">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-teal-300/20 blur-2xl" />
-          <div className="pointer-events-none absolute right-10 top-10 hidden h-24 w-40 rounded-full border border-dashed border-white/20 sm:block" />
-          <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] lg:text-xs font-extrabold uppercase tracking-[0.16em] text-sky-50 backdrop-blur-sm">
-              <Plane className="h-3.5 w-3.5 -rotate-45" aria-hidden="true" />
-              Travel timing studio
-            </span>
-            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              Flight Duration Calculator
-            </h1>
-            <p className="mt-3 max-w-2xl text-[15px] lg:text-base leading-relaxed text-sky-50/90 sm:text-base">
-              Work out exactly how long you&apos;ll be in the air, when
-              you&apos;ll land in local time, and how much of your trip is spent
-              flying, waiting and clearing the airport. Time zones, daylight
-              saving and connections are handled for you.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "3 solve modes",
-                "Multi-city itineraries",
-                "DST-aware time zones",
-                "Door-to-door buffers",
-                "100% private",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] lg:text-xs font-bold text-sky-50 backdrop-blur-sm"
-                >
-                  <CheckCircle2
-                    className="h-3 w-3 text-teal-200"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
+      <div className="mx-auto w-full space-y-7">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Controls */}
           <div className="space-y-6 lg:col-span-7">

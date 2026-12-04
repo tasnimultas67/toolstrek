@@ -83,9 +83,10 @@ function secondsToTime(seconds) {
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = Math.round(seconds % 60);
-  if (h > 0) return `${h}:${m.toString().padStart(2, "0")}:${s
-    .toString()
-    .padStart(2, "0")}`;
+  if (h > 0)
+    return `${h}:${m.toString().padStart(2, "0")}:${s
+      .toString()
+      .padStart(2, "0")}`;
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
@@ -108,12 +109,7 @@ function getFileName(originalName, format) {
   return `${nameWithoutExt}-converted.${format}`;
 }
 
-async function convertToMp3(
-  pcm16Buffer,
-  sampleRate,
-  channels,
-  bitrate
-) {
+async function convertToMp3(pcm16Buffer, sampleRate, channels, bitrate) {
   // lamejs expects samples interleaved; we need to deinterlace if stereo
   const Frame = require("lamejs").Frame;
   const MP3Encoder = require("lamejs").MP3Encoder;
@@ -139,70 +135,31 @@ async function convertToWav(pcm16Buffer, sampleRate, channels) {
 
   const bufferView = new Uint8Array(totalSize);
   // RIFF chunk descriptor
-  bufferView.set(
-    new TextEncoder().encode("RIFF"),
-    0
-  );
+  bufferView.set(new TextEncoder().encode("RIFF"), 0);
   // RIFF chunk size
-  bufferView.set(
-    new Uint32Array([totalSize - 8]),
-    4
-  );
+  bufferView.set(new Uint32Array([totalSize - 8]), 4);
   // WAVE format
-  bufferView.set(
-    new TextEncoder().encode("WAVE"),
-    8
-  );
+  bufferView.set(new TextEncoder().encode("WAVE"), 8);
   // fmt sub-chunk
-  bufferView.set(
-    new TextEncoder().encode("fmt "),
-    12
-  );
+  bufferView.set(new TextEncoder().encode("fmt "), 12);
   // fmt chunk size (16 for PCM)
-  bufferView.set(
-    new Uint32Array([16]),
-    16
-  );
+  bufferView.set(new Uint32Array([16]), 16);
   // audio format (1 = PCM)
-  bufferView.set(
-    new Uint16Array([1]),
-    20
-  );
+  bufferView.set(new Uint16Array([1]), 20);
   // number of channels
-  bufferView.set(
-    new Uint16Array([channelCount]),
-    22
-  );
+  bufferView.set(new Uint16Array([channelCount]), 22);
   // sample rate
-  bufferView.set(
-    new Uint32Array([sampleRateNum]),
-    24
-  );
+  bufferView.set(new Uint32Array([sampleRateNum]), 24);
   // byte rate
-  bufferView.set(
-    new Uint32Array([byteRate]),
-    28
-  );
+  bufferView.set(new Uint32Array([byteRate]), 28);
   // block align
-  bufferView.set(
-    new Uint16Array([blockAlign]),
-    32
-  );
+  bufferView.set(new Uint16Array([blockAlign]), 32);
   // bits per sample
-  bufferView.set(
-    new Uint16Array([bitDepth]),
-    34
-  );
+  bufferView.set(new Uint16Array([bitDepth]), 34);
   // data sub-chunk
-  bufferView.set(
-    new TextEncoder().encode("data"),
-    36
-  );
+  bufferView.set(new TextEncoder().encode("data"), 36);
   // data size
-  bufferView.set(
-    new Uint32Array([dataSize]),
-    40
-  );
+  bufferView.set(new Uint32Array([dataSize]), 40);
   // pcm data
   if (buffer instanceof Uint8Array) {
     bufferView.set(buffer, headerSize);
@@ -215,15 +172,11 @@ async function convertToWav(pcm16Buffer, sampleRate, channels) {
   return new Blob([bufferView], { type: "audio/wav" });
 }
 
-async function convertOggBlob(
-  pcm16Buffer,
-  sampleRate,
-  channels
-) {
+async function convertOggBlob(pcm16Buffer, sampleRate, channels) {
   // OGG encoding via Web Audio API + offscreen fetch of ogg encoder is complex;
   // for now we will only support MP3 and WAV, and show note for OGG.
   throw new Error(
-    "OGG conversion not yet supported in this browser. Please choose MP3 or WAV."
+    "OGG conversion not yet supported in this browser. Please choose MP3 or WAV.",
   );
 }
 
@@ -257,7 +210,9 @@ export default function AudioConverter() {
       return;
     }
     if (!f.type.startsWith("audio/")) {
-      toast.error("Please select an audio file (.mp3, .wav, .ogg, .m4a, etc.).");
+      toast.error(
+        "Please select an audio file (.mp3, .wav, .ogg, .m4a, etc.).",
+      );
       return;
     }
     setFile(f);
@@ -284,7 +239,9 @@ export default function AudioConverter() {
     try {
       // Decode audio using Web Audio API
       const arrayBuffer = await file.arrayBuffer();
-      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+      )();
       const buffer = await audioContext.decodeAudioData(arrayBuffer);
       const numberOfChannels = buffer.numberOfChannels;
       const sampleRate = buffer.sampleRate;
@@ -317,7 +274,7 @@ export default function AudioConverter() {
           : pcmBuffer.length;
       const trimmed = pcmBuffer.slice(
         Math.max(0, Math.floor(startSample)),
-        Math.min(pcmBuffer.length, Math.floor(endSample))
+        Math.min(pcmBuffer.length, Math.floor(endSample)),
       );
 
       // Normalize (simple peak normalize to 0.95)
@@ -330,7 +287,7 @@ export default function AudioConverter() {
         }
         if (max > 0) {
           for (let i = 0; i < normalized.length; i++) {
-            normalized[i] = normalized[i] / max * 0.95;
+            normalized[i] = (normalized[i] / max) * 0.95;
           }
         }
       }
@@ -346,15 +303,14 @@ export default function AudioConverter() {
       if (fadeOut > 0 && fadeOutSamples < normalized.length) {
         const start = normalized.length - fadeOutSamples;
         for (let i = 0; i < fadeOutSamples; i++) {
-          normalized[start + i] = (
-            normalized[start + i] * (fadeOutSamples - i)
-          ) / fadeOutSamples;
+          normalized[start + i] =
+            (normalized[start + i] * (fadeOutSamples - i)) / fadeOutSamples;
         }
       }
 
       // Convert to Int16 PCM
       const pcm16 = new Int16Array(
-        normalized.length * (channels === "stereo" ? 2 : 1)
+        normalized.length * (channels === "stereo" ? 2 : 1),
       );
       for (let i = 0; i < normalized.length; i++) {
         const s = Math.max(-1, Math.min(1, normalized[i]));
@@ -379,7 +335,7 @@ export default function AudioConverter() {
         const encoder = new lamejs.MP3Encoder(
           parseInt(bitrate),
           parseInt(sampleRate),
-          channels === "stereo" ? 2 : 1
+          channels === "stereo" ? 2 : 1,
         );
         const samples = pcm16.buffer;
         // lamejs expects samples in interleaved format; we need to provide buffer
@@ -399,7 +355,7 @@ export default function AudioConverter() {
         }
         const finalFrame = encoder.flush();
         const result = new Uint8Array(
-          mp3Data.reduce((acc, f) => acc + f.length, 0) + finalFrame.length
+          mp3Data.reduce((acc, f) => acc + f.length, 0) + finalFrame.length,
         );
         let offset = 0;
         mp3Data.forEach((f) => {
@@ -413,7 +369,7 @@ export default function AudioConverter() {
       } else {
         // OGG not supported yet
         throw new Error(
-          "OGG conversion not yet supported. Please choose MP3 or WAV."
+          "OGG conversion not yet supported. Please choose MP3 or WAV.",
         );
       }
 
@@ -429,14 +385,17 @@ export default function AudioConverter() {
 
       setProgress(100);
       setStatus("Conversion complete!");
-      toast.success(`Audio converted to ${format.toUpperCase()} and downloaded.`);
+      toast.success(
+        `Audio converted to ${format.toUpperCase()} and downloaded.`,
+      );
     } catch (err) {
       console.error("Audio conversion error:", err);
       setError(
-        err.message || "An unexpected error occurred during conversion."
+        err.message || "An unexpected error occurred during conversion.",
       );
       toast.error(
-        err.message || "Could not convert the audio file. Try a different format or file."
+        err.message ||
+          "Could not convert the audio file. Try a different format or file.",
       );
     } finally {
       setIsConverting(false);
@@ -445,38 +404,14 @@ export default function AudioConverter() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            Media Tools
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <FavoriteButton tool={TOOL_META} className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900" />
-        </div>
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 sm:text-sm dark:bg-emerald-950/40 dark:text-emerald-300">
-          <Music className="h-3.5 w-3.5" /> Free Audio Converter
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Convert audio locally
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Change format, adjust quality, trim silence, normalize volume and add fades —
-          all without uploading your file.
-        </p>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,350px)_minmax(0,1fr)] gap-6">
         <aside className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:sticky lg:top-24 dark:border-gray-800 dark:bg-gray-900">
           <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50/70 px-5 py-4 dark:border-gray-800 dark:bg-gray-950/40">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              <h2 className="text-sm font-bold text-gray-900 sm:text-base dark:text-white">Conversion settings</h2>
+              <h2 className="text-sm font-bold text-gray-900 sm:text-base dark:text-white">
+                Conversion settings
+              </h2>
             </div>
             <button
               type="button"
@@ -487,9 +422,15 @@ export default function AudioConverter() {
             </button>
           </div>
 
-          <fieldset disabled={isConverting} className="m-0 min-w-0 space-y-5 border-0 p-5 disabled:opacity-60">
+          <fieldset
+            disabled={isConverting}
+            className="m-0 min-w-0 space-y-5 border-0 p-5 disabled:opacity-60"
+          >
             <div>
-              <label htmlFor="audio-format" className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300">
+              <label
+                htmlFor="audio-format"
+                className="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+              >
                 Output format
               </label>
               <select
@@ -509,7 +450,9 @@ export default function AudioConverter() {
             {format === "mp3" && (
               <div>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Bitrate</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Bitrate
+                  </span>
                   <select
                     value={bitrate}
                     onChange={(e) => setBitrate(e.target.value)}
@@ -528,7 +471,9 @@ export default function AudioConverter() {
             {format === "wav" && (
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Sample rate</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Sample rate
+                  </span>
                   <select
                     value={sampleRate}
                     onChange={(e) => setSampleRate(e.target.value)}
@@ -542,7 +487,9 @@ export default function AudioConverter() {
                   </select>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Channels</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Channels
+                  </span>
                   <select
                     value={channels}
                     onChange={(e) => setChannels(e.target.value)}
@@ -561,7 +508,9 @@ export default function AudioConverter() {
             {format === "mp3" && (
               <div>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Trim start</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Trim start
+                  </span>
                   <input
                     type="text"
                     id="trim-start"
@@ -571,10 +520,14 @@ export default function AudioConverter() {
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     aria-label="Trim start time"
                   />
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Remove silence from the beginning</p>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Remove silence from the beginning
+                  </p>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Trim end</span>
+                  <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                    Trim end
+                  </span>
                   <input
                     type="text"
                     id="trim-end"
@@ -584,7 +537,10 @@ export default function AudioConverter() {
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     aria-label="Trim end time"
                   />
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Remove silence from the end (leave blank to keep original length)</p>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Remove silence from the end (leave blank to keep original
+                    length)
+                  </p>
                 </label>
               </div>
             )}
@@ -599,7 +555,9 @@ export default function AudioConverter() {
                     className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
                   />
                   <span>Normalize volume</span>
-                  <span className="text-gray-400 dark:text-gray-500">(peak to 95%)</span>
+                  <span className="text-gray-400 dark:text-gray-500">
+                    (peak to 95%)
+                  </span>
                 </label>
               </div>
             )}
@@ -616,7 +574,9 @@ export default function AudioConverter() {
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     aria-label="Fade in duration (ms)"
                   />
-                  <span className="text-gray-400 dark:text-gray-500">Fade in</span>
+                  <span className="text-gray-400 dark:text-gray-500">
+                    Fade in
+                  </span>
                 </label>
                 <label className="flex items-center justify-between gap-2 text-xs font-medium text-gray-600 dark:text-gray-300">
                   <input
@@ -628,14 +588,18 @@ export default function AudioConverter() {
                     className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-900 outline-none focus:border-emerald-500 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                     aria-label="Fade out duration (ms)"
                   />
-                  <span className="text-gray-400 dark:text-gray-500">Fade out</span>
+                  <span className="text-gray-400 dark:text-gray-500">
+                    Fade out
+                  </span>
                 </label>
               </div>
             )}
 
             <div className="mt-5">
               <label className="block">
-                <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">Audio source</span>
+                <span className="mb-1 block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  Audio source
+                </span>
                 <input
                   type="file"
                   accept="audio/*"
@@ -651,7 +615,8 @@ export default function AudioConverter() {
                 </div>
                 {file && (
                   <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    {formatBytes(file.size)} · {file.type || "audio"}{fileName && ` · ${fileName}`}
+                    {formatBytes(file.size)} · {file.type || "audio"}
+                    {fileName && ` · ${fileName}`}
                   </p>
                 )}
               </label>
@@ -666,7 +631,9 @@ export default function AudioConverter() {
                 <div className="flex min-w-0 items-center gap-2">
                   <Music className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <div className="min-w-0">
-                    <h2 className="truncate text-sm font-bold text-gray-900 dark:text-white">{fileName}</h2>
+                    <h2 className="truncate text-sm font-bold text-gray-900 dark:text-white">
+                      {fileName}
+                    </h2>
                     <p className="truncate text-[11px] text-gray-500 dark:text-gray-400">
                       {formatBytes(file.size)} · {file.type || "audio"}
                     </p>
@@ -681,7 +648,9 @@ export default function AudioConverter() {
                   >
                     {isConverting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : <Sparkles className="h-4 w-4" />}
+                    ) : (
+                      <Sparkles className="h-4 w-4" />
+                    )}
                     {isConverting ? "Converting…" : "Convert audio"}
                   </button>
                 </div>
@@ -691,9 +660,14 @@ export default function AudioConverter() {
                 {isConverting ? (
                   <div className="flex min-h-52 flex-col items-center justify-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-6 text-center dark:border-emerald-900/50 dark:bg-emerald-950/20">
                     <Loader2 className="h-8 w-8 animate-spin text-emerald-600 dark:text-emerald-400" />
-                    <p className="text-sm font-bold text-gray-900 dark:text-white">Converting audio…</p>
+                    <p className="text-sm font-bold text-gray-900 dark:text-white">
+                      Converting audio…
+                    </p>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-emerald-100 dark:bg-gray-800">
-                      <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${progress}%` }} />
+                      <div
+                        className="h-full rounded-full bg-emerald-600 transition-all"
+                        style={{ width: `${progress}%` }}
+                      />
                     </div>
                     <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                       {progress}% complete · {status}
@@ -702,8 +676,12 @@ export default function AudioConverter() {
                 ) : (
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Output format</p>
-                      <p className="mt-1 text-lg font-extrabold text-emerald-900 dark:text-emerald-200">{format.toUpperCase()}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        Output format
+                      </p>
+                      <p className="mt-1 text-lg font-extrabold text-emerald-900 dark:text-emerald-200">
+                        {format.toUpperCase()}
+                      </p>
                       <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
                         {format === "mp3"
                           ? `Bitrate: ${bitrate} · Sample rate: ${sampleRate} Hz · Channels: ${channels}`
@@ -713,10 +691,16 @@ export default function AudioConverter() {
                       </p>
                     </div>
                     <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Input info</p>
-                      <p className="mt-1 text-lg font-extrabold text-emerald-900 dark:text-white">{formatBytes(file.size)}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        Input info
+                      </p>
+                      <p className="mt-1 text-lg font-extrabold text-emerald-900 dark:text-white">
+                        {formatBytes(file.size)}
+                      </p>
                       <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                        {file.duration ? `${Math.round(file.duration)}s duration` : "Duration unknown"}
+                        {file.duration
+                          ? `${Math.round(file.duration)}s duration`
+                          : "Duration unknown"}
                       </p>
                     </div>
                   </div>
@@ -739,7 +723,8 @@ export default function AudioConverter() {
                         <Music className="h-3.5 w-3.5" /> {format.toUpperCase()}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Palette className="h-3.5 w-3.5" /> {channels === "stereo" ? "Stereo" : "Mono"}
+                        <Palette className="h-3.5 w-3.5" />{" "}
+                        {channels === "stereo" ? "Stereo" : "Mono"}
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -752,7 +737,9 @@ export default function AudioConverter() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => window.open(`/tools/audio-converter`, "_blank")}
+                        onClick={() =>
+                          window.open(`/tools/audio-converter`, "_blank")
+                        }
                         className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 transition-all hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                       >
                         <Download className="h-3.5 w-3.5" /> View help
@@ -768,9 +755,12 @@ export default function AudioConverter() {
                 <Music className="h-7 w-7" />
               </div>
               <div>
-                <p className="text-sm font-bold text-gray-900 dark:text-white">Drop an audio file here</p>
+                <p className="text-sm font-bold text-gray-900 dark:text-white">
+                  Drop an audio file here
+                </p>
                 <p className="mt-1 max-w-md text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                  MP3, WAV or OGG up to 50 MB. No upload — processing stays in this tab.
+                  MP3, WAV or OGG up to 50 MB. No upload — processing stays in
+                  this tab.
                 </p>
               </div>
             </div>
@@ -779,7 +769,8 @@ export default function AudioConverter() {
       </div>
 
       <p className="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
-        All processing happens locally in your browser. Your audio file is never uploaded or stored.
+        All processing happens locally in your browser. Your audio file is never
+        uploaded or stored.
       </p>
     </ToolPageShell>
   );
@@ -790,7 +781,7 @@ function formatBytes(bytes) {
   const units = ["B", "KB", "MB", "GB"];
   const index = Math.min(
     Math.floor(Math.log(bytes) / Math.log(1024)),
-    units.length - 1
+    units.length - 1,
   );
   const value = bytes / 1024 ** index;
   return `${value.toFixed(value >= 10 || index === 0 ? 0 : 1)} ${units[index]}`;

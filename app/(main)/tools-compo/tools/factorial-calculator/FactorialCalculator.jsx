@@ -27,7 +27,6 @@ import {
   FaqAccordion,
   Field,
   FieldError,
-  Hero,
   SectionCard,
   Segmented,
   SliderRow,
@@ -274,23 +273,7 @@ export default function FactorialCalculator() {
   const effectiveValueText = result.ok ? result.text : "";
 
   return (
-    <div className="mx-auto w-full space-y-6 pb-12 pt-6 lg:w-11/12">
-      {/* <Hero
-        tone={TONE}
-        eyebrow="Math utility"
-        icon={Sigma}
-        title="Factorial Calculator"
-        description="Calculate exact factorials with arbitrary-precision integers — no 170! overflow. Explore double factorials, derangements, prime factorisation, trailing zeros, Stirling's approximation, permutations and combinations, then copy or download the full result."
-        badges={[
-          "Exact BigInt results",
-          "Up to 10,000!",
-          "n!, n!! and !n",
-          "Prime factorisation",
-          "Permutations & combinations",
-          "100% private",
-        ]}
-      /> */}
-
+    <div className="mx-auto w-full space-y-6">
       <div
         role="tablist"
         aria-label="Factorial calculator sections"

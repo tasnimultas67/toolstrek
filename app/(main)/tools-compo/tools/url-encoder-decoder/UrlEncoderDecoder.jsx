@@ -30,7 +30,6 @@ import {
   FaqAccordion,
   Field,
   FieldError,
-  Hero,
   SectionCard,
   Segmented,
   Stat,
@@ -67,7 +66,9 @@ function ComponentRow({ label, value, mono = true }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/30">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">{label}</span>
+        <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+          {label}
+        </span>
         <span className="text-sm font-bold text-slate-400">—</span>
       </div>
       <p
@@ -127,7 +128,10 @@ export default function UrlEncoderDecoder() {
     [mode, spaceAsPlus, strict, lowerHex, safeChars, perLine, preserveReserved],
   );
 
-  const result = useMemo(() => processText(input, direction, options), [input, direction, options]);
+  const result = useMemo(
+    () => processText(input, direction, options),
+    [input, direction, options],
+  );
   const inputStats = useMemo(() => textStats(input), [input]);
   const outputStats = useMemo(() => textStats(result.output), [result.output]);
   const inspected = useMemo(() => inspectUrl(input), [input]);
@@ -144,7 +148,10 @@ export default function UrlEncoderDecoder() {
     [builderForm, strict, lowerHex, sortKeys, includeEmpty],
   );
 
-  const queryString = useMemo(() => buildQueryString(rows, queryOptions), [rows, queryOptions]);
+  const queryString = useMemo(
+    () => buildQueryString(rows, queryOptions),
+    [rows, queryOptions],
+  );
   const fullBuiltUrl = `${baseUrl}${queryString}`;
 
   const loadSample = () => {
@@ -162,7 +169,11 @@ export default function UrlEncoderDecoder() {
     }
     setInput(result.output);
     setDirection((current) => (current === "encode" ? "decode" : "encode"));
-    toast.success(direction === "encode" ? "Moved the encoded value into the decoder." : "Moved the decoded value into the encoder.");
+    toast.success(
+      direction === "encode"
+        ? "Moved the encoded value into the decoder."
+        : "Moved the decoded value into the encoder.",
+    );
   };
 
   const handlePaste = async () => {
@@ -175,7 +186,9 @@ export default function UrlEncoderDecoder() {
       setInput(text);
       toast.success("Pasted from clipboard.");
     } catch {
-      toast.error("Clipboard access was blocked. Paste with Ctrl/Cmd + V instead.");
+      toast.error(
+        "Clipboard access was blocked. Paste with Ctrl/Cmd + V instead.",
+      );
     }
   };
 
@@ -184,11 +197,14 @@ export default function UrlEncoderDecoder() {
       toast.error("There is no output to download.");
       return;
     }
-    const blob = new Blob([result.output], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([result.output], {
+      type: "text/plain;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = direction === "encode" ? "encoded-url.txt" : "decoded-url.txt";
+    link.download =
+      direction === "encode" ? "encoded-url.txt" : "decoded-url.txt";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -203,7 +219,9 @@ export default function UrlEncoderDecoder() {
       return;
     }
     setRows(parsed.map((row) => makeRow(row.key, row.value)));
-    toast.success(`Imported ${parsed.length} parameter${parsed.length === 1 ? "" : "s"}.`);
+    toast.success(
+      `Imported ${parsed.length} parameter${parsed.length === 1 ? "" : "s"}.`,
+    );
   };
 
   const applyToCodec = () => {
@@ -219,26 +237,13 @@ export default function UrlEncoderDecoder() {
   };
 
   const updateRow = (id, patch) => {
-    setRows((current) => current.map((row) => (row.id === id ? { ...row, ...patch } : row)));
+    setRows((current) =>
+      current.map((row) => (row.id === id ? { ...row, ...patch } : row)),
+    );
   };
 
   return (
-    <div className="mx-auto w-full space-y-6 pb-12 lg:w-11/12">
-      <Hero
-        tone="sky"
-        eyebrow="Developer utility"
-        icon={Link2}
-        title="URL Encoder & Decoder"
-        description="Encode or decode URLs, query strings and form data with full control over reserved characters, spaces and percent-escape casing. Includes a live URL inspector, a query-string builder and a malformed-escape-safe decoder — all in your browser."
-        badges={[
-          "RFC 3986 aware",
-          "Malformed input safe",
-          "Query builder",
-          "URL inspector",
-          "100% private",
-        ]}
-      />
-
+    <div className="mx-auto w-full space-y-6">
       <div
         role="tablist"
         aria-label="URL tool sections"
@@ -257,7 +262,10 @@ export default function UrlEncoderDecoder() {
                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             }`}
           >
-            <Icon className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+            <Icon
+              className="hidden h-4 w-4 shrink-0 sm:block"
+              aria-hidden="true"
+            />
             <span className="truncate">{label}</span>
           </button>
         ))}
@@ -317,7 +325,9 @@ export default function UrlEncoderDecoder() {
                   >
                     <option value="component">Single component / value</option>
                     <option value="uri">Complete URL</option>
-                    <option value="form">Form data (x-www-form-urlencoded)</option>
+                    <option value="form">
+                      Form data (x-www-form-urlencoded)
+                    </option>
                     <option value="custom">Custom safe characters</option>
                   </select>
                 </Field>
@@ -420,7 +430,9 @@ export default function UrlEncoderDecoder() {
             <SectionCard
               tone="sky"
               icon={ScanSearch}
-              title={direction === "encode" ? "Encoded result" : "Decoded result"}
+              title={
+                direction === "encode" ? "Encoded result" : "Decoded result"
+              }
               description={
                 result.invalid > 0
                   ? `${result.invalid} malformed escape${result.invalid === 1 ? "" : "s"} preserved unchanged.`
@@ -443,12 +455,18 @@ export default function UrlEncoderDecoder() {
                 spellCheck={false}
                 onFocus={(event) => event.target.select()}
                 onKeyDown={(event) => {
-                  if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && result.output) {
+                  if (
+                    (event.metaKey || event.ctrlKey) &&
+                    event.key === "Enter" &&
+                    result.output
+                  ) {
                     event.preventDefault();
                     navigator.clipboard
                       ?.writeText(result.output)
                       .then(() => toast.success("Result copied to clipboard."))
-                      .catch(() => toast.error("Copy was blocked by the browser."));
+                      .catch(() =>
+                        toast.error("Copy was blocked by the browser."),
+                      );
                   }
                 }}
                 className={`${fieldClass(false, "sky")} min-h-44 resize-y bg-slate-50 font-mono leading-relaxed dark:bg-slate-950/50`}
@@ -456,9 +474,21 @@ export default function UrlEncoderDecoder() {
               />
 
               <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <Stat tone="sky" label="Characters" value={outputStats.chars.toLocaleString()} />
-                <Stat tone="sky" label="UTF-8 bytes" value={outputStats.bytes.toLocaleString()} />
-                <Stat tone="sky" label="% escapes" value={outputStats.escapes.toLocaleString()} />
+                <Stat
+                  tone="sky"
+                  label="Characters"
+                  value={outputStats.chars.toLocaleString()}
+                />
+                <Stat
+                  tone="sky"
+                  label="UTF-8 bytes"
+                  value={outputStats.bytes.toLocaleString()}
+                />
+                <Stat
+                  tone="sky"
+                  label="% escapes"
+                  value={outputStats.escapes.toLocaleString()}
+                />
                 <Stat
                   tone="sky"
                   label="Size change"
@@ -466,7 +496,8 @@ export default function UrlEncoderDecoder() {
                     inputStats.bytes === 0
                       ? "—"
                       : `${outputStats.bytes >= inputStats.bytes ? "+" : ""}${(
-                          ((outputStats.bytes - inputStats.bytes) / inputStats.bytes) *
+                          ((outputStats.bytes - inputStats.bytes) /
+                            inputStats.bytes) *
                           100
                         ).toFixed(1)}%`
                   }
@@ -474,9 +505,16 @@ export default function UrlEncoderDecoder() {
               </div>
 
               {result.invalid > 0 && (
-                <Callout tone="sky" variant="warning" className="mt-4" title="Tolerant decode">
-                  {result.invalid} percent sequence{result.invalid === 1 ? " was" : "s were"} not valid
-                  UTF-8 and left exactly as typed. Everything around them still decoded normally.
+                <Callout
+                  tone="sky"
+                  variant="warning"
+                  className="mt-4"
+                  title="Tolerant decode"
+                >
+                  {result.invalid} percent sequence
+                  {result.invalid === 1 ? " was" : "s were"} not valid UTF-8 and
+                  left exactly as typed. Everything around them still decoded
+                  normally.
                 </Callout>
               )}
 
@@ -484,11 +522,14 @@ export default function UrlEncoderDecoder() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Chip tone="sky">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    {direction === "encode" ? "Encoded" : "Decoded"} successfully
+                    {direction === "encode" ? "Encoded" : "Decoded"}{" "}
+                    successfully
                   </Chip>
                   <Chip tone="sky">
                     <Info className="h-3.5 w-3.5" />
-                    {perLine ? "Line-by-line mode" : MODE_HELP[mode].split(".")[0]}
+                    {perLine
+                      ? "Line-by-line mode"
+                      : MODE_HELP[mode].split(".")[0]}
                   </Chip>
                 </div>
               )}
@@ -501,7 +542,13 @@ export default function UrlEncoderDecoder() {
               icon={Globe2}
               title="URL inspector"
               description="A live structural breakdown of the input, including decoded query parameters."
-              actions={<CopyButton text={inspected.url} tone="sky" label="Copy full URL" />}
+              actions={
+                <CopyButton
+                  text={inspected.url}
+                  tone="sky"
+                  label="Copy full URL"
+                />
+              }
             >
               <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                 <ComponentRow label="Protocol" value={inspected.protocol} />
@@ -514,8 +561,9 @@ export default function UrlEncoderDecoder() {
 
               {inspected.inferredScheme && (
                 <Callout tone="sky" variant="info" className="mt-3">
-                  No scheme was supplied, so the inspector assumed <strong>https://</strong> while
-                  parsing. The original text was not modified.
+                  No scheme was supplied, so the inspector assumed{" "}
+                  <strong>https://</strong> while parsing. The original text was
+                  not modified.
                 </Callout>
               )}
 
@@ -523,9 +571,13 @@ export default function UrlEncoderDecoder() {
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
                     Query parameters{" "}
-                    <span className="font-semibold text-slate-400">({inspected.params.length})</span>
+                    <span className="font-semibold text-slate-400">
+                      ({inspected.params.length})
+                    </span>
                   </h3>
-                  <Chip tone="sky">{inspected.isSecure ? "HTTPS" : "Not HTTPS"}</Chip>
+                  <Chip tone="sky">
+                    {inspected.isSecure ? "HTTPS" : "Not HTTPS"}
+                  </Chip>
                 </div>
 
                 {inspected.params.length ? (
@@ -535,7 +587,9 @@ export default function UrlEncoderDecoder() {
                         <tr>
                           <th className="px-3 py-2.5 font-bold">Key</th>
                           <th className="px-3 py-2.5 font-bold">Value</th>
-                          <th className="px-3 py-2.5 font-bold">Encoded form</th>
+                          <th className="px-3 py-2.5 font-bold">
+                            Encoded form
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -545,11 +599,15 @@ export default function UrlEncoderDecoder() {
                               {param.key}
                             </td>
                             <td className="px-3 py-2.5 font-mono text-slate-600 dark:text-slate-300">
-                              {param.value || <span className="text-slate-400">empty</span>}
+                              {param.value || (
+                                <span className="text-slate-400">empty</span>
+                              )}
                             </td>
                             <td className="px-3 py-2.5 font-mono text-sky-700 dark:text-sky-300">
                               {encodeURIComponent(param.key)}
-                              {param.value ? `=${encodeURIComponent(param.value)}` : "="}
+                              {param.value
+                                ? `=${encodeURIComponent(param.value)}`
+                                : "="}
                             </td>
                           </tr>
                         ))}
@@ -558,8 +616,9 @@ export default function UrlEncoderDecoder() {
                   </div>
                 ) : (
                   <Callout tone="sky" variant="info">
-                    This URL has no query parameters. Add a <code className="font-mono">?key=value</code>{" "}
-                    pair or use the Query Builder tab to create one.
+                    This URL has no query parameters. Add a{" "}
+                    <code className="font-mono">?key=value</code> pair or use
+                    the Query Builder tab to create one.
                   </Callout>
                 )}
               </div>
@@ -577,12 +636,21 @@ export default function UrlEncoderDecoder() {
             description="Build a clean, encoded query string from editable key/value rows."
             className="xl:col-span-7"
             actions={
-              <ActionButton icon={Plus} variant="primary" tone="sky" onClick={() => setRows((current) => [...current, makeRow()])}>
+              <ActionButton
+                icon={Plus}
+                variant="primary"
+                tone="sky"
+                onClick={() => setRows((current) => [...current, makeRow()])}
+              >
                 Add parameter
               </ActionButton>
             }
           >
-            <Field label="Base URL" htmlFor="builder-base" hint="The query string is appended to this URL when you apply it to the codec.">
+            <Field
+              label="Base URL"
+              htmlFor="builder-base"
+              hint="The query string is appended to this URL when you apply it to the codec."
+            >
               <input
                 id="builder-base"
                 value={baseUrl}
@@ -595,7 +663,8 @@ export default function UrlEncoderDecoder() {
             <div className="mt-4 space-y-2.5">
               {rows.length === 0 && (
                 <Callout tone="sky" variant="info">
-                  No parameters yet. Add a row or import the query string from the codec input.
+                  No parameters yet. Add a row or import the query string from
+                  the codec input.
                 </Callout>
               )}
               {rows.map((row) => (
@@ -607,7 +676,9 @@ export default function UrlEncoderDecoder() {
                     <input
                       type="checkbox"
                       checked={row.enabled !== false}
-                      onChange={(event) => updateRow(row.id, { enabled: event.target.checked })}
+                      onChange={(event) =>
+                        updateRow(row.id, { enabled: event.target.checked })
+                      }
                       className="h-4 w-4 rounded border-slate-300 accent-sky-600"
                       aria-label={`Include parameter ${row.key || "row"}`}
                     />
@@ -615,7 +686,9 @@ export default function UrlEncoderDecoder() {
                   </label>
                   <input
                     value={row.key}
-                    onChange={(event) => updateRow(row.id, { key: event.target.value })}
+                    onChange={(event) =>
+                      updateRow(row.id, { key: event.target.value })
+                    }
                     placeholder="key"
                     aria-label="Parameter key"
                     spellCheck={false}
@@ -623,7 +696,9 @@ export default function UrlEncoderDecoder() {
                   />
                   <input
                     value={row.value}
-                    onChange={(event) => updateRow(row.id, { value: event.target.value })}
+                    onChange={(event) =>
+                      updateRow(row.id, { value: event.target.value })
+                    }
                     placeholder="value"
                     aria-label="Parameter value"
                     spellCheck={false}
@@ -631,7 +706,11 @@ export default function UrlEncoderDecoder() {
                   />
                   <button
                     type="button"
-                    onClick={() => setRows((current) => current.filter((item) => item.id !== row.id))}
+                    onClick={() =>
+                      setRows((current) =>
+                        current.filter((item) => item.id !== row.id),
+                      )
+                    }
                     className="flex h-10 items-center justify-center rounded-xl px-2 text-rose-500 transition hover:bg-rose-50 dark:hover:bg-rose-950/30"
                     aria-label={`Remove parameter ${row.key || "row"}`}
                   >
@@ -688,9 +767,14 @@ export default function UrlEncoderDecoder() {
               icon={Link2}
               title="Built query"
               description={`${rows.filter((row) => row.enabled !== false && row.key.trim()).length} active parameter${
-                rows.filter((row) => row.enabled !== false && row.key.trim()).length === 1 ? "" : "s"
+                rows.filter((row) => row.enabled !== false && row.key.trim())
+                  .length === 1
+                  ? ""
+                  : "s"
               }`}
-              actions={<CopyButton text={fullBuiltUrl} tone="sky" label="Copy URL" />}
+              actions={
+                <CopyButton text={fullBuiltUrl} tone="sky" label="Copy URL" />
+              }
             >
               <textarea
                 readOnly
@@ -703,13 +787,20 @@ export default function UrlEncoderDecoder() {
                 placeholder="?key=value"
               />
               <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/30">
-                <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">Full URL</p>
+                <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  Full URL
+                </p>
                 <p className="mt-1 break-all font-mono text-sm text-slate-800 dark:text-slate-200">
                   {fullBuiltUrl}
                 </p>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <ActionButton icon={Wand2} variant="primary" tone="sky" onClick={applyToCodec}>
+                <ActionButton
+                  icon={Wand2}
+                  variant="primary"
+                  tone="sky"
+                  onClick={applyToCodec}
+                >
                   Open in codec
                 </ActionButton>
                 <CopyButton text={queryString} tone="sky" label="Copy query" />
@@ -718,10 +809,16 @@ export default function UrlEncoderDecoder() {
 
             <SectionCard tone="sky" icon={Info} title="Builder tips">
               <ul className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                <li>• Duplicate keys are preserved and emitted in row order.</li>
+                <li>
+                  • Duplicate keys are preserved and emitted in row order.
+                </li>
                 <li>• Keys are trimmed; values are left exactly as entered.</li>
-                <li>• Import decodes an existing query string into editable rows.</li>
-                <li>• Sorting produces deterministic strings for API signatures.</li>
+                <li>
+                  • Import decodes an existing query string into editable rows.
+                </li>
+                <li>
+                  • Sorting produces deterministic strings for API signatures.
+                </li>
               </ul>
             </SectionCard>
           </div>
@@ -731,43 +828,65 @@ export default function UrlEncoderDecoder() {
       {tab === "reference" && (
         <div className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-3">
-            <SectionCard tone="sky" icon={CheckCircle2} title="Unreserved characters">
+            <SectionCard
+              tone="sky"
+              icon={CheckCircle2}
+              title="Unreserved characters"
+            >
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                These never need encoding and can appear raw in any URL component.
+                These never need encoding and can appear raw in any URL
+                component.
               </p>
               <div className="mt-3 rounded-xl bg-slate-900 p-4 font-mono text-sm leading-relaxed text-emerald-300 dark:bg-slate-950">
                 A–Z a–z 0–9 - . _ ~
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Everything else is either reserved (structural) or unsafe (must be escaped).
+                Everything else is either reserved (structural) or unsafe (must
+                be escaped).
               </p>
             </SectionCard>
 
-            <SectionCard tone="sky" icon={Table2} title="Encoding rules" className="lg:col-span-2">
+            <SectionCard
+              tone="sky"
+              icon={Table2}
+              title="Encoding rules"
+              className="lg:col-span-2"
+            >
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Component</p>
+                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                    Component
+                  </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Escape everything except unreserved characters. Best for one value.
+                    Escape everything except unreserved characters. Best for one
+                    value.
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Full URL</p>
+                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                    Full URL
+                  </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Keep <span className="font-mono">:/?#&amp;=</span> so the URL structure survives.
+                    Keep <span className="font-mono">:/?#&amp;=</span> so the
+                    URL structure survives.
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Form data</p>
+                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                    Form data
+                  </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Spaces become <span className="font-mono">+</span>; literal plus becomes{" "}
-                    <span className="font-mono">%2B</span>.
+                    Spaces become <span className="font-mono">+</span>; literal
+                    plus becomes <span className="font-mono">%2B</span>.
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">UTF-8</p>
+                  <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                    UTF-8
+                  </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Non-ASCII becomes multiple <span className="font-mono">%XX</span> bytes — café is{" "}
+                    Non-ASCII becomes multiple{" "}
+                    <span className="font-mono">%XX</span> bytes — café is{" "}
                     <span className="font-mono">caf%C3%A9</span>.
                   </p>
                 </div>
@@ -775,7 +894,11 @@ export default function UrlEncoderDecoder() {
             </SectionCard>
           </div>
 
-          <SectionCard tone="sky" icon={BookOpen} title="Reserved & unsafe character reference">
+          <SectionCard
+            tone="sky"
+            icon={BookOpen}
+            title="Reserved & unsafe character reference"
+          >
             <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
               <table className="w-full min-w-[620px] border-collapse text-left text-sm">
                 <thead className="bg-slate-50 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
@@ -795,9 +918,19 @@ export default function UrlEncoderDecoder() {
                       <td className="px-3 py-2.5 font-mono font-semibold text-sky-700 dark:text-sky-300">
                         {row.encoded}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">{row.meaning}</td>
+                      <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">
+                        {row.meaning}
+                      </td>
                       <td className="px-3 py-2.5">
-                        <Chip tone={row.kind === "reserved" ? "sky" : row.kind === "escape" ? "indigo" : "emerald"}>
+                        <Chip
+                          tone={
+                            row.kind === "reserved"
+                              ? "sky"
+                              : row.kind === "escape"
+                                ? "indigo"
+                                : "emerald"
+                          }
+                        >
                           {row.kind}
                         </Chip>
                       </td>
@@ -810,7 +943,11 @@ export default function UrlEncoderDecoder() {
         </div>
       )}
 
-      <FaqAccordion items={URL_FAQS} tone="sky" title="URL encoding questions, answered" />
+      <FaqAccordion
+        items={URL_FAQS}
+        tone="sky"
+        title="URL encoding questions, answered"
+      />
     </div>
   );
 }

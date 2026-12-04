@@ -25,7 +25,8 @@ import ToolPageShell from "../ToolPageShell";
 
 /* ─── helpers ─────────────────────────────────────────────────── */
 function processLines(input, opts) {
-  if (!input.trim()) return { output: "", removed: 0, kept: 0, total: 0, duplicateCount: 0 };
+  if (!input.trim())
+    return { output: "", removed: 0, kept: 0, total: 0, duplicateCount: 0 };
 
   let lines = input.split("\n");
   const total = lines.length;
@@ -76,11 +77,15 @@ function processLines(input, opts) {
   // Sort
   if (opts.sort === "asc") {
     processed = [...processed].sort((a, b) =>
-      opts.caseSensitive ? a.localeCompare(b) : a.toLowerCase().localeCompare(b.toLowerCase())
+      opts.caseSensitive
+        ? a.localeCompare(b)
+        : a.toLowerCase().localeCompare(b.toLowerCase()),
     );
   } else if (opts.sort === "desc") {
     processed = [...processed].sort((a, b) =>
-      opts.caseSensitive ? b.localeCompare(a) : b.toLowerCase().localeCompare(a.toLowerCase())
+      opts.caseSensitive
+        ? b.localeCompare(a)
+        : b.toLowerCase().localeCompare(a.toLowerCase()),
     );
   } else if (opts.sort === "length-asc") {
     processed = [...processed].sort((a, b) => a.length - b.length);
@@ -96,7 +101,7 @@ function processLines(input, opts) {
   if (opts.lineNumbers) {
     const pad = String(processed.length).length;
     processed = processed.map(
-      (l, i) => `${String(i + 1).padStart(pad, " ")}. ${l}`
+      (l, i) => `${String(i + 1).padStart(pad, " ")}. ${l}`,
     );
   }
 
@@ -149,12 +154,12 @@ export default function RemoveDuplicateLines() {
       filterPattern,
       filterMode,
       filterCaseSensitive,
-    ]
+    ],
   );
 
   const { output, removed, kept, total, duplicateCount } = useMemo(
     () => processLines(input, opts),
-    [input, opts]
+    [input, opts],
   );
 
   const handleCopy = useCallback(async () => {
@@ -200,21 +205,8 @@ export default function RemoveDuplicateLines() {
   ];
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-1 pt-20 pb-10">
+    <ToolPageShell widthClassName="max-w-7xl pt-20 pb-10">
       <div className="dark:text-slate-100">
-        {/* ── Header ────────────────────────────────────────────── */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-2xl mb-4 shadow-lg shadow-violet-200 dark:shadow-violet-900/30">
-            <Layers className="w-7 h-7 text-white" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent mb-3 dark:from-violet-400 dark:to-indigo-400">
-            Remove Duplicate Lines
-          </h1>
-          <p className="text-slate-500 text-lg max-w-2xl mx-auto dark:text-slate-400">
-            Instantly deduplicate text with sorting, filtering, trimming, and more advanced controls.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {/* ── Left panel ──────────────────────────────────────── */}
           <div className="space-y-5">
@@ -258,7 +250,9 @@ export default function RemoveDuplicateLines() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 rows={14}
-                placeholder={"Paste your lines here, one per line...\n\napple\nbanana\napple\ncherry\nbanana"}
+                placeholder={
+                  "Paste your lines here, one per line...\n\napple\nbanana\napple\ncherry\nbanana"
+                }
                 className="w-full p-5 text-sm bg-transparent text-slate-700 dark:text-slate-200 placeholder-slate-300 dark:placeholder-slate-600 outline-none resize-none font-mono leading-relaxed"
               />
             </div>
@@ -450,7 +444,9 @@ export default function RemoveDuplicateLines() {
                         type="checkbox"
                         id="rdl-filter-case"
                         checked={filterCaseSensitive}
-                        onChange={(e) => setFilterCaseSensitive(e.target.checked)}
+                        onChange={(e) =>
+                          setFilterCaseSensitive(e.target.checked)
+                        }
                         className="w-3.5 h-3.5 accent-violet-600"
                       />
                       <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -487,7 +483,9 @@ export default function RemoveDuplicateLines() {
                         {s.label}
                       </p>
                       {s.sub && (
-                        <p className="text-xs font-semibold opacity-60">{s.sub}</p>
+                        <p className="text-xs font-semibold opacity-60">
+                          {s.sub}
+                        </p>
                       )}
                     </div>
                   ))}
@@ -529,7 +527,11 @@ export default function RemoveDuplicateLines() {
                     title={showPreview ? "Hide preview" : "Show preview"}
                     className="p-1.5 rounded-lg text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:text-violet-400 dark:hover:bg-violet-900/30 transition-all"
                   >
-                    {showPreview ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                    {showPreview ? (
+                      <Eye className="w-4 h-4" />
+                    ) : (
+                      <EyeOff className="w-4 h-4" />
+                    )}
                   </button>
                   <button
                     id="rdl-copy-btn"
@@ -613,19 +615,33 @@ export default function RemoveDuplicateLines() {
               </h3>
               <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 <li>
-                  <span className="font-semibold text-slate-600 dark:text-slate-300">Case sensitivity:</span>{" "}
-                  By default &quot;Apple&quot; and &quot;apple&quot; are treated as duplicates.
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    Case sensitivity:
+                  </span>{" "}
+                  By default &quot;Apple&quot; and &quot;apple&quot; are treated
+                  as duplicates.
                 </li>
                 <li>
-                  <span className="font-semibold text-slate-600 dark:text-slate-300">Trimming:</span>{" "}
-                  &quot;hello &quot; and &quot;hello&quot; become the same line when trim is on.
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    Trimming:
+                  </span>{" "}
+                  &quot;hello &quot; and &quot;hello&quot; become the same line
+                  when trim is on.
                 </li>
                 <li>
-                  <span className="font-semibold text-slate-600 dark:text-slate-300">Filter patterns:</span>{" "}
-                  Use regex like <code className="bg-slate-100 dark:bg-slate-700 px-1 rounded">^#</code> to target comment lines.
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    Filter patterns:
+                  </span>{" "}
+                  Use regex like{" "}
+                  <code className="bg-slate-100 dark:bg-slate-700 px-1 rounded">
+                    ^#
+                  </code>{" "}
+                  to target comment lines.
                 </li>
                 <li>
-                  <span className="font-semibold text-slate-600 dark:text-slate-300">Sorting:</span>{" "}
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    Sorting:
+                  </span>{" "}
                   Applied after deduplication for predictable results.
                 </li>
               </ul>

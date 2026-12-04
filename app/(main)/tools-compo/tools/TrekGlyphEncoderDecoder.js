@@ -49,16 +49,16 @@ const CIPHER_MAP = {
   y: "◇⟁⏣",
   z: "⎔⍟⎔",
   // ── Numbers (0–9) ─────────────────────────────────────────────────────────
-  "0": "⬡⌬⬡⌬",
-  "1": "⌬◈⌬",
-  "2": "◇⍟◇",
-  "3": "⟁⬡⟁",
-  "4": "⍋⎔⍋",
-  "5": "◈⏣◈",
-  "6": "⎔◉⎔",
-  "7": "⏣⟁⏣⟁",
-  "8": "◉⌬◉",
-  "9": "⍟⍋⍟",
+  0: "⬡⌬⬡⌬",
+  1: "⌬◈⌬",
+  2: "◇⍟◇",
+  3: "⟁⬡⟁",
+  4: "⍋⎔⍋",
+  5: "◈⏣◈",
+  6: "⎔◉⎔",
+  7: "⏣⟁⏣⟁",
+  8: "◉⌬◉",
+  9: "⍟⍋⍟",
   // ── Symbols ───────────────────────────────────────────────────────────────
   " ": "/",
   ".": "◈◈◈",
@@ -82,7 +82,7 @@ const CIPHER_MAP = {
   ";": "◇⌬⌬◇",
   '"': "⍟⍟⍟",
   "'": "⏣⏣",
-  "_": "⌬◇⌬",
+  _: "⌬◇⌬",
   "[": "◈◇◈◇",
   "]": "◇◈◇◈",
   "{": "⬡◇⬡◇⬡",
@@ -97,7 +97,7 @@ const CIPHER_MAP = {
 
 // ─── Build reverse lookup ──────────────────────────────────────────────────────
 const REVERSE_MAP = Object.fromEntries(
-  Object.entries(CIPHER_MAP).map(([k, v]) => [v, k])
+  Object.entries(CIPHER_MAP).map(([k, v]) => [v, k]),
 );
 
 // ─── Reference groups for the dictionary panel ────────────────────────────────
@@ -116,9 +116,39 @@ const REFERENCE_GROUPS = [
     label: "Symbols",
     emoji: "✦",
     keys: [
-      " ", ".", ",", "!", "?", "@", "#", "$", "%", "&",
-      "*", "(", ")", "-", "+", "=", "/", "\\", ":", ";",
-      '"', "'", "_", "[", "]", "{", "}", "<", ">", "|", "^", "~", "`",
+      " ",
+      ".",
+      ",",
+      "!",
+      "?",
+      "@",
+      "#",
+      "$",
+      "%",
+      "&",
+      "*",
+      "(",
+      ")",
+      "-",
+      "+",
+      "=",
+      "/",
+      "\\",
+      ":",
+      ";",
+      '"',
+      "'",
+      "_",
+      "[",
+      "]",
+      "{",
+      "}",
+      "<",
+      ">",
+      "|",
+      "^",
+      "~",
+      "`",
     ],
   },
 ];
@@ -213,8 +243,7 @@ export default function TrekGlyphEncoderDecoder() {
     if (!textarea) return;
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-    const next =
-      trekGlyph.substring(0, start) + sym + trekGlyph.substring(end);
+    const next = trekGlyph.substring(0, start) + sym + trekGlyph.substring(end);
     setTrekGlyph(next);
     setPlainText(trekGlyphToText(next));
     setTimeout(() => {
@@ -230,25 +259,6 @@ export default function TrekGlyphEncoderDecoder() {
 
   return (
     <ToolPageShell>
-      {/* ── Header ── */}
-      <div className="text-center mb-10 pt-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-sm font-semibold tracking-wider text-brandColor uppercase bg-brandColor/10 rounded-full">
-          <span className="text-base leading-none animate-pulse">◈⟁⬡</span>
-          Secret Cipher
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
-          TrekGlyph{" "}
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-brandColor to-purple-400">
-            Encoder & Decoder
-          </span>
-        </h1>
-        <p className="mt-3 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Translate text, numbers & symbols into a completely unique secret
-          cipher language — encode & decode in real-time with TrekGlyph&apos;s
-          exclusive geometric glyph system.
-        </p>
-      </div>
-
       {/* ── Actions Bar ── */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
         <button
@@ -286,7 +296,9 @@ export default function TrekGlyphEncoderDecoder() {
             id="plain-input"
             value={plainText}
             onChange={handlePlainChange}
-            placeholder={"Type anything here — letters, numbers, symbols!\ne.g.  Hello World! 2025 @ToolsTrek #secret"}
+            placeholder={
+              "Type anything here — letters, numbers, symbols!\ne.g.  Hello World! 2025 @ToolsTrek #secret"
+            }
             rows={9}
             className="flex-1 w-full px-5 py-4 text-base text-gray-800 dark:text-gray-100 bg-transparent resize-none focus:outline-none placeholder-gray-400 dark:placeholder-gray-600 leading-relaxed font-sans"
           />
@@ -333,7 +345,9 @@ export default function TrekGlyphEncoderDecoder() {
             ref={glyphRef}
             value={trekGlyph}
             onChange={handleTrekChange}
-            placeholder={"Paste TrekGlyph cipher here to decode...\ne.g.  ◈⟁ ⬡⬡ ◇⌬◇ / ⌬⌬ ◉ ◈◇◈"}
+            placeholder={
+              "Paste TrekGlyph cipher here to decode...\ne.g.  ◈⟁ ⬡⬡ ◇⌬◇ / ⌬⌬ ◉ ◈◇◈"
+            }
             rows={9}
             className="flex-1 w-full px-5 py-4 text-base text-brandColor dark:text-brandColor/90 bg-transparent resize-none focus:outline-none placeholder-gray-400 dark:placeholder-gray-600 leading-relaxed font-mono font-bold tracking-widest"
           />
@@ -454,7 +468,8 @@ export default function TrekGlyphEncoderDecoder() {
             <div className="mt-5 p-4 rounded-xl border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50/20 dark:bg-gray-900/10 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600 dark:text-gray-400">
               <span className="flex items-center gap-2 font-medium">
                 <Info size={14} className="text-brandColor shrink-0" />
-                Each cipher group is separated by a space. Word boundaries use&nbsp;
+                Each cipher group is separated by a space. Word boundaries
+                use&nbsp;
                 <code className="font-mono font-bold text-brandColor bg-brandColor/10 px-1.5 py-0.5 rounded">
                   /
                 </code>

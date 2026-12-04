@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import React, {
+  useState,
+  useMemo,
+  useRef,
+  useCallback,
+  useEffect,
+} from "react";
 import { toast } from "sonner";
 import {
   Radar,
@@ -79,7 +85,8 @@ const createId = (prefix = "id") =>
   `${prefix}-${Date.now().toString(36)}-${idCounter++}`;
 
 const DEFAULT_DATASET =
-  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) || SAMPLE_DATASETS[0];
+  SAMPLE_DATASETS.find((d) => d.id === DEFAULT_DATASET_ID) ||
+  SAMPLE_DATASETS[0];
 
 // Deterministic, SSR-safe ids for the *initial* dataset so the server and the
 // client render exactly the same markup.
@@ -122,7 +129,7 @@ export default function RadarChartGenerator() {
   // ── Data ───────────────────────────────────────────────────────────────────
   const initial = useMemo(
     () => makeFromDataset(DEFAULT_DATASET, DEFAULT_PALETTE_ID),
-    []
+    [],
   );
   const [axes, setAxes] = useState(initial.axes);
   const [series, setSeries] = useState(initial.series);
@@ -192,7 +199,7 @@ export default function RadarChartGenerator() {
   const { orderedAxes, visibleSeries } = useMemo(() => {
     const visible = series.filter((s) => s.visible !== false);
     const totals = axes.map((_, i) =>
-      visible.reduce((a, s) => a + (Number(s.values[i]) || 0), 0)
+      visible.reduce((a, s) => a + (Number(s.values[i]) || 0), 0),
     );
     const indices = axes.map((_, i) => i);
     if (sortMode === "desc") indices.sort((a, b) => totals[b] - totals[a]);
@@ -208,7 +215,7 @@ export default function RadarChartGenerator() {
 
   const allValues = useMemo(
     () => visibleSeries.flatMap((s) => s.values.map((v) => Number(v) || 0)),
-    [visibleSeries]
+    [visibleSeries],
   );
   const maxValue = allValues.length ? Math.max(...allValues) : 0;
   const avgValue = allValues.length
@@ -217,7 +224,7 @@ export default function RadarChartGenerator() {
 
   const fmtOptions = useMemo(
     () => ({ thousands: useThousands, compact, prefix, suffix }),
-    [useThousands, compact, prefix, suffix]
+    [useThousands, compact, prefix, suffix],
   );
 
   const seriesMeans = useMemo(
@@ -225,9 +232,9 @@ export default function RadarChartGenerator() {
       visibleSeries.map((s) =>
         s.values.length
           ? s.values.reduce((a, v) => a + (Number(v) || 0), 0) / s.values.length
-          : 0
+          : 0,
       ),
-    [visibleSeries]
+    [visibleSeries],
   );
 
   // ── Data handlers ──────────────────────────────────────────────────────────
@@ -240,9 +247,7 @@ export default function RadarChartGenerator() {
       ...prev,
       { id: createId("axis"), label: `Axis ${prev.length + 1}` },
     ]);
-    setSeries((prev) =>
-      prev.map((s) => ({ ...s, values: [...s.values, 50] }))
-    );
+    setSeries((prev) => prev.map((s) => ({ ...s, values: [...s.values, 50] })));
     toast.success("Axis added");
   };
 
@@ -253,7 +258,10 @@ export default function RadarChartGenerator() {
     }
     setAxes((prev) => prev.filter((_, i) => i !== index));
     setSeries((prev) =>
-      prev.map((s) => ({ ...s, values: s.values.filter((_, i) => i !== index) }))
+      prev.map((s) => ({
+        ...s,
+        values: s.values.filter((_, i) => i !== index),
+      })),
     );
   };
 
@@ -289,7 +297,7 @@ export default function RadarChartGenerator() {
 
   const toggleSeriesVisibility = (id) =>
     setSeries((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, visible: !s.visible } : s))
+      prev.map((s) => (s.id === id ? { ...s, visible: !s.visible } : s)),
     );
 
   const updateSeriesName = (id, name) =>
@@ -305,13 +313,13 @@ export default function RadarChartGenerator() {
         const values = [...s.values];
         values[index] = value;
         return { ...s, values };
-      })
+      }),
     );
 
   const applyPalette = useCallback((id) => {
     setPaletteId(id);
     setSeries((prev) =>
-      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) }))
+      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) })),
     );
   }, []);
 
@@ -338,16 +346,18 @@ export default function RadarChartGenerator() {
           color: getPaletteColor(paletteId, index),
           visible: true,
           values: s.values,
-        }))
+        })),
       );
-      const baseName = String(fileName || "").replace(/\.[^.]+$/, "").trim();
+      const baseName = String(fileName || "")
+        .replace(/\.[^.]+$/, "")
+        .trim();
       setTitle(baseName || `${labels.length} axes`);
       setSubtitle(
-        `${labels.length} axes · ${importedSeries.length} series · imported`
+        `${labels.length} axes · ${importedSeries.length} series · imported`,
       );
       setSortMode("none");
     },
-    [paletteId]
+    [paletteId],
   );
 
   const handleRandomize = () => {
@@ -490,7 +500,7 @@ export default function RadarChartGenerator() {
       seriesToCsv(orderedAxes, visibleSeries),
       "text/csv;charset=utf-8",
       "radar-chart-data.csv",
-      "CSV downloaded"
+      "CSV downloaded",
     );
   };
 
@@ -513,7 +523,7 @@ export default function RadarChartGenerator() {
       JSON.stringify(payload, null, 2),
       "application/json",
       "radar-chart-data.json",
-      "JSON downloaded"
+      "JSON downloaded",
     );
   };
 
@@ -538,12 +548,12 @@ export default function RadarChartGenerator() {
           ? formatValue(seriesMeans[index], { ...fmtOptions, decimals })
           : undefined,
       })),
-    [visibleSeries, seriesMeans, showLegendValues, fmtOptions, decimals]
+    [visibleSeries, seriesMeans, showLegendValues, fmtOptions, decimals],
   );
 
   const formatTick = useCallback(
     (value) => formatValue(value, { ...fmtOptions, decimals }),
-    [fmtOptions, decimals]
+    [fmtOptions, decimals],
   );
 
   const formatLabel = useCallback(
@@ -553,9 +563,9 @@ export default function RadarChartGenerator() {
         valueLabelFormat,
         decimals,
         domainMax,
-        fmtOptions
+        fmtOptions,
       ),
-    [valueLabelFormat, decimals, fmtOptions]
+    [valueLabelFormat, decimals, fmtOptions],
   );
 
   const getExportOptions = useCallback(
@@ -586,22 +596,14 @@ export default function RadarChartGenerator() {
       transparentBg,
       textColor,
       mutedColor,
-    ]
+    ],
   );
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-6 w-full mx-auto mb-8">
+      <div className="flex flex-col gap-6 w-full mx-auto mb-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
-            <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">
-              Design &amp; Data Viz Tools
-            </span>
-          </div>
-
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
@@ -642,22 +644,6 @@ export default function RadarChartGenerator() {
               className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800"
             />
           </div>
-        </div>
-
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <Radar className="w-3.5 h-3.5 text-brandColor" />
-            <span>Radar &amp; Spider Chart Studio</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            Radar Chart Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Turn a set of dimensions into a clean, presentation-ready radar or
-            spider chart. Compare multiple profiles across the same axes,
-            fine-tune the grid, scale, rotation, points and labels, then export a
-            crisp PNG or scalable SVG — all 100% in your browser.
-          </p>
         </div>
       </div>
 
@@ -1044,7 +1030,8 @@ export default function RadarChartGenerator() {
               Frequently Asked Questions
             </h2>
             <p className="text-xs text-gray-500 mt-1">
-              Everything you need to know about creating radar and spider charts.
+              Everything you need to know about creating radar and spider
+              charts.
             </p>
           </div>
 
@@ -1221,7 +1208,9 @@ function DataPanel({
                 </span>
                 <span
                   className={`text-[11px] font-semibold ${
-                    active ? "text-brandColor" : "text-gray-600 dark:text-gray-300"
+                    active
+                      ? "text-brandColor"
+                      : "text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {palette.name}
@@ -1350,7 +1339,7 @@ function DataPanel({
                       updateSeriesValue(
                         s.id,
                         i,
-                        e.target.value === "" ? 0 : Number(e.target.value)
+                        e.target.value === "" ? 0 : Number(e.target.value),
                       )
                     }
                     className="w-full px-2 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs font-mono text-right text-gray-800 dark:text-gray-100 outline-none focus:border-brandColor"
@@ -1375,7 +1364,9 @@ function DataPanel({
             {axes.length} axes × {series.length}{" "}
             {series.length === 1 ? "series" : "series"}
           </span>
-          <span className="text-gray-400">Values scale from the shared axis</span>
+          <span className="text-gray-400">
+            Values scale from the shared axis
+          </span>
         </div>
       </div>
     </div>
@@ -1482,8 +1473,16 @@ function StylePanel({
       <div>
         <SectionLabel icon={Sun}>Canvas theme</SectionLabel>
         <div className="grid grid-cols-3 gap-2 mb-3">
-          <ThemeBtn label="Light" icon={Sun} onClick={() => applyTheme("light")} />
-          <ThemeBtn label="Dark" icon={Moon} onClick={() => applyTheme("dark")} />
+          <ThemeBtn
+            label="Light"
+            icon={Sun}
+            onClick={() => applyTheme("light")}
+          />
+          <ThemeBtn
+            label="Dark"
+            icon={Moon}
+            onClick={() => applyTheme("dark")}
+          />
           <ThemeBtn
             label="Transparent"
             icon={Eye}
@@ -1721,15 +1720,23 @@ function GridPanel({
       <div>
         <SectionLabel icon={Ruler}>Grid colours</SectionLabel>
         <div className="grid grid-cols-2 gap-3">
-          <ColorField label="Gridlines" value={gridColor} onChange={setGridColor} />
-          <ColorField label="Outer ring" value={axisColor} onChange={setAxisColor} />
+          <ColorField
+            label="Gridlines"
+            value={gridColor}
+            onChange={setGridColor}
+          />
+          <ColorField
+            label="Outer ring"
+            value={axisColor}
+            onChange={setAxisColor}
+          />
         </div>
       </div>
 
       <div className="rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-3 text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
         <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />
-        Auto fit rounds the axis outward to tidy values and always starts at zero;
-        pick 0–100 for percentage scores or Custom for fixed index ranges.
+        Auto fit rounds the axis outward to tidy values and always starts at
+        zero; pick 0–100 for percentage scores or Custom for fixed index ranges.
       </div>
     </div>
   );

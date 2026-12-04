@@ -5,7 +5,11 @@ import ToolPageShell from "../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
 import { jsPDF } from "jspdf";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format, isValid } from "date-fns";
 import {
@@ -62,9 +66,24 @@ const DEFAULT_CATEGORIES = [
     collapsed: false,
     items: [
       { id: "item-1", name: "T-Shirts (3×)", checked: false, priority: "high" },
-      { id: "item-2", name: "Pants / Jeans (2×)", checked: false, priority: "high" },
-      { id: "item-3", name: "Underwear & Socks (5×)", checked: false, priority: "high" },
-      { id: "item-4", name: "Jacket / Hoodie", checked: false, priority: "medium" },
+      {
+        id: "item-2",
+        name: "Pants / Jeans (2×)",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-3",
+        name: "Underwear & Socks (5×)",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-4",
+        name: "Jacket / Hoodie",
+        checked: false,
+        priority: "medium",
+      },
       { id: "item-5", name: "Swimwear", checked: false, priority: "low" },
       { id: "item-6", name: "Formal Outfit", checked: false, priority: "low" },
     ],
@@ -76,12 +95,37 @@ const DEFAULT_CATEGORIES = [
     color: "#0ea5e9",
     collapsed: false,
     items: [
-      { id: "item-7", name: "Toothbrush & Toothpaste", checked: false, priority: "high" },
-      { id: "item-8", name: "Shampoo & Conditioner", checked: false, priority: "high" },
+      {
+        id: "item-7",
+        name: "Toothbrush & Toothpaste",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-8",
+        name: "Shampoo & Conditioner",
+        checked: false,
+        priority: "high",
+      },
       { id: "item-9", name: "Deodorant", checked: false, priority: "high" },
-      { id: "item-10", name: "Sunscreen SPF 50+", checked: false, priority: "medium" },
-      { id: "item-11", name: "First Aid Kit", checked: false, priority: "medium" },
-      { id: "item-12", name: "Prescription Medications", checked: false, priority: "high" },
+      {
+        id: "item-10",
+        name: "Sunscreen SPF 50+",
+        checked: false,
+        priority: "medium",
+      },
+      {
+        id: "item-11",
+        name: "First Aid Kit",
+        checked: false,
+        priority: "medium",
+      },
+      {
+        id: "item-12",
+        name: "Prescription Medications",
+        checked: false,
+        priority: "high",
+      },
     ],
   },
   {
@@ -91,11 +135,36 @@ const DEFAULT_CATEGORIES = [
     color: "#f59e0b",
     collapsed: false,
     items: [
-      { id: "item-13", name: "Passport / National ID", checked: false, priority: "high" },
-      { id: "item-14", name: "Visa (if required)", checked: false, priority: "high" },
-      { id: "item-15", name: "Flight / Travel Tickets", checked: false, priority: "high" },
-      { id: "item-16", name: "Travel Insurance Docs", checked: false, priority: "medium" },
-      { id: "item-17", name: "Hotel Reservation", checked: false, priority: "medium" },
+      {
+        id: "item-13",
+        name: "Passport / National ID",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-14",
+        name: "Visa (if required)",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-15",
+        name: "Flight / Travel Tickets",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-16",
+        name: "Travel Insurance Docs",
+        checked: false,
+        priority: "medium",
+      },
+      {
+        id: "item-17",
+        name: "Hotel Reservation",
+        checked: false,
+        priority: "medium",
+      },
     ],
   },
   {
@@ -105,11 +174,31 @@ const DEFAULT_CATEGORIES = [
     color: "#10b981",
     collapsed: false,
     items: [
-      { id: "item-18", name: "Phone & Charger", checked: false, priority: "high" },
+      {
+        id: "item-18",
+        name: "Phone & Charger",
+        checked: false,
+        priority: "high",
+      },
       { id: "item-19", name: "Power Bank", checked: false, priority: "medium" },
-      { id: "item-20", name: "Universal Travel Adapter", checked: false, priority: "medium" },
-      { id: "item-21", name: "Laptop / Tablet", checked: false, priority: "low" },
-      { id: "item-22", name: "Earphones / AirPods", checked: false, priority: "low" },
+      {
+        id: "item-20",
+        name: "Universal Travel Adapter",
+        checked: false,
+        priority: "medium",
+      },
+      {
+        id: "item-21",
+        name: "Laptop / Tablet",
+        checked: false,
+        priority: "low",
+      },
+      {
+        id: "item-22",
+        name: "Earphones / AirPods",
+        checked: false,
+        priority: "low",
+      },
     ],
   },
   {
@@ -119,9 +208,24 @@ const DEFAULT_CATEGORIES = [
     color: "#f43f5e",
     collapsed: false,
     items: [
-      { id: "item-23", name: "Cash (local currency)", checked: false, priority: "high" },
-      { id: "item-24", name: "Credit / Debit Cards", checked: false, priority: "high" },
-      { id: "item-25", name: "Travel Card / Forex Card", checked: false, priority: "medium" },
+      {
+        id: "item-23",
+        name: "Cash (local currency)",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-24",
+        name: "Credit / Debit Cards",
+        checked: false,
+        priority: "high",
+      },
+      {
+        id: "item-25",
+        name: "Travel Card / Forex Card",
+        checked: false,
+        priority: "medium",
+      },
     ],
   },
 ];
@@ -133,9 +237,16 @@ const PRIORITY_CONFIG = {
 };
 
 const PRESET_COLORS = [
-  "#7c00fe", "#0ea5e9", "#f59e0b", "#10b981",
-  "#f43f5e", "#8b5cf6", "#ec4899", "#06b6d4",
-  "#84cc16", "#f97316",
+  "#7c00fe",
+  "#0ea5e9",
+  "#f59e0b",
+  "#10b981",
+  "#f43f5e",
+  "#8b5cf6",
+  "#ec4899",
+  "#06b6d4",
+  "#84cc16",
+  "#f97316",
 ];
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
@@ -266,9 +377,10 @@ export default function PackingListGenerator() {
   const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
   const packedItems = categories.reduce(
     (sum, cat) => sum + cat.items.filter((i) => i.checked).length,
-    0
+    0,
   );
-  const progressPercent = totalItems > 0 ? Math.round((packedItems / totalItems) * 100) : 0;
+  const progressPercent =
+    totalItems > 0 ? Math.round((packedItems / totalItems) * 100) : 0;
 
   // ─── ICON RESOLVER ─────────────────────────────────────────────────────────
   const resolveIcon = (iconKey) => {
@@ -279,7 +391,7 @@ export default function PackingListGenerator() {
   // ─── CATEGORY OPERATIONS ───────────────────────────────────────────────────
   const toggleCategory = useCallback((catId) => {
     setCategories((prev) =>
-      prev.map((c) => (c.id === catId ? { ...c, collapsed: !c.collapsed } : c))
+      prev.map((c) => (c.id === catId ? { ...c, collapsed: !c.collapsed } : c)),
     );
   }, []);
 
@@ -296,7 +408,14 @@ export default function PackingListGenerator() {
     }
     setCategories((prev) => [
       ...prev,
-      { id: uid(), name: newCatName.trim(), icon: newCatIcon, color: newCatColor, collapsed: false, items: [] },
+      {
+        id: uid(),
+        name: newCatName.trim(),
+        icon: newCatIcon,
+        color: newCatColor,
+        collapsed: false,
+        items: [],
+      },
     ]);
     setNewCatName("");
     setNewCatIcon("Package");
@@ -317,9 +436,14 @@ export default function PackingListGenerator() {
     setCategories((prev) =>
       prev.map((c) =>
         c.id === editingCatId
-          ? { ...c, name: editCatName.trim(), icon: editCatIcon, color: editCatColor }
-          : c
-      )
+          ? {
+              ...c,
+              name: editCatName.trim(),
+              icon: editCatIcon,
+              color: editCatColor,
+            }
+          : c,
+      ),
     );
     setEditingCatId(null);
     toast.success("Category updated");
@@ -330,36 +454,57 @@ export default function PackingListGenerator() {
     setCategories((prev) =>
       prev.map((c) =>
         c.id === catId
-          ? { ...c, items: c.items.map((i) => (i.id === itemId ? { ...i, checked: !i.checked } : i)) }
-          : c
-      )
+          ? {
+              ...c,
+              items: c.items.map((i) =>
+                i.id === itemId ? { ...i, checked: !i.checked } : i,
+              ),
+            }
+          : c,
+      ),
     );
   }, []);
 
   const deleteItem = useCallback((catId, itemId) => {
     setCategories((prev) =>
       prev.map((c) =>
-        c.id === catId ? { ...c, items: c.items.filter((i) => i.id !== itemId) } : c
-      )
+        c.id === catId
+          ? { ...c, items: c.items.filter((i) => i.id !== itemId) }
+          : c,
+      ),
     );
   }, []);
 
   const addItem = useCallback(
     (catId) => {
-      if (!newItemName.trim()) { toast.error("Please enter an item name"); return; }
+      if (!newItemName.trim()) {
+        toast.error("Please enter an item name");
+        return;
+      }
       setCategories((prev) =>
         prev.map((c) =>
           c.id === catId
-            ? { ...c, items: [...c.items, { id: uid(), name: newItemName.trim(), checked: false, priority: newItemPriority }] }
-            : c
-        )
+            ? {
+                ...c,
+                items: [
+                  ...c.items,
+                  {
+                    id: uid(),
+                    name: newItemName.trim(),
+                    checked: false,
+                    priority: newItemPriority,
+                  },
+                ],
+              }
+            : c,
+        ),
       );
       setNewItemName("");
       setNewItemPriority("medium");
       setAddingItemCatId(null);
       toast.success("Item added");
     },
-    [newItemName, newItemPriority]
+    [newItemName, newItemPriority],
   );
 
   const startEditItem = useCallback((catId, item) => {
@@ -374,19 +519,35 @@ export default function PackingListGenerator() {
       setCategories((prev) =>
         prev.map((c) =>
           c.id === catId
-            ? { ...c, items: c.items.map((i) => (i.id === itemId ? { ...i, name: editItemName.trim(), priority: editItemPriority } : i)) }
-            : c
-        )
+            ? {
+                ...c,
+                items: c.items.map((i) =>
+                  i.id === itemId
+                    ? {
+                        ...i,
+                        name: editItemName.trim(),
+                        priority: editItemPriority,
+                      }
+                    : i,
+                ),
+              }
+            : c,
+        ),
       );
       setEditingItemKey(null);
       toast.success("Item updated");
     },
-    [editItemName, editItemPriority]
+    [editItemName, editItemPriority],
   );
 
   // ─── MARK ALL / CLEAR ALL ──────────────────────────────────────────────────
   const markAll = useCallback((checked) => {
-    setCategories((prev) => prev.map((c) => ({ ...c, items: c.items.map((i) => ({ ...i, checked })) })));
+    setCategories((prev) =>
+      prev.map((c) => ({
+        ...c,
+        items: c.items.map((i) => ({ ...i, checked })),
+      })),
+    );
     toast.success(checked ? "All items marked as packed" : "All items cleared");
   }, []);
 
@@ -412,7 +573,11 @@ export default function PackingListGenerator() {
   // ─── EXPORT PDF ────────────────────────────────────────────────────────────
   const handleExportPDF = useCallback(() => {
     try {
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4",
+      });
       const pageWidth = doc.internal.pageSize.getWidth();
       const pageHeight = doc.internal.pageSize.getHeight();
       const margin = 15;
@@ -435,7 +600,11 @@ export default function PackingListGenerator() {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.text(tripName || "My Trip", margin + 6, y + 18);
-      doc.text(`${destination || ""}  |  ${tripType}  |  ${travelerCount} Traveler${travelerCount > 1 ? "s" : ""}`, margin + 6, y + 25);
+      doc.text(
+        `${destination || ""}  |  ${tripType}  |  ${travelerCount} Traveler${travelerCount > 1 ? "s" : ""}`,
+        margin + 6,
+        y + 25,
+      );
       if (startDate && endDate) {
         doc.text(`${startDate} — ${endDate}`, pageWidth - margin - 50, y + 25);
       }
@@ -445,14 +614,21 @@ export default function PackingListGenerator() {
       doc.setTextColor(40, 40, 40);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
-      doc.text(`Progress: ${packedItems} / ${totalItems} packed  (${progressPercent}%)`, margin, y);
+      doc.text(
+        `Progress: ${packedItems} / ${totalItems} packed  (${progressPercent}%)`,
+        margin,
+        y,
+      );
       y += 7;
 
       doc.setFillColor(220, 220, 235);
       doc.roundedRect(margin, y, pageWidth - margin * 2, 4, 2, 2, "F");
       if (progressPercent > 0) {
         doc.setFillColor(124, 0, 254);
-        const bw = Math.max(4, ((pageWidth - margin * 2) * progressPercent) / 100);
+        const bw = Math.max(
+          4,
+          ((pageWidth - margin * 2) * progressPercent) / 100,
+        );
         doc.roundedRect(margin, y, bw, 4, 2, 2, "F");
       }
       y += 10;
@@ -471,7 +647,11 @@ export default function PackingListGenerator() {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10);
         const catPacked = cat.items.filter((i) => i.checked).length;
-        doc.text(`${cat.name}   (${catPacked}/${cat.items.length} packed)`, margin + 4, y + 6.2);
+        doc.text(
+          `${cat.name}   (${catPacked}/${cat.items.length} packed)`,
+          margin + 4,
+          y + 6.2,
+        );
         y += 12;
 
         if (cat.items.length === 0) {
@@ -533,7 +713,8 @@ export default function PackingListGenerator() {
       doc.setFontSize(8);
       doc.text(
         `Generated by ToolsTrek Packing List Generator  ·  ${new Date().toLocaleDateString()}`,
-        margin, y
+        margin,
+        y,
       );
 
       const filename = `packing-list-${(tripName || "trip").toLowerCase().replace(/\s+/g, "-")}.pdf`;
@@ -543,7 +724,18 @@ export default function PackingListGenerator() {
       console.error(err);
       toast.error("Failed to export PDF. Please try again.");
     }
-  }, [categories, tripName, destination, startDate, endDate, travelerCount, tripType, packedItems, totalItems, progressPercent]);
+  }, [
+    categories,
+    tripName,
+    destination,
+    startDate,
+    endDate,
+    travelerCount,
+    tripType,
+    packedItems,
+    totalItems,
+    progressPercent,
+  ]);
 
   // ─── FILTER ITEMS ──────────────────────────────────────────────────────────
   const getFilteredItems = useCallback(
@@ -552,7 +744,7 @@ export default function PackingListGenerator() {
       if (filterMode === "unpacked") return items.filter((i) => !i.checked);
       return items;
     },
-    [filterMode]
+    [filterMode],
   );
 
   // ─────────────────────────────────────────────────────────────────────────────
@@ -560,50 +752,49 @@ export default function PackingListGenerator() {
   // ─────────────────────────────────────────────────────────────────────────────
   return (
     <ToolPageShell widthClassName="max-w-5xl">
-      <div style={{ fontFamily: "'Inter','Segoe UI',sans-serif", fontSize: "15px" }}>
-
-        {/* ── PAGE HEADER ─────────────────────────────────────────────────── */}
-        <div style={{ marginBottom: "2rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", marginBottom: "0.5rem" }}>
-            <div style={{
-              width: "48px", height: "48px", borderRadius: "13px",
-              background: "linear-gradient(135deg, #7c00fe, #a855f7)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 4px 18px rgba(124,0,254,0.35)", flexShrink: 0
-            }}>
-              <Luggage size={24} color="#fff" />
-            </div>
-            <div>
-              <h1 style={{ fontSize: "1.65rem", fontWeight: 800, color: "var(--foreground)", lineHeight: 1.2, margin: 0 }}>
-                Packing List Generator
-              </h1>
-              <p style={{ fontSize: "14px", color: "var(--muted-foreground)", margin: "0.2rem 0 0" }}>
-                Build, customize & export your perfect travel checklist
-              </p>
-            </div>
-          </div>
-        </div>
-
+      <div
+        style={{
+          fontFamily: "'Inter','Segoe UI',sans-serif",
+          fontSize: "15px",
+        }}
+      >
+        {" "}
         {/* ── TRIP SETTINGS CARD ──────────────────────────────────────────── */}
-        <div style={{
-          background: "var(--card)", border: "1px solid var(--border)",
-          borderRadius: "14px", marginBottom: "1.25rem", overflow: "hidden",
-          boxShadow: "0 2px 12px rgba(0,0,0,0.06)"
-        }}>
+        <div
+          style={{
+            background: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: "14px",
+            marginBottom: "1.25rem",
+            overflow: "hidden",
+            boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+          }}
+        >
           <button
             onClick={() => setShowSettings((p) => !p)}
             style={{
-              width: "100%", display: "flex", alignItems: "center",
-              justifyContent: "space-between", padding: "1rem 1.25rem",
-              background: "none", border: "none", cursor: "pointer",
-              color: "var(--foreground)"
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "1rem 1.25rem",
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              color: "var(--foreground)",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
+            >
               <Settings2 size={18} color="#7c00fe" />
-              <span style={{ fontWeight: 700, fontSize: "15px" }}>Trip Settings</span>
+              <span style={{ fontWeight: 700, fontSize: "15px" }}>
+                Trip Settings
+              </span>
               {(tripName || destination) && (
-                <span style={{ fontSize: "13px", color: "var(--muted-foreground)" }}>
+                <span
+                  style={{ fontSize: "13px", color: "var(--muted-foreground)" }}
+                >
                   — {[tripName, destination].filter(Boolean).join(" · ")}
                 </span>
               )}
@@ -612,24 +803,36 @@ export default function PackingListGenerator() {
           </button>
 
           {showSettings && (
-            <div style={{ padding: "0 1.25rem 1.25rem", borderTop: "1px solid var(--border)" }}>
-              <div style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-                gap: "1rem", paddingTop: "1rem"
-              }}>
+            <div
+              style={{
+                padding: "0 1.25rem 1.25rem",
+                borderTop: "1px solid var(--border)",
+              }}
+            >
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+                  gap: "1rem",
+                  paddingTop: "1rem",
+                }}
+              >
                 <FieldBlock label="Trip Name">
                   <input
-                    type="text" value={tripName}
+                    type="text"
+                    value={tripName}
                     onChange={(e) => setTripName(e.target.value)}
-                    placeholder="e.g. Summer Vacation" style={inputStyle}
+                    placeholder="e.g. Summer Vacation"
+                    style={inputStyle}
                   />
                 </FieldBlock>
                 <FieldBlock label="Destination">
                   <input
-                    type="text" value={destination}
+                    type="text"
+                    value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    placeholder="e.g. Paris, France" style={inputStyle}
+                    placeholder="e.g. Paris, France"
+                    style={inputStyle}
                   />
                 </FieldBlock>
                 <FieldBlock label="Start Date">
@@ -648,15 +851,38 @@ export default function PackingListGenerator() {
                 </FieldBlock>
                 <FieldBlock label="Travelers">
                   <input
-                    type="number" min={1} max={20} value={travelerCount}
-                    onChange={(e) => setTravelerCount(Math.max(1, parseInt(e.target.value) || 1))}
+                    type="number"
+                    min={1}
+                    max={20}
+                    value={travelerCount}
+                    onChange={(e) =>
+                      setTravelerCount(
+                        Math.max(1, parseInt(e.target.value) || 1),
+                      )
+                    }
                     style={inputStyle}
                   />
                 </FieldBlock>
                 <FieldBlock label="Trip Type">
-                  <select value={tripType} onChange={(e) => setTripType(e.target.value)} style={inputStyle}>
-                    {["Leisure", "Business", "Adventure", "Beach", "Ski", "Camping", "Backpacking", "Family", "Honeymoon"].map((t) => (
-                      <option key={t} value={t}>{t}</option>
+                  <select
+                    value={tripType}
+                    onChange={(e) => setTripType(e.target.value)}
+                    style={inputStyle}
+                  >
+                    {[
+                      "Leisure",
+                      "Business",
+                      "Adventure",
+                      "Beach",
+                      "Ski",
+                      "Camping",
+                      "Backpacking",
+                      "Family",
+                      "Honeymoon",
+                    ].map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
                     ))}
                   </select>
                 </FieldBlock>
@@ -664,92 +890,170 @@ export default function PackingListGenerator() {
             </div>
           )}
         </div>
-
         {/* ── PROGRESS + ACTION BAR ───────────────────────────────────────── */}
-        <div style={{
-          background: "var(--card)", border: "1px solid var(--border)",
-          borderRadius: "14px", padding: "1.25rem", marginBottom: "1.25rem",
-          boxShadow: "0 2px 12px rgba(0,0,0,0.06)"
-        }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1.25rem" }}>
+        <div
+          style={{
+            background: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: "14px",
+            padding: "1.25rem",
+            marginBottom: "1.25rem",
+            boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "1.25rem",
+            }}
+          >
             {/* Progress */}
             <div style={{ flex: 1, minWidth: "220px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
-                <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--foreground)" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: "0.5rem",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    color: "var(--foreground)",
+                  }}
+                >
                   Packing Progress
                 </span>
-                <span style={{ fontSize: "14px", fontWeight: 700, color: "#7c00fe" }}>
+                <span
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    color: "#7c00fe",
+                  }}
+                >
                   {packedItems}/{totalItems} · {progressPercent}%
                 </span>
               </div>
-              <div style={{ height: "10px", borderRadius: "999px", background: "var(--muted)", overflow: "hidden" }}>
-                <div style={{
-                  height: "100%", borderRadius: "999px",
-                  width: `${progressPercent}%`,
-                  background: "linear-gradient(90deg, #7c00fe, #a855f7)",
-                  transition: "width 0.45s cubic-bezier(0.4,0,0.2,1)"
-                }} />
+              <div
+                style={{
+                  height: "10px",
+                  borderRadius: "999px",
+                  background: "var(--muted)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    borderRadius: "999px",
+                    width: `${progressPercent}%`,
+                    background: "linear-gradient(90deg, #7c00fe, #a855f7)",
+                    transition: "width 0.45s cubic-bezier(0.4,0,0.2,1)",
+                  }}
+                />
               </div>
             </div>
 
             {/* Action buttons */}
             <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
-              <button onClick={() => markAll(true)} style={{ ...btnSecondary, fontSize: "14px" }}>
+              <button
+                onClick={() => markAll(true)}
+                style={{ ...btnSecondary, fontSize: "14px" }}
+              >
                 <Check size={15} /> Mark All
               </button>
-              <button onClick={() => markAll(false)} style={{ ...btnSecondary, fontSize: "14px" }}>
+              <button
+                onClick={() => markAll(false)}
+                style={{ ...btnSecondary, fontSize: "14px" }}
+              >
                 <X size={15} /> Clear All
               </button>
-              <button onClick={handleExportPDF} style={{ ...btnPrimary, fontSize: "14px" }}>
+              <button
+                onClick={handleExportPDF}
+                style={{ ...btnPrimary, fontSize: "14px" }}
+              >
                 <FileDown size={15} /> Export PDF
               </button>
-              <button onClick={handleReset} style={{ ...btnDanger, fontSize: "14px" }}>
+              <button
+                onClick={handleReset}
+                style={{ ...btnDanger, fontSize: "14px" }}
+              >
                 <RotateCcw size={15} /> Reset
               </button>
             </div>
           </div>
         </div>
-
         {/* ── FILTER BAR ──────────────────────────────────────────────────── */}
-        <div style={{
-          display: "flex", alignItems: "center", gap: "0.5rem",
-          marginBottom: "1.25rem", flexWrap: "wrap"
-        }}>
-          <span style={{ fontSize: "14px", color: "var(--muted-foreground)", fontWeight: 600 }}>Filter:</span>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            marginBottom: "1.25rem",
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
+              fontSize: "14px",
+              color: "var(--muted-foreground)",
+              fontWeight: 600,
+            }}
+          >
+            Filter:
+          </span>
           {["all", "packed", "unpacked"].map((mode) => (
             <button
               key={mode}
               onClick={() => setFilterMode(mode)}
               style={{
-                padding: "0.4rem 1rem", borderRadius: "8px",
+                padding: "0.4rem 1rem",
+                borderRadius: "8px",
                 border: `1.5px solid ${filterMode === mode ? "#7c00fe" : "var(--border)"}`,
-                background: filterMode === mode ? "rgba(124,0,254,0.1)" : "var(--card)",
-                color: filterMode === mode ? "#7c00fe" : "var(--muted-foreground)",
+                background:
+                  filterMode === mode ? "rgba(124,0,254,0.1)" : "var(--card)",
+                color:
+                  filterMode === mode ? "#7c00fe" : "var(--muted-foreground)",
                 fontWeight: filterMode === mode ? 700 : 400,
-                fontSize: "14px", cursor: "pointer", transition: "all 0.18s ease",
+                fontSize: "14px",
+                cursor: "pointer",
+                transition: "all 0.18s ease",
               }}
             >
               {mode.charAt(0).toUpperCase() + mode.slice(1)}
             </button>
           ))}
           <div style={{ marginLeft: "auto", display: "flex", gap: "0.5rem" }}>
-            <span style={{
-              padding: "0.35rem 0.8rem", borderRadius: "8px",
-              background: "rgba(124,0,254,0.1)", color: "#7c00fe",
-              fontSize: "13px", fontWeight: 700
-            }}>
+            <span
+              style={{
+                padding: "0.35rem 0.8rem",
+                borderRadius: "8px",
+                background: "rgba(124,0,254,0.1)",
+                color: "#7c00fe",
+                fontSize: "13px",
+                fontWeight: 700,
+              }}
+            >
               {totalItems} Items
             </span>
-            <span style={{
-              padding: "0.35rem 0.8rem", borderRadius: "8px",
-              background: "rgba(16,185,129,0.1)", color: "#10b981",
-              fontSize: "13px", fontWeight: 700
-            }}>
+            <span
+              style={{
+                padding: "0.35rem 0.8rem",
+                borderRadius: "8px",
+                background: "rgba(16,185,129,0.1)",
+                color: "#10b981",
+                fontSize: "13px",
+                fontWeight: 700,
+              }}
+            >
               {packedItems} Packed
             </span>
           </div>
         </div>
-
         {/* ── CATEGORIES LIST ─────────────────────────────────────────────── */}
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           {categories.map((cat) => {
@@ -759,105 +1063,239 @@ export default function PackingListGenerator() {
             const isEditing = editingCatId === cat.id;
 
             return (
-              <div key={cat.id} style={{
-                background: "var(--card)", border: "1px solid var(--border)",
-                borderRadius: "14px", overflow: "hidden",
-                boxShadow: "0 2px 10px rgba(0,0,0,0.05)"
-              }}>
+              <div
+                key={cat.id}
+                style={{
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                  boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+                }}
+              >
                 {/* Category Header */}
-                <div style={{
-                  display: "flex", alignItems: "center",
-                  padding: "0.9rem 1.125rem", gap: "0.75rem",
-                  borderBottom: cat.collapsed ? "none" : "1px solid var(--border)",
-                  background: `linear-gradient(135deg, ${cat.color}18, ${cat.color}06)`
-                }}>
-                  <div style={{
-                    width: "38px", height: "38px", borderRadius: "10px",
-                    background: cat.color, display: "flex", alignItems: "center",
-                    justifyContent: "center", flexShrink: 0,
-                    boxShadow: `0 3px 10px ${cat.color}50`
-                  }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "0.9rem 1.125rem",
+                    gap: "0.75rem",
+                    borderBottom: cat.collapsed
+                      ? "none"
+                      : "1px solid var(--border)",
+                    background: `linear-gradient(135deg, ${cat.color}18, ${cat.color}06)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "38px",
+                      height: "38px",
+                      borderRadius: "10px",
+                      background: cat.color,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      boxShadow: `0 3px 10px ${cat.color}50`,
+                    }}
+                  >
                     <CatIcon size={18} color="#fff" />
                   </div>
 
                   {isEditing ? (
                     /* Edit mode */
-                    <div style={{ flex: 1, display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                    <div
+                      style={{
+                        flex: 1,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        flexWrap: "wrap",
+                      }}
+                    >
                       <input
                         value={editCatName}
                         onChange={(e) => setEditCatName(e.target.value)}
-                        style={{ ...inputStyle, flex: 1, minWidth: "120px", padding: "0.35rem 0.65rem", fontSize: "14px" }}
+                        style={{
+                          ...inputStyle,
+                          flex: 1,
+                          minWidth: "120px",
+                          padding: "0.35rem 0.65rem",
+                          fontSize: "14px",
+                        }}
                         autoFocus
-                        onKeyDown={(e) => e.key === "Enter" && saveEditCategory()}
+                        onKeyDown={(e) =>
+                          e.key === "Enter" && saveEditCategory()
+                        }
                       />
-                      <div style={{ display: "flex", gap: "3px", flexWrap: "wrap" }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: "3px",
+                          flexWrap: "wrap",
+                        }}
+                      >
                         {ICON_CHOICES.map(({ key, Icon }) => (
                           <button
-                            key={key} onClick={() => setEditCatIcon(key)} title={key}
+                            key={key}
+                            onClick={() => setEditCatIcon(key)}
+                            title={key}
                             style={{
-                              width: "30px", height: "30px", borderRadius: "7px",
+                              width: "30px",
+                              height: "30px",
+                              borderRadius: "7px",
                               border: `1.5px solid ${editCatIcon === key ? "#7c00fe" : "var(--border)"}`,
-                              background: editCatIcon === key ? "rgba(124,0,254,0.12)" : "var(--card)",
-                              display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
-                              color: editCatIcon === key ? "#7c00fe" : "var(--foreground)"
+                              background:
+                                editCatIcon === key
+                                  ? "rgba(124,0,254,0.12)"
+                                  : "var(--card)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              cursor: "pointer",
+                              color:
+                                editCatIcon === key
+                                  ? "#7c00fe"
+                                  : "var(--foreground)",
                             }}
                           >
                             <Icon size={14} />
                           </button>
                         ))}
                       </div>
-                      <div style={{ display: "flex", gap: "4px", alignItems: "center", flexWrap: "wrap" }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: "4px",
+                          alignItems: "center",
+                          flexWrap: "wrap",
+                        }}
+                      >
                         {PRESET_COLORS.map((c) => (
-                          <button key={c} onClick={() => setEditCatColor(c)}
+                          <button
+                            key={c}
+                            onClick={() => setEditCatColor(c)}
                             style={{
-                              width: "22px", height: "22px", borderRadius: "50%", background: c, cursor: "pointer",
-                              border: editCatColor === c ? "3px solid var(--foreground)" : "2px solid transparent",
+                              width: "22px",
+                              height: "22px",
+                              borderRadius: "50%",
+                              background: c,
+                              cursor: "pointer",
+                              border:
+                                editCatColor === c
+                                  ? "3px solid var(--foreground)"
+                                  : "2px solid transparent",
                             }}
                           />
                         ))}
-                        <input type="color" value={editCatColor} onChange={(e) => setEditCatColor(e.target.value)}
-                          style={{ width: "26px", height: "26px", borderRadius: "50%", border: "none", cursor: "pointer", padding: 0 }}
+                        <input
+                          type="color"
+                          value={editCatColor}
+                          onChange={(e) => setEditCatColor(e.target.value)}
+                          style={{
+                            width: "26px",
+                            height: "26px",
+                            borderRadius: "50%",
+                            border: "none",
+                            cursor: "pointer",
+                            padding: 0,
+                          }}
                           title="Custom color"
                         />
                       </div>
-                      <button onClick={saveEditCategory} style={{ ...btnPrimary, padding: "0.35rem 0.75rem", fontSize: "13px" }}>
+                      <button
+                        onClick={saveEditCategory}
+                        style={{
+                          ...btnPrimary,
+                          padding: "0.35rem 0.75rem",
+                          fontSize: "13px",
+                        }}
+                      >
                         <Check size={13} /> Save
                       </button>
-                      <button onClick={() => setEditingCatId(null)} style={{ ...btnSecondary, padding: "0.35rem 0.65rem", fontSize: "13px" }}>
+                      <button
+                        onClick={() => setEditingCatId(null)}
+                        style={{
+                          ...btnSecondary,
+                          padding: "0.35rem 0.65rem",
+                          fontSize: "13px",
+                        }}
+                      >
                         <X size={13} />
                       </button>
                     </div>
                   ) : (
                     <>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 700, fontSize: "15px", color: "var(--foreground)" }}>{cat.name}</div>
-                        <div style={{ fontSize: "13px", color: "var(--muted-foreground)" }}>
+                        <div
+                          style={{
+                            fontWeight: 700,
+                            fontSize: "15px",
+                            color: "var(--foreground)",
+                          }}
+                        >
+                          {cat.name}
+                        </div>
+                        <div
+                          style={{
+                            fontSize: "13px",
+                            color: "var(--muted-foreground)",
+                          }}
+                        >
                           {catPacked}/{cat.items.length} packed
                           {cat.items.length > 0 && (
                             <span style={{ marginLeft: "0.5rem" }}>
-                              · {Math.round((catPacked / cat.items.length) * 100)}%
+                              ·{" "}
+                              {Math.round((catPacked / cat.items.length) * 100)}
+                              %
                             </span>
                           )}
                         </div>
                       </div>
                       {/* Mini progress */}
                       <div style={{ width: "70px" }}>
-                        <div style={{ height: "4px", borderRadius: "999px", background: "var(--muted)", overflow: "hidden" }}>
-                          <div style={{
-                            height: "100%", borderRadius: "999px",
-                            width: `${cat.items.length > 0 ? (catPacked / cat.items.length) * 100 : 0}%`,
-                            background: cat.color, transition: "width 0.35s ease"
-                          }} />
+                        <div
+                          style={{
+                            height: "4px",
+                            borderRadius: "999px",
+                            background: "var(--muted)",
+                            overflow: "hidden",
+                          }}
+                        >
+                          <div
+                            style={{
+                              height: "100%",
+                              borderRadius: "999px",
+                              width: `${cat.items.length > 0 ? (catPacked / cat.items.length) * 100 : 0}%`,
+                              background: cat.color,
+                              transition: "width 0.35s ease",
+                            }}
+                          />
                         </div>
                       </div>
-                      <button onClick={() => startEditCategory(cat)} style={iconBtn} title="Edit category">
+                      <button
+                        onClick={() => startEditCategory(cat)}
+                        style={iconBtn}
+                        title="Edit category"
+                      >
                         <Pencil size={15} />
                       </button>
-                      <button onClick={() => deleteCategory(cat.id)} style={{ ...iconBtn, color: "#ef4444" }} title="Delete category">
+                      <button
+                        onClick={() => deleteCategory(cat.id)}
+                        style={{ ...iconBtn, color: "#ef4444" }}
+                        title="Delete category"
+                      >
                         <Trash2 size={15} />
                       </button>
-                      <button onClick={() => toggleCategory(cat.id)} style={iconBtn}>
-                        {cat.collapsed ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+                      <button
+                        onClick={() => toggleCategory(cat.id)}
+                        style={iconBtn}
+                      >
+                        {cat.collapsed ? (
+                          <ChevronDown size={18} />
+                        ) : (
+                          <ChevronUp size={18} />
+                        )}
                       </button>
                     </>
                   )}
@@ -867,8 +1305,18 @@ export default function PackingListGenerator() {
                 {!cat.collapsed && (
                   <div style={{ padding: "0.75rem 1.125rem" }}>
                     {filteredItems.length === 0 && (
-                      <p style={{ fontSize: "14px", color: "var(--muted-foreground)", textAlign: "center", padding: "1rem 0", fontStyle: "italic" }}>
-                        {filterMode !== "all" ? `No ${filterMode} items in this category.` : "No items yet — add one below."}
+                      <p
+                        style={{
+                          fontSize: "14px",
+                          color: "var(--muted-foreground)",
+                          textAlign: "center",
+                          padding: "1rem 0",
+                          fontStyle: "italic",
+                        }}
+                      >
+                        {filterMode !== "all"
+                          ? `No ${filterMode} items in this category.`
+                          : "No items yet — add one below."}
                       </p>
                     )}
 
@@ -878,27 +1326,82 @@ export default function PackingListGenerator() {
                       const pCfg = PRIORITY_CONFIG[item.priority || "medium"];
 
                       return (
-                        <div key={item.id} style={{
-                          display: "flex", alignItems: "center", gap: "0.7rem",
-                          padding: "0.55rem 0", borderBottom: "1px solid var(--border)",
-                        }}>
+                        <div
+                          key={item.id}
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "0.7rem",
+                            padding: "0.55rem 0",
+                            borderBottom: "1px solid var(--border)",
+                          }}
+                        >
                           {isEditingItem ? (
-                            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flex: 1, flexWrap: "wrap" }}>
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "0.5rem",
+                                flex: 1,
+                                flexWrap: "wrap",
+                              }}
+                            >
                               <input
-                                value={editItemName} onChange={(e) => setEditItemName(e.target.value)}
-                                style={{ ...inputStyle, flex: 1, minWidth: "130px", padding: "0.3rem 0.6rem", fontSize: "14px" }}
-                                autoFocus onKeyDown={(e) => e.key === "Enter" && saveEditItem(cat.id, item.id)}
+                                value={editItemName}
+                                onChange={(e) =>
+                                  setEditItemName(e.target.value)
+                                }
+                                style={{
+                                  ...inputStyle,
+                                  flex: 1,
+                                  minWidth: "130px",
+                                  padding: "0.3rem 0.6rem",
+                                  fontSize: "14px",
+                                }}
+                                autoFocus
+                                onKeyDown={(e) =>
+                                  e.key === "Enter" &&
+                                  saveEditItem(cat.id, item.id)
+                                }
                               />
-                              <select value={editItemPriority} onChange={(e) => setEditItemPriority(e.target.value)}
-                                style={{ ...inputStyle, width: "130px", padding: "0.3rem 0.55rem", fontSize: "14px" }}>
-                                {Object.entries(PRIORITY_CONFIG).map(([k, v]) => (
-                                  <option key={k} value={k}>{v.label} Priority</option>
-                                ))}
+                              <select
+                                value={editItemPriority}
+                                onChange={(e) =>
+                                  setEditItemPriority(e.target.value)
+                                }
+                                style={{
+                                  ...inputStyle,
+                                  width: "130px",
+                                  padding: "0.3rem 0.55rem",
+                                  fontSize: "14px",
+                                }}
+                              >
+                                {Object.entries(PRIORITY_CONFIG).map(
+                                  ([k, v]) => (
+                                    <option key={k} value={k}>
+                                      {v.label} Priority
+                                    </option>
+                                  ),
+                                )}
                               </select>
-                              <button onClick={() => saveEditItem(cat.id, item.id)} style={{ ...btnPrimary, padding: "0.3rem 0.7rem", fontSize: "13px" }}>
+                              <button
+                                onClick={() => saveEditItem(cat.id, item.id)}
+                                style={{
+                                  ...btnPrimary,
+                                  padding: "0.3rem 0.7rem",
+                                  fontSize: "13px",
+                                }}
+                              >
                                 <Check size={13} /> Save
                               </button>
-                              <button onClick={() => setEditingItemKey(null)} style={{ ...btnSecondary, padding: "0.3rem 0.65rem", fontSize: "13px" }}>
+                              <button
+                                onClick={() => setEditingItemKey(null)}
+                                style={{
+                                  ...btnSecondary,
+                                  padding: "0.3rem 0.65rem",
+                                  fontSize: "13px",
+                                }}
+                              >
                                 <X size={13} />
                               </button>
                             </div>
@@ -907,34 +1410,73 @@ export default function PackingListGenerator() {
                               <button
                                 onClick={() => toggleItem(cat.id, item.id)}
                                 style={{
-                                  width: "22px", height: "22px", flexShrink: 0, borderRadius: "6px",
+                                  width: "22px",
+                                  height: "22px",
+                                  flexShrink: 0,
+                                  borderRadius: "6px",
                                   border: `2px solid ${item.checked ? "#7c00fe" : "var(--border)"}`,
-                                  background: item.checked ? "#7c00fe" : "transparent",
-                                  display: "flex", alignItems: "center", justifyContent: "center",
-                                  cursor: "pointer", transition: "all 0.15s ease"
+                                  background: item.checked
+                                    ? "#7c00fe"
+                                    : "transparent",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  cursor: "pointer",
+                                  transition: "all 0.15s ease",
                                 }}
                               >
-                                {item.checked && <Check size={13} color="#fff" strokeWidth={3} />}
+                                {item.checked && (
+                                  <Check
+                                    size={13}
+                                    color="#fff"
+                                    strokeWidth={3}
+                                  />
+                                )}
                               </button>
-                              <span style={{
-                                flex: 1, fontSize: "14.5px",
-                                color: item.checked ? "var(--muted-foreground)" : "var(--foreground)",
-                                textDecoration: item.checked ? "line-through" : "none",
-                                transition: "all 0.15s ease"
-                              }}>
+                              <span
+                                style={{
+                                  flex: 1,
+                                  fontSize: "14.5px",
+                                  color: item.checked
+                                    ? "var(--muted-foreground)"
+                                    : "var(--foreground)",
+                                  textDecoration: item.checked
+                                    ? "line-through"
+                                    : "none",
+                                  transition: "all 0.15s ease",
+                                }}
+                              >
                                 {item.name}
                               </span>
-                              <span style={{
-                                padding: "0.2rem 0.55rem", borderRadius: "6px",
-                                fontSize: "12px", fontWeight: 700,
-                                color: pCfg.color, background: pCfg.bg, flexShrink: 0
-                              }}>
+                              <span
+                                style={{
+                                  padding: "0.2rem 0.55rem",
+                                  borderRadius: "6px",
+                                  fontSize: "12px",
+                                  fontWeight: 700,
+                                  color: pCfg.color,
+                                  background: pCfg.bg,
+                                  flexShrink: 0,
+                                }}
+                              >
                                 {pCfg.label}
                               </span>
-                              <button onClick={() => startEditItem(cat.id, item)} style={{ ...iconBtn, padding: "0.2rem" }} title="Edit item">
+                              <button
+                                onClick={() => startEditItem(cat.id, item)}
+                                style={{ ...iconBtn, padding: "0.2rem" }}
+                                title="Edit item"
+                              >
                                 <Pencil size={14} />
                               </button>
-                              <button onClick={() => deleteItem(cat.id, item.id)} style={{ ...iconBtn, padding: "0.2rem", color: "#ef4444" }} title="Delete item">
+                              <button
+                                onClick={() => deleteItem(cat.id, item.id)}
+                                style={{
+                                  ...iconBtn,
+                                  padding: "0.2rem",
+                                  color: "#ef4444",
+                                }}
+                                title="Delete item"
+                              >
                                 <Trash2 size={14} />
                               </button>
                             </>
@@ -945,45 +1487,96 @@ export default function PackingListGenerator() {
 
                     {/* Add item row */}
                     {addingItemCatId === cat.id ? (
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", paddingTop: "0.8rem", flexWrap: "wrap" }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.5rem",
+                          paddingTop: "0.8rem",
+                          flexWrap: "wrap",
+                        }}
+                      >
                         <input
-                          value={newItemName} onChange={(e) => setNewItemName(e.target.value)}
+                          value={newItemName}
+                          onChange={(e) => setNewItemName(e.target.value)}
                           placeholder="New item name…"
-                          style={{ ...inputStyle, flex: 1, minWidth: "150px", padding: "0.4rem 0.7rem", fontSize: "14px" }}
-                          autoFocus onKeyDown={(e) => e.key === "Enter" && addItem(cat.id)}
+                          style={{
+                            ...inputStyle,
+                            flex: 1,
+                            minWidth: "150px",
+                            padding: "0.4rem 0.7rem",
+                            fontSize: "14px",
+                          }}
+                          autoFocus
+                          onKeyDown={(e) =>
+                            e.key === "Enter" && addItem(cat.id)
+                          }
                         />
-                        <select value={newItemPriority} onChange={(e) => setNewItemPriority(e.target.value)}
-                          style={{ ...inputStyle, width: "140px", padding: "0.4rem 0.55rem", fontSize: "14px" }}>
+                        <select
+                          value={newItemPriority}
+                          onChange={(e) => setNewItemPriority(e.target.value)}
+                          style={{
+                            ...inputStyle,
+                            width: "140px",
+                            padding: "0.4rem 0.55rem",
+                            fontSize: "14px",
+                          }}
+                        >
                           {Object.entries(PRIORITY_CONFIG).map(([k, v]) => (
-                            <option key={k} value={k}>{v.label} Priority</option>
+                            <option key={k} value={k}>
+                              {v.label} Priority
+                            </option>
                           ))}
                         </select>
-                        <button onClick={() => addItem(cat.id)} style={{ ...btnPrimary, fontSize: "14px" }}>
+                        <button
+                          onClick={() => addItem(cat.id)}
+                          style={{ ...btnPrimary, fontSize: "14px" }}
+                        >
                           <Check size={15} /> Add
                         </button>
-                        <button onClick={() => { setAddingItemCatId(null); setNewItemName(""); }} style={{ ...btnSecondary, fontSize: "14px" }}>
+                        <button
+                          onClick={() => {
+                            setAddingItemCatId(null);
+                            setNewItemName("");
+                          }}
+                          style={{ ...btnSecondary, fontSize: "14px" }}
+                        >
                           <X size={15} /> Cancel
                         </button>
                       </div>
                     ) : (
                       <button
-                        onClick={() => { setAddingItemCatId(cat.id); setNewItemName(""); setNewItemPriority("medium"); }}
+                        onClick={() => {
+                          setAddingItemCatId(cat.id);
+                          setNewItemName("");
+                          setNewItemPriority("medium");
+                        }}
                         style={{
-                          display: "flex", alignItems: "center", justifyContent: "center",
-                          gap: "0.4rem", marginTop: "0.7rem", padding: "0.5rem 0.85rem",
-                          borderRadius: "8px", border: "1.5px dashed var(--border)",
-                          background: "none", color: "var(--muted-foreground)",
-                          fontSize: "14px", cursor: "pointer", width: "100%",
-                          transition: "all 0.15s ease"
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "0.4rem",
+                          marginTop: "0.7rem",
+                          padding: "0.5rem 0.85rem",
+                          borderRadius: "8px",
+                          border: "1.5px dashed var(--border)",
+                          background: "none",
+                          color: "var(--muted-foreground)",
+                          fontSize: "14px",
+                          cursor: "pointer",
+                          width: "100%",
+                          transition: "all 0.15s ease",
                         }}
                         onMouseEnter={(e) => {
                           e.currentTarget.style.borderColor = "#7c00fe";
                           e.currentTarget.style.color = "#7c00fe";
-                          e.currentTarget.style.background = "rgba(124,0,254,0.04)";
+                          e.currentTarget.style.background =
+                            "rgba(124,0,254,0.04)";
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.borderColor = "var(--border)";
-                          e.currentTarget.style.color = "var(--muted-foreground)";
+                          e.currentTarget.style.color =
+                            "var(--muted-foreground)";
                           e.currentTarget.style.background = "none";
                         }}
                       >
@@ -1001,12 +1594,19 @@ export default function PackingListGenerator() {
             <button
               onClick={() => setShowAddCat(true)}
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center",
-                gap: "0.5rem", padding: "0.9rem",
-                borderRadius: "14px", border: "2px dashed var(--border)",
-                background: "none", color: "var(--muted-foreground)",
-                fontSize: "15px", fontWeight: 600, cursor: "pointer",
-                transition: "all 0.2s ease"
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.5rem",
+                padding: "0.9rem",
+                borderRadius: "14px",
+                border: "2px dashed var(--border)",
+                background: "none",
+                color: "var(--muted-foreground)",
+                fontSize: "15px",
+                fontWeight: 600,
+                cursor: "pointer",
+                transition: "all 0.2s ease",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "#7c00fe";
@@ -1022,35 +1622,73 @@ export default function PackingListGenerator() {
               <Plus size={18} /> Add New Category
             </button>
           ) : (
-            <div style={{
-              background: "var(--card)", border: "1px solid var(--border)",
-              borderRadius: "14px", padding: "1.25rem",
-              boxShadow: "0 2px 12px rgba(0,0,0,0.07)"
-            }}>
-              <h3 style={{ fontSize: "15px", fontWeight: 700, marginBottom: "1rem", color: "var(--foreground)", margin: "0 0 1rem" }}>
+            <div
+              style={{
+                background: "var(--card)",
+                border: "1px solid var(--border)",
+                borderRadius: "14px",
+                padding: "1.25rem",
+                boxShadow: "0 2px 12px rgba(0,0,0,0.07)",
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: "15px",
+                  fontWeight: 700,
+                  marginBottom: "1rem",
+                  color: "var(--foreground)",
+                  margin: "0 0 1rem",
+                }}
+              >
                 Add New Category
               </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+                }}
+              >
                 <FieldBlock label="Category Name">
                   <input
-                    value={newCatName} onChange={(e) => setNewCatName(e.target.value)}
-                    placeholder="e.g. Camping Gear" style={inputStyle}
-                    autoFocus onKeyDown={(e) => e.key === "Enter" && addCategory()}
+                    value={newCatName}
+                    onChange={(e) => setNewCatName(e.target.value)}
+                    placeholder="e.g. Camping Gear"
+                    style={inputStyle}
+                    autoFocus
+                    onKeyDown={(e) => e.key === "Enter" && addCategory()}
                   />
                 </FieldBlock>
 
                 <FieldBlock label="Icon">
-                  <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                  <div
+                    style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}
+                  >
                     {ICON_CHOICES.map(({ key, Icon }) => (
-                      <button key={key} onClick={() => setNewCatIcon(key)} title={key}
+                      <button
+                        key={key}
+                        onClick={() => setNewCatIcon(key)}
+                        title={key}
                         style={{
-                          width: "38px", height: "38px", borderRadius: "9px",
+                          width: "38px",
+                          height: "38px",
+                          borderRadius: "9px",
                           border: `1.5px solid ${newCatIcon === key ? "#7c00fe" : "var(--border)"}`,
-                          background: newCatIcon === key ? "rgba(124,0,254,0.1)" : "var(--card)",
-                          display: "flex", alignItems: "center", justifyContent: "center",
-                          cursor: "pointer", transition: "all 0.15s ease",
-                          color: newCatIcon === key ? "#7c00fe" : "var(--foreground)"
-                        }}>
+                          background:
+                            newCatIcon === key
+                              ? "rgba(124,0,254,0.1)"
+                              : "var(--card)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          transition: "all 0.15s ease",
+                          color:
+                            newCatIcon === key
+                              ? "#7c00fe"
+                              : "var(--foreground)",
+                        }}
+                      >
                         <Icon size={17} />
                       </button>
                     ))}
@@ -1058,37 +1696,81 @@ export default function PackingListGenerator() {
                 </FieldBlock>
 
                 <FieldBlock label="Color">
-                  <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", alignItems: "center" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.4rem",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                    }}
+                  >
                     {PRESET_COLORS.map((c) => (
-                      <button key={c} onClick={() => setNewCatColor(c)}
+                      <button
+                        key={c}
+                        onClick={() => setNewCatColor(c)}
                         style={{
-                          width: "26px", height: "26px", borderRadius: "50%", background: c,
+                          width: "26px",
+                          height: "26px",
+                          borderRadius: "50%",
+                          background: c,
                           cursor: "pointer",
-                          border: newCatColor === c ? "3px solid var(--foreground)" : "2px solid transparent",
-                          transition: "border 0.15s ease"
+                          border:
+                            newCatColor === c
+                              ? "3px solid var(--foreground)"
+                              : "2px solid transparent",
+                          transition: "border 0.15s ease",
                         }}
                       />
                     ))}
-                    <input type="color" value={newCatColor} onChange={(e) => setNewCatColor(e.target.value)}
-                      style={{ width: "28px", height: "28px", borderRadius: "50%", border: "none", cursor: "pointer", padding: 0 }}
+                    <input
+                      type="color"
+                      value={newCatColor}
+                      onChange={(e) => setNewCatColor(e.target.value)}
+                      style={{
+                        width: "28px",
+                        height: "28px",
+                        borderRadius: "50%",
+                        border: "none",
+                        cursor: "pointer",
+                        padding: 0,
+                      }}
                       title="Custom color"
                     />
                     {/* Preview */}
-                    <div style={{
-                      width: "32px", height: "32px", borderRadius: "9px",
-                      background: newCatColor, marginLeft: "0.5rem",
-                      display: "flex", alignItems: "center", justifyContent: "center"
-                    }}>
-                      {(() => { const I = resolveIcon(newCatIcon); return <I size={16} color="#fff" />; })()}
+                    <div
+                      style={{
+                        width: "32px",
+                        height: "32px",
+                        borderRadius: "9px",
+                        background: newCatColor,
+                        marginLeft: "0.5rem",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      {(() => {
+                        const I = resolveIcon(newCatIcon);
+                        return <I size={16} color="#fff" />;
+                      })()}
                     </div>
                   </div>
                 </FieldBlock>
 
                 <div style={{ display: "flex", gap: "0.6rem" }}>
-                  <button onClick={addCategory} style={{ ...btnPrimary, fontSize: "14px" }}>
+                  <button
+                    onClick={addCategory}
+                    style={{ ...btnPrimary, fontSize: "14px" }}
+                  >
                     <Plus size={15} /> Add Category
                   </button>
-                  <button onClick={() => { setShowAddCat(false); setNewCatName(""); }} style={{ ...btnSecondary, fontSize: "14px" }}>
+                  <button
+                    onClick={() => {
+                      setShowAddCat(false);
+                      setNewCatName("");
+                    }}
+                    style={{ ...btnSecondary, fontSize: "14px" }}
+                  >
                     <X size={15} /> Cancel
                   </button>
                 </div>
@@ -1096,51 +1778,95 @@ export default function PackingListGenerator() {
             </div>
           )}
         </div>
-
         {/* ── TIPS SECTION ─────────────────────────────────────────────────── */}
-        <div style={{
-          marginTop: "2rem",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-          gap: "0.875rem"
-        }}>
+        <div
+          style={{
+            marginTop: "2rem",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+            gap: "0.875rem",
+          }}
+        >
           {[
-            { icon: <Sparkles size={16} color="#7c00fe" />, title: "Smart Priorities", desc: "Mark items High / Medium / Low to focus on what matters most first." },
-            { icon: <ShieldCheck size={16} color="#10b981" />, title: "100% Private", desc: "Everything stays in your browser. No data is ever sent to a server." },
-            { icon: <FileDown size={16} color="#f59e0b" />, title: "PDF Export", desc: "Download a beautifully formatted packing checklist to print or share." },
+            {
+              icon: <Sparkles size={16} color="#7c00fe" />,
+              title: "Smart Priorities",
+              desc: "Mark items High / Medium / Low to focus on what matters most first.",
+            },
+            {
+              icon: <ShieldCheck size={16} color="#10b981" />,
+              title: "100% Private",
+              desc: "Everything stays in your browser. No data is ever sent to a server.",
+            },
+            {
+              icon: <FileDown size={16} color="#f59e0b" />,
+              title: "PDF Export",
+              desc: "Download a beautifully formatted packing checklist to print or share.",
+            },
           ].map((tip, i) => (
-            <div key={i} style={{
-              background: "var(--card)", border: "1px solid var(--border)",
-              borderRadius: "12px", padding: "1rem 1.1rem",
-              display: "flex", gap: "0.75rem", alignItems: "flex-start"
-            }}>
-              <div style={{
-                width: "34px", height: "34px", borderRadius: "9px", background: "var(--muted)",
-                display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0
-              }}>
+            <div
+              key={i}
+              style={{
+                background: "var(--card)",
+                border: "1px solid var(--border)",
+                borderRadius: "12px",
+                padding: "1rem 1.1rem",
+                display: "flex",
+                gap: "0.75rem",
+                alignItems: "flex-start",
+              }}
+            >
+              <div
+                style={{
+                  width: "34px",
+                  height: "34px",
+                  borderRadius: "9px",
+                  background: "var(--muted)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
                 {tip.icon}
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: "14px", marginBottom: "0.2rem", color: "var(--foreground)" }}>
+                <div
+                  style={{
+                    fontWeight: 700,
+                    fontSize: "14px",
+                    marginBottom: "0.2rem",
+                    color: "var(--foreground)",
+                  }}
+                >
                   {tip.title}
                 </div>
-                <div style={{ fontSize: "13px", color: "var(--muted-foreground)", lineHeight: 1.55 }}>
+                <div
+                  style={{
+                    fontSize: "13px",
+                    color: "var(--muted-foreground)",
+                    lineHeight: 1.55,
+                  }}
+                >
                   {tip.desc}
                 </div>
               </div>
             </div>
           ))}
         </div>
-
         {/* ── RESET CONFIRMATION MODAL ─────────────────────────────────────── */}
         {showResetModal && (
           <div
             onClick={() => setShowResetModal(false)}
             style={{
-              position: "fixed", inset: 0, zIndex: 9999,
+              position: "fixed",
+              inset: 0,
+              zIndex: 9999,
               background: "rgba(0,0,0,0.45)",
               backdropFilter: "blur(6px)",
-              display: "flex", alignItems: "center", justifyContent: "center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               padding: "1rem",
               animation: "fadeIn 0.18s ease",
             }}
@@ -1163,41 +1889,67 @@ export default function PackingListGenerator() {
               }}
             >
               {/* Icon */}
-              <div style={{
-                width: "56px", height: "56px", borderRadius: "16px",
-                background: "rgba(239,68,68,0.1)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                marginBottom: "1.25rem",
-              }}>
+              <div
+                style={{
+                  width: "56px",
+                  height: "56px",
+                  borderRadius: "16px",
+                  background: "rgba(239,68,68,0.1)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginBottom: "1.25rem",
+                }}
+              >
                 <RotateCcw size={26} color="#ef4444" />
               </div>
 
               {/* Title */}
-              <h2 style={{
-                fontSize: "1.2rem", fontWeight: 800,
-                color: "var(--foreground)", margin: "0 0 0.5rem",
-              }}>
+              <h2
+                style={{
+                  fontSize: "1.2rem",
+                  fontWeight: 800,
+                  color: "var(--foreground)",
+                  margin: "0 0 0.5rem",
+                }}
+              >
                 Reset Packing List?
               </h2>
 
               {/* Description */}
-              <p style={{
-                fontSize: "14.5px", color: "var(--muted-foreground)",
-                lineHeight: 1.6, margin: "0 0 0.75rem",
-              }}>
-                This will remove all your custom categories and items, and restore the
-                default packing list. Your trip settings will also be cleared.
+              <p
+                style={{
+                  fontSize: "14.5px",
+                  color: "var(--muted-foreground)",
+                  lineHeight: 1.6,
+                  margin: "0 0 0.75rem",
+                }}
+              >
+                This will remove all your custom categories and items, and
+                restore the default packing list. Your trip settings will also
+                be cleared.
               </p>
 
               {/* Warning chip */}
-              <div style={{
-                display: "inline-flex", alignItems: "center", gap: "0.4rem",
-                padding: "0.35rem 0.75rem", borderRadius: "8px",
-                background: "rgba(239,68,68,0.08)",
-                border: "1px solid rgba(239,68,68,0.2)",
-                marginBottom: "1.5rem",
-              }}>
-                <span style={{ fontSize: "13px", fontWeight: 600, color: "#ef4444" }}>
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  padding: "0.35rem 0.75rem",
+                  borderRadius: "8px",
+                  background: "rgba(239,68,68,0.08)",
+                  border: "1px solid rgba(239,68,68,0.2)",
+                  marginBottom: "1.5rem",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    color: "#ef4444",
+                  }}
+                >
                   ⚠ This action cannot be undone
                 </span>
               </div>
@@ -1207,10 +1959,15 @@ export default function PackingListGenerator() {
                 <button
                   onClick={() => setShowResetModal(false)}
                   style={{
-                    flex: 1, padding: "0.65rem 1rem", borderRadius: "10px",
+                    flex: 1,
+                    padding: "0.65rem 1rem",
+                    borderRadius: "10px",
                     border: "1.5px solid var(--border)",
-                    background: "var(--muted)", color: "var(--foreground)",
-                    fontSize: "14.5px", fontWeight: 600, cursor: "pointer",
+                    background: "var(--muted)",
+                    color: "var(--foreground)",
+                    fontSize: "14.5px",
+                    fontWeight: 600,
+                    cursor: "pointer",
                     transition: "all 0.15s ease",
                   }}
                 >
@@ -1219,15 +1976,21 @@ export default function PackingListGenerator() {
                 <button
                   onClick={confirmReset}
                   style={{
-                    flex: 1, padding: "0.65rem 1rem", borderRadius: "10px",
+                    flex: 1,
+                    padding: "0.65rem 1rem",
+                    borderRadius: "10px",
                     border: "none",
                     background: "linear-gradient(135deg, #ef4444, #f87171)",
                     color: "#fff",
-                    fontSize: "14.5px", fontWeight: 700, cursor: "pointer",
+                    fontSize: "14.5px",
+                    fontWeight: 700,
+                    cursor: "pointer",
                     boxShadow: "0 3px 12px rgba(239,68,68,0.35)",
                     transition: "all 0.15s ease",
-                    display: "inline-flex", alignItems: "center",
-                    justifyContent: "center", gap: "0.4rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.4rem",
                   }}
                 >
                   <RotateCcw size={15} /> Yes, Reset
@@ -1236,7 +1999,6 @@ export default function PackingListGenerator() {
             </div>
           </div>
         )}
-
       </div>
     </ToolPageShell>
   );
@@ -1257,12 +2019,22 @@ function ModernDatePicker({ dateStr, onChange, placeholder = "Select date" }) {
   const dateVal = dateStr ? new Date(dateStr) : undefined;
   const [open, setOpen] = React.useState(false);
   const [displayMonth, setDisplayMonth] = React.useState(
-    () => dateVal ?? new Date()
+    () => dateVal ?? new Date(),
   );
 
   const MONTHS = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
   const curYear = new Date().getFullYear();
   const years = Array.from({ length: 11 }, (_, i) => curYear - 2 + i);
@@ -1294,7 +2066,11 @@ function ModernDatePicker({ dateStr, onChange, placeholder = "Select date" }) {
             textAlign: "left",
           }}
         >
-          <span style={{ color: dateStr ? "var(--foreground)" : "var(--muted-foreground)" }}>
+          <span
+            style={{
+              color: dateStr ? "var(--foreground)" : "var(--muted-foreground)",
+            }}
+          >
             {dateStr && isValid(dateVal) ? format(dateVal, "PPP") : placeholder}
           </span>
           <CalendarDays size={16} style={{ opacity: 0.6, flexShrink: 0 }} />
@@ -1302,44 +2078,58 @@ function ModernDatePicker({ dateStr, onChange, placeholder = "Select date" }) {
       </PopoverTrigger>
 
       <PopoverContent className="w-auto p-0 border-none bg-transparent shadow-none z-50">
-        <div style={{
-          background: "var(--card)",
-          border: "1px solid var(--border)",
-          borderRadius: "14px",
-          padding: "0.75rem 0.5rem 0.5rem",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.18)",
-          minWidth: "280px",
-        }}>
-
+        <div
+          style={{
+            background: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: "14px",
+            padding: "0.75rem 0.5rem 0.5rem",
+            boxShadow: "0 10px 25px rgba(0,0,0,0.18)",
+            minWidth: "280px",
+          }}
+        >
           {/* ── Month / Year dropdowns ── */}
-          <div style={{
-            display: "flex",
-            gap: "0.5rem",
-            justifyContent: "center",
-            marginBottom: "0.5rem",
-            padding: "0 0.5rem",
-          }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "0.5rem",
+              justifyContent: "center",
+              marginBottom: "0.5rem",
+              padding: "0 0.5rem",
+            }}
+          >
             <select
               value={displayMonth.getMonth()}
               onChange={(e) =>
-                setDisplayMonth(new Date(displayMonth.getFullYear(), parseInt(e.target.value)))
+                setDisplayMonth(
+                  new Date(
+                    displayMonth.getFullYear(),
+                    parseInt(e.target.value),
+                  ),
+                )
               }
               style={{ ...dropdownSelectStyle, flex: "1 1 auto" }}
             >
               {MONTHS.map((m, i) => (
-                <option key={m} value={i}>{m}</option>
+                <option key={m} value={i}>
+                  {m}
+                </option>
               ))}
             </select>
 
             <select
               value={displayMonth.getFullYear()}
               onChange={(e) =>
-                setDisplayMonth(new Date(parseInt(e.target.value), displayMonth.getMonth()))
+                setDisplayMonth(
+                  new Date(parseInt(e.target.value), displayMonth.getMonth()),
+                )
               }
               style={{ ...dropdownSelectStyle, flex: "0 0 72px" }}
             >
-              {years.map(y => (
-                <option key={y} value={y}>{y}</option>
+              {years.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
               ))}
             </select>
           </div>

@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   AlertTriangle,
   AudioWaveform,
@@ -61,12 +67,28 @@ import {
   supportedFormats,
 } from "./voiceRecorderData";
 
-const TOOL_META = { title: "Voice Recorder & Mic / Camera Test", link: "/tools/voice-recorder", icon: "Mic" };
+const TOOL_META = {
+  title: "Voice Recorder & Mic / Camera Test",
+  link: "/tools/voice-recorder",
+  icon: "Mic",
+};
 
 const TABS = [
-  { value: "record", label: "Voice recorder", icon: <Mic className="h-4 w-4" /> },
-  { value: "mic", label: "Mic test", icon: <AudioWaveform className="h-4 w-4" /> },
-  { value: "camera", label: "Camera test", icon: <Video className="h-4 w-4" /> },
+  {
+    value: "record",
+    label: "Voice recorder",
+    icon: <Mic className="h-4 w-4" />,
+  },
+  {
+    value: "mic",
+    label: "Mic test",
+    icon: <AudioWaveform className="h-4 w-4" />,
+  },
+  {
+    value: "camera",
+    label: "Camera test",
+    icon: <Video className="h-4 w-4" />,
+  },
 ];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -101,7 +123,13 @@ export default function VoiceRecorderStudio() {
   const [notice, setNotice] = useState("");
 
   const [micRunning, setMicRunning] = useState(false);
-  const [micStats, setMicStats] = useState({ rms: -100, peak: -100, floor: -100, clips: 0, score: 0 });
+  const [micStats, setMicStats] = useState({
+    rms: -100,
+    peak: -100,
+    floor: -100,
+    clips: 0,
+    score: 0,
+  });
   const [demoMic, setDemoMic] = useState(false);
 
   const [cameraRunning, setCameraRunning] = useState(false);
@@ -128,7 +156,13 @@ export default function VoiceRecorderStudio() {
   const recordingsRef = useRef([]);
   const countdownRef = useRef(null);
   const timerRef = useRef(null);
-  const micSamplesRef = useRef({ sum: 0, count: 0, peak: 0, floor: 0, clips: 0 });
+  const micSamplesRef = useRef({
+    sum: 0,
+    count: 0,
+    peak: 0,
+    floor: 0,
+    clips: 0,
+  });
   const recorderWaveRef = useRef(null);
   const micWaveRef = useRef(null);
   const micBarsRef = useRef(null);
@@ -138,7 +172,9 @@ export default function VoiceRecorderStudio() {
   const fpsRef = useRef({ frames: 0, last: 0, value: 0 });
 
   const resolvedFormat = useMemo(
-    () => RECORD_FORMATS.find((item) => item.value === settings.format) || RECORD_FORMATS[0],
+    () =>
+      RECORD_FORMATS.find((item) => item.value === settings.format) ||
+      RECORD_FORMATS[0],
     [settings.format],
   );
 
@@ -154,7 +190,8 @@ export default function VoiceRecorderStudio() {
         const raw = window.localStorage.getItem(VOICE_STORAGE_KEY);
         if (raw) {
           const saved = JSON.parse(raw);
-          if (saved.settings) setSettings((current) => ({ ...current, ...saved.settings }));
+          if (saved.settings)
+            setSettings((current) => ({ ...current, ...saved.settings }));
         }
       } catch {
         // Ignore corrupt storage and keep the blank defaults.
@@ -167,7 +204,10 @@ export default function VoiceRecorderStudio() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      window.localStorage.setItem(VOICE_STORAGE_KEY, JSON.stringify({ settings }));
+      window.localStorage.setItem(
+        VOICE_STORAGE_KEY,
+        JSON.stringify({ settings }),
+      );
     } catch {
       // Private windows may block storage.
     }
@@ -203,7 +243,8 @@ export default function VoiceRecorderStudio() {
   const ensureAudioContext = useCallback(() => {
     if (!audioContextRef.current) {
       const Context = window.AudioContext || window.webkitAudioContext;
-      if (!Context) throw new Error("Web Audio is not supported in this browser.");
+      if (!Context)
+        throw new Error("Web Audio is not supported in this browser.");
       audioContextRef.current = new Context();
     }
     if (audioContextRef.current.state === "suspended") {
@@ -274,7 +315,11 @@ export default function VoiceRecorderStudio() {
 
   useEffect(() => {
     const analyser =
-      status === "recording" || status === "paused" ? analyserRef.current : micRunning ? micAnalyserRef.current : null;
+      status === "recording" || status === "paused"
+        ? analyserRef.current
+        : micRunning
+          ? micAnalyserRef.current
+          : null;
     const isDemo = demoMic && !micRunning;
     if (!analyser && !isDemo) return undefined;
 
@@ -302,14 +347,17 @@ export default function VoiceRecorderStudio() {
           lastSample = time;
           const normalised = clamp((db + 60) / 60, 0, 1);
           setLevel(Math.round(normalised * 100));
-          setPeakLevel((current) => Math.max(current, Math.round(normalised * 100)));
+          setPeakLevel((current) =>
+            Math.max(current, Math.round(normalised * 100)),
+          );
 
           if (micRunning && micAnalyserRef.current) {
             const samples = micSamplesRef.current;
             samples.sum += rms;
             samples.count += 1;
             samples.peak = Math.max(samples.peak, rms);
-            samples.floor = samples.count === 1 ? rms : Math.min(samples.floor, rms);
+            samples.floor =
+              samples.count === 1 ? rms : Math.min(samples.floor, rms);
             if (rms > 0.98) samples.clips += 1;
             const avgRms = samples.sum / samples.count;
             const averageDb = dbFromRms(avgRms);
@@ -338,10 +386,17 @@ export default function VoiceRecorderStudio() {
         drawDemoBars(micBarsRef.current, time);
         if (time - lastSample > 120) {
           lastSample = time;
-          const wave = (Math.sin(phase) + Math.sin(phase * 2.7) * 0.35 + 1) / 2.7;
-          const normalised = clamp(0.2 + wave * 0.55 + Math.random() * 0.06, 0, 1);
+          const wave =
+            (Math.sin(phase) + Math.sin(phase * 2.7) * 0.35 + 1) / 2.7;
+          const normalised = clamp(
+            0.2 + wave * 0.55 + Math.random() * 0.06,
+            0,
+            1,
+          );
           setLevel(Math.round(normalised * 100));
-          setPeakLevel((current) => Math.max(current, Math.round(normalised * 100)));
+          setPeakLevel((current) =>
+            Math.max(current, Math.round(normalised * 100)),
+          );
           if (micRunning || tab === "mic") {
             setMicStats({
               rms: -22 + Math.round(Math.sin(phase) * 3),
@@ -379,7 +434,11 @@ export default function VoiceRecorderStudio() {
           outputMime = "audio/wav";
           outputFormat = "wav";
         } catch {
-          outputFormat = blob.type.includes("ogg") ? "ogg" : blob.type.includes("mp4") ? "m4a" : "webm";
+          outputFormat = blob.type.includes("ogg")
+            ? "ogg"
+            : blob.type.includes("mp4")
+              ? "m4a"
+              : "webm";
           outputMime = blob.type;
         }
       }
@@ -403,7 +462,9 @@ export default function VoiceRecorderStudio() {
 
   const beginRecording = useCallback(async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError("This browser does not expose microphone capture. Try Chrome, Edge or Firefox on HTTPS.");
+      setError(
+        "This browser does not expose microphone capture. Try Chrome, Edge or Firefox on HTTPS.",
+      );
       return;
     }
     setError("");
@@ -412,7 +473,9 @@ export default function VoiceRecorderStudio() {
     try {
       const constraints = {
         audio: {
-          deviceId: settings.deviceId ? { exact: settings.deviceId } : undefined,
+          deviceId: settings.deviceId
+            ? { exact: settings.deviceId }
+            : undefined,
           echoCancellation: settings.echoCancellation,
           noiseSuppression: settings.noiseSuppression,
           autoGainControl: settings.autoGainControl,
@@ -427,34 +490,46 @@ export default function VoiceRecorderStudio() {
       analyserRef.current = analyser;
       setPeakLevel(0);
 
-      const mime = resolvedFormat.candidates.length ? pickMime(settings.format, supported) : "";
+      const mime = resolvedFormat.candidates.length
+        ? pickMime(settings.format, supported)
+        : "";
       if (resolvedFormat.candidates.length && !mime) {
-        throw new Error("This browser cannot encode the selected format. Pick WAV or another format.");
+        throw new Error(
+          "This browser cannot encode the selected format. Pick WAV or another format.",
+        );
       }
 
       const recorder = new MediaRecorder(
         stream,
         mime
-          ? { mimeType: mime, audioBitsPerSecond: Number(settings.bitrate) || 128000 }
+          ? {
+              mimeType: mime,
+              audioBitsPerSecond: Number(settings.bitrate) || 128000,
+            }
           : { audioBitsPerSecond: Number(settings.bitrate) || 128000 },
       );
       recorderRef.current = recorder;
       chunksRef.current = [];
       recorder.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) chunksRef.current.push(event.data);
+        if (event.data && event.data.size > 0)
+          chunksRef.current.push(event.data);
       };
       recorder.onstop = async () => {
         window.clearInterval(timerRef.current);
         const chunks = chunksRef.current;
         chunksRef.current = [];
         if (chunks.length) {
-          const blob = new Blob(chunks, { type: recorder.mimeType || mime || "audio/webm" });
+          const blob = new Blob(chunks, {
+            type: recorder.mimeType || mime || "audio/webm",
+          });
           await finaliseRecording(blob, recorder.mimeType || mime);
         }
         recorderRef.current = null;
       };
       recorder.onerror = () => {
-        setError("The recording engine stopped unexpectedly. Try a different format.");
+        setError(
+          "The recording engine stopped unexpectedly. Try a different format.",
+        );
         stopRecording();
       };
 
@@ -470,7 +545,10 @@ export default function VoiceRecorderStudio() {
           timerRef.current = window.setInterval(() => {
             const now = Date.now();
             const value =
-              now - startedAtRef.current - pausedTotalRef.current - (pausedAtRef.current ? now - pausedAtRef.current : 0);
+              now -
+              startedAtRef.current -
+              pausedTotalRef.current -
+              (pausedAtRef.current ? now - pausedAtRef.current : 0);
             elapsedRef.current = value;
             setElapsed(value);
           }, 200);
@@ -564,7 +642,9 @@ export default function VoiceRecorderStudio() {
   }, []);
 
   const renameRecording = useCallback((id, name) => {
-    setRecordings((current) => current.map((item) => (item.id === id ? { ...item, name } : item)));
+    setRecordings((current) =>
+      current.map((item) => (item.id === id ? { ...item, name } : item)),
+    );
   }, []);
 
   /* ------------------------------------------------------------------ */
@@ -581,7 +661,9 @@ export default function VoiceRecorderStudio() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
-          deviceId: settings.deviceId ? { exact: settings.deviceId } : undefined,
+          deviceId: settings.deviceId
+            ? { exact: settings.deviceId }
+            : undefined,
           echoCancellation: settings.echoCancellation,
           noiseSuppression: settings.noiseSuppression,
           autoGainControl: settings.autoGainControl,
@@ -623,7 +705,11 @@ export default function VoiceRecorderStudio() {
       fpsRef.current.frames += 1;
       const now = performance.now();
       if (now - fpsRef.current.last >= 1000) {
-        setCameraFps(Math.round((fpsRef.current.frames * 1000) / (now - fpsRef.current.last)));
+        setCameraFps(
+          Math.round(
+            (fpsRef.current.frames * 1000) / (now - fpsRef.current.last),
+          ),
+        );
         fpsRef.current.frames = 0;
         fpsRef.current.last = now;
       }
@@ -649,11 +735,16 @@ export default function VoiceRecorderStudio() {
       setCameraError("Camera capture is unavailable in this browser.");
       return;
     }
-    const resolution = CAMERA_RESOLUTIONS.find((item) => item.value === settings.cameraResolution) || CAMERA_RESOLUTIONS[1];
+    const resolution =
+      CAMERA_RESOLUTIONS.find(
+        (item) => item.value === settings.cameraResolution,
+      ) || CAMERA_RESOLUTIONS[1];
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
-          deviceId: settings.videoDeviceId ? { exact: settings.videoDeviceId } : undefined,
+          deviceId: settings.videoDeviceId
+            ? { exact: settings.videoDeviceId }
+            : undefined,
           width: { ideal: resolution.width },
           height: { ideal: resolution.height },
         },
@@ -666,7 +757,11 @@ export default function VoiceRecorderStudio() {
       }
       const track = stream.getVideoTracks()[0];
       const trackSettings = track?.getSettings?.() || {};
-      setCameraSize(trackSettings.width && trackSettings.height ? `${trackSettings.width} × ${trackSettings.height}` : "");
+      setCameraSize(
+        trackSettings.width && trackSettings.height
+          ? `${trackSettings.width} × ${trackSettings.height}`
+          : "",
+      );
       setCameraRunning(true);
       setSnapshot("");
       await refreshDevices();
@@ -680,7 +775,12 @@ export default function VoiceRecorderStudio() {
             : err?.message || "Could not open the camera.",
       );
     }
-  }, [refreshDevices, settings.cameraResolution, settings.videoDeviceId, startFpsCounter]);
+  }, [
+    refreshDevices,
+    settings.cameraResolution,
+    settings.videoDeviceId,
+    startFpsCounter,
+  ]);
 
   const stopCamera = useCallback(() => {
     stopStream(cameraStreamRef);
@@ -722,8 +822,12 @@ export default function VoiceRecorderStudio() {
   }, [demoCamera]);
 
   const takeSnapshot = useCallback(() => {
-    const width = demoCamera ? demoCanvasRef.current?.width : videoRef.current?.videoWidth;
-    const height = demoCamera ? demoCanvasRef.current?.height : videoRef.current?.videoHeight;
+    const width = demoCamera
+      ? demoCanvasRef.current?.width
+      : videoRef.current?.videoWidth;
+    const height = demoCamera
+      ? demoCanvasRef.current?.height
+      : videoRef.current?.videoHeight;
     if (!width || !height) {
       toast.error("Start the camera or the demo feed first.");
       return;
@@ -763,33 +867,44 @@ export default function VoiceRecorderStudio() {
       toast.error("Fullscreen is not available in this browser.");
       return;
     }
-    element.requestFullscreen().catch(() => toast.error("Could not enter fullscreen."));
+    element
+      .requestFullscreen()
+      .catch(() => toast.error("Could not enter fullscreen."));
   }, []);
 
   const formatOptions = useMemo(
-    () => RECORD_FORMATS.filter((format) => !supported.length || supported.includes(format.value)),
+    () =>
+      RECORD_FORMATS.filter(
+        (format) => !supported.length || supported.includes(format.value),
+      ),
     [supported],
   );
 
-  const recordingBusy = status === "requesting" || status === "countdown" || status === "recording" || status === "paused";
+  const recordingBusy =
+    status === "requesting" ||
+    status === "countdown" ||
+    status === "recording" ||
+    status === "paused";
   const quality = qualityLabel(micStats.score);
   const levelPercent = clamp(level, 0, 100);
 
   return (
     <div className="tool-page-content space-y-5">
-      <Hero
-        eyebrow="Audio & camera lab"
-        icon={Mic}
-        title="Voice Recorder, Mic Test & Camera Test"
-        description="Record voice notes, inspect your microphone signal and check your webcam — all in one private studio. Every permission is requested only when you press start, and nothing is uploaded."
-        badges={["Local recording", "Live dB meter", "Webcam snapshot", "No account"]}
+      <Segmented
+        value={tab}
+        onChange={setTab}
+        options={TABS}
+        columns={3}
         tone="emerald"
+        aria-label="Studio mode"
       />
 
-      <Segmented value={tab} onChange={setTab} options={TABS} columns={3} tone="emerald" aria-label="Studio mode" />
-
       {error && (
-        <Callout tone="rose" variant="warning" title="Something needs attention">
+        <Callout
+          tone="rose"
+          variant="warning"
+          title="Something needs attention"
+        >
           {error}
         </Callout>
       )}
@@ -804,7 +919,15 @@ export default function VoiceRecorderStudio() {
               tone="emerald"
               actions={
                 <>
-                  <Chip tone={status === "recording" ? "emerald" : status === "paused" ? "amber" : "sky"}>
+                  <Chip
+                    tone={
+                      status === "recording"
+                        ? "emerald"
+                        : status === "paused"
+                          ? "amber"
+                          : "sky"
+                    }
+                  >
                     {status === "recording"
                       ? "Recording"
                       : status === "paused"
@@ -826,10 +949,18 @@ export default function VoiceRecorderStudio() {
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[13px] font-bold text-white/90">
                       <span
                         className={`h-2 w-2 rounded-full ${
-                          status === "recording" ? "animate-pulse bg-emerald-400" : status === "paused" ? "bg-amber-400" : "bg-slate-400"
+                          status === "recording"
+                            ? "animate-pulse bg-emerald-400"
+                            : status === "paused"
+                              ? "bg-amber-400"
+                              : "bg-slate-400"
                         }`}
                       />
-                      {status === "recording" ? "Live input" : status === "paused" ? "Paused" : "Input monitor"}
+                      {status === "recording"
+                        ? "Live input"
+                        : status === "paused"
+                          ? "Paused"
+                          : "Input monitor"}
                     </span>
                     <span className="font-mono text-xl font-black tabular-nums text-white sm:text-2xl">
                       {formatDuration(elapsed)}
@@ -843,7 +974,10 @@ export default function VoiceRecorderStudio() {
                   />
 
                   <div className="mt-3 flex items-center gap-2">
-                    <Volume2 className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                    <Volume2
+                      className="h-4 w-4 shrink-0 text-emerald-300"
+                      aria-hidden="true"
+                    />
                     <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 transition-[width] duration-75"
@@ -857,7 +991,9 @@ export default function VoiceRecorderStudio() {
 
                   {status === "countdown" && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-slate-950/80">
-                      <span className="text-6xl font-black tabular-nums text-white">{countdown}</span>
+                      <span className="text-6xl font-black tabular-nums text-white">
+                        {countdown}
+                      </span>
                       <span className="mt-1 text-[13px] font-bold uppercase tracking-[0.2em] text-emerald-200">
                         Get ready
                       </span>
@@ -866,7 +1002,8 @@ export default function VoiceRecorderStudio() {
 
                   {!recordingBusy && !elapsed && (
                     <p className="mt-3 text-center text-[13px] leading-relaxed text-slate-400">
-                      The waveform stays quiet until you start. Choose a format and press record.
+                      The waveform stays quiet until you start. Choose a format
+                      and press record.
                     </p>
                   )}
                 </div>
@@ -874,7 +1011,12 @@ export default function VoiceRecorderStudio() {
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {status === "idle" && (
-                  <ActionButton variant="primary" tone="emerald" icon={Circle} onClick={beginRecording}>
+                  <ActionButton
+                    variant="primary"
+                    tone="emerald"
+                    icon={Circle}
+                    onClick={beginRecording}
+                  >
                     Start recording
                   </ActionButton>
                 )}
@@ -890,7 +1032,12 @@ export default function VoiceRecorderStudio() {
                 )}
                 {(status === "recording" || status === "paused") && (
                   <>
-                    <ActionButton variant="primary" tone="amber" icon={status === "paused" ? Play : Pause} onClick={togglePause}>
+                    <ActionButton
+                      variant="primary"
+                      tone="amber"
+                      icon={status === "paused" ? Play : Pause}
+                      onClick={togglePause}
+                    >
                       {status === "paused" ? "Resume" : "Pause"}
                     </ActionButton>
                     <button
@@ -913,15 +1060,41 @@ export default function VoiceRecorderStudio() {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <Stat label="Duration" value={formatDuration(elapsed)} tone="emerald" icon={Clock} />
-                <Stat label="Format" value={resolvedFormat.label} tone="violet" icon={AudioWaveform} />
-                <Stat label="Peak" value={`${peakLevel}%`} tone="sky" icon={Gauge} />
-                <Stat label="Channels" value={Number(settings.channelCount) === 1 ? "Mono" : "Stereo"} tone="amber" icon={Radio} />
+                <Stat
+                  label="Duration"
+                  value={formatDuration(elapsed)}
+                  tone="emerald"
+                  icon={Clock}
+                />
+                <Stat
+                  label="Format"
+                  value={resolvedFormat.label}
+                  tone="violet"
+                  icon={AudioWaveform}
+                />
+                <Stat
+                  label="Peak"
+                  value={`${peakLevel}%`}
+                  tone="sky"
+                  icon={Gauge}
+                />
+                <Stat
+                  label="Channels"
+                  value={
+                    Number(settings.channelCount) === 1 ? "Mono" : "Stereo"
+                  }
+                  tone="amber"
+                  icon={Radio}
+                />
               </div>
 
               {notice && !error && (
                 <div className="mt-3">
-                  <Callout tone="emerald" variant="success" title="Studio ready">
+                  <Callout
+                    tone="emerald"
+                    variant="success"
+                    title="Studio ready"
+                  >
                     {notice}
                   </Callout>
                 </div>
@@ -951,8 +1124,12 @@ export default function VoiceRecorderStudio() {
                             : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/50"
                         }`}
                       >
-                        <span className="block text-sm font-black text-slate-900 dark:text-white">{format.label}</span>
-                        <span className="block text-[13px] text-slate-500 dark:text-slate-400">{format.blurb}</span>
+                        <span className="block text-sm font-black text-slate-900 dark:text-white">
+                          {format.label}
+                        </span>
+                        <span className="block text-[13px] text-slate-500 dark:text-slate-400">
+                          {format.blurb}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -984,8 +1161,13 @@ export default function VoiceRecorderStudio() {
                   <span className={labelClass}>Sample rate</span>
                   <Segmented
                     value={String(settings.sampleRate)}
-                    onChange={(value) => updateSetting({ sampleRate: Number(value) })}
-                    options={SAMPLE_RATES.map((item) => ({ value: String(item.value), label: item.label }))}
+                    onChange={(value) =>
+                      updateSetting({ sampleRate: Number(value) })
+                    }
+                    options={SAMPLE_RATES.map((item) => ({
+                      value: String(item.value),
+                      label: item.label,
+                    }))}
                     columns={3}
                     tone="violet"
                   />
@@ -995,7 +1177,9 @@ export default function VoiceRecorderStudio() {
                   <span className={labelClass}>Channels</span>
                   <Segmented
                     value={String(settings.channelCount)}
-                    onChange={(value) => updateSetting({ channelCount: Number(value) })}
+                    onChange={(value) =>
+                      updateSetting({ channelCount: Number(value) })
+                    }
                     options={[
                       { value: "1", label: "Mono" },
                       { value: "2", label: "Stereo" },
@@ -1013,11 +1197,16 @@ export default function VoiceRecorderStudio() {
                     id="voice-input-device"
                     className={fieldClass(false, "violet")}
                     value={settings.deviceId}
-                    onChange={(event) => updateSetting({ deviceId: event.target.value })}
+                    onChange={(event) =>
+                      updateSetting({ deviceId: event.target.value })
+                    }
                   >
                     <option value="">System default</option>
                     {audioDevices.map((device, index) => (
-                      <option key={device.deviceId || index} value={device.deviceId}>
+                      <option
+                        key={device.deviceId || index}
+                        value={device.deviceId}
+                      >
                         {device.label || `Microphone ${index + 1}`}
                       </option>
                     ))}
@@ -1041,21 +1230,27 @@ export default function VoiceRecorderStudio() {
                   />
                   <ToggleRow
                     checked={settings.echoCancellation}
-                    onChange={(value) => updateSetting({ echoCancellation: value })}
+                    onChange={(value) =>
+                      updateSetting({ echoCancellation: value })
+                    }
                     label="Echo cancellation"
                     description="Removes speaker echo picked up by the microphone."
                     tone="violet"
                   />
                   <ToggleRow
                     checked={settings.noiseSuppression}
-                    onChange={(value) => updateSetting({ noiseSuppression: value })}
+                    onChange={(value) =>
+                      updateSetting({ noiseSuppression: value })
+                    }
                     label="Noise suppression"
                     description="Reduces fans, hum and steady background noise."
                     tone="violet"
                   />
                   <ToggleRow
                     checked={settings.autoGainControl}
-                    onChange={(value) => updateSetting({ autoGainControl: value })}
+                    onChange={(value) =>
+                      updateSetting({ autoGainControl: value })
+                    }
                     label="Automatic gain"
                     description="Normalises quiet and loud speakers automatically."
                     tone="violet"
@@ -1081,12 +1276,20 @@ export default function VoiceRecorderStudio() {
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                   <Mic className="h-6 w-6" />
                 </span>
-                <p className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-100">No recordings yet</p>
+                <p className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-100">
+                  No recordings yet
+                </p>
                 <p className="mx-auto mt-1 max-w-md text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Record your own audio or generate a four-second demo melody to explore playback and export controls.
+                  Record your own audio or generate a four-second demo melody to
+                  explore playback and export controls.
                 </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <ActionButton variant="primary" tone="emerald" icon={Mic} onClick={beginRecording}>
+                  <ActionButton
+                    variant="primary"
+                    tone="emerald"
+                    icon={Mic}
+                    onClick={beginRecording}
+                  >
                     Start recording
                   </ActionButton>
                   <ActionButton icon={Wand2} onClick={loadDemoRecording}>
@@ -1107,20 +1310,29 @@ export default function VoiceRecorderStudio() {
                       </span>
                       <input
                         value={item.name}
-                        onChange={(event) => renameRecording(item.id, event.target.value)}
+                        onChange={(event) =>
+                          renameRecording(item.id, event.target.value)
+                        }
                         aria-label="Recording name"
                         className="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-slate-900 outline-none transition hover:border-slate-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 dark:text-white dark:hover:border-slate-700"
                       />
                       <div className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-500 dark:text-slate-400">
                         {item.demo && <Chip tone="amber">Demo</Chip>}
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-700">{item.ext.toUpperCase()}</span>
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-700">
+                          {item.ext.toUpperCase()}
+                        </span>
                         <span>{formatDuration(item.duration)}</span>
                         <span>{formatBytes(item.size)}</span>
                       </div>
                       <div className="ml-auto flex items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => downloadBlob(item.blob, `${item.name.replace(/[^\w-]+/g, "-") || "recording"}.${item.ext}`)}
+                          onClick={() =>
+                            downloadBlob(
+                              item.blob,
+                              `${item.name.replace(/[^\w-]+/g, "-") || "recording"}.${item.ext}`,
+                            )
+                          }
                           className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-emerald-300 hover:text-emerald-600 dark:border-slate-700 dark:text-slate-400"
                           aria-label={`Download ${item.name}`}
                         >
@@ -1136,7 +1348,11 @@ export default function VoiceRecorderStudio() {
                         </button>
                       </div>
                     </div>
-                    <audio src={item.url} controls className="mt-2.5 h-9 w-full" />
+                    <audio
+                      src={item.url}
+                      controls
+                      className="mt-2.5 h-9 w-full"
+                    />
                   </div>
                 ))}
               </div>
@@ -1155,8 +1371,14 @@ export default function VoiceRecorderStudio() {
               tone="sky"
               actions={
                 <>
-                  <Chip tone={micRunning ? "emerald" : demoMic ? "amber" : "sky"}>
-                    {micRunning ? "Listening" : demoMic ? "Demo signal" : "Idle"}
+                  <Chip
+                    tone={micRunning ? "emerald" : demoMic ? "amber" : "sky"}
+                  >
+                    {micRunning
+                      ? "Listening"
+                      : demoMic
+                        ? "Demo signal"
+                        : "Idle"}
                   </Chip>
                   <Chip tone="violet">{quality.label}</Chip>
                 </>
@@ -1165,13 +1387,17 @@ export default function VoiceRecorderStudio() {
               <div className="rounded-2xl border border-slate-200 bg-slate-950 p-4 dark:border-slate-800 sm:p-5">
                 <div className="flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-sky-300">Input level</p>
+                    <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-sky-300">
+                      Input level
+                    </p>
                     <p className="mt-1 text-3xl font-black tabular-nums text-white">
                       {micRunning || demoMic ? `${micStats.rms} dB` : "—"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[13px] font-semibold text-slate-400">Peak</p>
+                    <p className="text-[13px] font-semibold text-slate-400">
+                      Peak
+                    </p>
                     <p className="text-lg font-black tabular-nums text-white">
                       {micRunning || demoMic ? `${micStats.peak} dB` : "—"}
                     </p>
@@ -1181,7 +1407,9 @@ export default function VoiceRecorderStudio() {
                 <div className="mt-3 h-3 overflow-hidden rounded-full bg-white/10">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 transition-[width] duration-75"
-                    style={{ width: `${micRunning || demoMic ? clamp((micStats.rms + 60) / 60, 0, 1) * 100 : 0}%` }}
+                    style={{
+                      width: `${micRunning || demoMic ? clamp((micStats.rms + 60) / 60, 0, 1) * 100 : 0}%`,
+                    }}
                   />
                 </div>
                 <div className="mt-1 flex justify-between text-[13px] font-medium text-slate-500">
@@ -1190,17 +1418,34 @@ export default function VoiceRecorderStudio() {
                   <span>0 dB</span>
                 </div>
 
-                <canvas ref={micWaveRef} className="mt-3 h-24 w-full rounded-xl bg-slate-900/60" aria-label="Mic waveform" />
-                <canvas ref={micBarsRef} className="mt-2 h-20 w-full rounded-xl bg-slate-900/60" aria-label="Mic frequency bars" />
+                <canvas
+                  ref={micWaveRef}
+                  className="mt-3 h-24 w-full rounded-xl bg-slate-900/60"
+                  aria-label="Mic waveform"
+                />
+                <canvas
+                  ref={micBarsRef}
+                  className="mt-2 h-20 w-full rounded-xl bg-slate-900/60"
+                  aria-label="Mic frequency bars"
+                />
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {!micRunning ? (
-                  <ActionButton variant="primary" tone="sky" icon={Mic} onClick={startMicTest}>
+                  <ActionButton
+                    variant="primary"
+                    tone="sky"
+                    icon={Mic}
+                    onClick={startMicTest}
+                  >
                     Start mic test
                   </ActionButton>
                 ) : (
-                  <ActionButton variant="danger" icon={MicOff} onClick={stopMicTest}>
+                  <ActionButton
+                    variant="danger"
+                    icon={MicOff}
+                    onClick={stopMicTest}
+                  >
                     Stop test
                   </ActionButton>
                 )}
@@ -1216,10 +1461,36 @@ export default function VoiceRecorderStudio() {
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <Stat label="Average" value={micRunning || demoMic ? `${micStats.rms} dB` : "—"} tone="sky" icon={Volume2} />
-                <Stat label="Peak" value={micRunning || demoMic ? `${micStats.peak} dB` : "—"} tone="emerald" icon={Gauge} />
-                <Stat label="Noise floor" value={micRunning || demoMic ? `${micStats.floor} dB` : "—"} tone="violet" icon={AudioWaveform} />
-                <Stat label="Clipping" value={micRunning ? `${micStats.clips}` : demoMic ? "0 (demo)" : "—"} tone="rose" icon={AlertTriangle} />
+                <Stat
+                  label="Average"
+                  value={micRunning || demoMic ? `${micStats.rms} dB` : "—"}
+                  tone="sky"
+                  icon={Volume2}
+                />
+                <Stat
+                  label="Peak"
+                  value={micRunning || demoMic ? `${micStats.peak} dB` : "—"}
+                  tone="emerald"
+                  icon={Gauge}
+                />
+                <Stat
+                  label="Noise floor"
+                  value={micRunning || demoMic ? `${micStats.floor} dB` : "—"}
+                  tone="violet"
+                  icon={AudioWaveform}
+                />
+                <Stat
+                  label="Clipping"
+                  value={
+                    micRunning
+                      ? `${micStats.clips}`
+                      : demoMic
+                        ? "0 (demo)"
+                        : "—"
+                  }
+                  tone="rose"
+                  icon={AlertTriangle}
+                />
               </div>
             </SectionCard>
 
@@ -1239,12 +1510,17 @@ export default function VoiceRecorderStudio() {
                       id="mic-test-device"
                       className={fieldClass(false, "violet")}
                       value={settings.deviceId}
-                      onChange={(event) => updateSetting({ deviceId: event.target.value })}
+                      onChange={(event) =>
+                        updateSetting({ deviceId: event.target.value })
+                      }
                       disabled={micRunning}
                     >
                       <option value="">System default</option>
                       {audioDevices.map((device, index) => (
-                        <option key={device.deviceId || index} value={device.deviceId}>
+                        <option
+                          key={device.deviceId || index}
+                          value={device.deviceId}
+                        >
                           {device.label || `Microphone ${index + 1}`}
                         </option>
                       ))}
@@ -1254,35 +1530,52 @@ export default function VoiceRecorderStudio() {
                   <div className="space-y-2">
                     <ToggleRow
                       checked={settings.echoCancellation}
-                      onChange={(value) => updateSetting({ echoCancellation: value })}
+                      onChange={(value) =>
+                        updateSetting({ echoCancellation: value })
+                      }
                       label="Echo cancellation"
                       description="Compare with and without speaker echo removal."
                       tone="violet"
                     />
                     <ToggleRow
                       checked={settings.noiseSuppression}
-                      onChange={(value) => updateSetting({ noiseSuppression: value })}
+                      onChange={(value) =>
+                        updateSetting({ noiseSuppression: value })
+                      }
                       label="Noise suppression"
                       description="Toggle to hear how aggressively your browser filters noise."
                       tone="violet"
                     />
                     <ToggleRow
                       checked={settings.autoGainControl}
-                      onChange={(value) => updateSetting({ autoGainControl: value })}
+                      onChange={(value) =>
+                        updateSetting({ autoGainControl: value })
+                      }
                       label="Automatic gain"
                       description="Disable it to reveal your microphone's true dynamics."
                       tone="violet"
                     />
                   </div>
 
-                  <Callout tone="sky" variant="tip" title="How to read the score">
-                    Aim for an average between -24 dB and -12 dB with no clipping. A quiet average means the mic is too far
-                    away; a noise floor above -50 dB usually points to room noise or aggressive processing.
+                  <Callout
+                    tone="sky"
+                    variant="tip"
+                    title="How to read the score"
+                  >
+                    Aim for an average between -24 dB and -12 dB with no
+                    clipping. A quiet average means the mic is too far away; a
+                    noise floor above -50 dB usually points to room noise or
+                    aggressive processing.
                   </Callout>
                 </div>
               </SectionCard>
 
-              <SectionCard icon={ShieldCheck} title="Signal quality" tone="emerald" description="A quick, private assessment of this input.">
+              <SectionCard
+                icon={ShieldCheck}
+                title="Signal quality"
+                tone="emerald"
+                description="A quick, private assessment of this input."
+              >
                 <div className="flex items-center gap-4">
                   <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                     <span className="text-2xl font-black tabular-nums text-slate-900 dark:text-white">
@@ -1290,7 +1583,9 @@ export default function VoiceRecorderStudio() {
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-black text-slate-900 dark:text-white">{quality.label}</p>
+                    <p className="text-sm font-black text-slate-900 dark:text-white">
+                      {quality.label}
+                    </p>
                     <p className="mt-1 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
                       {!micRunning && !demoMic
                         ? "Start the mic test to calculate a score from level, peak headroom, clipping and noise floor."
@@ -1318,7 +1613,11 @@ export default function VoiceRecorderStudio() {
               tone="rose"
               actions={
                 <>
-                  <Chip tone={cameraRunning ? "emerald" : demoCamera ? "amber" : "rose"}>
+                  <Chip
+                    tone={
+                      cameraRunning ? "emerald" : demoCamera ? "amber" : "rose"
+                    }
+                  >
                     {cameraRunning ? "Live" : demoCamera ? "Demo feed" : "Off"}
                   </Chip>
                   {cameraRunning && <Chip tone="violet">{cameraFps} fps</Chip>}
@@ -1334,7 +1633,9 @@ export default function VoiceRecorderStudio() {
                   muted
                   playsInline
                   className={`aspect-video w-full object-cover ${cameraRunning ? "block" : "hidden"}`}
-                  style={{ transform: settings.mirrorCamera ? "scaleX(-1)" : "none" }}
+                  style={{
+                    transform: settings.mirrorCamera ? "scaleX(-1)" : "none",
+                  }}
                 />
                 {demoCamera && (
                   <canvas
@@ -1350,9 +1651,12 @@ export default function VoiceRecorderStudio() {
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-white/90">
                       <Camera className="h-7 w-7" />
                     </span>
-                    <p className="text-base font-black text-white">Camera is off</p>
+                    <p className="text-base font-black text-white">
+                      Camera is off
+                    </p>
                     <p className="max-w-sm text-[13px] leading-relaxed text-slate-400">
-                      Press Start camera to check your real webcam, or load the synthetic demo feed — no permission needed.
+                      Press Start camera to check your real webcam, or load the
+                      synthetic demo feed — no permission needed.
                     </p>
                   </div>
                 )}
@@ -1374,18 +1678,35 @@ export default function VoiceRecorderStudio() {
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {!cameraRunning ? (
-                  <ActionButton variant="primary" tone="rose" icon={Camera} onClick={startCamera}>
+                  <ActionButton
+                    variant="primary"
+                    tone="rose"
+                    icon={Camera}
+                    onClick={startCamera}
+                  >
                     Start camera
                   </ActionButton>
                 ) : (
-                  <ActionButton variant="danger" icon={CameraOff} onClick={stopCamera}>
+                  <ActionButton
+                    variant="danger"
+                    icon={CameraOff}
+                    onClick={stopCamera}
+                  >
                     Stop camera
                   </ActionButton>
                 )}
-                <ActionButton icon={ImageIcon} onClick={takeSnapshot} disabled={!cameraRunning && !demoCamera}>
+                <ActionButton
+                  icon={ImageIcon}
+                  onClick={takeSnapshot}
+                  disabled={!cameraRunning && !demoCamera}
+                >
                   Take snapshot
                 </ActionButton>
-                <ActionButton icon={Maximize2} onClick={openFullscreen} disabled={!cameraRunning && !demoCamera}>
+                <ActionButton
+                  icon={Maximize2}
+                  onClick={openFullscreen}
+                  disabled={!cameraRunning && !demoCamera}
+                >
                   Fullscreen
                 </ActionButton>
                 <ActionButton icon={Wand2} onClick={toggleDemoCamera}>
@@ -1404,12 +1725,18 @@ export default function VoiceRecorderStudio() {
               {snapshot && (
                 <div className="mt-4 rounded-2xl border border-slate-200 p-3 dark:border-slate-700">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Latest snapshot</p>
+                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                      Latest snapshot
+                    </p>
                     <div className="flex gap-1.5">
                       <ActionButton icon={Download} onClick={downloadSnapshot}>
                         Download PNG
                       </ActionButton>
-                      <ActionButton variant="ghost" icon={Trash2} onClick={() => setSnapshot("")}>
+                      <ActionButton
+                        variant="ghost"
+                        icon={Trash2}
+                        onClick={() => setSnapshot("")}
+                      >
                         Clear
                       </ActionButton>
                     </div>
@@ -1440,11 +1767,16 @@ export default function VoiceRecorderStudio() {
                       id="camera-device"
                       className={fieldClass(false, "rose")}
                       value={settings.videoDeviceId}
-                      onChange={(event) => updateSetting({ videoDeviceId: event.target.value })}
+                      onChange={(event) =>
+                        updateSetting({ videoDeviceId: event.target.value })
+                      }
                     >
                       <option value="">System default</option>
                       {videoDevices.map((device, index) => (
-                        <option key={device.deviceId || index} value={device.deviceId}>
+                        <option
+                          key={device.deviceId || index}
+                          value={device.deviceId}
+                        >
                           {device.label || `Camera ${index + 1}`}
                         </option>
                       ))}
@@ -1458,16 +1790,26 @@ export default function VoiceRecorderStudio() {
                         <button
                           key={resolution.value}
                           type="button"
-                          onClick={() => updateSetting({ cameraResolution: resolution.value })}
-                          aria-pressed={settings.cameraResolution === resolution.value}
+                          onClick={() =>
+                            updateSetting({
+                              cameraResolution: resolution.value,
+                            })
+                          }
+                          aria-pressed={
+                            settings.cameraResolution === resolution.value
+                          }
                           className={`rounded-xl border p-2.5 text-left transition ${
                             settings.cameraResolution === resolution.value
                               ? "border-rose-400 bg-rose-50 dark:border-rose-700 dark:bg-rose-950/40"
                               : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/50"
                           }`}
                         >
-                          <span className="block text-sm font-black text-slate-900 dark:text-white">{resolution.label}</span>
-                          <span className="block text-[13px] text-slate-500 dark:text-slate-400">{resolution.blurb}</span>
+                          <span className="block text-sm font-black text-slate-900 dark:text-white">
+                            {resolution.label}
+                          </span>
+                          <span className="block text-[13px] text-slate-500 dark:text-slate-400">
+                            {resolution.blurb}
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -1489,13 +1831,19 @@ export default function VoiceRecorderStudio() {
                   />
 
                   <Callout tone="amber" variant="info" title="Privacy reminder">
-                    Video is decoded and drawn inside this tab. No frame is uploaded, and snapshots are data URLs that only
-                    exist in memory until you download them.
+                    Video is decoded and drawn inside this tab. No frame is
+                    uploaded, and snapshots are data URLs that only exist in
+                    memory until you download them.
                   </Callout>
                 </div>
               </SectionCard>
 
-              <SectionCard icon={MonitorPlay} title="What to check" tone="sky" description="A fast pre-call checklist.">
+              <SectionCard
+                icon={MonitorPlay}
+                title="What to check"
+                tone="sky"
+                description="A fast pre-call checklist."
+              >
                 <ul className="space-y-2 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
                   <li className="flex gap-2">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
@@ -1507,7 +1855,8 @@ export default function VoiceRecorderStudio() {
                   </li>
                   <li className="flex gap-2">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-                    Resolution is at least 720p and the frame rate stays near 30 fps.
+                    Resolution is at least 720p and the frame rate stays near 30
+                    fps.
                   </li>
                   <li className="flex gap-2">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
@@ -1535,7 +1884,10 @@ function sizeCanvas(canvas) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   if (!width || !height) return null;
-  if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+  if (
+    canvas.width !== Math.round(width * ratio) ||
+    canvas.height !== Math.round(height * ratio)
+  ) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
   }
@@ -1617,7 +1969,12 @@ function drawBars(canvas, analyser) {
     const value = data[index] / 255;
     const barHeight = Math.max(2, value * height);
     const x = i * (barWidth + gap);
-    const gradient = context.createLinearGradient(0, height, 0, height - barHeight);
+    const gradient = context.createLinearGradient(
+      0,
+      height,
+      0,
+      height - barHeight,
+    );
     gradient.addColorStop(0, "#0ea5e9");
     gradient.addColorStop(1, "#34d399");
     context.fillStyle = gradient;
@@ -1635,10 +1992,16 @@ function drawDemoBars(canvas, time) {
   const barWidth = Math.max(1, (width - gap * (bars - 1)) / bars);
   const phase = time / 240;
   for (let i = 0; i < bars; i += 1) {
-    const value = (Math.sin(i * 0.42 + phase) + Math.sin(i * 0.17 + phase * 0.7) + 2) / 4;
+    const value =
+      (Math.sin(i * 0.42 + phase) + Math.sin(i * 0.17 + phase * 0.7) + 2) / 4;
     const barHeight = Math.max(2, value * height * 0.92);
     const x = i * (barWidth + gap);
-    const gradient = context.createLinearGradient(0, height, 0, height - barHeight);
+    const gradient = context.createLinearGradient(
+      0,
+      height,
+      0,
+      height - barHeight,
+    );
     gradient.addColorStop(0, "#0ea5e9");
     gradient.addColorStop(1, "#34d399");
     context.fillStyle = gradient;
@@ -1660,11 +2023,25 @@ function drawTestFeed(canvas, context, time) {
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
 
-  const bars = ["#f8fafc", "#facc15", "#22d3ee", "#22c55e", "#ec4899", "#ef4444", "#3b82f6", "#111827"];
+  const bars = [
+    "#f8fafc",
+    "#facc15",
+    "#22d3ee",
+    "#22c55e",
+    "#ec4899",
+    "#ef4444",
+    "#3b82f6",
+    "#111827",
+  ];
   const bandHeight = height * 0.16;
   bars.forEach((color, index) => {
     context.fillStyle = color;
-    context.fillRect((width / bars.length) * index, 0, width / bars.length + 1, bandHeight);
+    context.fillRect(
+      (width / bars.length) * index,
+      0,
+      width / bars.length + 1,
+      bandHeight,
+    );
   });
 
   context.strokeStyle = "rgba(148,163,184,0.25)";
@@ -1703,13 +2080,26 @@ function drawTestFeed(canvas, context, time) {
   context.fill();
 
   context.fillStyle = "rgba(15,23,42,0.78)";
-  context.fillRect(width * 0.04, height - height * 0.2, width * 0.38, height * 0.12);
+  context.fillRect(
+    width * 0.04,
+    height - height * 0.2,
+    width * 0.38,
+    height * 0.12,
+  );
   context.fillStyle = "#f8fafc";
   context.font = `700 ${Math.round(height * 0.035)}px ui-sans-serif, system-ui, sans-serif`;
-  context.fillText("DEMO FEED · NO CAMERA", width * 0.055, height - height * 0.135);
+  context.fillText(
+    "DEMO FEED · NO CAMERA",
+    width * 0.055,
+    height - height * 0.135,
+  );
   context.fillStyle = "#38bdf8";
   context.font = `600 ${Math.round(height * 0.028)}px ui-monospace, monospace`;
-  context.fillText(new Date(time).toLocaleTimeString(), width * 0.055, height - height * 0.098);
+  context.fillText(
+    new Date(time).toLocaleTimeString(),
+    width * 0.055,
+    height - height * 0.098,
+  );
 
   context.fillStyle = "rgba(255,255,255,0.85)";
   context.font = `800 ${Math.round(height * 0.07)}px ui-sans-serif, system-ui, sans-serif`;
@@ -1717,7 +2107,11 @@ function drawTestFeed(canvas, context, time) {
   context.fillText("CAMERA TEST PATTERN", width / 2, height * 0.24);
   context.font = `500 ${Math.round(height * 0.03)}px ui-sans-serif, system-ui, sans-serif`;
   context.fillStyle = "rgba(226,232,240,0.72)";
-  context.fillText("Synthetic feed generated locally on a canvas", width / 2, height * 0.288);
+  context.fillText(
+    "Synthetic feed generated locally on a canvas",
+    width / 2,
+    height * 0.288,
+  );
   context.textAlign = "left";
 
   context.restore();

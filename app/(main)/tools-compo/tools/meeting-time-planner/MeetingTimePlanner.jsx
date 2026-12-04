@@ -127,7 +127,9 @@ function Segmented({ label, value, options, onChange }) {
       </span>
       <div
         className="grid gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800"
-        style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+        style={{
+          gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
+        }}
       >
         {options.map((option) => (
           <button
@@ -153,7 +155,9 @@ function Toggle({ label, description, checked, onChange }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
       <div>
-        <div className="text-xs font-bold text-slate-800 dark:text-slate-100">{label}</div>
+        <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+          {label}
+        </div>
         <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
           {description}
         </p>
@@ -197,8 +201,16 @@ function ScoreRing({ score, size = 74 }) {
   const dash = (score / 100) * circumference;
 
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }} aria-live="polite">
-      <svg viewBox="0 0 64 64" className="-rotate-90" style={{ width: size, height: size }}>
+    <div
+      className="relative shrink-0"
+      style={{ width: size, height: size }}
+      aria-live="polite"
+    >
+      <svg
+        viewBox="0 0 64 64"
+        className="-rotate-90"
+        style={{ width: size, height: size }}
+      >
         <circle
           cx="32"
           cy="32"
@@ -218,9 +230,13 @@ function ScoreRing({ score, size = 74 }) {
           className={stroke}
         />
       </svg>
-      <div className={`absolute inset-0 flex flex-col items-center justify-center ${text}`}>
+      <div
+        className={`absolute inset-0 flex flex-col items-center justify-center ${text}`}
+      >
         <span className="text-lg font-black leading-none">{score}</span>
-        <span className="text-[8px] font-bold uppercase tracking-wider">score</span>
+        <span className="text-[8px] font-bold uppercase tracking-wider">
+          score
+        </span>
       </div>
     </div>
   );
@@ -247,9 +263,7 @@ function TimeZoneSelect({ value, onChange, label, zones }) {
       aria-label={label}
       className={fieldClass(false, "text-[12px] sm:text-xs")}
     >
-      {missing && (
-        <option value={value}>{getTimeZoneLabel(value)}</option>
-      )}
+      {missing && <option value={value}>{getTimeZoneLabel(value)}</option>}
       {zones.map((zone) => (
         <option key={zone.timezone} value={zone.timezone}>
           {zone.label}
@@ -261,7 +275,8 @@ function TimeZoneSelect({ value, onChange, label, zones }) {
 
 function ParticipantTimeline({ participant, timeFormat }) {
   const workStartPct = (participant.workStart / 1440) * 100;
-  const workWidthPct = ((participant.workEnd - participant.workStart) / 1440) * 100;
+  const workWidthPct =
+    ((participant.workEnd - participant.workStart) / 1440) * 100;
   const markerPct = (participant.parts.minutesOfDay / 1440) * 100;
   const dayLabel =
     participant.dayOffset === 1
@@ -394,10 +409,14 @@ export default function MeetingTimePlanner() {
 
   const addParticipant = (name = "", timezone = "") => {
     if (participants.length >= MAX_PARTICIPANTS) {
-      toast.error(`This planner supports up to ${MAX_PARTICIPANTS} participants.`);
+      toast.error(
+        `This planner supports up to ${MAX_PARTICIPANTS} participants.`,
+      );
       return;
     }
-    const used = new Set(participants.map((participant) => participant.timezone));
+    const used = new Set(
+      participants.map((participant) => participant.timezone),
+    );
     const nextZone =
       timezone ||
       zones.find((zone) => !used.has(zone.timezone))?.timezone ||
@@ -406,7 +425,8 @@ export default function MeetingTimePlanner() {
       id: `participant-${Date.now()}-${participants.length}`,
       name: name || `Guest ${participants.length + 1}`,
       timezone: nextZone,
-      color: PARTICIPANT_COLORS[participants.length % PARTICIPANT_COLORS.length],
+      color:
+        PARTICIPANT_COLORS[participants.length % PARTICIPANT_COLORS.length],
     };
     setParticipants((current) => [...current, participant]);
     toast.success(`${participant.name} added.`);
@@ -414,7 +434,9 @@ export default function MeetingTimePlanner() {
 
   const addLocalParticipant = () => {
     const zone = getLocalTimeZone();
-    const existing = participants.find((participant) => participant.timezone === zone);
+    const existing = participants.find(
+      (participant) => participant.timezone === zone,
+    );
     if (existing) {
       toast.info(`${existing.name} already uses your local time zone.`);
       return;
@@ -472,7 +494,11 @@ export default function MeetingTimePlanner() {
 
   const copySummary = useCallback(async () => {
     if (!selected) return;
-    const text = buildMeetingSummary({ slot: selected, settings, participants });
+    const text = buildMeetingSummary({
+      slot: selected,
+      settings,
+      participants,
+    });
     try {
       await navigator.clipboard.writeText(text);
       toast.success("Meeting summary copied.");
@@ -495,7 +521,10 @@ export default function MeetingTimePlanner() {
     try {
       const ics = buildMeetingIcs({ slot: selected, settings, participants });
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      downloadBlob(blob, `${safeFileName(title)}-${selected.organizer.iso}.ics`);
+      downloadBlob(
+        blob,
+        `${safeFileName(title)}-${selected.organizer.iso}.ics`,
+      );
       toast.success("Calendar invite downloaded.");
     } catch {
       toast.error("The calendar invite could not be created.");
@@ -509,84 +538,8 @@ export default function MeetingTimePlanner() {
 
   return (
     <ToolPageShell widthClassName="max-w-none">
-      <div className="mx-auto w-full space-y-7 pb-12 lg:w-11/12">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-800 via-emerald-700 to-cyan-700 p-6 text-white shadow-xl shadow-teal-500/15 sm:p-9">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0)",
-              backgroundSize: "22px 22px",
-            }}
-          />
-          <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-emerald-300/20 blur-3xl" />
-          <svg
-            className="pointer-events-none absolute right-8 top-8 hidden h-40 w-40 text-white/25 sm:block"
-            viewBox="0 0 160 160"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="1.5" />
-            <circle
-              cx="80"
-              cy="80"
-              r="57"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeDasharray="2 9"
-            />
-            <path
-              d="M80 80V38"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M80 80L114 97"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <circle cx="80" cy="80" r="4" fill="currentColor" />
-          </svg>
-          <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-emerald-50 backdrop-blur-sm">
-              <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-              Team scheduling studio
-            </span>
-            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              Meeting Time Planner
-            </h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-emerald-50/90 sm:text-base">
-              Find the least inconvenient hour for a team spread across the world.
-              Compare every slot against each person&apos;s working hours, see the
-              trade-offs in plain local time, and send a calendar invite without
-              uploading a single detail.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "Up to 8 participants",
-                "DST-aware",
-                "Work-hour scoring",
-                "Day-by-day map",
-                "ICS export",
-                "100% private",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-emerald-50 backdrop-blur-sm"
-                >
-                  <CheckCircle2 className="h-3 w-3 text-cyan-200" aria-hidden="true" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto w-full space-y-7">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Controls */}
           <div className="space-y-6 lg:col-span-7">
             <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
@@ -605,7 +558,8 @@ export default function MeetingTimePlanner() {
                   </div>
                 </div>
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                  {plan.dates?.length || 0} day{(plan.dates?.length || 0) === 1 ? "" : "s"} searched
+                  {plan.dates?.length || 0} day
+                  {(plan.dates?.length || 0) === 1 ? "" : "s"} searched
                 </span>
               </div>
 
@@ -714,7 +668,10 @@ export default function MeetingTimePlanner() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-[11px] text-slate-500 dark:bg-slate-800/40 dark:text-slate-400">
-                  <Clock3 className="h-3.5 w-3.5 text-teal-500" aria-hidden="true" />
+                  <Clock3
+                    className="h-3.5 w-3.5 text-teal-500"
+                    aria-hidden="true"
+                  />
                   <span>
                     Working window:{" "}
                     <strong className="text-slate-700 dark:text-slate-200">
@@ -736,7 +693,10 @@ export default function MeetingTimePlanner() {
                 <div>
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <Users className="h-4 w-4 text-teal-500" aria-hidden="true" />
+                      <Users
+                        className="h-4 w-4 text-teal-500"
+                        aria-hidden="true"
+                      />
                       <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
                         Participants ({participants.length}/{MAX_PARTICIPANTS})
                       </span>
@@ -817,16 +777,22 @@ export default function MeetingTimePlanner() {
                           <span>{getTimeZoneLabel(participant.timezone)}</span>
                           <span>·</span>
                           <span>
-                            {formatGmtOffset(offsetReference, participant.timezone)}
+                            {formatGmtOffset(
+                              offsetReference,
+                              participant.timezone,
+                            )}
                           </span>
                         </div>
                       </div>
                     ))}
                   </div>
                   <p className="mt-2 flex items-start gap-1.5 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
-                    <Info className="mt-0.5 h-3 w-3 shrink-0 text-teal-400" aria-hidden="true" />
-                    Every time is converted for the selected date, so daylight saving
-                    and half-hour offsets are handled automatically.
+                    <Info
+                      className="mt-0.5 h-3 w-3 shrink-0 text-teal-400"
+                      aria-hidden="true"
+                    />
+                    Every time is converted for the selected date, so daylight
+                    saving and half-hour offsets are handled automatically.
                   </p>
                 </div>
 
@@ -839,7 +805,10 @@ export default function MeetingTimePlanner() {
                     className="flex w-full items-center justify-between gap-2 bg-slate-50/80 px-4 py-3 text-left transition hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-800/70"
                   >
                     <span className="flex items-center gap-2 text-[13px] font-extrabold text-slate-800 dark:text-slate-100 sm:text-sm">
-                      <Sparkles className="h-4 w-4 text-teal-500" aria-hidden="true" />
+                      <Sparkles
+                        className="h-4 w-4 text-teal-500"
+                        aria-hidden="true"
+                      />
                       Advanced scheduling options
                     </span>
                     <ChevronDown
@@ -887,7 +856,9 @@ export default function MeetingTimePlanner() {
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {WEEKDAYS.map((day) => {
-                            const active = settings.workdays.includes(day.value);
+                            const active = settings.workdays.includes(
+                              day.value,
+                            );
                             return (
                               <button
                                 key={day.value}
@@ -938,7 +909,9 @@ export default function MeetingTimePlanner() {
                           label="Only perfect overlaps"
                           description="Hide every slot where someone is outside their working hours."
                           checked={settings.onlyWorkable}
-                          onChange={(value) => updateSettings({ onlyWorkable: value })}
+                          onChange={(value) =>
+                            updateSettings({ onlyWorkable: value })
+                          }
                         />
                         <Toggle
                           label="Prioritise organiser"
@@ -951,10 +924,17 @@ export default function MeetingTimePlanner() {
                       </div>
 
                       <p className="flex items-start gap-1.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-                        <Info className="mt-0.5 h-3 w-3 shrink-0 text-teal-400" aria-hidden="true" />
-                        {HORIZONS.find((horizon) => horizon.value === settings.horizon)?.hint}{" "}
-                        Weekend days are still shown when you search seven days, but they
-                        receive a penalty in the score.
+                        <Info
+                          className="mt-0.5 h-3 w-3 shrink-0 text-teal-400"
+                          aria-hidden="true"
+                        />
+                        {
+                          HORIZONS.find(
+                            (horizon) => horizon.value === settings.horizon,
+                          )?.hint
+                        }{" "}
+                        Weekend days are still shown when you search seven days,
+                        but they receive a penalty in the score.
                       </p>
 
                       <div className="flex justify-end">
@@ -1004,18 +984,23 @@ export default function MeetingTimePlanner() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <CalendarDays className="h-4 w-4 text-teal-500" aria-hidden="true" />
+                    <CalendarDays
+                      className="h-4 w-4 text-teal-500"
+                      aria-hidden="true"
+                    />
                     <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
                       Your day at a glance
                     </h2>
                   </div>
                   <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    {visibleDateLabel} · organiser time ({getTimeZoneCity(organizerZone)})
+                    {visibleDateLabel} · organiser time (
+                    {getTimeZoneCity(organizerZone)})
                   </p>
                 </div>
                 {selected && (
                   <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[10px] font-bold text-teal-700 dark:bg-teal-950/40 dark:text-teal-300">
-                    Selected {formatTime(selected.organizerMinutes, settings.timeFormat)}
+                    Selected{" "}
+                    {formatTime(selected.organizerMinutes, settings.timeFormat)}
                   </span>
                 )}
               </div>
@@ -1023,7 +1008,9 @@ export default function MeetingTimePlanner() {
               <div className="mt-4">
                 <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   <span>Hourly opportunities</span>
-                  <span className="text-slate-300 dark:text-slate-600">Tap a block</span>
+                  <span className="text-slate-300 dark:text-slate-600">
+                    Tap a block
+                  </span>
                 </div>
                 <div
                   className="grid gap-0.5"
@@ -1031,7 +1018,8 @@ export default function MeetingTimePlanner() {
                 >
                   {bestByHour.map((slot, hour) => {
                     const tone = slot ? getScoreTone(slot.score) : "slate";
-                    const active = selected && slot && selected.utcMs === slot.utcMs;
+                    const active =
+                      selected && slot && selected.utcMs === slot.utcMs;
                     return (
                       <button
                         key={hour}
@@ -1049,7 +1037,9 @@ export default function MeetingTimePlanner() {
                             : `${formatTime(hour * 60, settings.timeFormat)} · no slot`
                         }
                         className={`h-8 rounded-sm transition ${SCORE_CELL[tone]} ${
-                          active ? "ring-2 ring-slate-900 ring-offset-1 dark:ring-white dark:ring-offset-slate-900" : ""
+                          active
+                            ? "ring-2 ring-slate-900 ring-offset-1 dark:ring-white dark:ring-offset-slate-900"
+                            : ""
                         } disabled:cursor-not-allowed disabled:opacity-40`}
                       />
                     );
@@ -1064,7 +1054,8 @@ export default function MeetingTimePlanner() {
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-[9px] font-semibold text-slate-400">
                   <span className="flex items-center gap-1">
-                    <span className="h-2 w-2 rounded-sm bg-emerald-500" /> Excellent
+                    <span className="h-2 w-2 rounded-sm bg-emerald-500" />{" "}
+                    Excellent
                   </span>
                   <span className="flex items-center gap-1">
                     <span className="h-2 w-2 rounded-sm bg-teal-500" /> Good
@@ -1076,7 +1067,8 @@ export default function MeetingTimePlanner() {
                     <span className="h-2 w-2 rounded-sm bg-rose-400" /> Poor
                   </span>
                   <span className="ml-auto hidden items-center gap-1 sm:flex">
-                    <span className="h-2 w-4 rounded-sm bg-emerald-200 dark:bg-emerald-800" /> Work window
+                    <span className="h-2 w-4 rounded-sm bg-emerald-200 dark:bg-emerald-800" />{" "}
+                    Work window
                   </span>
                 </div>
               </div>
@@ -1099,9 +1091,12 @@ export default function MeetingTimePlanner() {
 
               {settings.onlyWorkable && visibleSlots.length === 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-[11px] text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
-                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  No slot puts everyone inside {allHoursLabel}. Turn off the perfect-overlap
-                  filter to compare the best compromises.
+                  <AlertTriangle
+                    className="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  No slot puts everyone inside {allHoursLabel}. Turn off the
+                  perfect-overlap filter to compare the best compromises.
                   <button
                     type="button"
                     onClick={() => updateSettings({ onlyWorkable: false })}
@@ -1120,7 +1115,10 @@ export default function MeetingTimePlanner() {
               <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800 sm:px-5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <Wand2 className="h-4 w-4 text-teal-500" aria-hidden="true" />
+                    <Wand2
+                      className="h-4 w-4 text-teal-500"
+                      aria-hidden="true"
+                    />
                     <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
                       Best time to meet
                     </h2>
@@ -1132,7 +1130,10 @@ export default function MeetingTimePlanner() {
               {error ? (
                 <div className="m-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-900/60 dark:bg-rose-950/20">
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" aria-hidden="true" />
+                    <AlertTriangle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-rose-500"
+                      aria-hidden="true"
+                    />
                     <div>
                       <p className="text-xs font-extrabold text-rose-700 dark:text-rose-300">
                         We need a little more information
@@ -1152,7 +1153,10 @@ export default function MeetingTimePlanner() {
                       </span>
                       <div className="mt-1 flex items-end gap-2">
                         <span className="text-4xl font-black tracking-tight text-slate-900 dark:text-white">
-                          {formatTime(selected.organizerMinutes, settings.timeFormat)}
+                          {formatTime(
+                            selected.organizerMinutes,
+                            settings.timeFormat,
+                          )}
                         </span>
                         <span className="pb-1 text-[11px] font-bold text-slate-400">
                           {selected.organizerOffset}
@@ -1171,7 +1175,8 @@ export default function MeetingTimePlanner() {
                         {selected.quality}
                       </span>
                       <span className="text-[10px] font-semibold text-slate-400">
-                        {selected.inHoursCount}/{selected.participants.length} in working hours
+                        {selected.inHoursCount}/{selected.participants.length}{" "}
+                        in working hours
                       </span>
                       <span className="text-[10px] text-slate-400">
                         {formatDuration(selected.durationMinutes)}
@@ -1229,7 +1234,10 @@ export default function MeetingTimePlanner() {
                           </div>
                           <div className="flex shrink-0 flex-col items-end gap-0.5">
                             <span className="text-[11px] font-extrabold text-slate-800 dark:text-slate-100">
-                              {formatTime(participant.parts.minutesOfDay, settings.timeFormat)}
+                              {formatTime(
+                                participant.parts.minutesOfDay,
+                                settings.timeFormat,
+                              )}
                             </span>
                             <div className="flex items-center gap-1">
                               {dayLabel && (
@@ -1248,8 +1256,9 @@ export default function MeetingTimePlanner() {
                   {!selected.allInHours && (
                     <div className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[10px] leading-relaxed text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
                       <strong>No perfect overlap.</strong> This slot keeps{" "}
-                      {selected.inHoursCount} of {selected.participants.length} people inside
-                      working hours. The ranking weighs the organiser most heavily by default.
+                      {selected.inHoursCount} of {selected.participants.length}{" "}
+                      people inside working hours. The ranking weighs the
+                      organiser most heavily by default.
                     </div>
                   )}
 
@@ -1273,19 +1282,25 @@ export default function MeetingTimePlanner() {
                   </div>
 
                   <p className="mt-2 flex items-start gap-1.5 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
-                    <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-500" aria-hidden="true" />
+                    <ShieldCheck
+                      className="mt-0.5 h-3 w-3 shrink-0 text-emerald-500"
+                      aria-hidden="true"
+                    />
                     Times are calculated locally. Nothing is uploaded or stored.
                   </p>
                 </div>
               ) : (
                 <div className="p-6 text-center">
-                  <Globe2 className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" aria-hidden="true" />
+                  <Globe2
+                    className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600"
+                    aria-hidden="true"
+                  />
                   <p className="mt-2 text-xs font-bold text-slate-600 dark:text-slate-300">
                     No slot fits the current filters
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Turn off the perfect-overlap filter or widen the working window to see
-                    the best compromises.
+                    Turn off the perfect-overlap filter or widen the working
+                    window to see the best compromises.
                   </p>
                   <button
                     type="button"
@@ -1308,7 +1323,8 @@ export default function MeetingTimePlanner() {
                   </h2>
                 </div>
                 <span className="text-[10px] font-bold text-slate-400">
-                  {visibleSlots.length} slot{visibleSlots.length === 1 ? "" : "s"}
+                  {visibleSlots.length} slot
+                  {visibleSlots.length === 1 ? "" : "s"}
                 </span>
               </div>
 
@@ -1330,7 +1346,10 @@ export default function MeetingTimePlanner() {
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex flex-wrap items-baseline gap-x-1.5">
                           <span className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                            {formatTime(slot.organizerMinutes, settings.timeFormat)}
+                            {formatTime(
+                              slot.organizerMinutes,
+                              settings.timeFormat,
+                            )}
                           </span>
                           <span className="text-[10px] text-slate-400">
                             {formatDateShort(slot.organizer)}
@@ -1349,7 +1368,10 @@ export default function MeetingTimePlanner() {
                         </span>
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-semibold text-slate-400">
-                        <span>{slot.inHoursCount}/{slot.participants.length} in working hours</span>
+                        <span>
+                          {slot.inHoursCount}/{slot.participants.length} in
+                          working hours
+                        </span>
                         <span>·</span>
                         <span>{slot.quality}</span>
                         {slot.dateShifts > 0 && (
@@ -1379,16 +1401,20 @@ export default function MeetingTimePlanner() {
                 })}
                 {visibleSlots.length === 0 && !error && (
                   <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-3 text-[11px] leading-relaxed text-slate-500 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-400">
-                    No slots to rank yet. Widen the working hours or turn off the
-                    perfect-overlap filter.
+                    No slots to rank yet. Widen the working hours or turn off
+                    the perfect-overlap filter.
                   </p>
                 )}
               </div>
 
               <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
-                <Info className="mt-0.5 h-3 w-3 shrink-0 text-teal-400" aria-hidden="true" />
-                Scores combine working-hour penalties, night hours, weekends and date
-                shifts. A high score is a planning aid, not a guarantee of attendance.
+                <Info
+                  className="mt-0.5 h-3 w-3 shrink-0 text-teal-400"
+                  aria-hidden="true"
+                />
+                Scores combine working-hour penalties, night hours, weekends and
+                date shifts. A high score is a planning aid, not a guarantee of
+                attendance.
               </p>
             </section>
           </div>
@@ -1459,9 +1485,9 @@ export default function MeetingTimePlanner() {
             })}
           </div>
           <p className="mt-4 border-t border-slate-100 pt-3 text-[10px] leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">
-            <strong>Tip:</strong> time-zone rules come from your browser&apos;s IANA
-            database. Governments occasionally change them, so confirm unusual zones
-            before sending a critical invitation.
+            <strong>Tip:</strong> time-zone rules come from your browser&apos;s
+            IANA database. Governments occasionally change them, so confirm
+            unusual zones before sending a critical invitation.
           </p>
         </section>
 

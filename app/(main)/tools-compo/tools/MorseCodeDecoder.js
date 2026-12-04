@@ -20,24 +20,65 @@ import ToolPageShell from "../ToolPageShell";
 
 // ─── Morse Code Dictionary ────────────────────────────────────────────────────
 const MORSE_MAP = {
-  A: ".-",    B: "-...",  C: "-.-.",  D: "-..",   E: ".",
-  F: "..-.",  G: "--.",   H: "....",  I: "..",    J: ".---",
-  K: "-.-",   L: ".-..",  M: "--",    N: "-.",    O: "---",
-  P: ".--.",  Q: "--.-",  R: ".-.",   S: "...",   T: "-",
-  U: "..-",   V: "...-",  W: ".--",   X: "-..-",  Y: "-.--",
+  A: ".-",
+  B: "-...",
+  C: "-.-.",
+  D: "-..",
+  E: ".",
+  F: "..-.",
+  G: "--.",
+  H: "....",
+  I: "..",
+  J: ".---",
+  K: "-.-",
+  L: ".-..",
+  M: "--",
+  N: "-.",
+  O: "---",
+  P: ".--.",
+  Q: "--.-",
+  R: ".-.",
+  S: "...",
+  T: "-",
+  U: "..-",
+  V: "...-",
+  W: ".--",
+  X: "-..-",
+  Y: "-.--",
   Z: "--..",
-  "0": "-----", "1": ".----", "2": "..---", "3": "...--",
-  "4": "....-", "5": ".....", "6": "-....", "7": "--...",
-  "8": "---..", "9": "----.",
-  ".": ".-.-.-", ",": "--..--", "?": "..--..", "'": ".----.",
-  "!": "-.-.--", "/": "-..-.",  "(": "-.--.",  ")": "-.--.-",
-  "&": ".-...",  ":": "---...",  ";": "-.-.-.",  "=": "-...-",
-  "+": ".-.-.",  "-": "-....-",  "_": "..--.-",  '"': ".-..-.",
-  "$": "...-..-","@": ".--.-.",  " ": "/",
+  0: "-----",
+  1: ".----",
+  2: "..---",
+  3: "...--",
+  4: "....-",
+  5: ".....",
+  6: "-....",
+  7: "--...",
+  8: "---..",
+  9: "----.",
+  ".": ".-.-.-",
+  ",": "--..--",
+  "?": "..--..",
+  "'": ".----.",
+  "!": "-.-.--",
+  "/": "-..-.",
+  "(": "-.--.",
+  ")": "-.--.-",
+  "&": ".-...",
+  ":": "---...",
+  ";": "-.-.-.",
+  "=": "-...-",
+  "+": ".-.-.",
+  "-": "-....-",
+  _: "..--.-",
+  '"': ".-..-.",
+  $: "...-..-",
+  "@": ".--.-.",
+  " ": "/",
 };
 
 const REVERSE_MORSE = Object.fromEntries(
-  Object.entries(MORSE_MAP).map(([k, v]) => [v, k])
+  Object.entries(MORSE_MAP).map(([k, v]) => [v, k]),
 );
 
 // ─── Translation helpers ──────────────────────────────────────────────────────
@@ -54,7 +95,7 @@ function textToMorse(text) {
 function morseToText(morse) {
   return morse
     .trim()
-    .split("   ")                       // triple-space = word gap
+    .split("   ") // triple-space = word gap
     .map((word) =>
       word
         .split(" ")
@@ -62,7 +103,7 @@ function morseToText(morse) {
           if (sym === "/") return " ";
           return REVERSE_MORSE[sym] || "?";
         })
-        .join("")
+        .join(""),
     )
     .join(" ");
 }
@@ -73,11 +114,11 @@ function playMorseAudio(morseString, wpm, frequency, onEnd) {
   if (!AudioCtx) return null;
 
   const ctx = new AudioCtx();
-  const dotDuration = 1.2 / wpm;   // seconds
+  const dotDuration = 1.2 / wpm; // seconds
   const dashDuration = dotDuration * 3;
-  const gapSymbol  = dotDuration;
-  const gapLetter  = dotDuration * 3;
-  const gapWord    = dotDuration * 7;
+  const gapSymbol = dotDuration;
+  const gapLetter = dotDuration * 3;
+  const gapWord = dotDuration * 7;
 
   let time = ctx.currentTime + 0.05;
 
@@ -164,7 +205,9 @@ export default function MorseCodeDecoder() {
   const stopAudio = useCallback(() => {
     if (audioRef.current) {
       clearTimeout(audioRef.current.timer);
-      try { audioRef.current.ctx.close(); } catch (_) {}
+      try {
+        audioRef.current.ctx.close();
+      } catch (_) {}
       audioRef.current = null;
     }
     setIsPlaying(false);
@@ -178,7 +221,10 @@ export default function MorseCodeDecoder() {
   }, [mode, outputText, stopAudio]);
 
   const handlePlay = () => {
-    if (isPlaying) { stopAudio(); return; }
+    if (isPlaying) {
+      stopAudio();
+      return;
+    }
     const morse = mode === "encode" ? outputText : inputText;
     if (!morse.trim()) return;
     setIsPlaying(true);
@@ -223,29 +269,15 @@ export default function MorseCodeDecoder() {
 
   return (
     <ToolPageShell>
-      {/* ── Header ── */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-sm font-semibold tracking-wider text-brandColor uppercase bg-brandColor/10 rounded-full">
-          <Radio size={14} />
-          Morse Code
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
-          Morse Code{" "}
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-brandColor to-purple-400">
-            Decoder & Encoder
-          </span>
-        </h1>
-        <p className="mt-3 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Instantly translate text to Morse code or decode Morse signals back to
-          readable text — with real-time audio playback.
-        </p>
-      </div>
-
       {/* ── Mode Switcher ── */}
       <div className="flex justify-center mb-8">
         <div className="inline-flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
           <button
-            onClick={() => { stopAudio(); setMode("encode"); setInputText(""); }}
+            onClick={() => {
+              stopAudio();
+              setMode("encode");
+              setInputText("");
+            }}
             className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
               mode === "encode"
                 ? "bg-brandColor text-white shadow-md"
@@ -255,7 +287,11 @@ export default function MorseCodeDecoder() {
             Text → Morse
           </button>
           <button
-            onClick={() => { stopAudio(); setMode("decode"); setInputText(""); }}
+            onClick={() => {
+              stopAudio();
+              setMode("decode");
+              setInputText("");
+            }}
             className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
               mode === "decode"
                 ? "bg-brandColor text-white shadow-md"
@@ -301,8 +337,7 @@ export default function MorseCodeDecoder() {
         </div>
 
         {/* Swap Button (center, hidden on mobile) */}
-        <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-        </div>
+        <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"></div>
 
         {/* Output */}
         <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
@@ -331,7 +366,11 @@ export default function MorseCodeDecoder() {
               title="Copy output"
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
-              {copied ? <Check size={13} className="text-green-500" /> : <Copy size={13} />}
+              {copied ? (
+                <Check size={13} className="text-green-500" />
+              ) : (
+                <Copy size={13} />
+              )}
               {copied ? "Copied!" : "Copy"}
             </button>
             <button
@@ -364,8 +403,12 @@ export default function MorseCodeDecoder() {
           {/* WPM */}
           <div className="flex items-center gap-2">
             <Zap size={14} className="text-brandColor" />
-            <label htmlFor="wpm-slider" className="text-xs font-medium text-gray-600 dark:text-gray-400 whitespace-nowrap">
-              Speed: <span className="text-brandColor font-bold">{wpm} WPM</span>
+            <label
+              htmlFor="wpm-slider"
+              className="text-xs font-medium text-gray-600 dark:text-gray-400 whitespace-nowrap"
+            >
+              Speed:{" "}
+              <span className="text-brandColor font-bold">{wpm} WPM</span>
             </label>
             <input
               id="wpm-slider"
@@ -381,8 +424,12 @@ export default function MorseCodeDecoder() {
           {/* Frequency */}
           <div className="flex items-center gap-2">
             <Volume2 size={14} className="text-brandColor" />
-            <label htmlFor="freq-slider" className="text-xs font-medium text-gray-600 dark:text-gray-400 whitespace-nowrap">
-              Tone: <span className="text-brandColor font-bold">{frequency} Hz</span>
+            <label
+              htmlFor="freq-slider"
+              className="text-xs font-medium text-gray-600 dark:text-gray-400 whitespace-nowrap"
+            >
+              Tone:{" "}
+              <span className="text-brandColor font-bold">{frequency} Hz</span>
             </label>
             <input
               id="freq-slider"
@@ -423,12 +470,19 @@ export default function MorseCodeDecoder() {
       {/* ── Morse Dot/Dash Visual ── */}
       {outputText && mode === "encode" && (
         <div className="mb-6 p-5 bg-gray-950 dark:bg-black rounded-2xl border border-gray-800 overflow-x-auto">
-          <p className="text-xs text-gray-500 mb-3 font-mono uppercase tracking-widest">Visual signal</p>
+          <p className="text-xs text-gray-500 mb-3 font-mono uppercase tracking-widest">
+            Visual signal
+          </p>
           <div className="flex flex-wrap gap-1 items-center">
             {outputText.split(" ").map((token, i) => {
               if (token === "/") {
                 return (
-                  <span key={i} className="mx-2 text-gray-600 text-xs font-mono">│</span>
+                  <span
+                    key={i}
+                    className="mx-2 text-gray-600 text-xs font-mono"
+                  >
+                    │
+                  </span>
                 );
               }
               return (
@@ -458,7 +512,13 @@ export default function MorseCodeDecoder() {
         >
           <BookOpen size={15} className="text-brandColor" />
           Morse Code Reference Chart
-          <span className="ml-auto">{showReference ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</span>
+          <span className="ml-auto">
+            {showReference ? (
+              <ChevronUp size={15} />
+            ) : (
+              <ChevronDown size={15} />
+            )}
+          </span>
         </button>
 
         {showReference && (
@@ -481,30 +541,36 @@ export default function MorseCodeDecoder() {
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
-              {REFERENCE_GROUPS.find((g) => g.label === activeGroup)?.items.map(([char, code]) => (
-                <button
-                  key={char}
-                  onClick={() => {
-                    if (mode === "encode") {
-                      setInputText((prev) => prev + (char === " " ? " " : char.toLowerCase()));
-                    }
-                  }}
-                  title={mode === "encode" ? `Click to insert "${char}"` : ""}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-brandColor/50 hover:bg-brandColor/5 transition-all cursor-pointer group"
-                >
-                  <span className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-brandColor transition-colors">
-                    {char}
-                  </span>
-                  <span className="text-xs font-mono text-brandColor mt-0.5 tracking-wider">
-                    {code}
-                  </span>
-                </button>
-              ))}
+              {REFERENCE_GROUPS.find((g) => g.label === activeGroup)?.items.map(
+                ([char, code]) => (
+                  <button
+                    key={char}
+                    onClick={() => {
+                      if (mode === "encode") {
+                        setInputText(
+                          (prev) =>
+                            prev + (char === " " ? " " : char.toLowerCase()),
+                        );
+                      }
+                    }}
+                    title={mode === "encode" ? `Click to insert "${char}"` : ""}
+                    className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-brandColor/50 hover:bg-brandColor/5 transition-all cursor-pointer group"
+                  >
+                    <span className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-brandColor transition-colors">
+                      {char}
+                    </span>
+                    <span className="text-xs font-mono text-brandColor mt-0.5 tracking-wider">
+                      {code}
+                    </span>
+                  </button>
+                ),
+              )}
             </div>
 
             {mode === "encode" && (
               <p className="mt-4 flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-500">
-                <Info size={12} /> Click any character card to insert it into your input.
+                <Info size={12} /> Click any character card to insert it into
+                your input.
               </p>
             )}
           </div>
@@ -514,16 +580,29 @@ export default function MorseCodeDecoder() {
       {/* ── Info Tips ── */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
-          { title: "Word Separator", desc: "Use   /   (with spaces) to separate words when entering Morse code." },
-          { title: "Letter Separator", desc: "Leave a single space between Morse symbols of different letters." },
-          { title: "Audio Playback", desc: "Adjust speed (WPM) and tone frequency, then hit Play to hear the Morse signal." },
+          {
+            title: "Word Separator",
+            desc: "Use   /   (with spaces) to separate words when entering Morse code.",
+          },
+          {
+            title: "Letter Separator",
+            desc: "Leave a single space between Morse symbols of different letters.",
+          },
+          {
+            title: "Audio Playback",
+            desc: "Adjust speed (WPM) and tone frequency, then hit Play to hear the Morse signal.",
+          },
         ].map((tip) => (
           <div
             key={tip.title}
             className="p-4 bg-brandColor/5 border border-brandColor/15 rounded-xl"
           >
-            <p className="text-xs font-bold text-brandColor mb-1">{tip.title}</p>
-            <p className="text-xs text-gray-600 dark:text-gray-400">{tip.desc}</p>
+            <p className="text-xs font-bold text-brandColor mb-1">
+              {tip.title}
+            </p>
+            <p className="text-xs text-gray-600 dark:text-gray-400">
+              {tip.desc}
+            </p>
           </div>
         ))}
       </div>

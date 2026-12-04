@@ -37,13 +37,6 @@ function rgbToHex(r, g, b) {
   );
 }
 
-function hexToRgb(hex) {
-  const m = hex.replace("#", "").match(/.{2}/g);
-  return m
-    ? { r: parseInt(m[0], 16), g: parseInt(m[1], 16), b: parseInt(m[2], 16) }
-    : null;
-}
-
 function rgbToHsl(r, g, b) {
   r /= 255;
   g /= 255;
@@ -545,26 +538,7 @@ export default function ColorPaletteExtractor() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl overflow-x-hidden">
-      <div className="pb-8 px-3 sm:px-6 space-y-6 sm:space-y-8">
-        {/* ── Hero Header ── */}
-        <div className="text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-4">
-            <Palette size={15} />
-            Color Palette Extractor
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
-            Extract Beautiful Palettes{" "}
-            <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent">
-              from Any Image
-            </span>
-          </h1>
-          <p className="mt-4 text-gray-500 dark:text-gray-400 text-base sm:text-lg leading-relaxed">
-            Upload a photo and instantly extract dominant colours, pick pixels
-            by clicking, and export your palette in JSON, CSS, or Tailwind
-            format — all in your browser. No uploads. No server.
-          </p>
-        </div>
-
+      <div className="pb-8 space-y-6 sm:space-y-8">
         {/* ── Upload Zone ── */}
         {!imageSrc && (
           <div

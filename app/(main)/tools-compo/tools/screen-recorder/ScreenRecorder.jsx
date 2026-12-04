@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -107,11 +113,16 @@ export default function ScreenRecorder() {
     const timer = window.setTimeout(() => {
       const supported =
         typeof MediaRecorder !== "undefined"
-          ? MIME_CANDIDATES.filter((candidate) => MediaRecorder.isTypeSupported(candidate.value))
+          ? MIME_CANDIDATES.filter((candidate) =>
+              MediaRecorder.isTypeSupported(candidate.value),
+            )
           : [];
       let savedSettings = null;
       try {
-        const raw = typeof window !== "undefined" ? window.localStorage.getItem(RECORDER_STORAGE_KEY) : null;
+        const raw =
+          typeof window !== "undefined"
+            ? window.localStorage.getItem(RECORDER_STORAGE_KEY)
+            : null;
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved.settings) savedSettings = saved.settings;
@@ -122,7 +133,10 @@ export default function ScreenRecorder() {
       setSupportedMimes(supported.map((candidate) => candidate.value));
       setSettings((current) => {
         const merged = { ...current, ...(savedSettings || {}) };
-        if (supported.length && !supported.some((candidate) => candidate.value === merged.mime)) {
+        if (
+          supported.length &&
+          !supported.some((candidate) => candidate.value === merged.mime)
+        ) {
           merged.mime = supported[0].value;
         }
         return merged;
@@ -135,7 +149,10 @@ export default function ScreenRecorder() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      window.localStorage.setItem(RECORDER_STORAGE_KEY, JSON.stringify({ settings }));
+      window.localStorage.setItem(
+        RECORDER_STORAGE_KEY,
+        JSON.stringify({ settings }),
+      );
     } catch {
       // Storage can be unavailable in private windows.
     }
@@ -200,12 +217,18 @@ export default function ScreenRecorder() {
   );
 
   const availableMimes = useMemo(
-    () => MIME_CANDIDATES.filter((candidate) => supportedMimes.includes(candidate.value)),
+    () =>
+      MIME_CANDIDATES.filter((candidate) =>
+        supportedMimes.includes(candidate.value),
+      ),
     [supportedMimes],
   );
 
   const resolutionInfo = useMemo(
-    () => RESOLUTIONS.find((item) => String(item.value) === String(settings.resolution)) || RESOLUTIONS[0],
+    () =>
+      RESOLUTIONS.find(
+        (item) => String(item.value) === String(settings.resolution),
+      ) || RESOLUTIONS[0],
     [settings.resolution],
   );
 
@@ -216,9 +239,13 @@ export default function ScreenRecorder() {
 
   const isRecording = status === "recording";
   const isPaused = status === "paused";
-  const isBusy = status === "requesting" || status === "countdown" || status === "processing";
+  const isBusy =
+    status === "requesting" ||
+    status === "countdown" ||
+    status === "processing";
 
-  const updateSetting = (patch) => setSettings((current) => ({ ...current, ...patch }));
+  const updateSetting = (patch) =>
+    setSettings((current) => ({ ...current, ...patch }));
 
   const startElapsedTimer = () => {
     window.clearInterval(elapsedTimerRef.current);
@@ -229,167 +256,233 @@ export default function ScreenRecorder() {
     setElapsed(0);
     elapsedTimerRef.current = window.setInterval(() => {
       const now = Date.now();
-      const pausedFor = pausedTotalRef.current + (pausedAtRef.current ? now - pausedAtRef.current : 0);
+      const pausedFor =
+        pausedTotalRef.current +
+        (pausedAtRef.current ? now - pausedAtRef.current : 0);
       const next = Math.max(0, now - startedAtRef.current - pausedFor);
       elapsedRef.current = next;
       setElapsed(next);
     }, 200);
   };
 
-  const mixAudio = useCallback((display, mic) => {
-    const displayAudio = display.getAudioTracks();
-    const micAudio = mic?.getAudioTracks() || [];
-    if (!displayAudio.length && !micAudio.length) return new MediaStream();
+  const mixAudio = useCallback(
+    (display, mic) => {
+      const displayAudio = display.getAudioTracks();
+      const micAudio = mic?.getAudioTracks() || [];
+      if (!displayAudio.length && !micAudio.length) return new MediaStream();
 
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) {
-      return new MediaStream([...displayAudio, ...micAudio]);
-    }
-    const context = new AudioCtx();
-    audioContextRef.current = context;
-    const destination = context.createMediaStreamDestination();
-
-    if (displayAudio.length) {
-      const source = context.createMediaStreamSource(new MediaStream(displayAudio));
-      source.connect(destination);
-    }
-    if (micAudio.length) {
-      const source = context.createMediaStreamSource(new MediaStream(micAudio));
-      const gain = context.createGain();
-      gain.gain.value = Math.max(0, Math.min(2, (Number(settings.micGain) || 100) / 100));
-      source.connect(gain);
-      gain.connect(destination);
-
-      const analyser = context.createAnalyser();
-      analyser.fftSize = 512;
-      gain.connect(analyser);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      const tick = () => {
-        if (!audioContextRef.current) return;
-        analyser.getByteFrequencyData(data);
-        const average = data.reduce((sum, value) => sum + value, 0) / data.length;
-        setMicLevel(Math.min(100, Math.round((average / 255) * 180)));
-        window.requestAnimationFrame(tick);
-      };
-      tick();
-    }
-    return destination.stream;
-  }, [settings.micGain]);
-
-  const startCanvasCompositing = useCallback((display) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const sourceTrack = display.getVideoTracks()[0];
-    const trackSettings = sourceTrack?.getSettings?.() || {};
-    const targetWidth =
-      resolutionInfo.width > 0 ? resolutionInfo.width : Math.max(640, Number(trackSettings.width) || 1280);
-    const targetHeight =
-      resolutionInfo.height > 0 ? resolutionInfo.height : Math.max(360, Number(trackSettings.height) || 720);
-
-    canvas.width = targetWidth;
-    canvas.height = targetHeight;
-    const context = canvas.getContext("2d");
-
-    const draw = () => {
-      if (!canvasRef.current || !context) return;
-      const screen = screenVideoRef.current;
-      const camera = webcamVideoRef.current;
-      context.fillStyle = "#0f172a";
-      context.fillRect(0, 0, targetWidth, targetHeight);
-
-      if (screen && screen.readyState >= 2) {
-        const ratio = Math.min(targetWidth / screen.videoWidth, targetHeight / screen.videoHeight);
-        const width = screen.videoWidth * ratio;
-        const height = screen.videoHeight * ratio;
-        context.drawImage(screen, (targetWidth - width) / 2, (targetHeight - height) / 2, width, height);
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        return new MediaStream([...displayAudio, ...micAudio]);
       }
+      const context = new AudioCtx();
+      audioContextRef.current = context;
+      const destination = context.createMediaStreamDestination();
 
-      if (camera && camera.readyState >= 2 && settings.webcam) {
-        const bubble = Math.round((Math.min(targetWidth, targetHeight) * Number(settings.webcamSize)) / 100);
-        const margin = Math.round(bubble * 0.16);
-        const x = settings.webcamPosition.includes("left") ? margin : targetWidth - bubble - margin;
-        const y = settings.webcamPosition.includes("top") ? margin : targetHeight - bubble - margin;
+      if (displayAudio.length) {
+        const source = context.createMediaStreamSource(
+          new MediaStream(displayAudio),
+        );
+        source.connect(destination);
+      }
+      if (micAudio.length) {
+        const source = context.createMediaStreamSource(
+          new MediaStream(micAudio),
+        );
+        const gain = context.createGain();
+        gain.gain.value = Math.max(
+          0,
+          Math.min(2, (Number(settings.micGain) || 100) / 100),
+        );
+        source.connect(gain);
+        gain.connect(destination);
 
-        context.save();
-        context.beginPath();
-        context.arc(x + bubble / 2, y + bubble / 2, bubble / 2, 0, Math.PI * 2);
-        context.closePath();
-        context.clip();
-        if (settings.webcamMirror) {
-          context.translate(x + bubble, y);
-          context.scale(-1, 1);
-          context.drawImage(camera, 0, 0, bubble, bubble);
-        } else {
-          context.drawImage(camera, x, y, bubble, bubble);
+        const analyser = context.createAnalyser();
+        analyser.fftSize = 512;
+        gain.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          if (!audioContextRef.current) return;
+          analyser.getByteFrequencyData(data);
+          const average =
+            data.reduce((sum, value) => sum + value, 0) / data.length;
+          setMicLevel(Math.min(100, Math.round((average / 255) * 180)));
+          window.requestAnimationFrame(tick);
+        };
+        tick();
+      }
+      return destination.stream;
+    },
+    [settings.micGain],
+  );
+
+  const startCanvasCompositing = useCallback(
+    (display) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return null;
+      const sourceTrack = display.getVideoTracks()[0];
+      const trackSettings = sourceTrack?.getSettings?.() || {};
+      const targetWidth =
+        resolutionInfo.width > 0
+          ? resolutionInfo.width
+          : Math.max(640, Number(trackSettings.width) || 1280);
+      const targetHeight =
+        resolutionInfo.height > 0
+          ? resolutionInfo.height
+          : Math.max(360, Number(trackSettings.height) || 720);
+
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      const context = canvas.getContext("2d");
+
+      const draw = () => {
+        if (!canvasRef.current || !context) return;
+        const screen = screenVideoRef.current;
+        const camera = webcamVideoRef.current;
+        context.fillStyle = "#0f172a";
+        context.fillRect(0, 0, targetWidth, targetHeight);
+
+        if (screen && screen.readyState >= 2) {
+          const ratio = Math.min(
+            targetWidth / screen.videoWidth,
+            targetHeight / screen.videoHeight,
+          );
+          const width = screen.videoWidth * ratio;
+          const height = screen.videoHeight * ratio;
+          context.drawImage(
+            screen,
+            (targetWidth - width) / 2,
+            (targetHeight - height) / 2,
+            width,
+            height,
+          );
         }
-        context.restore();
 
-        context.beginPath();
-        context.arc(x + bubble / 2, y + bubble / 2, bubble / 2, 0, Math.PI * 2);
-        context.lineWidth = Math.max(3, bubble * 0.03);
-        context.strokeStyle = "rgba(255,255,255,0.85)";
-        context.stroke();
-      }
+        if (camera && camera.readyState >= 2 && settings.webcam) {
+          const bubble = Math.round(
+            (Math.min(targetWidth, targetHeight) *
+              Number(settings.webcamSize)) /
+              100,
+          );
+          const margin = Math.round(bubble * 0.16);
+          const x = settings.webcamPosition.includes("left")
+            ? margin
+            : targetWidth - bubble - margin;
+          const y = settings.webcamPosition.includes("top")
+            ? margin
+            : targetHeight - bubble - margin;
 
-      if (settings.showClock) {
-        const now = new Date();
-        const text = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        context.font = `700 ${Math.max(16, Math.round(targetWidth * 0.022))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-        const padding = Math.round(targetWidth * 0.012);
-        const metrics = context.measureText(text);
-        const boxWidth = metrics.width + padding * 2;
-        const boxHeight = Math.max(32, Math.round(targetWidth * 0.04));
-        context.fillStyle = "rgba(15,23,42,0.72)";
-        context.beginPath();
-        context.roundRect(
-          targetWidth - boxWidth - padding,
-          padding,
-          boxWidth,
-          boxHeight,
-          Math.round(boxHeight * 0.28),
-        );
-        context.fill();
-        context.fillStyle = "#ffffff";
-        context.textBaseline = "middle";
-        context.fillText(text, targetWidth - boxWidth - padding + padding, padding + boxHeight / 2);
-      }
+          context.save();
+          context.beginPath();
+          context.arc(
+            x + bubble / 2,
+            y + bubble / 2,
+            bubble / 2,
+            0,
+            Math.PI * 2,
+          );
+          context.closePath();
+          context.clip();
+          if (settings.webcamMirror) {
+            context.translate(x + bubble, y);
+            context.scale(-1, 1);
+            context.drawImage(camera, 0, 0, bubble, bubble);
+          } else {
+            context.drawImage(camera, x, y, bubble, bubble);
+          }
+          context.restore();
 
-      if (settings.showWatermark) {
-        const text = "Toolstrek";
-        context.font = `800 ${Math.max(14, Math.round(targetWidth * 0.018))}px system-ui, sans-serif`;
-        const padding = Math.round(targetWidth * 0.012);
-        context.fillStyle = "rgba(15,23,42,0.6)";
-        const metrics = context.measureText(text);
-        context.beginPath();
-        context.roundRect(
-          padding,
-          targetHeight - Math.round(targetWidth * 0.04) - padding,
-          metrics.width + padding * 2,
-          Math.max(28, Math.round(targetWidth * 0.036)),
-          Math.round(targetWidth * 0.01),
-        );
-        context.fill();
-        context.fillStyle = "rgba(255,255,255,0.92)";
-        context.textBaseline = "middle";
-        context.fillText(text, padding * 2, targetHeight - Math.round(targetWidth * 0.04) - padding + Math.round(targetWidth * 0.018));
-      }
+          context.beginPath();
+          context.arc(
+            x + bubble / 2,
+            y + bubble / 2,
+            bubble / 2,
+            0,
+            Math.PI * 2,
+          );
+          context.lineWidth = Math.max(3, bubble * 0.03);
+          context.strokeStyle = "rgba(255,255,255,0.85)";
+          context.stroke();
+        }
+
+        if (settings.showClock) {
+          const now = new Date();
+          const text = now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          });
+          context.font = `700 ${Math.max(16, Math.round(targetWidth * 0.022))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          const padding = Math.round(targetWidth * 0.012);
+          const metrics = context.measureText(text);
+          const boxWidth = metrics.width + padding * 2;
+          const boxHeight = Math.max(32, Math.round(targetWidth * 0.04));
+          context.fillStyle = "rgba(15,23,42,0.72)";
+          context.beginPath();
+          context.roundRect(
+            targetWidth - boxWidth - padding,
+            padding,
+            boxWidth,
+            boxHeight,
+            Math.round(boxHeight * 0.28),
+          );
+          context.fill();
+          context.fillStyle = "#ffffff";
+          context.textBaseline = "middle";
+          context.fillText(
+            text,
+            targetWidth - boxWidth - padding + padding,
+            padding + boxHeight / 2,
+          );
+        }
+
+        if (settings.showWatermark) {
+          const text = "Toolstrek";
+          context.font = `800 ${Math.max(14, Math.round(targetWidth * 0.018))}px system-ui, sans-serif`;
+          const padding = Math.round(targetWidth * 0.012);
+          context.fillStyle = "rgba(15,23,42,0.6)";
+          const metrics = context.measureText(text);
+          context.beginPath();
+          context.roundRect(
+            padding,
+            targetHeight - Math.round(targetWidth * 0.04) - padding,
+            metrics.width + padding * 2,
+            Math.max(28, Math.round(targetWidth * 0.036)),
+            Math.round(targetWidth * 0.01),
+          );
+          context.fill();
+          context.fillStyle = "rgba(255,255,255,0.92)";
+          context.textBaseline = "middle";
+          context.fillText(
+            text,
+            padding * 2,
+            targetHeight -
+              Math.round(targetWidth * 0.04) -
+              padding +
+              Math.round(targetWidth * 0.018),
+          );
+        }
+
+        drawFrameRef.current = requestAnimationFrame(draw);
+      };
 
       drawFrameRef.current = requestAnimationFrame(draw);
-    };
-
-    drawFrameRef.current = requestAnimationFrame(draw);
-    const canvasStream = canvas.captureStream(Math.max(1, Number(settings.fps) || 30));
-    return canvasStream.getVideoTracks()[0] || null;
-  }, [
-    resolutionInfo,
-    settings.fps,
-    settings.showClock,
-    settings.showWatermark,
-    settings.webcam,
-    settings.webcamMirror,
-    settings.webcamPosition,
-    settings.webcamSize,
-  ]);
+      const canvasStream = canvas.captureStream(
+        Math.max(1, Number(settings.fps) || 30),
+      );
+      return canvasStream.getVideoTracks()[0] || null;
+    },
+    [
+      resolutionInfo,
+      settings.fps,
+      settings.showClock,
+      settings.showWatermark,
+      settings.webcam,
+      settings.webcamMirror,
+      settings.webcamPosition,
+      settings.webcamSize,
+    ],
+  );
 
   const runCountdown = useCallback(
     () =>
@@ -416,34 +509,33 @@ export default function ScreenRecorder() {
     [settings.countdown],
   );
 
-  const finalizeRecording = useCallback(
-    (mime) => {
-      const blob = new Blob(chunksRef.current, { type: mime || "video/webm" });
-      chunksRef.current = [];
-      if (!blob.size) {
-        setStatus("idle");
-        setError("The recorder produced an empty file. Try a different format or browser.");
-        return;
-      }
-      const url = URL.createObjectURL(blob);
-      const extension = extensionForMime(mime);
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
-        name: `${buildFileName()}.${extension}`,
-        url,
-        size: blob.size,
-        duration: elapsedRef.current,
-        mime: mime || "video/webm",
-        createdAt: Date.now(),
-      };
-      setRecordings((current) => [entry, ...current]);
+  const finalizeRecording = useCallback((mime) => {
+    const blob = new Blob(chunksRef.current, { type: mime || "video/webm" });
+    chunksRef.current = [];
+    if (!blob.size) {
       setStatus("idle");
-      setElapsed(0);
-      setNotice("Recording ready. Preview or download it below.");
-      toast.success("Recording finished.");
-    },
-    [],
-  );
+      setError(
+        "The recorder produced an empty file. Try a different format or browser.",
+      );
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const extension = extensionForMime(mime);
+    const entry = {
+      id: `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+      name: `${buildFileName()}.${extension}`,
+      url,
+      size: blob.size,
+      duration: elapsedRef.current,
+      mime: mime || "video/webm",
+      createdAt: Date.now(),
+    };
+    setRecordings((current) => [entry, ...current]);
+    setStatus("idle");
+    setElapsed(0);
+    setNotice("Recording ready. Preview or download it below.");
+    toast.success("Recording finished.");
+  }, []);
 
   const stopRecording = useCallback(() => {
     window.clearInterval(countdownTimerRef.current);
@@ -467,12 +559,19 @@ export default function ScreenRecorder() {
     setError("");
     setNotice("");
 
-    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getDisplayMedia) {
-      setError("This browser does not support screen capture. Use Chrome, Edge or another Chromium browser on desktop.");
+    if (
+      typeof navigator === "undefined" ||
+      !navigator.mediaDevices?.getDisplayMedia
+    ) {
+      setError(
+        "This browser does not support screen capture. Use Chrome, Edge or another Chromium browser on desktop.",
+      );
       return;
     }
     if (typeof MediaRecorder === "undefined") {
-      setError("MediaRecorder is not available in this browser, so recording cannot start.");
+      setError(
+        "MediaRecorder is not available in this browser, so recording cannot start.",
+      );
       return;
     }
 
@@ -482,8 +581,13 @@ export default function ScreenRecorder() {
     let webcam = null;
 
     try {
-      const resolution = RESOLUTIONS.find((item) => String(item.value) === String(settings.resolution)) || RESOLUTIONS[0];
-      const videoConstraints = { frameRate: Math.max(1, Number(settings.fps) || 30) };
+      const resolution =
+        RESOLUTIONS.find(
+          (item) => String(item.value) === String(settings.resolution),
+        ) || RESOLUTIONS[0];
+      const videoConstraints = {
+        frameRate: Math.max(1, Number(settings.fps) || 30),
+      };
       if (resolution.width) {
         videoConstraints.width = { ideal: resolution.width };
         videoConstraints.height = { ideal: resolution.height };
@@ -492,7 +596,11 @@ export default function ScreenRecorder() {
       display = await navigator.mediaDevices.getDisplayMedia({
         video: videoConstraints,
         audio: settings.systemAudio
-          ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          ? {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false,
+            }
           : false,
         selfBrowserSurface: "include",
         surfaceSwitching: "include",
@@ -512,11 +620,17 @@ export default function ScreenRecorder() {
       if (settings.microphone) {
         try {
           mic = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
           });
           micStreamRef.current = mic;
         } catch {
-          setNotice("Microphone permission was denied. Recording continues without narration.");
+          setNotice(
+            "Microphone permission was denied. Recording continues without narration.",
+          );
         }
       }
 
@@ -524,11 +638,17 @@ export default function ScreenRecorder() {
       if (needsWebcam) {
         try {
           webcam = await navigator.mediaDevices.getUserMedia({
-            video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
+            video: {
+              width: { ideal: 640 },
+              height: { ideal: 480 },
+              frameRate: { ideal: 30 },
+            },
           });
           webcamStreamRef.current = webcam;
         } catch {
-          setNotice("Camera permission was denied. The recording continues without a webcam overlay.");
+          setNotice(
+            "Camera permission was denied. The recording continues without a webcam overlay.",
+          );
         }
       }
 
@@ -548,7 +668,10 @@ export default function ScreenRecorder() {
       await runCountdown();
 
       const mixedAudio = mixAudio(display, mic);
-      const composite = Boolean(settings.webcam && webcam) || settings.showClock || settings.showWatermark;
+      const composite =
+        Boolean(settings.webcam && webcam) ||
+        settings.showClock ||
+        settings.showWatermark;
       let videoTrack = null;
       if (composite) {
         // Give the hidden video elements a frame to paint before capturing.
@@ -558,12 +681,25 @@ export default function ScreenRecorder() {
       if (!videoTrack) {
         videoTrack = display.getVideoTracks()[0] || null;
       }
-      if (!videoTrack) throw new Error("No video track is available from the selected source.");
+      if (!videoTrack)
+        throw new Error(
+          "No video track is available from the selected source.",
+        );
 
-      const recordStream = new MediaStream([videoTrack, ...mixedAudio.getAudioTracks()]);
-      const mime = settings.mime || pickSupportedMime(availableMimes.length ? availableMimes : MIME_CANDIDATES);
+      const recordStream = new MediaStream([
+        videoTrack,
+        ...mixedAudio.getAudioTracks(),
+      ]);
+      const mime =
+        settings.mime ||
+        pickSupportedMime(
+          availableMimes.length ? availableMimes : MIME_CANDIDATES,
+        );
       const options = {
-        videoBitsPerSecond: Math.max(250000, Number(settings.bitrate) || 5000000),
+        videoBitsPerSecond: Math.max(
+          250000,
+          Number(settings.bitrate) || 5000000,
+        ),
         audioBitsPerSecond: 128000,
       };
       if (mime) options.mimeType = mime;
@@ -572,7 +708,8 @@ export default function ScreenRecorder() {
       recorderRef.current = recorder;
       chunksRef.current = [];
       recorder.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) chunksRef.current.push(event.data);
+        if (event.data && event.data.size > 0)
+          chunksRef.current.push(event.data);
       };
       recorder.onerror = (event) => {
         setError(event?.error?.message || "The recorder stopped unexpectedly.");
@@ -592,13 +729,20 @@ export default function ScreenRecorder() {
       setStatus("idle");
       const name = caught?.name || "";
       if (name === "NotAllowedError") {
-        setError("Screen sharing was cancelled or blocked. Choose a screen, window or tab to start recording.");
+        setError(
+          "Screen sharing was cancelled or blocked. Choose a screen, window or tab to start recording.",
+        );
       } else if (name === "NotFoundError") {
         setError("No screen or window was available to record.");
       } else if (name === "NotReadableError") {
-        setError("The selected surface could not be captured. Close other capture apps and try again.");
+        setError(
+          "The selected surface could not be captured. Close other capture apps and try again.",
+        );
       } else {
-        setError(caught?.message || "Recording could not start. Check browser permissions and try again.");
+        setError(
+          caught?.message ||
+            "Recording could not start. Check browser permissions and try again.",
+        );
       }
     }
   }, [
@@ -653,7 +797,8 @@ export default function ScreenRecorder() {
   };
 
   const resetSettings = () => {
-    const supported = availableMimes[0]?.value || DEFAULT_RECORDER_SETTINGS.mime;
+    const supported =
+      availableMimes[0]?.value || DEFAULT_RECORDER_SETTINGS.mime;
     setSettings({ ...DEFAULT_RECORDER_SETTINGS, mime: supported });
     toast.success("Recorder settings reset.");
   };
@@ -662,15 +807,6 @@ export default function ScreenRecorder() {
 
   return (
     <div className="tool-page-content space-y-5">
-      <Hero
-        eyebrow="Capture studio"
-        icon={ScreenShare}
-        title="Screen Recorder"
-        description="Record your screen, a window or a single tab — with system audio, microphone narration, a webcam bubble, timer and watermark. Everything is captured and encoded locally in your browser, with no uploads and no account."
-        badges={["100% local capture", "Mic + system audio", "Webcam overlay", "No time limit"]}
-        tone="rose"
-      />
-
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="space-y-5">
           <SectionCard
@@ -680,8 +816,16 @@ export default function ScreenRecorder() {
             tone="rose"
             actions={
               <>
-                <Chip tone={isRecording ? "rose" : isPaused ? "amber" : "emerald"}>
-                  {isRecording ? "Recording" : isPaused ? "Paused" : isBusy ? "Starting" : "Ready"}
+                <Chip
+                  tone={isRecording ? "rose" : isPaused ? "amber" : "emerald"}
+                >
+                  {isRecording
+                    ? "Recording"
+                    : isPaused
+                      ? "Paused"
+                      : isBusy
+                        ? "Starting"
+                        : "Ready"}
                 </Chip>
                 <Chip tone="violet">{resolutionInfo.label}</Chip>
               </>
@@ -700,17 +844,24 @@ export default function ScreenRecorder() {
                   <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-white/90 backdrop-blur">
                     <ScreenShare className="h-8 w-8" />
                   </span>
-                  <p className="text-base font-black text-white">Nothing captured yet</p>
+                  <p className="text-base font-black text-white">
+                    Nothing captured yet
+                  </p>
                   <p className="max-w-xs text-sm leading-relaxed text-slate-300">
-                    Press Start recording and pick a screen, window or tab. Your recording never leaves this device.
+                    Press Start recording and pick a screen, window or tab. Your
+                    recording never leaves this device.
                   </p>
                 </div>
               )}
 
               {status === "countdown" && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/70 backdrop-blur-sm">
-                  <span className="text-6xl font-black text-white tabular-nums">{countdown}</span>
-                  <span className="mt-1 text-sm font-bold uppercase tracking-[0.2em] text-rose-200">Starting soon</span>
+                  <span className="text-6xl font-black text-white tabular-nums">
+                    {countdown}
+                  </span>
+                  <span className="mt-1 text-sm font-bold uppercase tracking-[0.2em] text-rose-200">
+                    Starting soon
+                  </span>
                 </div>
               )}
 
@@ -719,7 +870,9 @@ export default function ScreenRecorder() {
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${isPaused ? "bg-amber-400" : "animate-pulse bg-rose-500"}`}
                   />
-                  <span className="font-mono text-sm font-bold text-white tabular-nums">{formatDuration(elapsed)}</span>
+                  <span className="font-mono text-sm font-bold text-white tabular-nums">
+                    {formatDuration(elapsed)}
+                  </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     {isPaused ? "Paused" : "Rec"}
                   </span>
@@ -729,7 +882,9 @@ export default function ScreenRecorder() {
               {status === "processing" && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80">
                   <Loader2 className="h-7 w-7 animate-spin text-white" />
-                  <p className="text-sm font-bold text-white">Packaging your file…</p>
+                  <p className="text-sm font-bold text-white">
+                    Packaging your file…
+                  </p>
                 </div>
               )}
             </div>
@@ -784,7 +939,11 @@ export default function ScreenRecorder() {
 
             {error && (
               <div className="mt-3">
-                <Callout tone="rose" variant="warning" title="Recording problem">
+                <Callout
+                  tone="rose"
+                  variant="warning"
+                  title="Recording problem"
+                >
                   {error}
                 </Callout>
               </div>
@@ -798,9 +957,21 @@ export default function ScreenRecorder() {
             )}
 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <Stat label="Format" value={mimeLabel(settings.mime).split(" · ")[0]} tone="rose" />
-              <Stat label="Frame rate" value={`${settings.fps} fps`} tone="violet" />
-              <Stat label="Resolution" value={resolutionInfo.label} tone="sky" />
+              <Stat
+                label="Format"
+                value={mimeLabel(settings.mime).split(" · ")[0]}
+                tone="rose"
+              />
+              <Stat
+                label="Frame rate"
+                value={`${settings.fps} fps`}
+                tone="violet"
+              />
+              <Stat
+                label="Resolution"
+                value={resolutionInfo.label}
+                tone="sky"
+              />
               <Stat label="Per minute" value={`~${estimate}`} tone="emerald" />
             </div>
           </SectionCard>
@@ -813,10 +984,19 @@ export default function ScreenRecorder() {
               tone="emerald"
               actions={
                 <>
-                  <ActionButton variant="primary" tone="emerald" icon={Download} onClick={() => downloadRecording(lastRecording)}>
+                  <ActionButton
+                    variant="primary"
+                    tone="emerald"
+                    icon={Download}
+                    onClick={() => downloadRecording(lastRecording)}
+                  >
                     Download
                   </ActionButton>
-                  <ActionButton variant="ghost" icon={Trash2} onClick={() => deleteRecording(lastRecording.id)}>
+                  <ActionButton
+                    variant="ghost"
+                    icon={Trash2}
+                    onClick={() => deleteRecording(lastRecording.id)}
+                  >
                     Delete
                   </ActionButton>
                 </>
@@ -829,15 +1009,32 @@ export default function ScreenRecorder() {
                 className="aspect-video w-full rounded-xl bg-slate-950"
               />
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <Stat label="File size" value={formatBytes(lastRecording.size)} tone="emerald" icon={HardDrive} />
-                <Stat label="Duration" value={formatDuration(lastRecording.duration)} tone="emerald" icon={Clock} />
-                <Stat label="Container" value={extensionForMime(lastRecording.mime).toUpperCase()} tone="violet" />
+                <Stat
+                  label="File size"
+                  value={formatBytes(lastRecording.size)}
+                  tone="emerald"
+                  icon={HardDrive}
+                />
+                <Stat
+                  label="Duration"
+                  value={formatDuration(lastRecording.duration)}
+                  tone="emerald"
+                  icon={Clock}
+                />
+                <Stat
+                  label="Container"
+                  value={extensionForMime(lastRecording.mime).toUpperCase()}
+                  tone="violet"
+                />
                 <Stat
                   label="Created"
-                  value={new Date(lastRecording.createdAt).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
+                  value={new Date(lastRecording.createdAt).toLocaleTimeString(
+                    [],
+                    {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    },
+                  )}
                   tone="sky"
                 />
               </div>
@@ -854,7 +1051,10 @@ export default function ScreenRecorder() {
               <div>
                 <span className={labelClass}>Output format</span>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {(availableMimes.length ? availableMimes : MIME_CANDIDATES.slice(0, 1)).map((candidate) => (
+                  {(availableMimes.length
+                    ? availableMimes
+                    : MIME_CANDIDATES.slice(0, 1)
+                  ).map((candidate) => (
                     <button
                       key={candidate.value}
                       type="button"
@@ -867,8 +1067,12 @@ export default function ScreenRecorder() {
                       }`}
                       aria-pressed={settings.mime === candidate.value}
                     >
-                      <span className="block text-sm font-black text-slate-900 dark:text-white">{candidate.label}</span>
-                      <span className="block text-sm text-slate-500 dark:text-slate-400">{candidate.blurb}</span>
+                      <span className="block text-sm font-black text-slate-900 dark:text-white">
+                        {candidate.label}
+                      </span>
+                      <span className="block text-sm text-slate-500 dark:text-slate-400">
+                        {candidate.blurb}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -971,7 +1175,9 @@ export default function ScreenRecorder() {
                       tone="violet"
                     />
                     <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/40">
-                      <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">Input level</span>
+                      <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                        Input level
+                      </span>
                       <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
                         <span
                           className="block h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all"
@@ -1008,14 +1214,18 @@ export default function ScreenRecorder() {
                     <Segmented
                       label="Bubble position"
                       value={settings.webcamPosition}
-                      onChange={(value) => updateSetting({ webcamPosition: value })}
+                      onChange={(value) =>
+                        updateSetting({ webcamPosition: value })
+                      }
                       options={WEBCAM_POSITIONS}
                       columns={2}
                       tone="violet"
                     />
                     <ToggleRow
                       checked={settings.webcamMirror}
-                      onChange={(value) => updateSetting({ webcamMirror: value })}
+                      onChange={(value) =>
+                        updateSetting({ webcamMirror: value })
+                      }
                       label="Mirror webcam"
                       description="Flip the camera horizontally, like a selfie view."
                       tone="violet"
@@ -1057,7 +1267,11 @@ export default function ScreenRecorder() {
                 hint="Gives you time to arrange windows after choosing a source."
               />
 
-              <ActionButton icon={RotateCcw} onClick={resetSettings} disabled={isRecording || isPaused}>
+              <ActionButton
+                icon={RotateCcw}
+                onClick={resetSettings}
+                disabled={isRecording || isPaused}
+              >
                 Reset settings
               </ActionButton>
             </div>
@@ -1097,13 +1311,16 @@ export default function ScreenRecorder() {
                     <p className="text-sm font-black text-slate-900 dark:text-white">
                       {index + 1}. {step.title}
                     </p>
-                    <p className="text-sm leading-snug text-slate-500 dark:text-slate-400">{step.text}</p>
+                    <p className="text-sm leading-snug text-slate-500 dark:text-slate-400">
+                      {step.text}
+                    </p>
                   </div>
                 </li>
               ))}
             </ol>
             <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-sm font-semibold text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
-              Tip: record a single browser tab to keep notifications and other windows out of the video.
+              Tip: record a single browser tab to keep notifications and other
+              windows out of the video.
             </div>
           </SectionCard>
 
@@ -1130,7 +1347,8 @@ export default function ScreenRecorder() {
           >
             {recordings.length === 0 ? (
               <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                No recordings yet. Finished captures will appear here with their size and duration.
+                No recordings yet. Finished captures will appear here with their
+                size and duration.
               </p>
             ) : (
               <div className="space-y-2">
@@ -1141,9 +1359,12 @@ export default function ScreenRecorder() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-black text-slate-900 dark:text-white">{item.name}</p>
+                        <p className="truncate text-sm font-black text-slate-900 dark:text-white">
+                          {item.name}
+                        </p>
                         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                          {formatBytes(item.size)} · {formatDuration(item.duration)} ·{" "}
+                          {formatBytes(item.size)} ·{" "}
+                          {formatDuration(item.duration)} ·{" "}
                           {extensionForMime(item.mime).toUpperCase()}
                         </p>
                       </div>
@@ -1175,31 +1396,46 @@ export default function ScreenRecorder() {
           <Callout tone="rose" variant="info" title="Privacy by design">
             <span className="inline-flex items-start gap-1.5">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Screen frames, microphone audio and camera video are processed with browser APIs only. Nothing is
-              uploaded, and recordings can never be recovered after you close this tab.
+              Screen frames, microphone audio and camera video are processed
+              with browser APIs only. Nothing is uploaded, and recordings can
+              never be recovered after you close this tab.
             </span>
           </Callout>
 
           <Callout tone="amber" variant="warning" title="Browser support">
             <span className="inline-flex items-start gap-1.5">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Chromium desktop browsers offer the best experience, including tab audio. On macOS, enable screen
-              recording permission for the browser in System Settings before your first capture.
+              Chromium desktop browsers offer the best experience, including tab
+              audio. On macOS, enable screen recording permission for the
+              browser in System Settings before your first capture.
             </span>
           </Callout>
 
           <Callout tone="violet" variant="tip" title="Performance">
             <span className="inline-flex items-start gap-1.5">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Webcam overlays, the clock and the watermark are rendered on a canvas, which uses more CPU. For long
-              recordings prefer 1080p at 30 fps without overlays.
+              Webcam overlays, the clock and the watermark are rendered on a
+              canvas, which uses more CPU. For long recordings prefer 1080p at
+              30 fps without overlays.
             </span>
           </Callout>
         </div>
       </div>
 
-      <video ref={screenVideoRef} muted playsInline className="hidden" aria-hidden="true" />
-      <video ref={webcamVideoRef} muted playsInline className="hidden" aria-hidden="true" />
+      <video
+        ref={screenVideoRef}
+        muted
+        playsInline
+        className="hidden"
+        aria-hidden="true"
+      />
+      <video
+        ref={webcamVideoRef}
+        muted
+        playsInline
+        className="hidden"
+        aria-hidden="true"
+      />
       <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
 
       <FaqAccordion items={RECORDER_FAQS} tone="rose" />

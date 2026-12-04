@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -61,9 +67,11 @@ const TOOL_META = {
   icon: "Scissors",
 };
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
+const clamp = (value, min, max) =>
+  Math.min(max, Math.max(min, Number(value) || 0));
 
-const ACCEPTED = "video/*,audio/*,.mp4,.webm,.mkv,.mov,.m4v,.avi,.mp3,.m4a,.wav,.ogg,.flac";
+const ACCEPTED =
+  "video/*,audio/*,.mp4,.webm,.mkv,.mov,.m4v,.avi,.mp3,.m4a,.wav,.ogg,.flac";
 
 function TimecodeInput({ value, onChange, ariaLabel, disabled }) {
   const [text, setText] = useState(formatTimecode(value));
@@ -128,10 +136,18 @@ export default function VideoTrimmer() {
     addRecentTool(TOOL_META);
     const timer = window.setTimeout(() => {
       try {
-        const raw = typeof window !== "undefined" ? window.localStorage.getItem(TRIM_STORAGE_KEY) : null;
+        const raw =
+          typeof window !== "undefined"
+            ? window.localStorage.getItem(TRIM_STORAGE_KEY)
+            : null;
         if (raw) {
           const saved = JSON.parse(raw);
-          if (saved.settings) setSettings({ ...DEFAULT_TRIM_SETTINGS, ...saved.settings, fileName: "" });
+          if (saved.settings)
+            setSettings({
+              ...DEFAULT_TRIM_SETTINGS,
+              ...saved.settings,
+              fileName: "",
+            });
         }
       } catch {
         // Ignore corrupt settings.
@@ -145,7 +161,10 @@ export default function VideoTrimmer() {
     if (!hydrated) return;
     try {
       const { fileName, ...persisted } = settings;
-      window.localStorage.setItem(TRIM_STORAGE_KEY, JSON.stringify({ settings: persisted }));
+      window.localStorage.setItem(
+        TRIM_STORAGE_KEY,
+        JSON.stringify({ settings: persisted }),
+      );
     } catch {
       // Storage can be unavailable in private windows.
     }
@@ -158,7 +177,10 @@ export default function VideoTrimmer() {
   useEffect(
     () => () => {
       window.clearTimeout(demoTimerRef.current);
-      if (demoRecorderRef.current && demoRecorderRef.current.state !== "inactive") {
+      if (
+        demoRecorderRef.current &&
+        demoRecorderRef.current.state !== "inactive"
+      ) {
         try {
           demoRecorderRef.current.stop();
         } catch {
@@ -175,9 +197,13 @@ export default function VideoTrimmer() {
 
   const duration = meta?.duration || 0;
   const selection = Math.max(0, end - start);
-  const selectedFormat = VIDEO_FORMATS.find((item) => item.id === settings.format) || VIDEO_FORMATS[0];
+  const selectedFormat =
+    VIDEO_FORMATS.find((item) => item.id === settings.format) ||
+    VIDEO_FORMATS[0];
   const isAudioSource = Boolean(meta?.isAudio);
-  const resolutionInfo = TRIM_RESOLUTIONS.find((item) => item.value === settings.resolution) || TRIM_RESOLUTIONS[0];
+  const resolutionInfo =
+    TRIM_RESOLUTIONS.find((item) => item.value === settings.resolution) ||
+    TRIM_RESOLUTIONS[0];
 
   const selectionPercent = useMemo(() => {
     if (!duration) return { left: 0, width: 0 };
@@ -187,7 +213,9 @@ export default function VideoTrimmer() {
     };
   }, [duration, start, end]);
 
-  const playheadPercent = duration ? (clamp(current, 0, duration) / duration) * 100 : 0;
+  const playheadPercent = duration
+    ? (clamp(current, 0, duration) / duration) * 100
+    : 0;
 
   const clearResult = useCallback(() => {
     if (resultUrlRef.current) {
@@ -200,8 +228,16 @@ export default function VideoTrimmer() {
   const loadFile = useCallback(
     async (nextFile, options = {}) => {
       if (!nextFile) return;
-      if (!nextFile.type.startsWith("video/") && !nextFile.type.startsWith("audio/") && !/\.(mp4|webm|mkv|mov|m4v|avi|mp3|m4a|wav|ogg|flac)$/i.test(nextFile.name)) {
-        setError("Choose a video or audio file such as MP4, WebM, MKV, MOV, MP3, M4A, WAV or OGG.");
+      if (
+        !nextFile.type.startsWith("video/") &&
+        !nextFile.type.startsWith("audio/") &&
+        !/\.(mp4|webm|mkv|mov|m4v|avi|mp3|m4a|wav|ogg|flac)$/i.test(
+          nextFile.name,
+        )
+      ) {
+        setError(
+          "Choose a video or audio file such as MP4, WebM, MKV, MOV, MP3, M4A, WAV or OGG.",
+        );
         return;
       }
       if (nextFile.size === 0) {
@@ -240,14 +276,20 @@ export default function VideoTrimmer() {
 
       try {
         const { Input, BlobSource, ALL_FORMATS } = await import("mediabunny");
-        const input = new Input({ source: new BlobSource(nextFile), formats: ALL_FORMATS });
+        const input = new Input({
+          source: new BlobSource(nextFile),
+          formats: ALL_FORMATS,
+        });
         const total = await input.computeDuration();
         const videoTrack = await input.getPrimaryVideoTrack();
         const audioTrack = await input.getPrimaryAudioTrack();
         if (token !== loadTokenRef.current) return;
-        if (!videoTrack && !audioTrack) throw new Error("No playable audio or video track was found.");
+        if (!videoTrack && !audioTrack)
+          throw new Error("No playable audio or video track was found.");
         if (!total || !Number.isFinite(total) || total <= 0) {
-          throw new Error("This file reports no usable duration, so it cannot be trimmed.");
+          throw new Error(
+            "This file reports no usable duration, so it cannot be trimmed.",
+          );
         }
         const width = videoTrack ? await videoTrack.getDisplayWidth() : 0;
         const height = videoTrack ? await videoTrack.getDisplayHeight() : 0;
@@ -289,7 +331,8 @@ export default function VideoTrimmer() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      if (video.currentTime < start || video.currentTime >= end) video.currentTime = start;
+      if (video.currentTime < start || video.currentTime >= end)
+        video.currentTime = start;
       video.play().catch(() => {});
     } else {
       video.pause();
@@ -332,7 +375,11 @@ export default function VideoTrimmer() {
       setStart(next);
       seekTo(next);
     } else {
-      const next = clamp(end + delta, Math.min(duration, start + 0.05), duration);
+      const next = clamp(
+        end + delta,
+        Math.min(duration, start + 0.05),
+        duration,
+      );
       setEnd(next);
       seekTo(next);
     }
@@ -407,7 +454,14 @@ export default function VideoTrimmer() {
 
     try {
       const mediabunny = await import("mediabunny");
-      const { Input, Output, Conversion, BlobSource, BufferTarget, ALL_FORMATS } = mediabunny;
+      const {
+        Input,
+        Output,
+        Conversion,
+        BlobSource,
+        BufferTarget,
+        ALL_FORMATS,
+      } = mediabunny;
 
       if (selectedFormat.id === "mp3") {
         const { registerMp3Encoder } = await import("@mediabunny/mp3-encoder");
@@ -415,7 +469,10 @@ export default function VideoTrimmer() {
       }
 
       const FormatClass = mediabunny[selectedFormat.outputKey];
-      if (!FormatClass) throw new Error(`The ${selectedFormat.label} output format is not available.`);
+      if (!FormatClass)
+        throw new Error(
+          `The ${selectedFormat.label} output format is not available.`,
+        );
 
       const source = new BlobSource(file);
       const input = new Input({ source, formats: ALL_FORMATS });
@@ -437,7 +494,8 @@ export default function VideoTrimmer() {
           videoOptions.height = resolutionInfo.height;
           videoOptions.fit = "contain";
         }
-        if (Number(settings.bitrate) > 0) videoOptions.bitrate = Number(settings.bitrate);
+        if (Number(settings.bitrate) > 0)
+          videoOptions.bitrate = Number(settings.bitrate);
       }
       if (Object.keys(videoOptions).length) options.video = videoOptions;
 
@@ -473,11 +531,14 @@ export default function VideoTrimmer() {
       }
 
       const buffer = target.buffer;
-      if (!buffer || !buffer.byteLength) throw new Error("The export produced an empty file.");
+      if (!buffer || !buffer.byteLength)
+        throw new Error("The export produced an empty file.");
       const blob = new Blob([buffer], { type: selectedFormat.mime });
       const url = URL.createObjectURL(blob);
       resultUrlRef.current = url;
-      const outputName = settings.fileName?.trim() || buildOutputName(file.name, selectedFormat.id);
+      const outputName =
+        settings.fileName?.trim() ||
+        buildOutputName(file.name, selectedFormat.id);
       const entry = {
         id: `${Date.now()}`,
         url,
@@ -507,7 +568,9 @@ export default function VideoTrimmer() {
         return;
       }
       setStatus("ready");
-      setError(caught?.message || "The trim failed. Try a different output format.");
+      setError(
+        caught?.message || "The trim failed. Try a different output format.",
+      );
     } finally {
       conversionRef.current = null;
     }
@@ -570,7 +633,9 @@ export default function VideoTrimmer() {
   const generateDemo = async () => {
     if (demoLoading) return;
     if (typeof MediaRecorder === "undefined") {
-      setError("This browser cannot generate the demo clip. Load a file instead.");
+      setError(
+        "This browser cannot generate the demo clip. Load a file instead.",
+      );
       return;
     }
     const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
@@ -587,7 +652,10 @@ export default function VideoTrimmer() {
       const context = canvas.getContext("2d");
       const stream = canvas.captureStream(30);
       demoStreamRef.current = stream;
-      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+      const recorder = new MediaRecorder(stream, {
+        mimeType: mime,
+        videoBitsPerSecond: 4000000,
+      });
       demoRecorderRef.current = recorder;
       const chunks = [];
 
@@ -604,7 +672,9 @@ export default function VideoTrimmer() {
           setError("The demo clip could not be generated in this browser.");
           return;
         }
-        const demoFile = new File([blob], "toolstrek-demo-clip.webm", { type: "video/webm" });
+        const demoFile = new File([blob], "toolstrek-demo-clip.webm", {
+          type: "video/webm",
+        });
         loadFile(demoFile, { fromDemo: true });
         toast.success("10-second demo clip generated.");
       };
@@ -620,7 +690,12 @@ export default function VideoTrimmer() {
           if (recorder.state !== "inactive") recorder.stop();
           return;
         }
-        const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+        const gradient = context.createLinearGradient(
+          0,
+          0,
+          canvas.width,
+          canvas.height,
+        );
         gradient.addColorStop(0, "#0f172a");
         gradient.addColorStop(1, "#1e293b");
         context.fillStyle = gradient;
@@ -629,7 +704,8 @@ export default function VideoTrimmer() {
         for (let index = 0; index < 5; index += 1) {
           const angle = elapsed * (0.5 + index * 0.12) + index;
           const x = canvas.width / 2 + Math.cos(angle) * (180 + index * 44);
-          const y = canvas.height / 2 + Math.sin(angle * 1.2) * (110 + index * 26);
+          const y =
+            canvas.height / 2 + Math.sin(angle * 1.2) * (110 + index * 26);
           context.beginPath();
           context.fillStyle = `${colors[index]}33`;
           context.arc(x, y, 70 + index * 18, 0, Math.PI * 2);
@@ -638,21 +714,43 @@ export default function VideoTrimmer() {
 
         context.fillStyle = "#ffffff";
         context.textAlign = "center";
-        context.font = "900 62px system-ui, -apple-system, Segoe UI, sans-serif";
-        context.fillText("ToolsTrek demo clip", canvas.width / 2, canvas.height / 2 - 10);
-        context.font = "600 26px ui-monospace, SFMono-Regular, Menlo, monospace";
+        context.font =
+          "900 62px system-ui, -apple-system, Segoe UI, sans-serif";
+        context.fillText(
+          "ToolsTrek demo clip",
+          canvas.width / 2,
+          canvas.height / 2 - 10,
+        );
+        context.font =
+          "600 26px ui-monospace, SFMono-Regular, Menlo, monospace";
         context.fillStyle = "#cbd5e1";
-        context.fillText(`${elapsed.toFixed(1)}s / ${total}s`, canvas.width / 2, canvas.height / 2 + 46);
+        context.fillText(
+          `${elapsed.toFixed(1)}s / ${total}s`,
+          canvas.width / 2,
+          canvas.height / 2 + 46,
+        );
 
         context.fillStyle = "rgba(255,255,255,0.12)";
         context.fillRect(240, canvas.height - 92, canvas.width - 480, 10);
         context.fillStyle = "#f43f5e";
-        context.fillRect(240, canvas.height - 92, ((canvas.width - 480) * elapsed) / total, 10);
+        context.fillRect(
+          240,
+          canvas.height - 92,
+          ((canvas.width - 480) * elapsed) / total,
+          10,
+        );
         context.fillStyle = "rgba(255,255,255,0.5)";
         context.font = "600 18px system-ui, sans-serif";
-        context.fillText("Generated locally · no upload", canvas.width / 2, canvas.height - 44);
+        context.fillText(
+          "Generated locally · no upload",
+          canvas.width / 2,
+          canvas.height - 44,
+        );
 
-        demoTimerRef.current = window.setTimeout(() => requestAnimationFrame(draw), 33);
+        demoTimerRef.current = window.setTimeout(
+          () => requestAnimationFrame(draw),
+          33,
+        );
       };
       draw();
     } catch (caught) {
@@ -672,15 +770,7 @@ export default function VideoTrimmer() {
 
   return (
     <div className="tool-page-content space-y-5">
-      <Hero
-        eyebrow="Precision cut studio"
-        icon={Scissors}
-        title="Video Trimmer"
-        description="Cut video and audio with frame-accurate in and out points, then export MP4, WebM, MKV, MP3, WAV or OGG. Your media is decoded and encoded locally with WebCodecs — nothing is uploaded, and no watermark is added."
-        badges={["Frame-accurate cuts", "Video + audio", "No uploads", "Batch-safe exports"]}
-        tone="violet"
-      />
-
+      {" "}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <div className="space-y-5">
           <SectionCard
@@ -690,10 +780,16 @@ export default function VideoTrimmer() {
             tone="violet"
             actions={
               <>
-                {meta && <Chip tone="violet">{formatTimecode(duration, false)}</Chip>}
+                {meta && (
+                  <Chip tone="violet">{formatTimecode(duration, false)}</Chip>
+                )}
                 {meta && <Chip tone="emerald">{formatBytes(meta.size)}</Chip>}
                 {file && (
-                  <ActionButton variant="ghost" icon={RotateCcw} onClick={resetAll}>
+                  <ActionButton
+                    variant="ghost"
+                    icon={RotateCcw}
+                    onClick={resetAll}
+                  >
                     Replace
                   </ActionButton>
                 )}
@@ -717,16 +813,28 @@ export default function VideoTrimmer() {
                 <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-950/60 dark:text-violet-300">
                   <Upload className="h-8 w-8" />
                 </span>
-                <h3 className="mt-4 text-lg font-black text-slate-900 dark:text-white">Drop a video or audio file</h3>
+                <h3 className="mt-4 text-lg font-black text-slate-900 dark:text-white">
+                  Drop a video or audio file
+                </h3>
                 <p className="mt-1 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                  MP4, WebM, MKV, MOV, MP3, M4A, WAV, OGG and FLAC are supported. Files never leave your device — there
-                  is no upload step and no size limit imposed by a server.
+                  MP4, WebM, MKV, MOV, MP3, M4A, WAV, OGG and FLAC are
+                  supported. Files never leave your device — there is no upload
+                  step and no size limit imposed by a server.
                 </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <ActionButton variant="primary" tone="violet" icon={Upload} onClick={() => inputRef.current?.click()}>
+                  <ActionButton
+                    variant="primary"
+                    tone="violet"
+                    icon={Upload}
+                    onClick={() => inputRef.current?.click()}
+                  >
                     Choose file
                   </ActionButton>
-                  <ActionButton icon={Sparkles} onClick={generateDemo} disabled={demoLoading}>
+                  <ActionButton
+                    icon={Sparkles}
+                    onClick={generateDemo}
+                    disabled={demoLoading}
+                  >
                     {demoLoading ? "Creating demo…" : "Generate demo clip"}
                   </ActionButton>
                 </div>
@@ -755,19 +863,27 @@ export default function VideoTrimmer() {
                       <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-violet-200">
                         <Music className="h-8 w-8" />
                       </span>
-                      <p className="max-w-xs truncate px-4 text-base font-black text-white">{file?.name}</p>
-                      <p className="text-sm font-semibold text-violet-200/80">Audio only · {formatTimecode(duration, false)}</p>
+                      <p className="max-w-xs truncate px-4 text-base font-black text-white">
+                        {file?.name}
+                      </p>
+                      <p className="text-sm font-semibold text-violet-200/80">
+                        Audio only · {formatTimecode(duration, false)}
+                      </p>
                     </div>
                   )}
                   {status === "loading" && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80">
                       <Loader2 className="h-6 w-6 animate-spin text-white" />
-                      <p className="text-sm font-bold text-white">Reading media…</p>
+                      <p className="text-sm font-bold text-white">
+                        Reading media…
+                      </p>
                     </div>
                   )}
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                     <span className="rounded-full bg-slate-950/70 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
-                      {meta?.width && meta?.height ? `${meta.width}×${meta.height}` : "Audio"}
+                      {meta?.width && meta?.height
+                        ? `${meta.width}×${meta.height}`
+                        : "Audio"}
                     </span>
                     <span className="rounded-full bg-slate-950/70 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
                       {meta?.type || file?.type || "media"}
@@ -777,13 +893,26 @@ export default function VideoTrimmer() {
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5">
-                    <ActionButton icon={ChevronsLeft} onClick={() => seekTo(start)} aria-label="Jump to in point">
+                    <ActionButton
+                      icon={ChevronsLeft}
+                      onClick={() => seekTo(start)}
+                      aria-label="Jump to in point"
+                    >
                       In
                     </ActionButton>
-                    <ActionButton icon={playing ? Pause : Play} variant="primary" tone="violet" onClick={togglePlay}>
+                    <ActionButton
+                      icon={playing ? Pause : Play}
+                      variant="primary"
+                      tone="violet"
+                      onClick={togglePlay}
+                    >
                       {playing ? "Pause" : "Play selection"}
                     </ActionButton>
-                    <ActionButton icon={ChevronsRight} onClick={() => seekTo(end)} aria-label="Jump to out point">
+                    <ActionButton
+                      icon={ChevronsRight}
+                      onClick={() => seekTo(end)}
+                      aria-label="Jump to out point"
+                    >
                       Out
                     </ActionButton>
                   </div>
@@ -802,8 +931,10 @@ export default function VideoTrimmer() {
                   aria-valuenow={Math.round(current)}
                   onPointerDown={onTimelineDown}
                   onKeyDown={(event) => {
-                    if (event.key === "ArrowLeft") seekTo(current - (event.shiftKey ? 1 : 0.1));
-                    if (event.key === "ArrowRight") seekTo(current + (event.shiftKey ? 1 : 0.1));
+                    if (event.key === "ArrowLeft")
+                      seekTo(current - (event.shiftKey ? 1 : 0.1));
+                    if (event.key === "ArrowRight")
+                      seekTo(current + (event.shiftKey ? 1 : 0.1));
                   }}
                   className="relative h-16 w-full cursor-crosshair touch-none select-none overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
                 >
@@ -812,14 +943,19 @@ export default function VideoTrimmer() {
                       <span
                         key={index}
                         className={`h-full flex-1 border-r border-white/40 dark:border-slate-900/40 ${
-                          index % 6 === 0 ? "bg-slate-300/60 dark:bg-slate-700" : "bg-slate-200/50 dark:bg-slate-800"
+                          index % 6 === 0
+                            ? "bg-slate-300/60 dark:bg-slate-700"
+                            : "bg-slate-200/50 dark:bg-slate-800"
                         }`}
                       />
                     ))}
                   </div>
                   <div
                     className="absolute inset-y-0 border-x-2 border-violet-500 bg-violet-500/25"
-                    style={{ left: `${selectionPercent.left}%`, width: `${selectionPercent.width}%` }}
+                    style={{
+                      left: `${selectionPercent.left}%`,
+                      width: `${selectionPercent.width}%`,
+                    }}
                   />
                   <div
                     className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.6)]"
@@ -846,10 +982,18 @@ export default function VideoTrimmer() {
                           seekTo(safe);
                         }}
                       />
-                      <ActionButton icon={ChevronsLeft} onClick={() => nudge("start", -0.1)} aria-label="Nudge in point back">
+                      <ActionButton
+                        icon={ChevronsLeft}
+                        onClick={() => nudge("start", -0.1)}
+                        aria-label="Nudge in point back"
+                      >
                         −0.1s
                       </ActionButton>
-                      <ActionButton icon={ChevronsRight} onClick={() => nudge("start", 0.1)} aria-label="Nudge in point forward">
+                      <ActionButton
+                        icon={ChevronsRight}
+                        onClick={() => nudge("start", 0.1)}
+                        aria-label="Nudge in point forward"
+                      >
                         +0.1s
                       </ActionButton>
                     </div>
@@ -869,15 +1013,27 @@ export default function VideoTrimmer() {
                         value={end}
                         ariaLabel="Out point timecode"
                         onChange={(next) => {
-                          const safe = clamp(next, Math.min(duration, start + 0.05), duration);
+                          const safe = clamp(
+                            next,
+                            Math.min(duration, start + 0.05),
+                            duration,
+                          );
                           setEnd(safe);
                           seekTo(safe);
                         }}
                       />
-                      <ActionButton icon={ChevronsLeft} onClick={() => nudge("end", -0.1)} aria-label="Nudge out point back">
+                      <ActionButton
+                        icon={ChevronsLeft}
+                        onClick={() => nudge("end", -0.1)}
+                        aria-label="Nudge out point back"
+                      >
                         −0.1s
                       </ActionButton>
-                      <ActionButton icon={ChevronsRight} onClick={() => nudge("end", 0.1)} aria-label="Nudge out point forward">
+                      <ActionButton
+                        icon={ChevronsRight}
+                        onClick={() => nudge("end", 0.1)}
+                        aria-label="Nudge out point forward"
+                      >
                         +0.1s
                       </ActionButton>
                     </div>
@@ -895,7 +1051,10 @@ export default function VideoTrimmer() {
                   <span className={labelClass}>Quick presets</span>
                   <div className="flex flex-wrap gap-1.5">
                     {TRIM_PRESETS.map((preset) => (
-                      <ActionButton key={preset.label} onClick={() => applyPreset(preset)}>
+                      <ActionButton
+                        key={preset.label}
+                        onClick={() => applyPreset(preset)}
+                      >
                         {preset.label}
                       </ActionButton>
                     ))}
@@ -903,10 +1062,17 @@ export default function VideoTrimmer() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <ActionButton icon={Upload} onClick={() => inputRef.current?.click()}>
+                  <ActionButton
+                    icon={Upload}
+                    onClick={() => inputRef.current?.click()}
+                  >
                     Change file
                   </ActionButton>
-                  <ActionButton variant="ghost" icon={Trash2} onClick={resetAll}>
+                  <ActionButton
+                    variant="ghost"
+                    icon={Trash2}
+                    onClick={resetAll}
+                  >
                     Clear file
                   </ActionButton>
                 </div>
@@ -949,20 +1115,48 @@ export default function VideoTrimmer() {
               tone="emerald"
               actions={
                 <>
-                  <ActionButton variant="primary" tone="emerald" icon={Download} onClick={() => downloadResult(result)}>
+                  <ActionButton
+                    variant="primary"
+                    tone="emerald"
+                    icon={Download}
+                    onClick={() => downloadResult(result)}
+                  >
                     Download
                   </ActionButton>
-                  <ActionButton variant="ghost" icon={Scissors} onClick={runTrim}>
+                  <ActionButton
+                    variant="ghost"
+                    icon={Scissors}
+                    onClick={runTrim}
+                  >
                     Trim again
                   </ActionButton>
                 </>
               }
             >
-              <video src={result.url} controls playsInline className="aspect-video w-full rounded-xl bg-slate-950" />
+              <video
+                src={result.url}
+                controls
+                playsInline
+                className="aspect-video w-full rounded-xl bg-slate-950"
+              />
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <Stat label="Output size" value={formatBytes(result.size)} tone="emerald" icon={HardDrive} />
-                <Stat label="Duration" value={formatDurationShort(result.duration)} tone="emerald" icon={Clock} />
-                <Stat label="Format" value={result.formatLabel || result.format.toUpperCase()} tone="violet" />
+                <Stat
+                  label="Output size"
+                  value={formatBytes(result.size)}
+                  tone="emerald"
+                  icon={HardDrive}
+                />
+                <Stat
+                  label="Duration"
+                  value={formatDurationShort(result.duration)}
+                  tone="emerald"
+                  icon={Clock}
+                />
+                <Stat
+                  label="Format"
+                  value={result.formatLabel || result.format.toUpperCase()}
+                  tone="violet"
+                />
                 <Stat
                   label="Saved vs source"
                   value={
@@ -974,7 +1168,11 @@ export default function VideoTrimmer() {
                 />
               </div>
               <p className="mt-2 truncate text-sm text-slate-500 dark:text-slate-400">
-                <span className="font-bold text-slate-700 dark:text-slate-200">{result.name}</span> · {baseNameWithoutExtension(file?.name || "")} cut from {formatTimecode(start)} to {formatTimecode(end)}
+                <span className="font-bold text-slate-700 dark:text-slate-200">
+                  {result.name}
+                </span>{" "}
+                · {baseNameWithoutExtension(file?.name || "")} cut from{" "}
+                {formatTimecode(start)} to {formatTimecode(end)}
               </p>
             </SectionCard>
           )}
@@ -993,13 +1191,20 @@ export default function VideoTrimmer() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 dark:border-slate-800 dark:bg-slate-800/30"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-black text-slate-900 dark:text-white">{item.name}</p>
+                      <p className="truncate text-sm font-black text-slate-900 dark:text-white">
+                        {item.name}
+                      </p>
                       <p className="text-sm text-slate-500 dark:text-slate-400">
-                        {formatBytes(item.size)} · {formatDurationShort(item.duration)} · {item.format.toUpperCase()}
+                        {formatBytes(item.size)} ·{" "}
+                        {formatDurationShort(item.duration)} ·{" "}
+                        {item.format.toUpperCase()}
                       </p>
                     </div>
                     <div className="flex gap-1">
-                      <ActionButton icon={Download} onClick={() => downloadResult(item)}>
+                      <ActionButton
+                        icon={Download}
+                        onClick={() => downloadResult(item)}
+                      >
                         Download
                       </ActionButton>
                       <button
@@ -1019,14 +1224,41 @@ export default function VideoTrimmer() {
         </div>
 
         <div className="space-y-5">
-          <SectionCard icon={Scissors} title="Trim summary" description="The selected range and output settings." tone="violet">
+          <SectionCard
+            icon={Scissors}
+            title="Trim summary"
+            description="The selected range and output settings."
+            tone="violet"
+          >
             <div className="grid grid-cols-2 gap-2">
-              <Stat label="Selection" value={duration ? formatDurationShort(selection) : "—"} tone="violet" icon={Clock} />
-              <Stat label="In → out" value={duration ? `${formatTimecode(start, false)} → ${formatTimecode(end, false)}` : "—"} tone="sky" />
-              <Stat label="Source" value={meta ? formatBytes(meta.size) : "—"} tone="emerald" icon={HardDrive} />
+              <Stat
+                label="Selection"
+                value={duration ? formatDurationShort(selection) : "—"}
+                tone="violet"
+                icon={Clock}
+              />
+              <Stat
+                label="In → out"
+                value={
+                  duration
+                    ? `${formatTimecode(start, false)} → ${formatTimecode(end, false)}`
+                    : "—"
+                }
+                tone="sky"
+              />
+              <Stat
+                label="Source"
+                value={meta ? formatBytes(meta.size) : "—"}
+                tone="emerald"
+                icon={HardDrive}
+              />
               <Stat
                 label="Output"
-                value={meta?.width && meta?.height ? `${resolutionInfo.label}` : selectedFormat.label}
+                value={
+                  meta?.width && meta?.height
+                    ? `${resolutionInfo.label}`
+                    : selectedFormat.label
+                }
                 tone="amber"
               />
             </div>
@@ -1034,10 +1266,19 @@ export default function VideoTrimmer() {
             <button
               type="button"
               onClick={runTrim}
-              disabled={!file || !duration || status === "processing" || markInvalidRange}
+              disabled={
+                !file ||
+                !duration ||
+                status === "processing" ||
+                markInvalidRange
+              }
               className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 px-6 py-3 text-base font-black text-white shadow-lg shadow-violet-500/25 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 dark:focus-visible:ring-offset-slate-900"
             >
-              {status === "processing" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Scissors className="h-4 w-4" />}
+              {status === "processing" ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Scissors className="h-4 w-4" />
+              )}
               {status === "processing" ? "Trimming…" : "Trim & export"}
             </button>
             {markInvalidRange && file && (
@@ -1053,7 +1294,9 @@ export default function VideoTrimmer() {
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     Encoding {Math.round(progress * 100)}%
                   </span>
-                  <span className="font-mono tabular-nums">{formatTimecode(processedTime)}</span>
+                  <span className="font-mono tabular-nums">
+                    {formatTimecode(processedTime)}
+                  </span>
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-violet-200 dark:bg-violet-900">
                   <div
@@ -1061,7 +1304,12 @@ export default function VideoTrimmer() {
                     style={{ width: `${Math.max(2, progress * 100)}%` }}
                   />
                 </div>
-                <ActionButton variant="ghost" icon={Trash2} className="mt-2" onClick={cancelTrim}>
+                <ActionButton
+                  variant="ghost"
+                  icon={Trash2}
+                  className="mt-2"
+                  onClick={cancelTrim}
+                >
                   Cancel export
                 </ActionButton>
               </div>
@@ -1069,7 +1317,11 @@ export default function VideoTrimmer() {
 
             {error && (
               <div className="mt-3">
-                <Callout tone="rose" variant="warning" title="Something went wrong">
+                <Callout
+                  tone="rose"
+                  variant="warning"
+                  title="Something went wrong"
+                >
                   {error}
                 </Callout>
               </div>
@@ -1077,11 +1329,17 @@ export default function VideoTrimmer() {
 
             <p className="mt-3 flex items-start gap-1.5 text-sm text-slate-500 dark:text-slate-400">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Precise trimming re-encodes only the selected range. Keep this tab focused for the fastest export.
+              Precise trimming re-encodes only the selected range. Keep this tab
+              focused for the fastest export.
             </p>
           </SectionCard>
 
-          <SectionCard icon={Settings2} title="Output settings" description="Everything here applies to the next export." tone="sky">
+          <SectionCard
+            icon={Settings2}
+            title="Output settings"
+            description="Everything here applies to the next export."
+            tone="sky"
+          >
             <div className="space-y-4">
               <div>
                 <span className={labelClass}>Format</span>
@@ -1109,10 +1367,16 @@ export default function VideoTrimmer() {
                       aria-pressed={settings.format === format.id}
                     >
                       <span className="flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
-                        {format.kind === "audio" ? <Music className="h-3.5 w-3.5" /> : <FileVideo className="h-3.5 w-3.5" />}
+                        {format.kind === "audio" ? (
+                          <Music className="h-3.5 w-3.5" />
+                        ) : (
+                          <FileVideo className="h-3.5 w-3.5" />
+                        )}
                         {format.label}
                       </span>
-                      <span className="block text-sm text-slate-500 dark:text-slate-400">{format.blurb}</span>
+                      <span className="block text-sm text-slate-500 dark:text-slate-400">
+                        {format.blurb}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -1127,7 +1391,12 @@ export default function VideoTrimmer() {
                         <button
                           key={item.value}
                           type="button"
-                          onClick={() => setSettings((currentSettings) => ({ ...currentSettings, resolution: item.value }))}
+                          onClick={() =>
+                            setSettings((currentSettings) => ({
+                              ...currentSettings,
+                              resolution: item.value,
+                            }))
+                          }
                           disabled={status === "processing"}
                           className={`rounded-lg border px-1.5 py-2 text-sm font-black transition disabled:opacity-60 ${
                             settings.resolution === item.value
@@ -1150,7 +1419,12 @@ export default function VideoTrimmer() {
                         <button
                           key={item.value}
                           type="button"
-                          onClick={() => setSettings((currentSettings) => ({ ...currentSettings, bitrate: item.value }))}
+                          onClick={() =>
+                            setSettings((currentSettings) => ({
+                              ...currentSettings,
+                              bitrate: item.value,
+                            }))
+                          }
                           disabled={status === "processing"}
                           className={`rounded-lg border px-1 py-2 text-sm font-bold transition disabled:opacity-60 ${
                             Number(settings.bitrate) === item.value
@@ -1171,7 +1445,10 @@ export default function VideoTrimmer() {
               <ToggleRow
                 checked={settings.muteAudio}
                 onChange={(value) => {
-                  setSettings((currentSettings) => ({ ...currentSettings, muteAudio: value }));
+                  setSettings((currentSettings) => ({
+                    ...currentSettings,
+                    muteAudio: value,
+                  }));
                   clearResult();
                 }}
                 label="Remove audio track"
@@ -1180,39 +1457,68 @@ export default function VideoTrimmer() {
               />
               <ToggleRow
                 checked={settings.loopSelection}
-                onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, loopSelection: value }))}
+                onChange={(value) =>
+                  setSettings((currentSettings) => ({
+                    ...currentSettings,
+                    loopSelection: value,
+                  }))
+                }
                 label="Loop the selection in preview"
                 description="Playback jumps back to the in point instead of stopping at the out point."
                 tone="sky"
               />
 
-              <Field label="Output file name" hint="The extension is set automatically from the chosen format.">
+              <Field
+                label="Output file name"
+                hint="The extension is set automatically from the chosen format."
+              >
                 <input
                   value={settings.fileName}
-                  onChange={(event) => setSettings((currentSettings) => ({ ...currentSettings, fileName: event.target.value }))}
+                  onChange={(event) =>
+                    setSettings((currentSettings) => ({
+                      ...currentSettings,
+                      fileName: event.target.value,
+                    }))
+                  }
                   placeholder="my-clip-trimmed.mp4"
                   className={fieldClass(false)}
                 />
               </Field>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/30">
-                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Selection details</p>
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                  Selection details
+                </p>
                 <dl className="mt-1.5 space-y-1 text-sm">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500 dark:text-slate-400">Start</dt>
-                    <dd className="font-mono font-bold text-slate-800 dark:text-slate-100">{formatTimecode(start)}</dd>
+                    <dt className="text-slate-500 dark:text-slate-400">
+                      Start
+                    </dt>
+                    <dd className="font-mono font-bold text-slate-800 dark:text-slate-100">
+                      {formatTimecode(start)}
+                    </dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="text-slate-500 dark:text-slate-400">End</dt>
-                    <dd className="font-mono font-bold text-slate-800 dark:text-slate-100">{formatTimecode(end)}</dd>
+                    <dd className="font-mono font-bold text-slate-800 dark:text-slate-100">
+                      {formatTimecode(end)}
+                    </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500 dark:text-slate-400">Length</dt>
-                    <dd className="font-mono font-bold text-slate-800 dark:text-slate-100">{formatTimecode(selection)}</dd>
+                    <dt className="text-slate-500 dark:text-slate-400">
+                      Length
+                    </dt>
+                    <dd className="font-mono font-bold text-slate-800 dark:text-slate-100">
+                      {formatTimecode(selection)}
+                    </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500 dark:text-slate-400">Container</dt>
-                    <dd className="font-bold text-slate-800 dark:text-slate-100">{selectedFormat.label}</dd>
+                    <dt className="text-slate-500 dark:text-slate-400">
+                      Container
+                    </dt>
+                    <dd className="font-bold text-slate-800 dark:text-slate-100">
+                      {selectedFormat.label}
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -1222,21 +1528,22 @@ export default function VideoTrimmer() {
           <Callout tone="violet" variant="success" title="Your file stays here">
             <span className="inline-flex items-start gap-1.5">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Decoding, trimming and encoding all happen with WebCodecs in this tab. No server, no account, no upload
-              and no re-download of your private footage.
+              Decoding, trimming and encoding all happen with WebCodecs in this
+              tab. No server, no account, no upload and no re-download of your
+              private footage.
             </span>
           </Callout>
 
           <Callout tone="amber" variant="warning" title="Before you export">
             <span className="inline-flex items-start gap-1.5">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Keep this tab open and focused while encoding. Very large or 4K files can exceed available memory in
-              older browsers; export at 1080p and a moderate bitrate for long recordings.
+              Keep this tab open and focused while encoding. Very large or 4K
+              files can exceed available memory in older browsers; export at
+              1080p and a moderate bitrate for long recordings.
             </span>
           </Callout>
         </div>
       </div>
-
       <FaqAccordion items={TRIM_FAQS} tone="violet" />
     </div>
   );

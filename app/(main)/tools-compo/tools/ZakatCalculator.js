@@ -16,7 +16,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  DollarSign
+  DollarSign,
 } from "lucide-react";
 
 // Currencies mapping for the custom dropdown
@@ -44,24 +44,65 @@ const PRICE_PRESETS = {
   EUR: { gold: 70, silver: 0.88 },
   GBP: { gold: 60, silver: 0.75 },
   CAD: { gold: 100, silver: 1.25 },
-  AUD: { gold: 112, silver: 1.40 },
+  AUD: { gold: 112, silver: 1.4 },
 };
 
-const getDefaultPrices = (currencyCode) => PRICE_PRESETS[currencyCode] || PRICE_PRESETS.USD;
+const getDefaultPrices = (currencyCode) =>
+  PRICE_PRESETS[currencyCode] || PRICE_PRESETS.USD;
 
 // Nisab presets
 const NISAB_PRESETS = [
-  { id: "silver_std", label: "Silver Nisab (612.36g)", weight: 612.36, type: "silver", desc: "Standard Nisab based on Silver. Recommended for maximum charity outreach." },
-  { id: "gold_std", label: "Gold Nisab (87.48g)", weight: 87.48, type: "gold", desc: "Standard Nisab based on Gold." },
-  { id: "silver_alt", label: "Silver Nisab (595.00g)", weight: 595.00, type: "silver", desc: "Alternative Silver Nisab weight used by some scholars." },
-  { id: "gold_alt", label: "Gold Nisab (85.00g)", weight: 85.00, type: "gold", desc: "Alternative Gold Nisab weight (85g) used by some scholars." },
-  { id: "custom", label: "Custom Nisab Value", weight: 0, type: "custom", desc: "Define your own Nisab currency value directly." },
+  {
+    id: "silver_std",
+    label: "Silver Nisab (612.36g)",
+    weight: 612.36,
+    type: "silver",
+    desc: "Standard Nisab based on Silver. Recommended for maximum charity outreach.",
+  },
+  {
+    id: "gold_std",
+    label: "Gold Nisab (87.48g)",
+    weight: 87.48,
+    type: "gold",
+    desc: "Standard Nisab based on Gold.",
+  },
+  {
+    id: "silver_alt",
+    label: "Silver Nisab (595.00g)",
+    weight: 595.0,
+    type: "silver",
+    desc: "Alternative Silver Nisab weight used by some scholars.",
+  },
+  {
+    id: "gold_alt",
+    label: "Gold Nisab (85.00g)",
+    weight: 85.0,
+    type: "gold",
+    desc: "Alternative Gold Nisab weight (85g) used by some scholars.",
+  },
+  {
+    id: "custom",
+    label: "Custom Nisab Value",
+    weight: 0,
+    type: "custom",
+    desc: "Define your own Nisab currency value directly.",
+  },
 ];
 
 // Calendar Presets
 const CALENDARS = [
-  { id: "hijri", label: "Hijri / Lunar Year (2.50%)", rate: 2.50, desc: "Traditional lunar year calculation (354 days). Rate is exactly 2.5%." },
-  { id: "gregorian", label: "Gregorian / Solar Year (2.577%)", rate: 2.577, desc: "Solar calendar year calculation (365 days) which adjusts for the extra 11 days. Rate is 2.577%." },
+  {
+    id: "hijri",
+    label: "Hijri / Lunar Year (2.50%)",
+    rate: 2.5,
+    desc: "Traditional lunar year calculation (354 days). Rate is exactly 2.5%.",
+  },
+  {
+    id: "gregorian",
+    label: "Gregorian / Solar Year (2.577%)",
+    rate: 2.577,
+    desc: "Solar calendar year calculation (365 days) which adjusts for the extra 11 days. Rate is 2.577%.",
+  },
 ];
 
 export default function ZakatCalculator() {
@@ -164,15 +205,24 @@ export default function ZakatCalculator() {
     const liabVal = parseFloat(liabilities) || 0;
 
     // Advanced fields (only included if showAdvanced is true, or always compute for accuracy)
-    const cryptoVal = showAdvanced ? (parseFloat(crypto) || 0) : 0;
-    const pensionVal = showAdvanced ? (parseFloat(pension) || 0) : 0;
-    const businessVal = showAdvanced ? (parseFloat(businessInventory) || 0) : 0;
-    const realEstateVal = showAdvanced ? (parseFloat(realEstateEquity) || 0) : 0;
+    const cryptoVal = showAdvanced ? parseFloat(crypto) || 0 : 0;
+    const pensionVal = showAdvanced ? parseFloat(pension) || 0 : 0;
+    const businessVal = showAdvanced ? parseFloat(businessInventory) || 0 : 0;
+    const realEstateVal = showAdvanced ? parseFloat(realEstateEquity) || 0 : 0;
 
     const goldTotal = gWeight * gPrice;
     const silverTotal = sWeight * sPrice;
 
-    const totalAssets = cashVal + goldTotal + silverTotal + invVal + recVal + cryptoVal + pensionVal + businessVal + realEstateVal;
+    const totalAssets =
+      cashVal +
+      goldTotal +
+      silverTotal +
+      invVal +
+      recVal +
+      cryptoVal +
+      pensionVal +
+      businessVal +
+      realEstateVal;
     const netWealth = Math.max(0, totalAssets - liabVal);
 
     // Calculate Nisab Threshold Value
@@ -186,9 +236,10 @@ export default function ZakatCalculator() {
     }
 
     // Determine Rate
-    const currentRate = (showAdvanced && isCustomRateActive)
-      ? (parseFloat(customZakatRate) || 0)
-      : selectedCalendar.rate;
+    const currentRate =
+      showAdvanced && isCustomRateActive
+        ? parseFloat(customZakatRate) || 0
+        : selectedCalendar.rate;
 
     const isEligible = netWealth >= nisabThreshold && totalAssets > 0;
     const zakatPayable = isEligible ? netWealth * (currentRate / 100) : 0;
@@ -203,48 +254,90 @@ export default function ZakatCalculator() {
       isEligible,
       zakatPayable,
       breakdown: [
-        { name: "Cash & Savings", value: cashVal, color: "bg-emerald-500 text-emerald-500" },
-        { name: "Gold Holdings", value: goldTotal, color: "bg-amber-400 text-amber-400" },
-        { name: "Silver Holdings", value: silverTotal, color: "bg-slate-300 text-slate-300" },
-        { name: "Investments", value: invVal, color: "bg-blue-500 text-blue-500" },
-        { name: "Receivables", value: recVal, color: "bg-indigo-400 text-indigo-400" },
-        ...(showAdvanced ? [
-          { name: "Crypto Holdings", value: cryptoVal, color: "bg-purple-500 text-purple-500" },
-          { name: "Pension / Retirement", value: pensionVal, color: "bg-pink-500 text-pink-500" },
-          { name: "Business Inventory", value: businessVal, color: "bg-orange-400 text-orange-400" },
-          { name: "Real Estate Equity", value: realEstateVal, color: "bg-teal-500 text-teal-500" },
-        ] : []),
-      ].filter(item => item.value > 0),
+        {
+          name: "Cash & Savings",
+          value: cashVal,
+          color: "bg-emerald-500 text-emerald-500",
+        },
+        {
+          name: "Gold Holdings",
+          value: goldTotal,
+          color: "bg-amber-400 text-amber-400",
+        },
+        {
+          name: "Silver Holdings",
+          value: silverTotal,
+          color: "bg-slate-300 text-slate-300",
+        },
+        {
+          name: "Investments",
+          value: invVal,
+          color: "bg-blue-500 text-blue-500",
+        },
+        {
+          name: "Receivables",
+          value: recVal,
+          color: "bg-indigo-400 text-indigo-400",
+        },
+        ...(showAdvanced
+          ? [
+              {
+                name: "Crypto Holdings",
+                value: cryptoVal,
+                color: "bg-purple-500 text-purple-500",
+              },
+              {
+                name: "Pension / Retirement",
+                value: pensionVal,
+                color: "bg-pink-500 text-pink-500",
+              },
+              {
+                name: "Business Inventory",
+                value: businessVal,
+                color: "bg-orange-400 text-orange-400",
+              },
+              {
+                name: "Real Estate Equity",
+                value: realEstateVal,
+                color: "bg-teal-500 text-teal-500",
+              },
+            ]
+          : []),
+      ].filter((item) => item.value > 0),
     };
   }, [
-    cash, goldWeight, goldPrice, silverWeight, silverPrice, investments, receivables, liabilities,
-    showAdvanced, crypto, pension, businessInventory, realEstateEquity, selectedNisab, customNisabValue,
-    selectedCalendar, customZakatRate, isCustomRateActive
+    cash,
+    goldWeight,
+    goldPrice,
+    silverWeight,
+    silverPrice,
+    investments,
+    receivables,
+    liabilities,
+    showAdvanced,
+    crypto,
+    pension,
+    businessInventory,
+    realEstateEquity,
+    selectedNisab,
+    customNisabValue,
+    selectedCalendar,
+    customZakatRate,
+    isCustomRateActive,
   ]);
 
-  const hasInputs = parseFloat(cash) > 0 || parseFloat(goldWeight) > 0 || parseFloat(silverWeight) > 0 || parseFloat(investments) > 0 || parseFloat(receivables) > 0;
+  const hasInputs =
+    parseFloat(cash) > 0 ||
+    parseFloat(goldWeight) > 0 ||
+    parseFloat(silverWeight) > 0 ||
+    parseFloat(investments) > 0 ||
+    parseFloat(receivables) > 0;
 
   return (
     <ToolPageShell widthClassName="max-w-7xl px-2 py-8">
       <div className="font-sans text-gray-900 dark:text-gray-100">
-
-        {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-semibold rounded-full mb-3 border border-emerald-500/20">
-            <Sparkles className="w-4 h-4" />
-            <span>Islamic Finance Tool</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 dark:from-emerald-400 dark:via-teal-400 dark:to-amber-400 bg-clip-text text-transparent">
-            Zakat Calculator
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-3 text-base sm:text-lg leading-relaxed">
-            Calculate your yearly Zakat obligation easily and accurately. Input your assets and liabilities, select Nisab preferences, and generate a detailed wealth distribution report.
-          </p>
-        </div>
-
         {/* Top Control Bar: Currency Selector & Reset */}
         <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl p-4 mb-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-
           {/* Custom Currency Dropdown */}
           <div className="relative w-full sm:w-72" ref={currencyRef}>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
@@ -260,7 +353,11 @@ export default function ZakatCalculator() {
                   <ReactCountryFlag
                     countryCode={selectedCurrency.country}
                     svg
-                    style={{ width: "1.2rem", height: "0.9rem", objectFit: "cover" }}
+                    style={{
+                      width: "1.2rem",
+                      height: "0.9rem",
+                      objectFit: "cover",
+                    }}
                     title={selectedCurrency.name}
                   />
                 </span>
@@ -271,7 +368,9 @@ export default function ZakatCalculator() {
                   — {selectedCurrency.name}
                 </span>
               </span>
-              <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${currencyDropdownOpen ? "rotate-180 text-emerald-500" : ""}`} />
+              <ChevronDown
+                className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${currencyDropdownOpen ? "rotate-180 text-emerald-500" : ""}`}
+              />
             </button>
 
             {currencyDropdownOpen && (
@@ -286,17 +385,26 @@ export default function ZakatCalculator() {
                         selectCurrency(curr);
                         setCurrencyDropdownOpen(false);
                       }}
-                      className={`w-full flex items-center justify-between px-4 py-2.5 text-sm transition-colors text-left ${isSel
-                        ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-semibold"
-                        : "text-gray-700 dark:text-gray-350 hover:bg-gray-50 dark:hover:bg-gray-700/50"
-                        }`}
+                      className={`w-full flex items-center justify-between px-4 py-2.5 text-sm transition-colors text-left ${
+                        isSel
+                          ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-semibold"
+                          : "text-gray-700 dark:text-gray-350 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                      }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <span className="w-5 h-3.5 flex items-center justify-center rounded overflow-hidden shadow-2xs">
-                          <ReactCountryFlag countryCode={curr.country} svg style={{ objectFit: "cover" }} />
+                          <ReactCountryFlag
+                            countryCode={curr.country}
+                            svg
+                            style={{ objectFit: "cover" }}
+                          />
                         </span>
-                        <span>{curr.code} ({curr.symbol})</span>
-                        <span className="text-xs text-gray-400">— {curr.name}</span>
+                        <span>
+                          {curr.code} ({curr.symbol})
+                        </span>
+                        <span className="text-xs text-gray-400">
+                          — {curr.name}
+                        </span>
                       </span>
                       {isSel && <Check className="w-4 h-4 text-emerald-500" />}
                     </button>
@@ -320,10 +428,8 @@ export default function ZakatCalculator() {
 
         {/* Main Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
           {/* Left Column: Input Panel (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-
             {/* Cash and Liquid Assets Card */}
             <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700/60 rounded-3xl shadow-sm overflow-hidden">
               <div className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-700 dark:to-teal-700 px-6 py-4 flex items-center gap-3 text-white">
@@ -348,7 +454,8 @@ export default function ZakatCalculator() {
                     />
                   </div>
                   <p className="text-xs text-gray-400 mt-1">
-                    Include physical cash, savings, checking accounts, and emergency funds.
+                    Include physical cash, savings, checking accounts, and
+                    emergency funds.
                   </p>
                 </div>
 
@@ -369,7 +476,8 @@ export default function ZakatCalculator() {
                     />
                   </div>
                   <p className="text-xs text-gray-400 mt-1">
-                    Value of your active investment portfolios at current market rates.
+                    Value of your active investment portfolios at current market
+                    rates.
                   </p>
                 </div>
 
@@ -390,7 +498,8 @@ export default function ZakatCalculator() {
                     />
                   </div>
                   <p className="text-xs text-gray-400 mt-1">
-                    Include loans given out or business funds you are guaranteed to recover.
+                    Include loans given out or business funds you are guaranteed
+                    to recover.
                   </p>
                 </div>
               </div>
@@ -403,7 +512,6 @@ export default function ZakatCalculator() {
                 <h2 className="font-bold text-lg">Precious Metals</h2>
               </div>
               <div className="p-6 space-y-6">
-
                 {/* Gold section */}
                 <div className="p-4 bg-amber-500/5 dark:bg-amber-500/2 rounded-2xl border border-amber-500/10">
                   <h3 className="font-bold text-sm text-amber-700 dark:text-amber-400 mb-3 flex items-center gap-2">
@@ -443,7 +551,13 @@ export default function ZakatCalculator() {
                   {parseFloat(goldWeight) > 0 && (
                     <div className="mt-2.5 text-xs text-amber-700 dark:text-amber-400 font-semibold flex justify-between">
                       <span>Estimated Gold Value:</span>
-                      <span>{selectedCurrency.symbol}{results.goldTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span>
+                        {selectedCurrency.symbol}
+                        {results.goldTotal.toLocaleString(undefined, {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -487,11 +601,16 @@ export default function ZakatCalculator() {
                   {parseFloat(silverWeight) > 0 && (
                     <div className="mt-2.5 text-xs text-gray-600 dark:text-gray-400 font-semibold flex justify-between">
                       <span>Estimated Silver Value:</span>
-                      <span>{selectedCurrency.symbol}{results.silverTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span>
+                        {selectedCurrency.symbol}
+                        {results.silverTotal.toLocaleString(undefined, {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
                     </div>
                   )}
                 </div>
-
               </div>
             </div>
 
@@ -519,7 +638,8 @@ export default function ZakatCalculator() {
                     />
                   </div>
                   <p className="text-xs text-gray-400 mt-1">
-                    Subtract immediate household bills, loans due this month, or commercial liabilities.
+                    Subtract immediate household bills, loans due this month, or
+                    commercial liabilities.
                   </p>
                 </div>
               </div>
@@ -530,34 +650,38 @@ export default function ZakatCalculator() {
               <button
                 type="button"
                 onClick={() => setShowAdvanced(!showAdvanced)}
-                className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 ${showAdvanced
-                  ? "bg-emerald-500/10 dark:bg-emerald-500/5 border-emerald-500/35 text-emerald-700 dark:text-emerald-400 font-bold"
-                  : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-750 hover:bg-gray-50 dark:hover:bg-gray-750 text-gray-750 dark:text-gray-300 font-semibold"
-                  }`}
+                className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 ${
+                  showAdvanced
+                    ? "bg-emerald-500/10 dark:bg-emerald-500/5 border-emerald-500/35 text-emerald-700 dark:text-emerald-400 font-bold"
+                    : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-750 hover:bg-gray-50 dark:hover:bg-gray-750 text-gray-750 dark:text-gray-300 font-semibold"
+                }`}
               >
                 <span className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5" />
                   <span>Advanced Calculation Settings</span>
                 </span>
-                <ChevronDown className={`w-5 h-5 transition-transform duration-350 ${showAdvanced ? "rotate-180" : ""}`} />
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform duration-350 ${showAdvanced ? "rotate-180" : ""}`}
+                />
               </button>
             </div>
 
             {/* Advanced Options Section (Visible when clicked) */}
             {showAdvanced && (
               <div className="p-6 bg-slate-50 dark:bg-gray-900 border border-dashed border-gray-200 dark:border-gray-700 rounded-3xl space-y-6 transition-all duration-300">
-
                 {/* Visual Section Indicator as user requested */}
                 <div className="pb-3 border-b border-gray-200 dark:border-gray-800">
                   <h3 className="font-black text-gray-800 dark:text-gray-150 text-base tracking-wide uppercase">
                     Advanced options are:
                   </h3>
-                  <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">Customize your Nisab levels, calendar rates, custom rate, and advanced wealth holdings.</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
+                    Customize your Nisab levels, calendar rates, custom rate,
+                    and advanced wealth holdings.
+                  </p>
                 </div>
 
                 {/* Dropdowns group */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
                   {/* Nisab Selector Dropdown */}
                   <div className="relative" ref={nisabRef}>
                     <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
@@ -581,11 +705,16 @@ export default function ZakatCalculator() {
                               setSelectedNisab(p);
                               setNisabDropdownOpen(false);
                             }}
-                            className={`w-full text-left px-3.5 py-2.5 border-b border-gray-50 dark:border-gray-750 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-755 transition-colors ${p.id === selectedNisab.id ? "text-emerald-500 font-bold" : "text-gray-700 dark:text-gray-300"
-                              }`}
+                            className={`w-full text-left px-3.5 py-2.5 border-b border-gray-50 dark:border-gray-750 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-755 transition-colors ${
+                              p.id === selectedNisab.id
+                                ? "text-emerald-500 font-bold"
+                                : "text-gray-700 dark:text-gray-300"
+                            }`}
                           >
                             <div className="font-bold">{p.label}</div>
-                            <div className="text-[10px] text-gray-400">{p.desc}</div>
+                            <div className="text-[10px] text-gray-400">
+                              {p.desc}
+                            </div>
                           </button>
                         ))}
                       </div>
@@ -599,7 +728,9 @@ export default function ZakatCalculator() {
                     </label>
                     <button
                       type="button"
-                      onClick={() => setCalendarDropdownOpen(!calendarDropdownOpen)}
+                      onClick={() =>
+                        setCalendarDropdownOpen(!calendarDropdownOpen)
+                      }
                       className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-xs text-gray-800 dark:text-gray-200 shadow-xs outline-none text-left"
                     >
                       <span className="truncate">{selectedCalendar.label}</span>
@@ -615,17 +746,21 @@ export default function ZakatCalculator() {
                               setSelectedCalendar(c);
                               setCalendarDropdownOpen(false);
                             }}
-                            className={`w-full text-left px-3.5 py-2.5 border-b border-gray-50 dark:border-gray-750 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-755 transition-colors ${c.id === selectedCalendar.id ? "text-emerald-500 font-bold" : "text-gray-700 dark:text-gray-300"
-                              }`}
+                            className={`w-full text-left px-3.5 py-2.5 border-b border-gray-50 dark:border-gray-750 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-755 transition-colors ${
+                              c.id === selectedCalendar.id
+                                ? "text-emerald-500 font-bold"
+                                : "text-gray-700 dark:text-gray-300"
+                            }`}
                           >
                             <div className="font-bold">{c.label}</div>
-                            <div className="text-[10px] text-gray-400">{c.desc}</div>
+                            <div className="text-[10px] text-gray-400">
+                              {c.desc}
+                            </div>
                           </button>
                         ))}
                       </div>
                     )}
                   </div>
-
                 </div>
 
                 {/* Custom inputs based on dropdown selections */}
@@ -658,12 +793,16 @@ export default function ZakatCalculator() {
                     <button
                       type="button"
                       onClick={() => setIsCustomRateActive(!isCustomRateActive)}
-                      className={`relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out outline-none ${isCustomRateActive ? "bg-emerald-500" : "bg-gray-200 dark:bg-gray-750"
-                        }`}
+                      className={`relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out outline-none ${
+                        isCustomRateActive
+                          ? "bg-emerald-500"
+                          : "bg-gray-200 dark:bg-gray-750"
+                      }`}
                     >
                       <span
-                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${isCustomRateActive ? "translate-x-5" : "translate-x-0"
-                          }`}
+                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
+                          isCustomRateActive ? "translate-x-5" : "translate-x-0"
+                        }`}
                       />
                     </button>
                   </div>
@@ -764,15 +903,12 @@ export default function ZakatCalculator() {
                     </div>
                   </div>
                 </div>
-
               </div>
             )}
-
           </div>
 
           {/* Right Column: Results & Analytics (5 cols) */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-
             {/* Calculation Output Card */}
             <div className="bg-white dark:bg-gray-800 border border-gray-150 dark:border-gray-750 rounded-3xl shadow-md p-6 overflow-hidden relative">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-emerald-500/10 to-teal-500/0 rounded-bl-full pointer-events-none"></div>
@@ -810,24 +946,41 @@ export default function ZakatCalculator() {
                 {/* Sub calculations breakdown */}
                 <div className="divide-y divide-gray-100 dark:divide-gray-700/60 text-sm">
                   <div className="py-2.5 flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">Total Capital Assets:</span>
+                    <span className="text-gray-500 dark:text-gray-400">
+                      Total Capital Assets:
+                    </span>
                     <span className="font-semibold text-gray-800 dark:text-white">
                       {selectedCurrency.symbol}
-                      {results.totalAssets.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {results.totalAssets.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </span>
                   </div>
                   <div className="py-2.5 flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">Total Deductions / Liabilities:</span>
+                    <span className="text-gray-500 dark:text-gray-400">
+                      Total Deductions / Liabilities:
+                    </span>
                     <span className="font-semibold text-red-500 dark:text-red-400">
                       -{selectedCurrency.symbol}
-                      {parseFloat(liabilities) ? (parseFloat(liabilities)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "0.00"}
+                      {parseFloat(liabilities)
+                        ? parseFloat(liabilities).toLocaleString(undefined, {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })
+                        : "0.00"}
                     </span>
                   </div>
                   <div className="py-2.5 flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">Net Wealth (Eligible Wealth):</span>
+                    <span className="text-gray-500 dark:text-gray-400">
+                      Net Wealth (Eligible Wealth):
+                    </span>
                     <span className="font-bold text-gray-800 dark:text-white">
                       {selectedCurrency.symbol}
-                      {results.netWealth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {results.netWealth.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </span>
                   </div>
                   <div className="py-2.5 flex justify-between items-center">
@@ -836,17 +989,23 @@ export default function ZakatCalculator() {
                       <span className="group relative cursor-pointer text-gray-400 hover:text-emerald-500">
                         <HelpCircle className="w-3.5 h-3.5" />
                         <span className="absolute z-20 bottom-full left-1/2 -translate-x-1/2 w-48 p-2 mb-2 bg-gray-900 text-white text-[10px] rounded-lg shadow-md hidden group-hover:block leading-normal font-normal">
-                          Zakat is only payable if your Net Wealth exceeds this threshold and stays above it for a full year.
+                          Zakat is only payable if your Net Wealth exceeds this
+                          threshold and stays above it for a full year.
                         </span>
                       </span>
                     </span>
                     <span className="font-semibold text-gray-800 dark:text-white">
                       {selectedCurrency.symbol}
-                      {results.nisabThreshold.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {results.nisabThreshold.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </span>
                   </div>
                   <div className="py-2.5 flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">Zakat Rate Utilized:</span>
+                    <span className="text-gray-500 dark:text-gray-400">
+                      Zakat Rate Utilized:
+                    </span>
                     <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                       {results.zakatRate}%
                     </span>
@@ -863,12 +1022,18 @@ export default function ZakatCalculator() {
                 </h3>
                 <div className="space-y-3">
                   {results.breakdown.map((item, idx) => {
-                    const percent = results.totalAssets ? (item.value / results.totalAssets) * 100 : 0;
+                    const percent = results.totalAssets
+                      ? (item.value / results.totalAssets) * 100
+                      : 0;
                     return (
                       <div key={idx} className="space-y-1">
                         <div className="flex justify-between text-xs font-semibold">
-                          <span className="text-gray-650 dark:text-gray-350">{item.name}</span>
-                          <span className="text-gray-500">{percent.toFixed(1)}%</span>
+                          <span className="text-gray-650 dark:text-gray-350">
+                            {item.name}
+                          </span>
+                          <span className="text-gray-500">
+                            {percent.toFixed(1)}%
+                          </span>
                         </div>
                         <div className="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                           <div
@@ -891,24 +1056,39 @@ export default function ZakatCalculator() {
               </h3>
               <div className="space-y-3 text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                 <div>
-                  <h4 className="font-bold text-gray-755 dark:text-gray-250 mb-0.5">What is Nisab?</h4>
-                  <p>Nisab is the minimum wealth a Muslim must possess before they are obligated to pay Zakat. It is benchmarked against either 87.48 grams of Gold or 612.36 grams of Silver.</p>
+                  <h4 className="font-bold text-gray-755 dark:text-gray-250 mb-0.5">
+                    What is Nisab?
+                  </h4>
+                  <p>
+                    Nisab is the minimum wealth a Muslim must possess before
+                    they are obligated to pay Zakat. It is benchmarked against
+                    either 87.48 grams of Gold or 612.36 grams of Silver.
+                  </p>
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-755 dark:text-gray-250 mb-0.5">What is the Lunar vs Solar rate difference?</h4>
-                  <p>Standard lunar calculations require exactly 2.5%. If you calculate using solar/gregorian days, Zakat increases to 2.577% to account for the additional 11 calendar days.</p>
+                  <h4 className="font-bold text-gray-755 dark:text-gray-250 mb-0.5">
+                    What is the Lunar vs Solar rate difference?
+                  </h4>
+                  <p>
+                    Standard lunar calculations require exactly 2.5%. If you
+                    calculate using solar/gregorian days, Zakat increases to
+                    2.577% to account for the additional 11 calendar days.
+                  </p>
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-755 dark:text-gray-250 mb-0.5">Who receives Zakat?</h4>
-                  <p>Zakat must be distributed to specific categories mentioned in Quran 9:60, primarily the poor, the needy, those in debt, and wayfarers.</p>
+                  <h4 className="font-bold text-gray-755 dark:text-gray-250 mb-0.5">
+                    Who receives Zakat?
+                  </h4>
+                  <p>
+                    Zakat must be distributed to specific categories mentioned
+                    in Quran 9:60, primarily the poor, the needy, those in debt,
+                    and wayfarers.
+                  </p>
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </ToolPageShell>
   );

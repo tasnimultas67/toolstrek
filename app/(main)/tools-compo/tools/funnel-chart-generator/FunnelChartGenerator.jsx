@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import React, {
+  useState,
+  useMemo,
+  useRef,
+  useCallback,
+  useEffect,
+} from "react";
 import { toast } from "sonner";
 import {
   Filter,
@@ -115,7 +121,7 @@ export default function FunnelChartGenerator() {
 
   // ── Data ───────────────────────────────────────────────────────────────────
   const [stages, setStages] = useState(() =>
-    makeStages(getDataset(DEFAULT_DATASET_ID).stages)
+    makeStages(getDataset(DEFAULT_DATASET_ID).stages),
   );
   const [paletteId, setPaletteId] = useState(DEFAULT_PALETTE_ID);
 
@@ -170,13 +176,13 @@ export default function FunnelChartGenerator() {
 
   const fmtOptions = useMemo(
     () => ({ thousands, compact, prefix, suffix }),
-    [thousands, compact, prefix, suffix]
+    [thousands, compact, prefix, suffix],
   );
 
   // ── Derived data ───────────────────────────────────────────────────────────
   const metrics = useMemo(
     () => computeFunnelMetrics(stages, { valueScale }),
-    [stages, valueScale]
+    [stages, valueScale],
   );
   const computedStages = metrics.stages;
 
@@ -188,10 +194,11 @@ export default function FunnelChartGenerator() {
       computedStages
         .filter((s) => !s.isFirst)
         .reduce(
-          (best, s) => (s.percentPrev > (best?.percentPrev ?? -Infinity) ? s : best),
-          null
+          (best, s) =>
+            s.percentPrev > (best?.percentPrev ?? -Infinity) ? s : best,
+          null,
         ),
-    [computedStages]
+    [computedStages],
   );
 
   // ── Handlers ───────────────────────────────────────────────────────────────
@@ -224,20 +231,22 @@ export default function FunnelChartGenerator() {
 
   const updateStage = (id, key, value) => {
     setStages((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, [key]: value } : s))
+      prev.map((s) => (s.id === id ? { ...s, [key]: value } : s)),
     );
   };
 
   const toggleHighlight = (id) => {
     setStages((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, highlighted: !s.highlighted } : s))
+      prev.map((s) =>
+        s.id === id ? { ...s, highlighted: !s.highlighted } : s,
+      ),
     );
   };
 
   const applyPalette = useCallback((id) => {
     setPaletteId(id);
     setStages((prev) =>
-      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) }))
+      prev.map((s, index) => ({ ...s, color: getPaletteColor(id, index) })),
     );
   }, []);
 
@@ -258,13 +267,15 @@ export default function FunnelChartGenerator() {
           value: row.value,
           color: getPaletteColor(paletteId, index),
           highlighted: false,
-        }))
+        })),
       );
-      const baseName = String(fileName || "").replace(/\.[^.]+$/, "").trim();
+      const baseName = String(fileName || "")
+        .replace(/\.[^.]+$/, "")
+        .trim();
       setTitle(baseName || `${rows.length} stages`);
       setSubtitle(`${rows.length} stages · imported data`);
     },
-    [paletteId]
+    [paletteId],
   );
 
   const handleRandomize = () => {
@@ -321,7 +332,9 @@ export default function FunnelChartGenerator() {
 
   const handleCopyCsv = async () => {
     try {
-      await navigator.clipboard.writeText(stagesToCsv(computedStages, decimals));
+      await navigator.clipboard.writeText(
+        stagesToCsv(computedStages, decimals),
+      );
       setCopiedData(true);
       toast.success("Funnel data copied as CSV");
       setTimeout(() => setCopiedData(false), 2000);
@@ -364,7 +377,7 @@ export default function FunnelChartGenerator() {
     downloadText(
       stagesToCsv(computedStages, decimals),
       "funnel-chart-data.csv",
-      "text/csv;charset=utf-8"
+      "text/csv;charset=utf-8",
     );
     toast.success("CSV downloaded");
   };
@@ -393,7 +406,7 @@ export default function FunnelChartGenerator() {
     downloadText(
       JSON.stringify(payload, null, 2),
       "funnel-chart-data.json",
-      "application/json"
+      "application/json",
     );
     toast.success("JSON downloaded");
   };
@@ -435,24 +448,18 @@ export default function FunnelChartGenerator() {
             ? formatValue(stage.value, { ...fmtOptions, decimals })
             : undefined,
       })),
-    [
-      computedStages,
-      showLegendValues,
-      showLegendPercent,
-      fmtOptions,
-      decimals,
-    ]
+    [computedStages, showLegendValues, showLegendPercent, fmtOptions, decimals],
   );
 
   const labelTextFor = useCallback(
     (stage) =>
       getStageLabelText(stage, labelFormat, decimals, fmtOptions, percentBasis),
-    [labelFormat, decimals, fmtOptions, percentBasis]
+    [labelFormat, decimals, fmtOptions, percentBasis],
   );
 
   const conversionTextFor = useCallback(
     (stage) => getConversionText(stage, conversionFormat, decimals, fmtOptions),
-    [conversionFormat, decimals, fmtOptions]
+    [conversionFormat, decimals, fmtOptions],
   );
 
   const percentTextFor = useCallback(
@@ -460,12 +467,12 @@ export default function FunnelChartGenerator() {
       percentBasis === "total"
         ? `${formatNumber(stage.percentTotal, decimals)}%`
         : `${formatNumber(stage.percentFirst, decimals)}%`,
-    [percentBasis, decimals]
+    [percentBasis, decimals],
   );
 
   const formatStageValue = useCallback(
     (value) => formatValue(value, { ...fmtOptions, decimals }),
-    [fmtOptions, decimals]
+    [fmtOptions, decimals],
   );
 
   const getExportOptions = useCallback(
@@ -496,22 +503,14 @@ export default function FunnelChartGenerator() {
       transparentBg,
       textColor,
       mutedColor,
-    ]
+    ],
   );
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-6 w-full mx-auto mb-8">
+      <div className="flex flex-col gap-6 w-full mx-auto mb-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BackButton className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300 transition-all cursor-pointer" />
-            <span className="text-xs text-gray-400">/</span>
-            <span className="text-xs font-semibold text-brandColor">
-              Design &amp; Data Viz Tools
-            </span>
-          </div>
-
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -538,22 +537,6 @@ export default function FunnelChartGenerator() {
               className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800"
             />
           </div>
-        </div>
-
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-brandColor/10 dark:bg-brandColor/20 text-brandColor mb-3">
-            <Filter className="w-3.5 h-3.5 text-brandColor" />
-            <span>Conversion &amp; Funnel Studio</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-            Funnel Chart Generator
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-            Turn any multi-step process into a clean, presentation-ready funnel
-            chart. Enter your stages, choose a shape and palette, dial in
-            conversion labels and legend, then export a crisp PNG or scalable
-            SVG — all 100% in your browser.
-          </p>
         </div>
       </div>
 
@@ -654,7 +637,11 @@ export default function FunnelChartGenerator() {
               <StatCell
                 icon={TrendingUp}
                 label="Best step"
-                value={bestStep ? `${formatNumber(bestStep.percentPrev, decimals)}%` : "—"}
+                value={
+                  bestStep
+                    ? `${formatNumber(bestStep.percentPrev, decimals)}%`
+                    : "—"
+                }
                 hint={bestStep ? bestStep.label : undefined}
               />
               <StatCell
@@ -1023,7 +1010,11 @@ function DataPanel({
   return (
     <div className="flex flex-col gap-6">
       {/* CSV / Excel import */}
-      <ChartDataImport onImport={onImport} mode="single" subject="funnel chart" />
+      <ChartDataImport
+        onImport={onImport}
+        mode="single"
+        subject="funnel chart"
+      />
 
       {/* Sample datasets */}
       <div>
@@ -1070,7 +1061,9 @@ function DataPanel({
                 </span>
                 <span
                   className={`text-[11px] font-semibold ${
-                    active ? "text-brandColor" : "text-gray-600 dark:text-gray-300"
+                    active
+                      ? "text-brandColor"
+                      : "text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {palette.name}
@@ -1106,14 +1099,18 @@ function DataPanel({
                 <input
                   type="color"
                   value={stage.color}
-                  onChange={(e) => updateStage(stage.id, "color", e.target.value)}
+                  onChange={(e) =>
+                    updateStage(stage.id, "color", e.target.value)
+                  }
                   className="w-7 h-7 rounded-lg border-0 bg-transparent p-0 cursor-pointer shrink-0"
                   title="Stage colour"
                 />
                 <input
                   type="text"
                   value={stage.label}
-                  onChange={(e) => updateStage(stage.id, "label", e.target.value)}
+                  onChange={(e) =>
+                    updateStage(stage.id, "label", e.target.value)
+                  }
                   placeholder="Stage name"
                   className="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-xs text-gray-800 dark:text-gray-100 outline-none focus:border-brandColor"
                 />
@@ -1140,7 +1137,9 @@ function DataPanel({
                       ? "bg-brandColor/15 text-brandColor"
                       : "text-gray-400 hover:text-brandColor hover:bg-brandColor/10"
                   }`}
-                  title={stage.highlighted ? "Remove highlight" : "Highlight stage"}
+                  title={
+                    stage.highlighted ? "Remove highlight" : "Highlight stage"
+                  }
                 >
                   <Star
                     className="w-3.5 h-3.5"
@@ -1162,8 +1161,8 @@ function DataPanel({
 
         <p className="mt-3 flex items-center gap-1 text-[11px] text-gray-400 px-1">
           <Info className="w-3 h-3" />
-          The percentage shows each stage&apos;s overall conversion from the first
-          stage.
+          The percentage shows each stage&apos;s overall conversion from the
+          first stage.
         </p>
       </div>
     </div>
@@ -1237,7 +1236,8 @@ function StylePanel({
         <div className="grid grid-cols-2 gap-3">
           {ORIENTATIONS.map((item) => {
             const active = orientation === item.id;
-            const Icon = item.id === "horizontal" ? MoveHorizontal : MoveVertical;
+            const Icon =
+              item.id === "horizontal" ? MoveHorizontal : MoveVertical;
             return (
               <button
                 key={item.id}
@@ -1369,8 +1369,16 @@ function StylePanel({
       <div>
         <SectionLabel icon={Sun}>Canvas theme</SectionLabel>
         <div className="grid grid-cols-3 gap-2 mb-3">
-          <ThemeBtn label="Light" icon={Sun} onClick={() => applyTheme("light")} />
-          <ThemeBtn label="Dark" icon={Moon} onClick={() => applyTheme("dark")} />
+          <ThemeBtn
+            label="Light"
+            icon={Sun}
+            onClick={() => applyTheme("light")}
+          />
+          <ThemeBtn
+            label="Dark"
+            icon={Moon}
+            onClick={() => applyTheme("dark")}
+          />
           <ThemeBtn
             label="Transparent"
             icon={Eye}
@@ -1688,8 +1696,8 @@ function LegendPanel({
       </label>
 
       <div className="rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-3 text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
-        <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />
-        A side legend suits vertical funnels, while a top or bottom legend keeps
+        <Info className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-brandColor" />A
+        side legend suits vertical funnels, while a top or bottom legend keeps
         horizontal funnels tidy on wide, presentation-style slides.
       </div>
     </div>

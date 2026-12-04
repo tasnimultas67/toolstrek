@@ -30,7 +30,8 @@ import {
 } from "lucide-react";
 import { PDFDocument, rgb } from "pdf-lib";
 import imageCompression from "browser-image-compression";
-import ToolPageShell from "../ToolPageShell";
+import StudioPage from "./StudioPage";
+import { StudioCard, StudioStat } from "./StudioUI";
 
 const PX_TO_PT = 72 / 96;
 const MM_TO_PT = 72 / 25.4;
@@ -465,8 +466,8 @@ function ToggleSwitch({
         transition-all duration-200
         ${
           checked
-            ? "border-emerald-200 bg-emerald-50 dark:border-emerald-800/40 dark:bg-emerald-950/30"
-            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700/50 dark:bg-slate-800/50 dark:hover:border-slate-600 dark:hover:bg-slate-700/50"
+            ? "border-purple-200 bg-purple-50 dark:border-purple-900/50 dark:bg-purple-950/30"
+            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-slate-700 dark:hover:bg-slate-900"
         } 
         ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
       `}
@@ -487,7 +488,7 @@ function ToggleSwitch({
           relative inline-flex h-6 w-11 flex-shrink-0 
           items-center rounded-full border-0 
           transition-colors duration-200 ease-in-out
-          ${checked ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-600"}
+          ${checked ? "bg-purple-600" : "bg-slate-200 dark:bg-slate-600"}
         `}
       >
         <span
@@ -517,7 +518,7 @@ function TextField({
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         {label}
       </span>
       <input
@@ -529,7 +530,7 @@ function TextField({
         max={max}
         step={step}
         disabled={disabled}
-        className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-500/20 dark:disabled:bg-slate-800/30"
+        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-purple-700 dark:focus:ring-purple-950 dark:disabled:bg-slate-900"
       />
       {help ? (
         <p className="text-xs text-slate-500 dark:text-slate-400">{help}</p>
@@ -548,7 +549,7 @@ function SelectField({
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         {label}
       </span>
       {description ? (
@@ -560,7 +561,7 @@ function SelectField({
         value={value}
         onChange={onChange}
         disabled={disabled}
-        className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-500/20 dark:disabled:bg-slate-800/30"
+        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-purple-700 dark:focus:ring-purple-950 dark:disabled:bg-slate-900"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -569,29 +570,6 @@ function SelectField({
         ))}
       </select>
     </label>
-  );
-}
-
-function StatCard({ icon: Icon, label, value, hint }) {
-  return (
-    <div className="rounded-3xl border border-white/10 bg-white/10 p-4 text-white shadow-lg shadow-slate-950/10 backdrop-blur dark:border-white/5 dark:bg-white/5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-slate-300 dark:text-slate-400">
-            {label}
-          </p>
-          <p className="mt-1 text-2xl font-semibold tracking-tight">{value}</p>
-          {hint ? (
-            <p className="mt-1 text-sm text-slate-300 dark:text-slate-400">
-              {hint}
-            </p>
-          ) : null}
-        </div>
-        <div className="rounded-2xl bg-white/10 p-2 text-cyan-200 dark:bg-white/5">
-          <Icon className="h-5 w-5" />
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -606,13 +584,13 @@ function UploadStatus({ items, progress }) {
     <motion.div
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
-      className="fixed right-4 top-4 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-700/50 dark:bg-slate-800 dark:shadow-slate-950/30"
+      className="fixed right-4 top-4 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-800 dark:shadow-slate-950/30"
     >
-      <div className="bg-slate-950 px-4 py-3 text-white dark:bg-slate-900">
+      <div className="bg-purple-700 px-4 py-3 text-white dark:bg-purple-700">
         <div className="flex items-center justify-between gap-3">
           <h3 className="flex items-center gap-2 text-sm font-semibold">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Upload queue
+            Preparing images
           </h3>
           <span className="text-xs text-slate-300 dark:text-slate-400">
             {completedCount}/{items.length}
@@ -626,7 +604,7 @@ function UploadStatus({ items, progress }) {
           return (
             <div
               key={upload.id}
-              className="border-b border-slate-100 p-3 last:border-b-0 dark:border-slate-700/50"
+              className="border-b border-slate-100 p-3 last:border-b-0 dark:border-slate-800"
             >
               <div className="mb-2 flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -638,7 +616,7 @@ function UploadStatus({ items, progress }) {
                   </p>
                 </div>
                 {upload.status === "uploading" ? (
-                  <Clock className="h-4 w-4 flex-none text-indigo-500 dark:text-indigo-400" />
+                  <Clock className="h-4 w-4 flex-none text-purple-500 dark:text-purple-400" />
                 ) : null}
                 {upload.status === "completed" ? (
                   <CheckCircle className="h-4 w-4 flex-none text-emerald-500 dark:text-emerald-400" />
@@ -654,11 +632,11 @@ function UploadStatus({ items, progress }) {
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${barValue}%` }}
-                      className="h-2 rounded-full bg-indigo-600 dark:bg-indigo-500"
+                      className="h-2 rounded-full bg-purple-600 dark:bg-purple-500"
                     />
                   </div>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {Math.round(barValue)}% - preparing image
+                    {Math.round(barValue)}% prepared
                   </p>
                 </div>
               ) : null}
@@ -1271,667 +1249,122 @@ export default function ImageToPDF() {
         : AlertCircle;
 
   const dragDropHint = isDraggingFiles
-    ? "Drop the files to add them to the queue."
-    : "Drag files here or use the button to start the queue.";
+    ? "Drop the files to add them to your PDF."
+    : "Drag images here or choose them from your device.";
 
   return (
-    <div>
-      <div className="text-slate-900 dark:text-slate-100">
-        <UploadStatus items={uploadingImages} progress={uploadProgress} />
+    <StudioPage
+      title="Image to PDF"
+      description="Combine, reorder, and format images into a polished PDF. Choose page sizes, quality, and metadata while processing everything in your browser."
+      category="PDF"
+      href="/tools/image-to-pdf"
+      icon={FileImage}
+      badge="Private PDF studio"
+    >
+      <UploadStatus items={uploadingImages} progress={uploadProgress} />
 
-        <section className="relative overflow-hidden bg-slate-950 text-white min-h-screen flex items-center pt-16 md:pt-0 dark:bg-slate-950">
-          <div className="absolute inset-0">
-            <div className="absolute -left-16 top-8 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
-            <div className="absolute right-0 top-14 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
-            <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
-          </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StudioStat
+          label="Images ready"
+          value={images.length}
+          icon={FileImage}
+        />
+        <StudioStat
+          label="Source size"
+          value={formatBytes(totalOriginalSize)}
+          icon={Upload}
+        />
+        <StudioStat
+          label="Space saved"
+          value={formatBytes(savedBytes)}
+          icon={ShieldCheck}
+        />
+        <StudioStat
+          label="PDF preset"
+          value={currentPresetLabel}
+          icon={LayoutGrid}
+        />
+      </div>
 
-          <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-cyan-200">
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                Browser-only
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                Private by design
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                Metadata aware
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                Batch friendly
-              </span>
+      <div>
+        {notice ? (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`mb-6 flex items-start justify-between gap-4 rounded-3xl border px-4 py-3 ${
+              notice.kind === "success"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-300"
+                : notice.kind === "error"
+                  ? "border-red-200 bg-red-50 text-red-900 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-300"
+                  : "border-purple-200 bg-purple-50 text-purple-900 dark:border-purple-900/50 dark:bg-purple-950/30 dark:text-purple-200"
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <NoticeIcon className="mt-0.5 h-5 w-5 flex-none" />
+              <p className="text-sm font-medium">{notice.text}</p>
             </div>
+            <button
+              type="button"
+              onClick={() => setNotice(null)}
+              className="rounded-full p-1 transition hover:bg-black/5 dark:hover:bg-white/5"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </motion.div>
+        ) : null}
 
-            <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-              <div>
-                <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-                  Image to PDF, rebuilt for a more polished workflow.
-                </h1>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                  Convert images into professional PDFs with presets, metadata,
-                  smarter compression, page numbers, custom sizes, and a cleaner
-                  layout that feels like a real production tool instead of a
-                  form.
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={openFilePicker}
-                    disabled={hasActiveUploads || isConverting}
-                    className="inline-flex items-center gap-2 rounded-full bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
-                  >
-                    <Upload className="h-4 w-4" />
-                    Add images
-                  </button>
-                  <button
-                    type="button"
-                    onClick={convertToPDF}
-                    disabled={
-                      isConverting || hasActiveUploads || images.length === 0
-                    }
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                  >
-                    {isConverting ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Download className="h-4 w-4" />
-                    )}
-                    Convert to PDF
-                  </button>
+        <div className="grid items-start gap-6 xl:grid-cols-12">
+          <motion.section
+            initial={{ opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="space-y-6 xl:col-span-7"
+          >
+            {isConverting ? (
+              <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950 dark:shadow-slate-950/30">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      {exportStage || "Exporting"}
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      This stays local in your browser. No uploads.
+                    </p>
+                  </div>
+                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    {exportProgress}%
+                  </span>
+                </div>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${exportProgress}%` }}
+                    className="h-2 rounded-full bg-purple-600 dark:bg-purple-500"
+                  />
                 </div>
               </div>
+            ) : null}
 
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                <StatCard
-                  icon={FileImage}
-                  label="Images"
-                  value={images.length.toString().padStart(2, "0")}
-                  hint="Ready to place in the PDF."
-                />
-                <StatCard
-                  icon={ShieldCheck}
-                  label="Saved"
-                  value={formatBytes(savedBytes)}
-                  hint="Potential space saved by preprocessing."
-                />
-                <StatCard
-                  icon={LayoutGrid}
-                  label="Preset"
-                  value={currentPresetLabel}
-                  hint="Switch between photo, document, compact, and poster."
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          {notice ? (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`mb-6 flex items-start justify-between gap-4 rounded-3xl border px-4 py-3 ${
-                notice.kind === "success"
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-300"
-                  : notice.kind === "error"
-                    ? "border-red-200 bg-red-50 text-red-900 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-300"
-                    : "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-800/40 dark:bg-sky-950/30 dark:text-sky-300"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <NoticeIcon className="mt-0.5 h-5 w-5 flex-none" />
-                <p className="text-sm font-medium">{notice.text}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setNotice(null)}
-                className="rounded-full p-1 transition hover:bg-black/5 dark:hover:bg-white/5"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </motion.div>
-          ) : null}
-
-          <div className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
-            <motion.aside
-              initial={{ opacity: 0, x: -18 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="space-y-6"
-            >
-              <div className="sticky top-6 space-y-6">
-                <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 dark:border-slate-700/50 dark:bg-slate-800/50 dark:shadow-slate-950/30">
-                  <div className="mb-4 flex items-start justify-between gap-3">
-                    <div>
-                      <h2 className="text-xl font-semibold tracking-tight dark:text-slate-100">
-                        Settings
-                      </h2>
-                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        Tune the basics here, then open Advance Options for the
-                        rest.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={resetSettings}
-                      className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700/50 dark:text-slate-400 dark:hover:bg-slate-700/30"
-                    >
-                      Reset
-                    </button>
-                  </div>
-
-                  <div className="space-y-5">
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-2">
-                        <SlidersHorizontal className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          Layout
-                        </p>
-                      </div>
-
-                      <div className="space-y-3">
-                        <TextField
-                          label="PDF filename"
-                          value={settings.outputName}
-                          onChange={(event) =>
-                            updateSetting("outputName", event.target.value)
-                          }
-                          placeholder="image-to-pdf"
-                        />
-
-                        <label className="block space-y-1.5">
-                          <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                            Page size
-                          </span>
-                          <select
-                            value={settings.pageSize}
-                            onChange={(event) =>
-                              updateSetting("pageSize", event.target.value)
-                            }
-                            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-500/20"
-                          >
-                            <option value="image">
-                              Match image dimensions
-                            </option>
-                            <option value="A4">A4</option>
-                            <option value="A5">A5</option>
-                            <option value="A3">A3</option>
-                            <option value="Letter">Letter</option>
-                            <option value="Legal">Legal</option>
-                            <option value="Square">Square</option>
-                            <option value="custom">Custom size</option>
-                          </select>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            PDFCraft-inspired page sizing with image-match and
-                            print-ready presets.
-                          </p>
-                        </label>
-
-                        {settings.pageSize === "custom" ? (
-                          <div className="grid grid-cols-2 gap-3">
-                            <TextField
-                              label="Width (mm)"
-                              type="number"
-                              value={settings.customWidth}
-                              min={10}
-                              step={1}
-                              onChange={(event) =>
-                                updateSetting(
-                                  "customWidth",
-                                  Number(event.target.value),
-                                )
-                              }
-                            />
-                            <TextField
-                              label="Height (mm)"
-                              type="number"
-                              value={settings.customHeight}
-                              min={10}
-                              step={1}
-                              onChange={(event) =>
-                                updateSetting(
-                                  "customHeight",
-                                  Number(event.target.value),
-                                )
-                              }
-                            />
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          Basics
-                        </p>
-                      </div>
-
-                      <label className="block space-y-1.5">
-                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          Margin: {settings.margin} mm
-                        </span>
-                        <input
-                          type="range"
-                          min="0"
-                          max="24"
-                          value={settings.margin}
-                          onChange={(event) =>
-                            updateSetting("margin", Number(event.target.value))
-                          }
-                          className="w-full accent-indigo-500 dark:accent-indigo-400"
-                        />
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          Creates breathing room around the image and page
-                          number footer.
-                        </p>
-                      </label>
-
-                      <label className="block space-y-1.5">
-                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          Quality: {Math.round(settings.quality * 100)}%
-                        </span>
-                        <input
-                          type="range"
-                          min="0.5"
-                          max="1"
-                          step="0.01"
-                          value={settings.quality}
-                          onChange={(event) =>
-                            updateSetting("quality", Number(event.target.value))
-                          }
-                          className="w-full accent-indigo-500 dark:accent-indigo-400"
-                        />
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          Affects upload compression and JPEG export quality.
-                        </p>
-                      </label>
-
-                      <button
-                        type="button"
-                        onClick={() => setShowAdvanceOptions((prev) => !prev)}
-                        className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 transition hover:bg-slate-100 dark:border-slate-700/50 dark:bg-slate-800/30 dark:hover:bg-slate-700/30"
-                      >
-                        <div className="text-left">
-                          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                            Advance Options
-                          </p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            Orientation, fit, color, compression, metadata, and
-                            PDF extras.
-                          </p>
-                        </div>
-                        {showAdvanceOptions ? (
-                          <ChevronUp className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                        )}
-                      </button>
-
-                      {showAdvanceOptions ? (
-                        <div className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700/50 dark:bg-slate-800/30">
-                          <SelectField
-                            label="Quick presets"
-                            description="Pick a ready-made setup, then adjust the details below."
-                            value={settings.quickPreset}
-                            onChange={handleQuickPresetChange}
-                            options={PRESETS.map((preset) => ({
-                              value: preset.id,
-                              label: preset.title,
-                            }))}
-                          />
-
-                          <SelectField
-                            label="Orientation"
-                            description="Use auto to match the page to the image whenever possible."
-                            value={settings.orientation}
-                            onChange={(event) =>
-                              updateSetting("orientation", event.target.value)
-                            }
-                            disabled={settings.pageSize === "image"}
-                            options={[
-                              {
-                                value: "auto",
-                                label: "Auto",
-                              },
-                              {
-                                value: "portrait",
-                                label: "Portrait",
-                              },
-                              {
-                                value: "landscape",
-                                label: "Landscape",
-                              },
-                            ]}
-                          />
-
-                          <SelectField
-                            label="Fit mode"
-                            description="Contain keeps the full image. Cover fills the page. Stretch can distort."
-                            value={settings.fitMode}
-                            onChange={(event) =>
-                              updateSetting("fitMode", event.target.value)
-                            }
-                            options={[
-                              {
-                                value: "contain",
-                                label: "Contain",
-                              },
-                              {
-                                value: "cover",
-                                label: "Cover",
-                              },
-                              {
-                                value: "stretch",
-                                label: "Stretch",
-                              },
-                            ]}
-                          />
-
-                          <SelectField
-                            label="Color mode"
-                            description="Color, grayscale, or mono for document-style exports."
-                            value={settings.colorMode}
-                            onChange={(event) =>
-                              updateSetting("colorMode", event.target.value)
-                            }
-                            options={[
-                              {
-                                value: "color",
-                                label: "Color",
-                              },
-                              {
-                                value: "grayscale",
-                                label: "Gray",
-                              },
-                              {
-                                value: "mono",
-                                label: "Mono",
-                              },
-                            ]}
-                          />
-
-                          {settings.colorMode === "mono" ? (
-                            <label className="block space-y-1.5">
-                              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                                Mono threshold: {settings.bwThreshold}
-                              </span>
-                              <input
-                                type="range"
-                                min="80"
-                                max="220"
-                                value={settings.bwThreshold}
-                                onChange={(event) =>
-                                  updateSetting(
-                                    "bwThreshold",
-                                    Number(event.target.value),
-                                  )
-                                }
-                                className="w-full accent-indigo-500 dark:accent-indigo-400"
-                              />
-                              <p className="text-xs text-slate-500 dark:text-slate-400">
-                                Lower values keep more ink; higher values
-                                sharpen the background.
-                              </p>
-                            </label>
-                          ) : null}
-
-                          <SelectField
-                            label="Compression profile"
-                            description="Choose how hard the browser should optimize the images before export."
-                            value={settings.processorProfile}
-                            onChange={(event) =>
-                              updateSetting(
-                                "processorProfile",
-                                event.target.value,
-                              )
-                            }
-                            options={[
-                              {
-                                value: "quality",
-                                label: "High",
-                              },
-                              {
-                                value: "balanced",
-                                label: "Balanced",
-                              },
-                              {
-                                value: "compact",
-                                label: "Compact",
-                              },
-                            ]}
-                          />
-
-                          <ToggleSwitch
-                            label="Auto compress uploads"
-                            description="Resize and compress images in the browser before PDF generation."
-                            checked={settings.optimizeUploads}
-                            onToggle={() =>
-                              updateSetting(
-                                "optimizeUploads",
-                                !settings.optimizeUploads,
-                              )
-                            }
-                          />
-
-                          <ToggleSwitch
-                            label="Auto rotate"
-                            description="Rotate images to better match the chosen page orientation."
-                            checked={settings.autoRotate}
-                            onToggle={() =>
-                              updateSetting("autoRotate", !settings.autoRotate)
-                            }
-                          />
-
-                          <ToggleSwitch
-                            label="Page transparency"
-                            description="Keep PNG alpha when possible instead of flattening everything."
-                            checked={settings.preserveTransparency}
-                            onToggle={() =>
-                              updateSetting(
-                                "preserveTransparency",
-                                !settings.preserveTransparency,
-                              )
-                            }
-                          />
-
-                          <ToggleSwitch
-                            label="Page numbers"
-                            description="Add a small footer badge on every PDF page."
-                            checked={settings.pageNumbers}
-                            onToggle={() =>
-                              updateSetting(
-                                "pageNumbers",
-                                !settings.pageNumbers,
-                              )
-                            }
-                          />
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setShowMetadataOptions((prev) => !prev)
-                            }
-                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 transition hover:bg-slate-50 dark:border-slate-700/50 dark:bg-slate-800/30 dark:hover:bg-slate-700/30"
-                          >
-                            <div className="text-left">
-                              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                                PDF metadata
-                              </p>
-                              <p className="text-xs text-slate-500 dark:text-slate-400">
-                                Add title, author, subject, keywords, and
-                                creator.
-                              </p>
-                            </div>
-                            {showMetadataOptions ? (
-                              <ChevronUp className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                            ) : (
-                              <ChevronDown className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                            )}
-                          </button>
-
-                          {showMetadataOptions ? (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700/50 dark:bg-slate-800/50">
-                              <div className="grid gap-3">
-                                <TextField
-                                  label="Title"
-                                  value={settings.title}
-                                  onChange={(event) =>
-                                    updateSetting("title", event.target.value)
-                                  }
-                                  placeholder="Image to PDF"
-                                />
-                                <TextField
-                                  label="Author"
-                                  value={settings.author}
-                                  onChange={(event) =>
-                                    updateSetting("author", event.target.value)
-                                  }
-                                  placeholder="Your name"
-                                />
-                                <TextField
-                                  label="Subject"
-                                  value={settings.subject}
-                                  onChange={(event) =>
-                                    updateSetting("subject", event.target.value)
-                                  }
-                                  placeholder="Document subject"
-                                />
-                                <TextField
-                                  label="Keywords"
-                                  value={settings.keywords}
-                                  onChange={(event) =>
-                                    updateSetting(
-                                      "keywords",
-                                      event.target.value,
-                                    )
-                                  }
-                                  placeholder="image, pdf, archive"
-                                />
-                                <TextField
-                                  label="Creator"
-                                  value={settings.creator}
-                                  onChange={(event) =>
-                                    updateSetting("creator", event.target.value)
-                                  }
-                                  placeholder="ImageToPDF"
-                                />
-                              </div>
-                            </div>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 space-y-3">
-                    <button
-                      type="button"
-                      onClick={openFilePicker}
-                      disabled={hasActiveUploads || isConverting}
-                      className={`flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600`}
-                    >
-                      {hasActiveUploads ? (
-                        <>
-                          <Loader2 className="h-5 w-5 animate-spin" />
-                          Uploading {activeUploadCount} image(s)...
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-5 w-5" />
-                          Add images
-                        </>
-                      )}
-                    </button>
-
-                    {images.length > 0 ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={clearAllImages}
-                          disabled={isConverting || hasActiveUploads}
-                          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-5 py-3 font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-300 dark:hover:bg-red-900/30"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                          Clear all ({images.length})
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={convertToPDF}
-                          disabled={isConverting || hasActiveUploads}
-                          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:hover:bg-emerald-600"
-                        >
-                          {isConverting ? (
-                            <>
-                              <Loader2 className="h-5 w-5 animate-spin" />
-                              Converting {images.length} page(s)...
-                            </>
-                          ) : (
-                            <>
-                              <Download className="h-5 w-5" />
-                              Convert to PDF
-                            </>
-                          )}
-                        </button>
-                      </>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            </motion.aside>
-
-            <motion.main
-              initial={{ opacity: 0, x: 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="space-y-6"
-            >
-              {isConverting ? (
-                <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-700/50 dark:bg-slate-800/50 dark:shadow-slate-950/30">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        {exportStage || "Exporting"}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        This stays local in your browser. No uploads.
-                      </p>
-                    </div>
-                    <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      {exportProgress}%
-                    </span>
-                  </div>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${exportProgress}%` }}
-                      className="h-2 rounded-full bg-emerald-600 dark:bg-emerald-500"
-                    />
-                  </div>
-                </div>
-              ) : null}
-
+            <StudioCard className="p-4 sm:p-5">
               <div
                 onDragEnter={handleDragEnterFiles}
                 onDragOver={(event) => event.preventDefault()}
                 onDragLeave={handleDragLeaveFiles}
                 onDrop={handleFilesDrop}
-                className={`rounded-3xl border-2 border-dashed p-6 shadow-xl shadow-slate-900/5 transition-all ${
+                className={`rounded-2xl border-2 border-dashed p-5 transition-all sm:p-7 ${
                   isDraggingFiles
-                    ? "border-cyan-400 bg-cyan-50 dark:border-cyan-500/50 dark:bg-cyan-950/20"
-                    : "border-slate-200 bg-white dark:border-slate-700/50 dark:bg-slate-800/50"
+                    ? "border-purple-400 bg-purple-50 dark:border-purple-700 dark:bg-purple-950/20"
+                    : "border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/50"
                 }`}
               >
                 {images.length === 0 && uploadingImages.length === 0 ? (
                   <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
                     <div>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-400">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                         <Sparkles className="h-3.5 w-3.5" />
                         {dragDropHint}
                       </div>
                       <h3 className="mt-4 text-2xl font-semibold tracking-tight dark:text-slate-100">
-                        Drop images here or use the button on the left.
+                        Drop images here or browse from your device.
                       </h3>
                       <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
                         Build a PDF page by page, reorder your images, add
@@ -1955,9 +1388,9 @@ export default function ImageToPDF() {
                       </div>
                     </div>
 
-                    <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700/50 dark:bg-slate-800/30">
+                    <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white dark:bg-slate-700">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">
                           <Upload className="h-5 w-5" />
                         </div>
                         <div>
@@ -1973,7 +1406,7 @@ export default function ImageToPDF() {
                       <button
                         type="button"
                         onClick={openFilePicker}
-                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-purple-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-purple-600 dark:hover:bg-purple-500"
                       >
                         <FilePlus className="h-4 w-4" />
                         Choose images
@@ -1997,7 +1430,7 @@ export default function ImageToPDF() {
                           type="button"
                           onClick={openFilePicker}
                           disabled={hasActiveUploads || isConverting}
-                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-300 dark:hover:bg-slate-700/50"
+                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900"
                         >
                           <FilePlus className="h-4 w-4" />
                           Add more
@@ -2006,7 +1439,7 @@ export default function ImageToPDF() {
                           type="button"
                           onClick={sortImagesByName}
                           disabled={isConverting || hasActiveUploads}
-                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-300 dark:hover:bg-slate-700/50"
+                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900"
                         >
                           <LayoutGrid className="h-4 w-4" />
                           Sort A-Z
@@ -2015,7 +1448,7 @@ export default function ImageToPDF() {
                           type="button"
                           onClick={reverseImages}
                           disabled={isConverting || hasActiveUploads}
-                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-300 dark:hover:bg-slate-700/50"
+                          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900"
                         >
                           <RotateCw className="h-4 w-4" />
                           Reverse
@@ -2040,11 +1473,11 @@ export default function ImageToPDF() {
                             whileHover={{ scale: 1.01 }}
                             className={`group overflow-hidden rounded-3xl border shadow-lg shadow-slate-900/5 transition ${
                               draggedIndex === index
-                                ? "ring-2 ring-indigo-500 dark:ring-indigo-400"
-                                : "border-slate-200 dark:border-slate-700/50"
-                            } ${isConverting ? "cursor-not-allowed opacity-70" : "cursor-move"} bg-white dark:bg-slate-800/50`}
+                                ? "ring-2 ring-purple-500 dark:ring-purple-400"
+                                : "border-slate-200 dark:border-slate-800"
+                            } ${isConverting ? "cursor-not-allowed opacity-70" : "cursor-move"} bg-white dark:bg-slate-950`}
                           >
-                            <div className="relative bg-slate-100 dark:bg-slate-800">
+                            <div className="relative bg-slate-100 dark:bg-slate-950">
                               <div className="relative h-56 overflow-hidden">
                                 {/* eslint-disable-next-line @next/next/no-img-element -- blob object URL preview; next/image adds no benefit */}
                                 <img
@@ -2065,13 +1498,14 @@ export default function ImageToPDF() {
                                 {index + 1}
                               </div>
 
-                              <div className="absolute right-3 top-3 flex gap-1 opacity-0 transition group-hover:opacity-100">
+                              <div className="absolute right-3 top-3 flex gap-1 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                 <button
                                   type="button"
                                   onClick={() => rotateImage(image.id)}
                                   disabled={isConverting || hasActiveUploads}
                                   className="rounded-xl bg-white p-2 shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:hover:bg-slate-700"
                                   title="Rotate"
+                                  aria-label={`Rotate ${image.name} clockwise`}
                                 >
                                   <RotateCw className="h-4 w-4 dark:text-slate-300" />
                                 </button>
@@ -2081,6 +1515,7 @@ export default function ImageToPDF() {
                                   disabled={isConverting || hasActiveUploads}
                                   className="rounded-xl bg-white p-2 shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:hover:bg-slate-700"
                                   title="Flip horizontal"
+                                  aria-label={`Flip ${image.name} horizontally`}
                                 >
                                   <FlipHorizontal className="h-4 w-4 dark:text-slate-300" />
                                 </button>
@@ -2090,6 +1525,7 @@ export default function ImageToPDF() {
                                   disabled={isConverting || hasActiveUploads}
                                   className="rounded-xl bg-white p-2 shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:hover:bg-slate-700"
                                   title="Flip vertical"
+                                  aria-label={`Flip ${image.name} vertically`}
                                 >
                                   <FlipVertical className="h-4 w-4 dark:text-slate-300" />
                                 </button>
@@ -2099,18 +1535,20 @@ export default function ImageToPDF() {
                                   disabled={isConverting || hasActiveUploads}
                                   className="rounded-xl bg-red-500 p-2 text-white shadow-md transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-red-600 dark:hover:bg-red-700"
                                   title="Remove"
+                                  aria-label={`Remove ${image.name}`}
                                 >
                                   <X className="h-4 w-4" />
                                 </button>
                               </div>
 
-                              <div className="absolute bottom-3 right-3 flex items-center gap-1 opacity-0 transition group-hover:opacity-100">
+                              <div className="absolute bottom-3 right-3 flex items-center gap-1 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                 <button
                                   type="button"
                                   onClick={() => zoomImage(image.id, "out")}
                                   disabled={isConverting || hasActiveUploads}
                                   className="rounded-xl bg-white p-2 shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:hover:bg-slate-700"
                                   title="Zoom out"
+                                  aria-label={`Zoom out ${image.name}`}
                                 >
                                   <ZoomOut className="h-4 w-4 dark:text-slate-300" />
                                 </button>
@@ -2123,6 +1561,7 @@ export default function ImageToPDF() {
                                   disabled={isConverting || hasActiveUploads}
                                   className="rounded-xl bg-white p-2 shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:hover:bg-slate-700"
                                   title="Zoom in"
+                                  aria-label={`Zoom in ${image.name}`}
                                 >
                                   <ZoomIn className="h-4 w-4 dark:text-slate-300" />
                                 </button>
@@ -2155,14 +1594,14 @@ export default function ImageToPDF() {
                                 ) : null}
                               </div>
                               <div className="flex flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                                <span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-700/50">
+                                <span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-800">
                                   Rotate {image.rotation}deg
                                 </span>
-                                <span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-700/50">
+                                <span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-800">
                                   Flip {image.flipH ? "H" : ""}
                                   {image.flipV ? "V" : ""}
                                 </span>
-                                <span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-700/50">
+                                <span className="rounded-full bg-slate-100 px-2 py-1 dark:bg-slate-800">
                                   Zoom {Math.round(image.zoom * 100)}%
                                 </span>
                               </div>
@@ -2174,80 +1613,550 @@ export default function ImageToPDF() {
                   </>
                 )}
               </div>
+            </StudioCard>
 
-              {images.length > 0 ? (
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-700/50 dark:bg-slate-800/50 dark:shadow-slate-950/30">
-                    <p className="text-xs uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
-                      Images
-                    </p>
-                    <p className="mt-2 text-2xl font-semibold dark:text-slate-100">
-                      {images.length}
-                    </p>
-                  </div>
-                  <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-700/50 dark:bg-slate-800/50 dark:shadow-slate-950/30">
-                    <p className="text-xs uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
-                      Total size
-                    </p>
-                    <p className="mt-2 text-2xl font-semibold dark:text-slate-100">
-                      {formatBytes(totalOptimizedSize)}
-                    </p>
-                  </div>
-                  <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-700/50 dark:bg-slate-800/50 dark:shadow-slate-950/30">
-                    <p className="text-xs uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
-                      Page mode
-                    </p>
-                    <p className="mt-2 text-2xl font-semibold dark:text-slate-100">
-                      {settings.pageSize === "image"
-                        ? "Image match"
-                        : settings.pageSize}
-                    </p>
-                  </div>
-                </div>
-              ) : null}
-
-              <div className="rounded-3xl border border-sky-200 bg-sky-50 p-5 dark:border-sky-800/40 dark:bg-sky-950/20">
-                <div className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 h-5 w-5 text-sky-700 dark:text-sky-400" />
-                  <div>
-                    <p className="text-sm font-semibold text-sky-950 dark:text-sky-300">
-                      Tips
-                    </p>
-                    <ul className="mt-2 space-y-1 text-sm text-sky-900 dark:text-sky-300/80">
-                      <li>
-                        Use the document preset for notes, scans, and forms.
-                      </li>
-                      <li>
-                        Use mono mode with page numbers for clean archive PDFs.
-                      </li>
-                      <li>
-                        Try custom sizes when you need exact print dimensions.
-                      </li>
-                      <li>
-                        Metadata is written into the PDF properties before
-                        download.
-                      </li>
-                      <li>
-                        All processing stays in the browser, which matches the
-                        PDFCraft approach.
-                      </li>
-                    </ul>
-                  </div>
+            <StudioCard className="p-5 sm:p-6">
+              <div className="flex items-start gap-3">
+                <Sparkles className="mt-0.5 h-5 w-5 text-purple-600 dark:text-purple-400" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                    Tips
+                  </p>
+                  <ul className="mt-2 space-y-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    <li>
+                      Use the document preset for notes, scans, and forms.
+                    </li>
+                    <li>
+                      Use mono mode with page numbers for clean archive PDFs.
+                    </li>
+                    <li>
+                      Try custom sizes when you need exact print dimensions.
+                    </li>
+                    <li>
+                      Metadata is written into the PDF properties before
+                      download.
+                    </li>
+                    <li>Images are processed locally in your browser.</li>
+                  </ul>
                 </div>
               </div>
-            </motion.main>
-          </div>
-        </div>
+            </StudioCard>
+          </motion.section>
 
-        <input
-          ref={fileInputRef}
-          type="file"
-          multiple
-          accept="image/*"
-          onChange={handleImageUpload}
-          className="hidden"
-        />
+          <motion.aside
+            initial={{ opacity: 0, x: -18 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="space-y-5 xl:col-span-5"
+          >
+            <div className="space-y-5">
+              <StudioCard className="p-5 sm:p-6">
+                <div className="mb-4 flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-semibold tracking-tight dark:text-slate-100">
+                      Settings
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                      Tune the basics here, then open Advanced options for the
+                      rest.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={resetSettings}
+                    className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-900"
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                <div className="space-y-5">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <SlidersHorizontal className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Layout
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      <TextField
+                        label="PDF filename"
+                        value={settings.outputName}
+                        onChange={(event) =>
+                          updateSetting("outputName", event.target.value)
+                        }
+                        placeholder="image-to-pdf"
+                      />
+
+                      <label className="block space-y-1.5">
+                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                          Page size
+                        </span>
+                        <select
+                          value={settings.pageSize}
+                          onChange={(event) =>
+                            updateSetting("pageSize", event.target.value)
+                          }
+                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-purple-700 dark:focus:ring-purple-950"
+                        >
+                          <option value="image">Match image dimensions</option>
+                          <option value="A4">A4</option>
+                          <option value="A5">A5</option>
+                          <option value="A3">A3</option>
+                          <option value="Letter">Letter</option>
+                          <option value="Legal">Legal</option>
+                          <option value="Square">Square</option>
+                          <option value="custom">Custom size</option>
+                        </select>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          Choose image-sized pages or a standard print size.
+                        </p>
+                      </label>
+
+                      {settings.pageSize === "custom" ? (
+                        <div className="grid grid-cols-2 gap-3">
+                          <TextField
+                            label="Width (mm)"
+                            type="number"
+                            value={settings.customWidth}
+                            min={10}
+                            step={1}
+                            onChange={(event) =>
+                              updateSetting(
+                                "customWidth",
+                                Number(event.target.value),
+                              )
+                            }
+                          />
+                          <TextField
+                            label="Height (mm)"
+                            type="number"
+                            value={settings.customHeight}
+                            min={10}
+                            step={1}
+                            onChange={(event) =>
+                              updateSetting(
+                                "customHeight",
+                                Number(event.target.value),
+                              )
+                            }
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Basics
+                      </p>
+                    </div>
+
+                    <label className="block space-y-1.5">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Margin: {settings.margin} mm
+                      </span>
+                      <input
+                        type="range"
+                        min="0"
+                        max="24"
+                        value={settings.margin}
+                        onChange={(event) =>
+                          updateSetting("margin", Number(event.target.value))
+                        }
+                        className="w-full accent-purple-600 dark:accent-purple-400"
+                      />
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Creates breathing room around the image and page number
+                        footer.
+                      </p>
+                    </label>
+
+                    <label className="block space-y-1.5">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Quality: {Math.round(settings.quality * 100)}%
+                      </span>
+                      <input
+                        type="range"
+                        min="0.5"
+                        max="1"
+                        step="0.01"
+                        value={settings.quality}
+                        onChange={(event) =>
+                          updateSetting("quality", Number(event.target.value))
+                        }
+                        className="w-full accent-purple-600 dark:accent-purple-400"
+                      />
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Affects image preparation and JPEG export quality.
+                      </p>
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowAdvanceOptions((prev) => !prev)}
+                      className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-900"
+                    >
+                      <div className="text-left">
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                          Advanced options
+                        </p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          Orientation, fit, color, compression, metadata, and
+                          PDF extras.
+                        </p>
+                      </div>
+                      {showAdvanceOptions ? (
+                        <ChevronUp className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                      )}
+                    </button>
+
+                    {showAdvanceOptions ? (
+                      <div className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+                        <SelectField
+                          label="Quick presets"
+                          description="Pick a ready-made setup, then adjust the details below."
+                          value={settings.quickPreset}
+                          onChange={handleQuickPresetChange}
+                          options={PRESETS.map((preset) => ({
+                            value: preset.id,
+                            label: preset.title,
+                          }))}
+                        />
+
+                        <SelectField
+                          label="Orientation"
+                          description="Use auto to match the page to the image whenever possible."
+                          value={settings.orientation}
+                          onChange={(event) =>
+                            updateSetting("orientation", event.target.value)
+                          }
+                          disabled={settings.pageSize === "image"}
+                          options={[
+                            {
+                              value: "auto",
+                              label: "Auto",
+                            },
+                            {
+                              value: "portrait",
+                              label: "Portrait",
+                            },
+                            {
+                              value: "landscape",
+                              label: "Landscape",
+                            },
+                          ]}
+                        />
+
+                        <SelectField
+                          label="Fit mode"
+                          description="Contain keeps the full image. Cover fills the page. Stretch can distort."
+                          value={settings.fitMode}
+                          onChange={(event) =>
+                            updateSetting("fitMode", event.target.value)
+                          }
+                          options={[
+                            {
+                              value: "contain",
+                              label: "Contain",
+                            },
+                            {
+                              value: "cover",
+                              label: "Cover",
+                            },
+                            {
+                              value: "stretch",
+                              label: "Stretch",
+                            },
+                          ]}
+                        />
+
+                        <SelectField
+                          label="Color mode"
+                          description="Color, grayscale, or mono for document-style exports."
+                          value={settings.colorMode}
+                          onChange={(event) =>
+                            updateSetting("colorMode", event.target.value)
+                          }
+                          options={[
+                            {
+                              value: "color",
+                              label: "Color",
+                            },
+                            {
+                              value: "grayscale",
+                              label: "Gray",
+                            },
+                            {
+                              value: "mono",
+                              label: "Mono",
+                            },
+                          ]}
+                        />
+
+                        {settings.colorMode === "mono" ? (
+                          <label className="block space-y-1.5">
+                            <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                              Mono threshold: {settings.bwThreshold}
+                            </span>
+                            <input
+                              type="range"
+                              min="80"
+                              max="220"
+                              value={settings.bwThreshold}
+                              onChange={(event) =>
+                                updateSetting(
+                                  "bwThreshold",
+                                  Number(event.target.value),
+                                )
+                              }
+                              className="w-full accent-purple-600 dark:accent-purple-400"
+                            />
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                              Lower values keep more ink; higher values sharpen
+                              the background.
+                            </p>
+                          </label>
+                        ) : null}
+
+                        <SelectField
+                          label="Compression profile"
+                          description="Choose how hard the browser should optimize the images before export."
+                          value={settings.processorProfile}
+                          onChange={(event) =>
+                            updateSetting(
+                              "processorProfile",
+                              event.target.value,
+                            )
+                          }
+                          options={[
+                            {
+                              value: "quality",
+                              label: "High",
+                            },
+                            {
+                              value: "balanced",
+                              label: "Balanced",
+                            },
+                            {
+                              value: "compact",
+                              label: "Compact",
+                            },
+                          ]}
+                        />
+
+                        <ToggleSwitch
+                          label="Optimize images"
+                          description="Resize and compress images in your browser before PDF generation."
+                          checked={settings.optimizeUploads}
+                          onToggle={() =>
+                            updateSetting(
+                              "optimizeUploads",
+                              !settings.optimizeUploads,
+                            )
+                          }
+                        />
+
+                        <ToggleSwitch
+                          label="Auto rotate"
+                          description="Rotate images to better match the chosen page orientation."
+                          checked={settings.autoRotate}
+                          onToggle={() =>
+                            updateSetting("autoRotate", !settings.autoRotate)
+                          }
+                        />
+
+                        <ToggleSwitch
+                          label="Page transparency"
+                          description="Keep PNG alpha when possible instead of flattening everything."
+                          checked={settings.preserveTransparency}
+                          onToggle={() =>
+                            updateSetting(
+                              "preserveTransparency",
+                              !settings.preserveTransparency,
+                            )
+                          }
+                        />
+
+                        <ToggleSwitch
+                          label="Page numbers"
+                          description="Add a small footer badge on every PDF page."
+                          checked={settings.pageNumbers}
+                          onToggle={() =>
+                            updateSetting("pageNumbers", !settings.pageNumbers)
+                          }
+                        />
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setShowMetadataOptions((prev) => !prev)
+                          }
+                          className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-900"
+                        >
+                          <div className="text-left">
+                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                              PDF metadata
+                            </p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                              Add title, author, subject, keywords, and creator.
+                            </p>
+                          </div>
+                          {showMetadataOptions ? (
+                            <ChevronUp className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                          )}
+                        </button>
+
+                        {showMetadataOptions ? (
+                          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+                            <div className="grid gap-3">
+                              <TextField
+                                label="Title"
+                                value={settings.title}
+                                onChange={(event) =>
+                                  updateSetting("title", event.target.value)
+                                }
+                                placeholder="Image to PDF"
+                              />
+                              <TextField
+                                label="Author"
+                                value={settings.author}
+                                onChange={(event) =>
+                                  updateSetting("author", event.target.value)
+                                }
+                                placeholder="Your name"
+                              />
+                              <TextField
+                                label="Subject"
+                                value={settings.subject}
+                                onChange={(event) =>
+                                  updateSetting("subject", event.target.value)
+                                }
+                                placeholder="Document subject"
+                              />
+                              <TextField
+                                label="Keywords"
+                                value={settings.keywords}
+                                onChange={(event) =>
+                                  updateSetting("keywords", event.target.value)
+                                }
+                                placeholder="image, pdf, archive"
+                              />
+                              <TextField
+                                label="Creator"
+                                value={settings.creator}
+                                onChange={(event) =>
+                                  updateSetting("creator", event.target.value)
+                                }
+                                placeholder="ImageToPDF"
+                              />
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <button
+                    type="button"
+                    onClick={openFilePicker}
+                    disabled={hasActiveUploads || isConverting}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-purple-600 dark:hover:bg-purple-500"
+                  >
+                    {hasActiveUploads ? (
+                      <>
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                        Preparing {activeUploadCount} image(s)…
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-5 w-5" />
+                        Add images
+                      </>
+                    )}
+                  </button>
+
+                  {images.length > 0 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={clearAllImages}
+                        disabled={isConverting || hasActiveUploads}
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-5 py-3 font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-300 dark:hover:bg-red-900/30"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        Clear all ({images.length})
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={convertToPDF}
+                        disabled={isConverting || hasActiveUploads}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-purple-600 dark:hover:bg-purple-500"
+                      >
+                        {isConverting ? (
+                          <>
+                            <Loader2 className="h-5 w-5 animate-spin" />
+                            Converting {images.length} page(s)...
+                          </>
+                        ) : (
+                          <>
+                            <Download className="h-5 w-5" />
+                            Convert to PDF
+                          </>
+                        )}
+                      </button>
+                    </>
+                  ) : null}
+                </div>
+              </StudioCard>
+              <StudioCard className="p-5 sm:p-6">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                  How it works
+                </h2>
+                <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 text-xs font-bold text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">
+                      1
+                    </span>
+                    Add images and arrange them in page order.
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 text-xs font-bold text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">
+                      2
+                    </span>
+                    Choose a page size and adjust the export settings.
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 text-xs font-bold text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">
+                      3
+                    </span>
+                    Create a PDF on this device and download it.
+                  </li>
+                </ol>
+              </StudioCard>
+            </div>
+          </motion.aside>
+        </div>
       </div>
-    </div>
+      <input
+        ref={fileInputRef}
+        id="image-to-pdf-input"
+        type="file"
+        multiple
+        accept="image/*"
+        aria-label="Choose images for your PDF"
+        onChange={handleImageUpload}
+        className="hidden"
+      />
+    </StudioPage>
   );
 }

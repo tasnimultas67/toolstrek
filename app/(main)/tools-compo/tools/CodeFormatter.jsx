@@ -15,7 +15,7 @@ import {
   AlertCircle,
   Eye,
   Settings,
-  ChevronDown
+  ChevronDown,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 import hljs from "highlight.js";
@@ -58,7 +58,7 @@ return msg;
 <author>Giada De Laurentiis</author><year>2005</year><price>30.00</price></book>
 <book category="children"><title lang="en">Harry Potter</title>
 <author>J K. Rowling</author><year>2005</year><price>29.99</price></book></bookstore>`,
-  sql: `SELECT u.id, u.username, count(o.id) as total_orders, sum(o.amount) as total_spent FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE u.status = 'active' AND o.created_at >= '2026-01-01' GROUP BY u.id, u.username HAVING total_spent > 100 ORDER BY total_spent DESC LIMIT 10;`
+  sql: `SELECT u.id, u.username, count(o.id) as total_orders, sum(o.amount) as total_spent FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE u.status = 'active' AND o.created_at >= '2026-01-01' GROUP BY u.id, u.username HAVING total_spent > 100 ORDER BY total_spent DESC LIMIT 10;`,
 };
 
 export default function CodeFormatter() {
@@ -95,9 +95,21 @@ export default function CodeFormatter() {
         const beautify = await import("js-beautify");
         const sqlFormatter = await import("sql-formatter");
 
-        let bJS = beautify.js || beautify.js_beautify || beautify.default?.js || beautify.default?.js_beautify;
-        let bHTML = beautify.html || beautify.html_beautify || beautify.default?.html || beautify.default?.html_beautify;
-        let bCSS = beautify.css || beautify.css_beautify || beautify.default?.css || beautify.default?.css_beautify;
+        let bJS =
+          beautify.js ||
+          beautify.js_beautify ||
+          beautify.default?.js ||
+          beautify.default?.js_beautify;
+        let bHTML =
+          beautify.html ||
+          beautify.html_beautify ||
+          beautify.default?.html ||
+          beautify.default?.html_beautify;
+        let bCSS =
+          beautify.css ||
+          beautify.css_beautify ||
+          beautify.default?.css ||
+          beautify.default?.css_beautify;
 
         if (!bJS && typeof beautify.default === "function") {
           bJS = beautify.default;
@@ -106,7 +118,7 @@ export default function CodeFormatter() {
         jsBeautifyRef.current = {
           js: bJS,
           html: bHTML,
-          css: bCSS
+          css: bCSS,
         };
 
         sqlFormatterRef.current = sqlFormatter;
@@ -152,7 +164,8 @@ export default function CodeFormatter() {
       const ext = file.name.split(".").pop()?.toLowerCase();
       let detected = language;
       if (ext === "js" || ext === "jsx") detected = "javascript";
-      else if (ext === "ts" || ext === "tsx") detected = "javascript"; // TS format using JS beautify
+      else if (ext === "ts" || ext === "tsx")
+        detected = "javascript"; // TS format using JS beautify
       else if (ext === "html" || ext === "htm") detected = "html";
       else if (ext === "css") detected = "css";
       else if (ext === "json") detected = "json";
@@ -169,7 +182,10 @@ export default function CodeFormatter() {
 
   // Native XML formatter fallback
   const customFormatXml = (xmlStr, indentOption) => {
-    const indentChar = indentOption === "tab" ? "\t" : " ".repeat(parseInt(indentOption, 10) || 2);
+    const indentChar =
+      indentOption === "tab"
+        ? "\t"
+        : " ".repeat(parseInt(indentOption, 10) || 2);
     let formatted = "";
     let pad = 0;
     // Clean up current white spaces between tags
@@ -216,7 +232,9 @@ export default function CodeFormatter() {
       // JavaScript / TypeScript
       else if (language === "javascript" || language === "typescript") {
         if (!jsBeautifyRef.current || !jsBeautifyRef.current.js) {
-          throw new Error("Formatting engine is loading, please try again in a second.");
+          throw new Error(
+            "Formatting engine is loading, please try again in a second.",
+          );
         }
 
         let jsOptions = {
@@ -225,9 +243,10 @@ export default function CodeFormatter() {
           preserve_newlines: preserveNewlines,
           max_preserve_newlines: 2,
           brace_style: braceStyle,
-          wrap_line_length: wrapLength === "none" ? 0 : parseInt(wrapLength, 10),
+          wrap_line_length:
+            wrapLength === "none" ? 0 : parseInt(wrapLength, 10),
           unescape_strings: true,
-          end_with_newline: true
+          end_with_newline: true,
         };
 
         result = jsBeautifyRef.current.js(inputCode, jsOptions);
@@ -251,7 +270,9 @@ export default function CodeFormatter() {
       // HTML
       else if (language === "html") {
         if (!jsBeautifyRef.current || !jsBeautifyRef.current.html) {
-          throw new Error("Formatting engine is loading, please try again in a second.");
+          throw new Error(
+            "Formatting engine is loading, please try again in a second.",
+          );
         }
 
         let htmlOptions = {
@@ -259,10 +280,11 @@ export default function CodeFormatter() {
           indent_char: isTab ? "\t" : " ",
           preserve_newlines: preserveNewlines,
           max_preserve_newlines: 2,
-          wrap_line_length: wrapLength === "none" ? 0 : parseInt(wrapLength, 10),
+          wrap_line_length:
+            wrapLength === "none" ? 0 : parseInt(wrapLength, 10),
           indent_inner_html: true,
           indent_scripts: "normal",
-          end_with_newline: true
+          end_with_newline: true,
         };
 
         result = jsBeautifyRef.current.html(inputCode, htmlOptions);
@@ -270,16 +292,19 @@ export default function CodeFormatter() {
       // CSS
       else if (language === "css") {
         if (!jsBeautifyRef.current || !jsBeautifyRef.current.css) {
-          throw new Error("Formatting engine is loading, please try again in a second.");
+          throw new Error(
+            "Formatting engine is loading, please try again in a second.",
+          );
         }
 
         let cssOptions = {
           indent_size: isTab ? 1 : numIndent,
           indent_char: isTab ? "\t" : " ",
           preserve_newlines: preserveNewlines,
-          wrap_line_length: wrapLength === "none" ? 0 : parseInt(wrapLength, 10),
+          wrap_line_length:
+            wrapLength === "none" ? 0 : parseInt(wrapLength, 10),
           newline_between_rules: true,
-          end_with_newline: true
+          end_with_newline: true,
         };
 
         result = jsBeautifyRef.current.css(inputCode, cssOptions);
@@ -291,7 +316,9 @@ export default function CodeFormatter() {
       // SQL Queries
       else if (language === "sql") {
         if (!sqlFormatterRef.current) {
-          throw new Error("SQL formatting engine is loading, please try again.");
+          throw new Error(
+            "SQL formatting engine is loading, please try again.",
+          );
         }
 
         let sqlOptions = {
@@ -299,11 +326,13 @@ export default function CodeFormatter() {
           tabWidth: isTab ? 2 : numIndent,
           useTabs: isTab,
           keywordCase: "upper",
-          linesBetweenQueries: 2
+          linesBetweenQueries: 2,
         };
 
         // Use sql-formatter safely
-        const sqlFormatFn = sqlFormatterRef.current.format || sqlFormatterRef.current.default?.format;
+        const sqlFormatFn =
+          sqlFormatterRef.current.format ||
+          sqlFormatterRef.current.default?.format;
         if (typeof sqlFormatFn === "function") {
           result = sqlFormatFn(inputCode, sqlOptions);
         } else if (typeof sqlFormatterRef.current === "function") {
@@ -319,7 +348,9 @@ export default function CodeFormatter() {
       // Auto toggle to Output tab on mobile for visibility
       setActiveMobileTab("output");
     } catch (err) {
-      setError(err.message || "Failed to format code. Please check your syntax.");
+      setError(
+        err.message || "Failed to format code. Please check your syntax.",
+      );
     }
   };
 
@@ -339,31 +370,31 @@ export default function CodeFormatter() {
       } else if (language === "javascript" || language === "typescript") {
         // Basic clean regex minify for Javascript
         result = inputCode
-          .replace(/\/\*[\s\S]*?\*\/|([^\\:]|^)\/\/.*$/gm, '$1') // remove comments
-          .replace(/\s+/g, ' ') // collapse whitespaces
-          .replace(/\s*([\{\}\(\)\=\+\-\*\/\[\]\,\;\:\?])\s*/g, '$1') // remove spaces around symbols
+          .replace(/\/\*[\s\S]*?\*\/|([^\\:]|^)\/\/.*$/gm, "$1") // remove comments
+          .replace(/\s+/g, " ") // collapse whitespaces
+          .replace(/\s*([\{\}\(\)\=\+\-\*\/\[\]\,\;\:\?])\s*/g, "$1") // remove spaces around symbols
           .trim();
       } else if (language === "css") {
         // CSS minify
         result = inputCode
-          .replace(/\/\*[\s\S]*?\*\//g, '') // remove comments
-          .replace(/\s+/g, ' ') // collapse whitespaces
-          .replace(/\s*([\{\}\:\;\,\>])\s*/g, '$1') // remove spaces around symbols
-          .replace(/;}/g, '}') // remove trailing semicolons
+          .replace(/\/\*[\s\S]*?\*\//g, "") // remove comments
+          .replace(/\s+/g, " ") // collapse whitespaces
+          .replace(/\s*([\{\}\:\;\,\>])\s*/g, "$1") // remove spaces around symbols
+          .replace(/;}/g, "}") // remove trailing semicolons
           .trim();
       } else if (language === "html" || language === "xml") {
         // HTML / XML minify
         result = inputCode
-          .replace(/<!--[\s\S]*?-->/g, '') // remove comments
-          .replace(/>\s+</g, '><') // remove spaces between tags
-          .replace(/\s+/g, ' ') // collapse whitespaces
+          .replace(/<!--[\s\S]*?-->/g, "") // remove comments
+          .replace(/>\s+</g, "><") // remove spaces between tags
+          .replace(/\s+/g, " ") // collapse whitespaces
           .trim();
       } else if (language === "sql") {
         // SQL minify
         result = inputCode
-          .replace(/--.*$/gm, '') // remove inline comments
-          .replace(/\/\*[\s\S]*?\*\//g, '') // remove block comments
-          .replace(/\s+/g, ' ') // collapse whitespace
+          .replace(/--.*$/gm, "") // remove inline comments
+          .replace(/\/\*[\s\S]*?\*\//g, "") // remove block comments
+          .replace(/\s+/g, " ") // collapse whitespace
           .trim();
       } else {
         result = inputCode.replace(/\s+/g, " ").trim();
@@ -399,7 +430,9 @@ export default function CodeFormatter() {
     else if (language === "xml") extension = "xml";
     else if (language === "sql") extension = "sql";
 
-    const blob = new Blob([codeToDownload], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([codeToDownload], {
+      type: "text/plain;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -428,26 +461,9 @@ export default function CodeFormatter() {
   }, [formattedCode, language]);
 
   return (
-    <ToolPageShell className="px-3 py-6 max-w-7xl mx-auto">
+    <ToolPageShell className="max-w-7xl mx-auto">
       {/* Premium Dashboard Container */}
       <div className="flex flex-col gap-6 text-[12px] md:text-[14px]">
-        {/* Title Section */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-brandColor/15 rounded-xl border border-brandColor/20 text-brandColor">
-              <Code2 className="w-6 h-6 md:w-7 md:h-7" />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Code Formatter & Beautifier
-              </h1>
-              <p className="text-[12px] md:text-[14px] text-gray-500 dark:text-gray-400">
-                Format, validate, beautify, and minify your programming source code.
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* Outer Grid Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
           {/* Settings Sidebar - Left column on Desktop */}
@@ -459,7 +475,8 @@ export default function CodeFormatter() {
               </span>
               {!formattersLoaded && (
                 <span className="flex items-center gap-1.5 text-orange-500 dark:text-orange-400 animate-pulse text-[11px] md:text-[12px]">
-                  <RefreshCw className="w-3 h-3 animate-spin" /> Loading engines...
+                  <RefreshCw className="w-3 h-3 animate-spin" /> Loading
+                  engines...
                 </span>
               )}
             </div>
@@ -503,10 +520,11 @@ export default function CodeFormatter() {
                   <button
                     key={style}
                     onClick={() => setIndentSize(style)}
-                    className={`py-1.5 rounded-lg text-center font-semibold transition-all text-[12px] md:text-[14px] cursor-pointer ${indentSize === style
-                      ? "bg-brandColor text-white shadow-sm"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-905 dark:hover:text-white"
-                      }`}
+                    className={`py-1.5 rounded-lg text-center font-semibold transition-all text-[12px] md:text-[14px] cursor-pointer ${
+                      indentSize === style
+                        ? "bg-brandColor text-white shadow-sm"
+                        : "text-gray-600 dark:text-gray-400 hover:text-gray-905 dark:hover:text-white"
+                    }`}
                   >
                     {style === "tab" ? "Tabs" : `${style}s`}
                   </button>
@@ -539,7 +557,9 @@ export default function CodeFormatter() {
               </div>
 
               {/* JS / CSS Line wrapping */}
-              {["javascript", "typescript", "html", "css"].includes(language) && (
+              {["javascript", "typescript", "html", "css"].includes(
+                language,
+              ) && (
                 <div>
                   <label className="block text-gray-700 dark:text-gray-300 font-medium mb-1 text-[12px] md:text-[14px]">
                     Line Wrapping Limit
@@ -689,10 +709,11 @@ export default function CodeFormatter() {
             <div className="flex lg:hidden bg-gray-100 dark:bg-gray-950 p-1 rounded-xl border border-gray-200 dark:border-gray-800">
               <button
                 onClick={() => setActiveMobileTab("input")}
-                className={`flex-1 py-2 rounded-lg text-center font-semibold transition-all text-[12px] md:text-[14px] cursor-pointer ${activeMobileTab === "input"
-                  ? "bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm"
-                  : "text-gray-500 dark:text-gray-400"
-                  }`}
+                className={`flex-1 py-2 rounded-lg text-center font-semibold transition-all text-[12px] md:text-[14px] cursor-pointer ${
+                  activeMobileTab === "input"
+                    ? "bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm"
+                    : "text-gray-500 dark:text-gray-400"
+                }`}
               >
                 Source Input ({lineCount} lines)
               </button>
@@ -704,10 +725,11 @@ export default function CodeFormatter() {
                     handleFormat();
                   }
                 }}
-                className={`flex-1 py-2 rounded-lg text-center font-semibold transition-all text-[12px] md:text-[14px] cursor-pointer ${activeMobileTab === "output"
-                  ? "bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm"
-                  : "text-gray-500 dark:text-gray-400"
-                  }`}
+                className={`flex-1 py-2 rounded-lg text-center font-semibold transition-all text-[12px] md:text-[14px] cursor-pointer ${
+                  activeMobileTab === "output"
+                    ? "bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm"
+                    : "text-gray-500 dark:text-gray-400"
+                }`}
               >
                 Formatted Output
               </button>
@@ -717,8 +739,9 @@ export default function CodeFormatter() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-[450px] md:h-[550px]">
               {/* Left Panel: Raw Code Input */}
               <div
-                className={`flex flex-col bg-[#1e1e1e] rounded-2xl border border-gray-800/80 overflow-hidden h-full ${activeMobileTab !== "input" ? "hidden lg:flex" : "flex"
-                  }`}
+                className={`flex flex-col bg-[#1e1e1e] rounded-2xl border border-gray-800/80 overflow-hidden h-full ${
+                  activeMobileTab !== "input" ? "hidden lg:flex" : "flex"
+                }`}
               >
                 {/* Panel Header */}
                 <div className="flex items-center justify-between px-4 py-3 bg-[#181818] border-b border-gray-800/50 select-none">
@@ -763,8 +786,9 @@ export default function CodeFormatter() {
 
               {/* Right Panel: Beautified / Formatted Output */}
               <div
-                className={`flex flex-col bg-[#0d1117] rounded-2xl border border-gray-900 overflow-hidden h-full ${activeMobileTab !== "output" ? "hidden lg:flex" : "flex"
-                  }`}
+                className={`flex flex-col bg-[#0d1117] rounded-2xl border border-gray-900 overflow-hidden h-full ${
+                  activeMobileTab !== "output" ? "hidden lg:flex" : "flex"
+                }`}
               >
                 {/* Panel Header */}
                 <div className="flex items-center justify-between px-4 py-2.5 bg-[#090d13] border-b border-gray-900 select-none">
@@ -801,7 +825,9 @@ export default function CodeFormatter() {
                 <div className="flex-1 overflow-auto p-4 bg-[#0d1117]">
                   {formattedCode ? (
                     <pre className="h-full">
-                      <code className={`language-${language} hljs p-0 font-mono text-[12px] md:text-[14px] leading-[21px] bg-transparent`}>
+                      <code
+                        className={`language-${language} hljs p-0 font-mono text-[12px] md:text-[14px] leading-[21px] bg-transparent`}
+                      >
                         {formattedCode}
                       </code>
                     </pre>

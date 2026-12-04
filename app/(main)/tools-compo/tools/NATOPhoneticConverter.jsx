@@ -18,42 +18,42 @@ import ToolPageShell from "../ToolPageShell";
 
 // ─── NATO Phonetic Alphabet Data ──────────────────────────────────────────────
 const NATO_MAP = {
-  A: { word: "Alpha",    phonetic: "AL-fah"      },
-  B: { word: "Bravo",    phonetic: "BRAH-voh"    },
-  C: { word: "Charlie",  phonetic: "CHAR-lee"    },
-  D: { word: "Delta",    phonetic: "DEL-tah"     },
-  E: { word: "Echo",     phonetic: "EK-oh"       },
-  F: { word: "Foxtrot",  phonetic: "FOKS-trot"   },
-  G: { word: "Golf",     phonetic: "Golf"        },
-  H: { word: "Hotel",    phonetic: "hoh-TEL"     },
-  I: { word: "India",    phonetic: "IN-dee-ah"   },
-  J: { word: "Juliet",   phonetic: "JEW-lee-et"  },
-  K: { word: "Kilo",     phonetic: "KEY-loh"     },
-  L: { word: "Lima",     phonetic: "LEE-mah"     },
-  M: { word: "Mike",     phonetic: "Mike"        },
-  N: { word: "November", phonetic: "no-VEM-ber"  },
-  O: { word: "Oscar",    phonetic: "OSS-cah"     },
-  P: { word: "Papa",     phonetic: "pah-PAH"     },
-  Q: { word: "Quebec",   phonetic: "keh-BECK"    },
-  R: { word: "Romeo",    phonetic: "ROW-me-oh"   },
-  S: { word: "Sierra",   phonetic: "see-AIR-ah"  },
-  T: { word: "Tango",    phonetic: "TANG-go"     },
-  U: { word: "Uniform",  phonetic: "YOU-nee-form" },
-  V: { word: "Victor",   phonetic: "VIK-tah"     },
-  W: { word: "Whiskey",  phonetic: "WISS-key"    },
-  X: { word: "X-ray",    phonetic: "ECKS-ray"    },
-  Y: { word: "Yankee",   phonetic: "YANG-key"    },
-  Z: { word: "Zulu",     phonetic: "ZOO-loo"     },
-  "0": { word: "Zero",   phonetic: "ZEE-roh"     },
-  "1": { word: "One",    phonetic: "WUN"          },
-  "2": { word: "Two",    phonetic: "TOO"          },
-  "3": { word: "Three",  phonetic: "TREE"         },
-  "4": { word: "Four",   phonetic: "FOW-er"       },
-  "5": { word: "Five",   phonetic: "FIFE"         },
-  "6": { word: "Six",    phonetic: "SIX"          },
-  "7": { word: "Seven",  phonetic: "SEV-en"       },
-  "8": { word: "Eight",  phonetic: "AIT"          },
-  "9": { word: "Nine",   phonetic: "NIN-er"       },
+  A: { word: "Alpha", phonetic: "AL-fah" },
+  B: { word: "Bravo", phonetic: "BRAH-voh" },
+  C: { word: "Charlie", phonetic: "CHAR-lee" },
+  D: { word: "Delta", phonetic: "DEL-tah" },
+  E: { word: "Echo", phonetic: "EK-oh" },
+  F: { word: "Foxtrot", phonetic: "FOKS-trot" },
+  G: { word: "Golf", phonetic: "Golf" },
+  H: { word: "Hotel", phonetic: "hoh-TEL" },
+  I: { word: "India", phonetic: "IN-dee-ah" },
+  J: { word: "Juliet", phonetic: "JEW-lee-et" },
+  K: { word: "Kilo", phonetic: "KEY-loh" },
+  L: { word: "Lima", phonetic: "LEE-mah" },
+  M: { word: "Mike", phonetic: "Mike" },
+  N: { word: "November", phonetic: "no-VEM-ber" },
+  O: { word: "Oscar", phonetic: "OSS-cah" },
+  P: { word: "Papa", phonetic: "pah-PAH" },
+  Q: { word: "Quebec", phonetic: "keh-BECK" },
+  R: { word: "Romeo", phonetic: "ROW-me-oh" },
+  S: { word: "Sierra", phonetic: "see-AIR-ah" },
+  T: { word: "Tango", phonetic: "TANG-go" },
+  U: { word: "Uniform", phonetic: "YOU-nee-form" },
+  V: { word: "Victor", phonetic: "VIK-tah" },
+  W: { word: "Whiskey", phonetic: "WISS-key" },
+  X: { word: "X-ray", phonetic: "ECKS-ray" },
+  Y: { word: "Yankee", phonetic: "YANG-key" },
+  Z: { word: "Zulu", phonetic: "ZOO-loo" },
+  0: { word: "Zero", phonetic: "ZEE-roh" },
+  1: { word: "One", phonetic: "WUN" },
+  2: { word: "Two", phonetic: "TOO" },
+  3: { word: "Three", phonetic: "TREE" },
+  4: { word: "Four", phonetic: "FOW-er" },
+  5: { word: "Five", phonetic: "FIFE" },
+  6: { word: "Six", phonetic: "SIX" },
+  7: { word: "Seven", phonetic: "SEV-en" },
+  8: { word: "Eight", phonetic: "AIT" },
+  9: { word: "Nine", phonetic: "NIN-er" },
 };
 
 // Reverse map: NATO word → char
@@ -68,7 +68,7 @@ function textToNATO(text) {
     .toUpperCase()
     .split("")
     .map((char) => {
-      if (char === " ")  return "[SPACE]";
+      if (char === " ") return "[SPACE]";
       if (char === "\n") return "[NEW LINE]";
       if (NATO_MAP[char]) return NATO_MAP[char].word;
       return `[${char}]`;
@@ -81,7 +81,7 @@ function natoToText(nato) {
     .split(/\s*·\s*|\s+/)
     .map((token) => {
       const t = token.trim().toLowerCase();
-      if (t === "[space]")    return " ";
+      if (t === "[space]") return " ";
       if (t === "[new line]") return "\n";
       if (t.startsWith("[") && t.endsWith("]")) return t.slice(1, -1);
       return REVERSE_NATO[t] || token;
@@ -92,15 +92,15 @@ function natoToText(nato) {
 // ─── Stats helper ─────────────────────────────────────────────────────────────
 function getStats(input) {
   const letters = (input.match(/[a-zA-Z]/g) || []).length;
-  const digits  = (input.match(/[0-9]/g) || []).length;
-  const spaces  = (input.match(/ /g) || []).length;
+  const digits = (input.match(/[0-9]/g) || []).length;
+  const spaces = (input.match(/ /g) || []).length;
   const special = input.length - letters - digits - spaces;
   return { letters, digits, spaces, special };
 }
 
 // ─── Reference data ───────────────────────────────────────────────────────────
 const REF_LETTERS = Object.entries(NATO_MAP).filter(([k]) => /[A-Z]/.test(k));
-const REF_DIGITS  = Object.entries(NATO_MAP).filter(([k]) => /[0-9]/.test(k));
+const REF_DIGITS = Object.entries(NATO_MAP).filter(([k]) => /[0-9]/.test(k));
 
 // Colour palette cycles for reference cards
 const CARD_COLORS = [
@@ -114,11 +114,11 @@ const CARD_COLORS = [
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function NATOPhoneticConverter() {
-  const [mode, setMode]             = useState("encode"); // "encode" | "decode"
-  const [inputText, setInputText]   = useState("");
-  const [copied, setCopied]         = useState(false);
-  const [showRef, setShowRef]       = useState(false);
-  const [activeTab, setActiveTab]   = useState("Letters");
+  const [mode, setMode] = useState("encode"); // "encode" | "decode"
+  const [inputText, setInputText] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [showRef, setShowRef] = useState(false);
+  const [activeTab, setActiveTab] = useState("Letters");
 
   // ── Real-time translation (derived: output is a pure function of input + mode) ──
   const outputText = inputText.trim()
@@ -151,15 +151,17 @@ export default function NATOPhoneticConverter() {
   const handleDownload = () => {
     if (!outputText) return;
     const blob = new Blob([outputText], { type: "text/plain" });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement("a");
-    a.href     = url;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
     a.download = mode === "encode" ? "nato_phonetic.txt" : "decoded_text.txt";
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const handleClear = () => { setInputText(""); };
+  const handleClear = () => {
+    setInputText("");
+  };
 
   const handleInsertChar = (char) => {
     if (mode === "encode") setInputText((prev) => prev + char.toLowerCase());
@@ -172,24 +174,6 @@ export default function NATOPhoneticConverter() {
 
   return (
     <ToolPageShell>
-      {/* ── Page Header ─────────────────────────────────────────────────────── */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-[12px] md:text-sm font-semibold tracking-wider text-brandColor uppercase bg-brandColor/10 rounded-full">
-          <Radio size={14} />
-          Military Communication
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight leading-tight">
-          NATO Phonetic{" "}
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-brandColor to-purple-400">
-            Alphabet Converter
-          </span>
-        </h1>
-        <p className="mt-3 text-[14px] md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-          Convert any text to the NATO phonetic alphabet used by military,
-          aviation, and emergency services worldwide — instantly and in real-time.
-        </p>
-      </div>
-
       {/* ── Mode Switcher ────────────────────────────────────────────────────── */}
       <div className="flex justify-center mb-8">
         <div className="inline-flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -199,7 +183,10 @@ export default function NATOPhoneticConverter() {
           ].map(({ id, label }) => (
             <button
               key={id}
-              onClick={() => { setMode(id); setInputText(""); }}
+              onClick={() => {
+                setMode(id);
+                setInputText("");
+              }}
               className={`px-6 py-2.5 rounded-lg text-[12px] md:text-sm font-semibold transition-all duration-200 ${
                 mode === id
                   ? "bg-brandColor text-white shadow-md"
@@ -214,7 +201,6 @@ export default function NATOPhoneticConverter() {
 
       {/* ── Translator Panel ─────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-
         {/* Input */}
         <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800">
@@ -240,12 +226,31 @@ export default function NATOPhoneticConverter() {
           {stats && (
             <div className="flex flex-wrap gap-3 px-5 py-2.5 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
               {[
-                { label: "Letters", value: stats.letters, color: "text-brandColor"  },
-                { label: "Digits",  value: stats.digits,  color: "text-blue-500"    },
-                { label: "Spaces",  value: stats.spaces,  color: "text-emerald-500" },
-                { label: "Special", value: stats.special, color: "text-orange-500"  },
+                {
+                  label: "Letters",
+                  value: stats.letters,
+                  color: "text-brandColor",
+                },
+                {
+                  label: "Digits",
+                  value: stats.digits,
+                  color: "text-blue-500",
+                },
+                {
+                  label: "Spaces",
+                  value: stats.spaces,
+                  color: "text-emerald-500",
+                },
+                {
+                  label: "Special",
+                  value: stats.special,
+                  color: "text-orange-500",
+                },
               ].map(({ label, value, color }) => (
-                <span key={label} className="flex items-center gap-1 text-[11px] md:text-xs text-gray-500 dark:text-gray-400">
+                <span
+                  key={label}
+                  className="flex items-center gap-1 text-[11px] md:text-xs text-gray-500 dark:text-gray-400"
+                >
                   <span className={`font-bold ${color}`}>{value}</span> {label}
                 </span>
               ))}
@@ -267,7 +272,9 @@ export default function NATOPhoneticConverter() {
         <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800">
             <span className="text-[12px] md:text-sm font-semibold text-gray-700 dark:text-gray-300">
-              {mode === "encode" ? "📡 NATO Phonetic Output" : "📝 Decoded Text"}
+              {mode === "encode"
+                ? "📡 NATO Phonetic Output"
+                : "📝 Decoded Text"}
             </span>
             <span className="text-[11px] md:text-xs text-gray-400 dark:text-gray-500">
               {outputText.length} chars
@@ -283,24 +290,34 @@ export default function NATOPhoneticConverter() {
               {outputTokens.length > 0 ? (
                 <div className="flex flex-wrap gap-x-2 gap-y-2">
                   {outputTokens.map((token, i) => {
-                    const isSpace   = token === "[SPACE]";
+                    const isSpace = token === "[SPACE]";
                     const isNewLine = token === "[NEW LINE]";
-                    const isSpecial = token.startsWith("[") && !isSpace && !isNewLine;
+                    const isSpecial =
+                      token.startsWith("[") && !isSpace && !isNewLine;
                     if (isNewLine) return <div key={i} className="w-full" />;
                     if (isSpace)
                       return (
-                        <span key={i} className="inline-flex items-center px-2 py-1 rounded-lg text-[10px] md:text-[11px] font-mono bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 border border-dashed border-gray-300 dark:border-gray-700">
+                        <span
+                          key={i}
+                          className="inline-flex items-center px-2 py-1 rounded-lg text-[10px] md:text-[11px] font-mono bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 border border-dashed border-gray-300 dark:border-gray-700"
+                        >
                           SPACE
                         </span>
                       );
                     if (isSpecial)
                       return (
-                        <span key={i} className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] md:text-[12px] font-mono bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800">
+                        <span
+                          key={i}
+                          className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] md:text-[12px] font-mono bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800"
+                        >
                           {token}
                         </span>
                       );
                     return (
-                      <span key={i} className="inline-flex items-center px-2.5 py-1 rounded-lg text-[12px] md:text-[14px] font-semibold bg-brandColor/10 text-brandColor border border-brandColor/20 hover:bg-brandColor/20 transition-colors cursor-default select-all">
+                      <span
+                        key={i}
+                        className="inline-flex items-center px-2.5 py-1 rounded-lg text-[12px] md:text-[14px] font-semibold bg-brandColor/10 text-brandColor border border-brandColor/20 hover:bg-brandColor/20 transition-colors cursor-default select-all"
+                      >
                         {token}
                       </span>
                     );
@@ -331,7 +348,11 @@ export default function NATOPhoneticConverter() {
               disabled={!outputText}
               className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] md:text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
-              {copied ? <Check size={13} className="text-green-500" /> : <Copy size={13} />}
+              {copied ? (
+                <Check size={13} className="text-green-500" />
+              ) : (
+                <Copy size={13} />
+              )}
               {copied ? "Copied!" : "Copy"}
             </button>
             <button
@@ -370,25 +391,46 @@ export default function NATOPhoneticConverter() {
               .map((char, idx) => {
                 if (char === " ")
                   return (
-                    <div key={idx} className="flex flex-col items-center gap-1 min-w-[2.5rem]">
-                      <span className="text-[10px] md:text-[11px] font-bold text-gray-400 bg-gray-800 px-2 py-1 rounded-md w-full text-center">SPC</span>
-                      <span className="text-[9px] md:text-[10px] text-gray-600">—</span>
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center gap-1 min-w-[2.5rem]"
+                    >
+                      <span className="text-[10px] md:text-[11px] font-bold text-gray-400 bg-gray-800 px-2 py-1 rounded-md w-full text-center">
+                        SPC
+                      </span>
+                      <span className="text-[9px] md:text-[10px] text-gray-600">
+                        —
+                      </span>
                     </div>
                   );
                 if (char === "\n")
                   return (
-                    <div key={idx} className="flex flex-col items-center gap-1 min-w-[2.5rem]">
-                      <span className="text-[10px] md:text-[11px] font-bold text-gray-400 bg-gray-800 px-2 py-1 rounded-md w-full text-center">↵</span>
-                      <span className="text-[9px] md:text-[10px] text-gray-600">—</span>
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center gap-1 min-w-[2.5rem]"
+                    >
+                      <span className="text-[10px] md:text-[11px] font-bold text-gray-400 bg-gray-800 px-2 py-1 rounded-md w-full text-center">
+                        ↵
+                      </span>
+                      <span className="text-[9px] md:text-[10px] text-gray-600">
+                        —
+                      </span>
                     </div>
                   );
 
                 const entry = NATO_MAP[char];
                 if (!entry)
                   return (
-                    <div key={idx} className="flex flex-col items-center gap-1 min-w-[2.5rem]">
-                      <span className="text-[10px] md:text-[12px] font-bold text-orange-400 bg-gray-800 px-2 py-1 rounded-md w-full text-center">{char}</span>
-                      <span className="text-[9px] md:text-[10px] text-gray-600">—</span>
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center gap-1 min-w-[2.5rem]"
+                    >
+                      <span className="text-[10px] md:text-[12px] font-bold text-orange-400 bg-gray-800 px-2 py-1 rounded-md w-full text-center">
+                        {char}
+                      </span>
+                      <span className="text-[9px] md:text-[10px] text-gray-600">
+                        —
+                      </span>
                     </div>
                   );
                 return (
@@ -448,7 +490,11 @@ export default function NATOPhoneticConverter() {
                   <button
                     key={char}
                     onClick={() => handleInsertChar(char)}
-                    title={mode === "encode" ? `Click to insert "${char.toLowerCase()}"` : ""}
+                    title={
+                      mode === "encode"
+                        ? `Click to insert "${char.toLowerCase()}"`
+                        : ""
+                    }
                     className={`flex flex-col items-center justify-center p-3 rounded-xl border bg-linear-to-br transition-all duration-200 group hover:scale-105 hover:shadow-md ${
                       CARD_COLORS[idx % CARD_COLORS.length]
                     } ${mode === "encode" ? "cursor-pointer" : "cursor-default"}`}
@@ -463,13 +509,14 @@ export default function NATOPhoneticConverter() {
                       {phonetic}
                     </span>
                   </button>
-                )
+                ),
               )}
             </div>
 
             {mode === "encode" && (
               <p className="mt-4 flex items-center gap-1.5 text-[11px] md:text-xs text-gray-500 dark:text-gray-500">
-                <Info size={12} /> Click any card to insert that character into your input.
+                <Info size={12} /> Click any card to insert that character into
+                your input.
               </p>
             )}
           </div>

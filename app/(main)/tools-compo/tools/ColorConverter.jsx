@@ -27,7 +27,10 @@ import ToolPageShell from "../ToolPageShell";
 function hexToRgb(hex) {
   hex = hex.replace(/^#/, "");
   if (hex.length === 3) {
-    hex = hex.split("").map((c) => c + c).join("");
+    hex = hex
+      .split("")
+      .map((c) => c + c)
+      .join("");
   }
   if (hex.length !== 6) return null;
   const num = parseInt(hex, 16);
@@ -239,9 +242,7 @@ function cmykToRgb(c, m, y, k) {
 function getRelativeLuminance(r, g, b) {
   const f = (val) => {
     val /= 255;
-    return val <= 0.03928
-      ? val / 12.92
-      : Math.pow((val + 0.055) / 1.055, 2.4);
+    return val <= 0.03928 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4);
   };
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
@@ -256,26 +257,12 @@ function getContrastRatio(rgb1, rgb2) {
 function simulateColorBlindness(r, g, b, type) {
   // Matrices for protanopia, deuteranopia, tritanopia, achromatopsia
   const matrices = {
-    protanopia: [
-      0.56667, 0.43333, 0,
-      0.55833, 0.44167, 0,
-      0, 0.24167, 0.75833
-    ],
-    deuteranopia: [
-      0.625, 0.375, 0,
-      0.7, 0.3, 0,
-      0, 0.3, 0.7
-    ],
-    tritanopia: [
-      0.95, 0.05, 0,
-      0, 0.43333, 0.56667,
-      0, 0.475, 0.525
-    ],
+    protanopia: [0.56667, 0.43333, 0, 0.55833, 0.44167, 0, 0, 0.24167, 0.75833],
+    deuteranopia: [0.625, 0.375, 0, 0.7, 0.3, 0, 0, 0.3, 0.7],
+    tritanopia: [0.95, 0.05, 0, 0, 0.43333, 0.56667, 0, 0.475, 0.525],
     achromatopsia: [
-      0.299, 0.587, 0.114,
-      0.299, 0.587, 0.114,
-      0.299, 0.587, 0.114
-    ]
+      0.299, 0.587, 0.114, 0.299, 0.587, 0.114, 0.299, 0.587, 0.114,
+    ],
   };
 
   const m = matrices[type];
@@ -288,7 +275,7 @@ function simulateColorBlindness(r, g, b, type) {
   return {
     r: Math.min(255, Math.max(0, simR)),
     g: Math.min(255, Math.max(0, simG)),
-    b: Math.min(255, Math.max(0, simB))
+    b: Math.min(255, Math.max(0, simB)),
   };
 }
 
@@ -570,9 +557,21 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
   const getSimulations = () => {
     const types = [
       { name: "Protanopia", desc: "Red-blind (1% of males)", id: "protanopia" },
-      { name: "Deuteranopia", desc: "Green-blind (1% of males)", id: "deuteranopia" },
-      { name: "Tritanopia", desc: "Blue-blind (<1% of population)", id: "tritanopia" },
-      { name: "Achromatopsia", desc: "Monochromacy (Complete color blindness)", id: "achromatopsia" },
+      {
+        name: "Deuteranopia",
+        desc: "Green-blind (1% of males)",
+        id: "deuteranopia",
+      },
+      {
+        name: "Tritanopia",
+        desc: "Blue-blind (<1% of population)",
+        id: "tritanopia",
+      },
+      {
+        name: "Achromatopsia",
+        desc: "Monochromacy (Complete color blindness)",
+        id: "achromatopsia",
+      },
     ];
 
     return types.map((type) => {
@@ -596,21 +595,8 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-6xl" className="px-4 py-8">
+    <ToolPageShell widthClassName="max-w-6xl" className="py-8">
       <div className="flex flex-col gap-8">
-        {/* ── Title & Intro Header ── */}
-        <div className="flex flex-col gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 self-start">
-            <Palette size={12} /> Color Utility
-          </div>
-          <h1 className="text-3xl md:text-5xl font-black tracking-tight text-gray-900 dark:text-white">
-            Color Converter
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed">
-            Convert color codes seamlessly between HEX, RGB, HSL, HSV, and CMYK formats. Adjust hue, saturation, and brightness sliders in real-time, and expand Advanced Options to check accessibility, harmonies, shades, and visual deficiencies.
-          </p>
-        </div>
-
         {/* ── Main Color Workstation ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left panel: Color Preview & Pickers */}
@@ -620,7 +606,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
               <div
                 className="w-full h-36 rounded-xl shadow-inner relative overflow-hidden transition-all duration-300 flex items-center justify-center cursor-pointer group"
                 style={{ backgroundColor: rgbToHex(rgb.r, rgb.g, rgb.b) }}
-                onClick={() => copyToClipboard(rgbToHex(rgb.r, rgb.g, rgb.b), "HEX code")}
+                onClick={() =>
+                  copyToClipboard(rgbToHex(rgb.r, rgb.g, rgb.b), "HEX code")
+                }
               >
                 {/* Visual Glass panel inside preview */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 opacity-60 pointer-events-none" />
@@ -660,14 +648,17 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm rounded-2xl p-6 flex flex-col gap-6">
               <h2 className="text-lg font-bold text-gray-800 dark:text-white flex items-center gap-2">
-                <Sliders size={18} className="text-indigo-500" /> Color Space Codes
+                <Sliders size={18} className="text-indigo-500" /> Color Space
+                Codes
               </h2>
 
               {/* Conversion Input Fields Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* HEX */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">HEX</label>
+                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    HEX
+                  </label>
                   <div className="relative">
                     <input
                       type="text"
@@ -686,7 +677,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
 
                 {/* RGB */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">RGB</label>
+                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    RGB
+                  </label>
                   <div className="relative">
                     <div className="flex gap-1.5">
                       <input
@@ -712,7 +705,12 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                       />
                     </div>
                     <button
-                      onClick={() => copyToClipboard(`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`, "RGB")}
+                      onClick={() =>
+                        copyToClipboard(
+                          `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`,
+                          "RGB",
+                        )
+                      }
                       className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors bg-white/80 dark:bg-gray-900/80 p-1 rounded-md"
                     >
                       <Copy size={13} />
@@ -722,7 +720,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
 
                 {/* HSL */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">HSL</label>
+                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    HSL
+                  </label>
                   <div className="relative">
                     <div className="flex gap-1.5">
                       <input
@@ -750,7 +750,10 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                     <button
                       onClick={() => {
                         const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
-                        copyToClipboard(`hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`, "HSL");
+                        copyToClipboard(
+                          `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`,
+                          "HSL",
+                        );
                       }}
                       className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors bg-white/80 dark:bg-gray-900/80 p-1 rounded-md"
                     >
@@ -761,7 +764,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
 
                 {/* HSV */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">HSV</label>
+                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    HSV
+                  </label>
                   <div className="relative">
                     <div className="flex gap-1.5">
                       <input
@@ -789,7 +794,10 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                     <button
                       onClick={() => {
                         const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
-                        copyToClipboard(`hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`, "HSV");
+                        copyToClipboard(
+                          `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`,
+                          "HSV",
+                        );
                       }}
                       className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors bg-white/80 dark:bg-gray-900/80 p-1 rounded-md"
                     >
@@ -800,7 +808,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
 
                 {/* CMYK */}
                 <div className="flex flex-col gap-1.5 sm:col-span-2">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">CMYK</label>
+                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    CMYK
+                  </label>
                   <div className="relative">
                     <div className="flex gap-1.5">
                       <input
@@ -835,7 +845,10 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                     <button
                       onClick={() => {
                         const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
-                        copyToClipboard(`cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`, "CMYK");
+                        copyToClipboard(
+                          `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`,
+                          "CMYK",
+                        );
                       }}
                       className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors bg-white/80 dark:bg-gray-900/80 p-1 rounded-md"
                     >
@@ -847,13 +860,17 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
 
               {/* Adjustments Sliders */}
               <div className="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col gap-5">
-                <h3 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Interactive HSL Sliders</h3>
+                <h3 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">
+                  Interactive HSL Sliders
+                </h3>
                 <div className="flex flex-col gap-4">
                   {/* Hue */}
                   <div className="flex flex-col gap-1">
                     <div className="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400">
                       <span>Hue</span>
-                      <span className="font-mono">{rgbToHsl(rgb.r, rgb.g, rgb.b).h}°</span>
+                      <span className="font-mono">
+                        {rgbToHsl(rgb.r, rgb.g, rgb.b).h}°
+                      </span>
                     </div>
                     <input
                       type="range"
@@ -863,7 +880,8 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                       onChange={(e) => handleHslChange("h", e.target.value)}
                       className="w-full h-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-0"
                       style={{
-                        background: "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)",
+                        background:
+                          "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)",
                       }}
                     />
                   </div>
@@ -872,7 +890,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                   <div className="flex flex-col gap-1">
                     <div className="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400">
                       <span>Saturation</span>
-                      <span className="font-mono">{rgbToHsl(rgb.r, rgb.g, rgb.b).s}%</span>
+                      <span className="font-mono">
+                        {rgbToHsl(rgb.r, rgb.g, rgb.b).s}%
+                      </span>
                     </div>
                     <input
                       type="range"
@@ -891,7 +911,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                   <div className="flex flex-col gap-1">
                     <div className="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400">
                       <span>Lightness</span>
-                      <span className="font-mono">{rgbToHsl(rgb.r, rgb.g, rgb.b).l}%</span>
+                      <span className="font-mono">
+                        {rgbToHsl(rgb.r, rgb.g, rgb.b).l}%
+                      </span>
                     </div>
                     <input
                       type="range"
@@ -924,7 +946,11 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
               Advanced Options
             </span>
             <span>
-              {showAdvanced ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              {showAdvanced ? (
+                <ChevronUp size={20} />
+              ) : (
+                <ChevronDown size={20} />
+              )}
             </span>
           </button>
 
@@ -946,18 +972,25 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                       <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm rounded-2xl p-6 flex flex-col gap-6">
                         <div>
                           <h3 className="text-base font-bold text-gray-800 dark:text-white flex items-center gap-2">
-                            <Palette size={16} className="text-indigo-500" /> Color Harmonies
+                            <Palette size={16} className="text-indigo-500" />{" "}
+                            Color Harmonies
                           </h3>
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            Classic color combination rules generator. Click any block to select it.
+                            Classic color combination rules generator. Click any
+                            block to select it.
                           </p>
                         </div>
 
                         <div className="flex flex-col gap-5">
                           {getHarmonies().map((harmony) => (
-                            <div key={harmony.name} className="flex flex-col gap-2">
+                            <div
+                              key={harmony.name}
+                              className="flex flex-col gap-2"
+                            >
                               <div className="flex items-baseline justify-between">
-                                <h4 className="text-xs font-extrabold text-gray-700 dark:text-gray-300">{harmony.name}</h4>
+                                <h4 className="text-xs font-extrabold text-gray-700 dark:text-gray-300">
+                                  {harmony.name}
+                                </h4>
                                 <span className="text-[10px] text-gray-400 dark:text-gray-500 italic max-w-xs text-right hidden sm:inline">
                                   {harmony.desc}
                                 </span>
@@ -972,7 +1005,24 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                                   >
                                     <span
                                       className="text-[10px] font-mono font-bold bg-black/60 text-white rounded px-1.5 py-0.5 opacity-0 group-hover/swatch:opacity-100 transition-opacity pointer-events-none"
-                                      style={{ color: getContrastRatio(hexToRgb(colorHex), { r: 0, g: 0, b: 0 }) > 4.5 ? "#000" : "#fff", backgroundColor: getContrastRatio(hexToRgb(colorHex), { r: 0, g: 0, b: 0 }) > 4.5 ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.6)" }}
+                                      style={{
+                                        color:
+                                          getContrastRatio(hexToRgb(colorHex), {
+                                            r: 0,
+                                            g: 0,
+                                            b: 0,
+                                          }) > 4.5
+                                            ? "#000"
+                                            : "#fff",
+                                        backgroundColor:
+                                          getContrastRatio(hexToRgb(colorHex), {
+                                            r: 0,
+                                            g: 0,
+                                            b: 0,
+                                          }) > 4.5
+                                            ? "rgba(255,255,255,0.7)"
+                                            : "rgba(0,0,0,0.6)",
+                                      }}
                                     >
                                       {colorHex}
                                     </span>
@@ -988,10 +1038,12 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                       <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm rounded-2xl p-6 flex flex-col gap-6">
                         <div>
                           <h3 className="text-base font-bold text-gray-800 dark:text-white flex items-center gap-2">
-                            <Sliders size={16} className="text-indigo-500" /> Tints & Shades
+                            <Sliders size={16} className="text-indigo-500" />{" "}
+                            Tints & Shades
                           </h3>
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            Lighter variations (tints) and darker variations (shades) in 10% steps.
+                            Lighter variations (tints) and darker variations
+                            (shades) in 10% steps.
                           </p>
                         </div>
 
@@ -1003,7 +1055,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                             <div className="flex flex-col gap-5">
                               {/* Tints (lighter) */}
                               <div className="flex flex-col gap-2">
-                                <h4 className="text-xs font-extrabold text-gray-700 dark:text-gray-300">Tints (Lighter)</h4>
+                                <h4 className="text-xs font-extrabold text-gray-700 dark:text-gray-300">
+                                  Tints (Lighter)
+                                </h4>
                                 <div className="flex gap-1 h-9 bg-gray-50 dark:bg-gray-800/30 p-1 rounded-lg">
                                   {tints.map((hexVal) => (
                                     <div
@@ -1024,7 +1078,9 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
 
                               {/* Shades (darker) */}
                               <div className="flex flex-col gap-2">
-                                <h4 className="text-xs font-extrabold text-gray-700 dark:text-gray-300">Shades (Darker)</h4>
+                                <h4 className="text-xs font-extrabold text-gray-700 dark:text-gray-300">
+                                  Shades (Darker)
+                                </h4>
                                 <div className="flex gap-1 h-9 bg-gray-50 dark:bg-gray-800/30 p-1 rounded-lg">
                                   <div
                                     className="flex-1 h-full rounded-md border-2 border-indigo-500 shadow-sm shadow-indigo-500/20"
@@ -1054,10 +1110,12 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                       <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm rounded-2xl p-6 flex flex-col gap-6">
                         <div>
                           <h3 className="text-base font-bold text-gray-800 dark:text-white flex items-center gap-2">
-                            <Eye size={16} className="text-indigo-500" /> WCAG Accessibility
+                            <Eye size={16} className="text-indigo-500" /> WCAG
+                            Accessibility
                           </h3>
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            Verify color readability standards (WCAG 2.1 contrast rules).
+                            Verify color readability standards (WCAG 2.1
+                            contrast rules).
                           </p>
                         </div>
 
@@ -1066,8 +1124,12 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                           {/* Choose test target */}
                           <div className="flex flex-col gap-1.5">
                             <div className="flex justify-between items-center">
-                              <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Test Against Color</label>
-                              <span className="text-[10px] font-mono text-gray-400">{wcagBgInput}</span>
+                              <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+                                Test Against Color
+                              </label>
+                              <span className="text-[10px] font-mono text-gray-400">
+                                {wcagBgInput}
+                              </span>
                             </div>
                             <div className="flex gap-2">
                               <input
@@ -1098,25 +1160,37 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                             {/* Text on background */}
                             <div
                               className="rounded-xl p-4 flex flex-col items-center justify-center gap-1 shadow-sm border border-black/5"
-                              style={{ backgroundColor: rgbToHex(rgb.r, rgb.g, rgb.b), color: wcagBgInput }}
+                              style={{
+                                backgroundColor: rgbToHex(rgb.r, rgb.g, rgb.b),
+                                color: wcagBgInput,
+                              }}
                             >
                               <span className="text-xl font-black">Aa</span>
-                              <span className="text-[10px] font-semibold opacity-85">Text Sample</span>
+                              <span className="text-[10px] font-semibold opacity-85">
+                                Text Sample
+                              </span>
                             </div>
                             {/* Background on text */}
                             <div
                               className="rounded-xl p-4 flex flex-col items-center justify-center gap-1 shadow-sm border border-black/5"
-                              style={{ backgroundColor: wcagBgInput, color: rgbToHex(rgb.r, rgb.g, rgb.b) }}
+                              style={{
+                                backgroundColor: wcagBgInput,
+                                color: rgbToHex(rgb.r, rgb.g, rgb.b),
+                              }}
                             >
                               <span className="text-xl font-black">Aa</span>
-                              <span className="text-[10px] font-semibold opacity-85">Text Sample</span>
+                              <span className="text-[10px] font-semibold opacity-85">
+                                Text Sample
+                              </span>
                             </div>
                           </div>
 
                           {/* Results Badges */}
                           <div className="flex flex-col gap-3 bg-gray-50 dark:bg-gray-800/30 p-4 rounded-xl border border-gray-100 dark:border-gray-800/80">
                             <div className="flex justify-between items-center">
-                              <span className="text-xs font-bold text-gray-600 dark:text-gray-300">Contrast Ratio</span>
+                              <span className="text-xs font-bold text-gray-600 dark:text-gray-300">
+                                Contrast Ratio
+                              </span>
                               <span className="font-mono font-black text-sm text-indigo-600 dark:text-indigo-400">
                                 {contrastRatioBg.toFixed(2)}:1
                               </span>
@@ -1125,36 +1199,56 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gray-200/50 dark:border-gray-800/40">
                               {/* AA Normal */}
                               <div className="flex items-center justify-between text-xs bg-white dark:bg-gray-900 p-2 rounded-lg border border-black/5">
-                                <span className="font-medium text-gray-600 dark:text-gray-400">AA (Normal)</span>
+                                <span className="font-medium text-gray-600 dark:text-gray-400">
+                                  AA (Normal)
+                                </span>
                                 {getWCAGResult(contrastRatioBg, 4.5) ? (
-                                  <CheckCircle2 size={14} className="text-emerald-500" />
+                                  <CheckCircle2
+                                    size={14}
+                                    className="text-emerald-500"
+                                  />
                                 ) : (
                                   <XCircle size={14} className="text-red-500" />
                                 )}
                               </div>
                               {/* AA Large */}
                               <div className="flex items-center justify-between text-xs bg-white dark:bg-gray-900 p-2 rounded-lg border border-black/5">
-                                <span className="font-medium text-gray-600 dark:text-gray-400">AA (Large)</span>
+                                <span className="font-medium text-gray-600 dark:text-gray-400">
+                                  AA (Large)
+                                </span>
                                 {getWCAGResult(contrastRatioBg, 3.0) ? (
-                                  <CheckCircle2 size={14} className="text-emerald-500" />
+                                  <CheckCircle2
+                                    size={14}
+                                    className="text-emerald-500"
+                                  />
                                 ) : (
                                   <XCircle size={14} className="text-red-500" />
                                 )}
                               </div>
                               {/* AAA Normal */}
                               <div className="flex items-center justify-between text-xs bg-white dark:bg-gray-900 p-2 rounded-lg border border-black/5">
-                                <span className="font-medium text-gray-600 dark:text-gray-400">AAA (Normal)</span>
+                                <span className="font-medium text-gray-600 dark:text-gray-400">
+                                  AAA (Normal)
+                                </span>
                                 {getWCAGResult(contrastRatioBg, 7.0) ? (
-                                  <CheckCircle2 size={14} className="text-emerald-500" />
+                                  <CheckCircle2
+                                    size={14}
+                                    className="text-emerald-500"
+                                  />
                                 ) : (
                                   <XCircle size={14} className="text-red-500" />
                                 )}
                               </div>
                               {/* AAA Large */}
                               <div className="flex items-center justify-between text-xs bg-white dark:bg-gray-900 p-2 rounded-lg border border-black/5">
-                                <span className="font-medium text-gray-600 dark:text-gray-400">AAA (Large)</span>
+                                <span className="font-medium text-gray-600 dark:text-gray-400">
+                                  AAA (Large)
+                                </span>
                                 {getWCAGResult(contrastRatioBg, 4.5) ? (
-                                  <CheckCircle2 size={14} className="text-emerald-500" />
+                                  <CheckCircle2
+                                    size={14}
+                                    className="text-emerald-500"
+                                  />
                                 ) : (
                                   <XCircle size={14} className="text-red-500" />
                                 )}
@@ -1168,10 +1262,12 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                       <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm rounded-2xl p-6 flex flex-col gap-6">
                         <div>
                           <h3 className="text-base font-bold text-gray-800 dark:text-white flex items-center gap-2">
-                            <Eye size={16} className="text-indigo-500" /> Color Blindness Simulator
+                            <Eye size={16} className="text-indigo-500" /> Color
+                            Blindness Simulator
                           </h3>
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            Simulates how the color looks to individuals with color deficiencies.
+                            Simulates how the color looks to individuals with
+                            color deficiencies.
                           </p>
                         </div>
 
@@ -1182,11 +1278,20 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
                               className="bg-gray-50 dark:bg-gray-800/30 border border-gray-100 dark:border-gray-850 p-2.5 rounded-xl flex flex-col gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-800 transition-colors"
                               onClick={() => copyToClipboard(sim.hex, sim.name)}
                             >
-                              <div className="w-full h-12 rounded-lg shadow-sm border border-black/5" style={{ backgroundColor: sim.hex }} />
+                              <div
+                                className="w-full h-12 rounded-lg shadow-sm border border-black/5"
+                                style={{ backgroundColor: sim.hex }}
+                              />
                               <div className="flex flex-col">
-                                <span className="text-[11px] font-black text-gray-800 dark:text-gray-200 leading-tight">{sim.name}</span>
-                                <span className="text-[8px] text-gray-400 dark:text-gray-500 font-medium truncate mt-0.5 leading-none">{sim.desc}</span>
-                                <span className="text-[9px] font-mono text-gray-500 mt-1">{sim.hex}</span>
+                                <span className="text-[11px] font-black text-gray-800 dark:text-gray-200 leading-tight">
+                                  {sim.name}
+                                </span>
+                                <span className="text-[8px] text-gray-400 dark:text-gray-500 font-medium truncate mt-0.5 leading-none">
+                                  {sim.desc}
+                                </span>
+                                <span className="text-[9px] font-mono text-gray-500 mt-1">
+                                  {sim.hex}
+                                </span>
                               </div>
                             </div>
                           ))}
@@ -1203,7 +1308,8 @@ CMYK: cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
         {/* ── Detailed Documentation Card ── */}
         <div className="rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-100/30 dark:from-indigo-950/30 dark:to-indigo-900/10 border border-indigo-100 dark:border-indigo-900/40 p-6 flex flex-col gap-4">
           <h2 className="text-base font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-2">
-            <Info size={18} className="text-indigo-500" /> How It Works & Conversions
+            <Info size={18} className="text-indigo-500" /> How It Works &
+            Conversions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[

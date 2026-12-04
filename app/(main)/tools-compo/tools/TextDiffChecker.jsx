@@ -1,11 +1,6 @@
 "use client";
 
-import React, {
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import React, { useDeferredValue, useEffect, useMemo, useState } from "react";
 import {
   createTwoFilesPatch,
   diffChars,
@@ -138,7 +133,9 @@ function buildStats(parts, mode, oldValue, newValue) {
 
   const total = oldValue.length + newValue.length;
   const similarity =
-    total === 0 ? 100 : Math.max(0, Math.min(100, (2 * commonLength * 100) / total));
+    total === 0
+      ? 100
+      : Math.max(0, Math.min(100, (2 * commonLength * 100) / total));
 
   return { added, removed, unchanged, similarity };
 }
@@ -496,9 +493,10 @@ export default function TextDiffChecker() {
         </div>
         {hiddenRows > 0 ? (
           <div className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-300">
-            Showing the first {MAX_RENDER_ROWS.toLocaleString("en-US")} diff rows.
-            {hiddenRows.toLocaleString("en-US")} more rows are hidden to keep the
-            page responsive.
+            Showing the first {MAX_RENDER_ROWS.toLocaleString("en-US")} diff
+            rows.
+            {hiddenRows.toLocaleString("en-US")} more rows are hidden to keep
+            the page responsive.
           </div>
         ) : null}
       </>
@@ -572,9 +570,10 @@ export default function TextDiffChecker() {
         </div>
         {hiddenRows > 0 ? (
           <div className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-300">
-            Showing the first {MAX_RENDER_ROWS.toLocaleString("en-US")} diff rows.
-            {hiddenRows.toLocaleString("en-US")} more rows are hidden to keep the
-            page responsive.
+            Showing the first {MAX_RENDER_ROWS.toLocaleString("en-US")} diff
+            rows.
+            {hiddenRows.toLocaleString("en-US")} more rows are hidden to keep
+            the page responsive.
           </div>
         ) : null}
       </>
@@ -616,48 +615,6 @@ export default function TextDiffChecker() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-            Developer &amp; Text Tools
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-indigo-700 sm:inline-flex dark:border-indigo-900/60 dark:bg-indigo-950/30 dark:text-indigo-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Nothing leaves your browser
-          </span>
-          <FavoriteButton
-            tool={TOOL_META}
-            className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-          />
-        </div>
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-indigo-700 sm:text-sm dark:bg-indigo-950/40 dark:text-indigo-300">
-          <FileDiff className="h-3.5 w-3.5" />
-          Free Text Diff Checker
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Compare text,{" "}
-          <span className="text-indigo-600 dark:text-indigo-400">
-            line by line.
-          </span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Paste an original and a revised version to see exactly what changed.
-          Switch between line, word and character granularity, flip between
-          unified and split views, and export the result as a standard{" "}
-          <code className="rounded bg-gray-100 px-1 py-0.5 text-xs sm:text-sm font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-300">
-            .diff
-          </code>{" "}
-          patch.
-        </p>
-      </div>
-
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
           <GitCompareArrows className="h-4 w-4 text-indigo-500" />

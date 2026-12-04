@@ -99,28 +99,8 @@ const PdfToImage = () => {
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-1 pt-20 pb-10">
+    <ToolPageShell widthClassName="max-w-7xl pt-20 pb-10">
       <div className="bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-2xl dark:shadow-gray-900/50 border border-gray-100 dark:border-gray-800 overflow-hidden transition-all">
-        {/* EYE-CATCHING HEADER */}
-        <div className="p-10 text-center border-b border-gray-50 dark:border-gray-800 bg-gradient-to-b from-brandColor/5 dark:from-brandColor/10 to-transparent">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandColor/10 dark:bg-brandColor/20 text-brandColor dark:text-brandColor text-sm font-bold mb-4">
-            <Sparkles size={16} />
-            <span>Magic Conversion</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4 tracking-tight">
-            Turn PDFs into{" "}
-            <span className="text-brandColor dark:text-brandColor">
-              Crystal Clear
-            </span>{" "}
-            Images
-          </h2>
-          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            Stop dealing with blurry screenshots. Convert any PDF to
-            high-definition 4K images instantly. No uploads, no servers—just
-            pure privacy.
-          </p>
-        </div>
-
         <div className="p-4">
           {!images.length ? (
             <div

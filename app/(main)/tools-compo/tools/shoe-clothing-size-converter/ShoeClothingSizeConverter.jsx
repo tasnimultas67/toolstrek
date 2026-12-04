@@ -37,7 +37,13 @@ import {
   ToggleRow,
   fieldClass,
 } from "../_shared/toolkit/ToolKit";
-import { downloadText, parseJsonFile, readStored, toNumber, writeStored } from "../_shared/toolkit/toolUtils";
+import {
+  downloadText,
+  parseJsonFile,
+  readStored,
+  toNumber,
+  writeStored,
+} from "../_shared/toolkit/toolUtils";
 import {
   AUDIENCES,
   GROUPS,
@@ -50,7 +56,11 @@ import {
   findBySystem,
 } from "./sizeConverterData";
 
-const TOOL_META = { title: "Shoe & Clothing Size Converter", link: "/tools/shoe-clothing-size-converter", icon: "Ruler" };
+const TOOL_META = {
+  title: "Shoe & Clothing Size Converter",
+  link: "/tools/shoe-clothing-size-converter",
+  icon: "Ruler",
+};
 const TONE = "sky";
 
 const DEFAULT_STATE = {
@@ -110,7 +120,10 @@ export default function ShoeClothingSizeConverter() {
         setState((current) => ({
           ...current,
           ...saved,
-          customCharts: saved.customCharts && typeof saved.customCharts === "object" ? saved.customCharts : {},
+          customCharts:
+            saved.customCharts && typeof saved.customCharts === "object"
+              ? saved.customCharts
+              : {},
         }));
       }
       setHydrated(true);
@@ -120,7 +133,10 @@ export default function ShoeClothingSizeConverter() {
 
   useEffect(() => {
     if (!hydrated) return undefined;
-    const timer = window.setTimeout(() => writeStored(SIZE_STORAGE_KEY, state), 500);
+    const timer = window.setTimeout(
+      () => writeStored(SIZE_STORAGE_KEY, state),
+      500,
+    );
     return () => window.clearTimeout(timer);
   }, [state, hydrated]);
 
@@ -131,7 +147,9 @@ export default function ShoeClothingSizeConverter() {
     return Array.isArray(custom) && custom.length ? custom : chart.rows;
   }, [state.customCharts, chartKey, chart]);
 
-  const activeSystem = chart.systems.some((system) => system.key === state.sizeSystem)
+  const activeSystem = chart.systems.some(
+    (system) => system.key === state.sizeSystem,
+  )
     ? state.sizeSystem
     : chart.systems[0].key;
 
@@ -139,25 +157,51 @@ export default function ShoeClothingSizeConverter() {
 
   const measurementValue = toNumber(state.measurement, null);
   const ease = state.allowance ? (chart.group === "shoes" ? 0.5 : 2) : 0;
-  const fitDelta = chart.group === "clothing" ? (state.fit === "slim" ? -2 : state.fit === "relaxed" ? 4 : 0) : 0;
+  const fitDelta =
+    chart.group === "clothing"
+      ? state.fit === "slim"
+        ? -2
+        : state.fit === "relaxed"
+          ? 4
+          : 0
+      : 0;
   const adjustedMeasurement = Number.isFinite(measurementValue)
-    ? (state.unit === "in" ? measurementValue * 2.54 : measurementValue) + ease + fitDelta
+    ? (state.unit === "in" ? measurementValue * 2.54 : measurementValue) +
+      ease +
+      fitDelta
     : null;
 
   const result = useMemo(() => {
     if (state.mode === "measure") {
-      if (!Number.isFinite(adjustedMeasurement)) return { index: -1, exact: false, valid: false };
-      const found = findByMeasurement(rows, chart.anchorKey, adjustedMeasurement);
+      if (!Number.isFinite(adjustedMeasurement))
+        return { index: -1, exact: false, valid: false };
+      const found = findByMeasurement(
+        rows,
+        chart.anchorKey,
+        adjustedMeasurement,
+      );
       return { ...found, valid: Boolean(found.row) };
     }
-    if (!String(state.sizeValue).trim()) return { index: -1, exact: false, valid: false };
+    if (!String(state.sizeValue).trim())
+      return { index: -1, exact: false, valid: false };
     const found = findBySystem(rows, activeSystem, state.sizeValue);
     return { ...found, valid: Boolean(found.row) };
-  }, [state.mode, state.sizeValue, adjustedMeasurement, rows, chart.anchorKey, activeSystem]);
+  }, [
+    state.mode,
+    state.sizeValue,
+    adjustedMeasurement,
+    rows,
+    chart.anchorKey,
+    activeSystem,
+  ]);
 
-  const displayIndex = result.valid ? clampIndex(result.index + Number(state.offset || 0), rows.length) : -1;
+  const displayIndex = result.valid
+    ? clampIndex(result.index + Number(state.offset || 0), rows.length)
+    : -1;
   const displayRow = displayIndex >= 0 ? rows[displayIndex] : null;
-  const isCustomChart = Array.isArray(state.customCharts?.[chartKey]) && state.customCharts[chartKey].length > 0;
+  const isCustomChart =
+    Array.isArray(state.customCharts?.[chartKey]) &&
+    state.customCharts[chartKey].length > 0;
 
   const resultSystems = chart.systems;
 
@@ -173,7 +217,9 @@ export default function ShoeClothingSizeConverter() {
         ? `Measurement: ${state.measurement} ${state.unit}${ease ? ` (+${ease} cm allowance)` : ""}${fitDelta ? ` (${state.fit} fit ${fitDelta > 0 ? "+" : ""}${fitDelta} cm)` : ""}`
         : `Input: ${chart.systems.find((system) => system.key === activeSystem)?.label} ${state.sizeValue}`,
       "",
-      ...resultSystems.map((system) => `${system.label}: ${cell(displayRow[system.key])}`),
+      ...resultSystems.map(
+        (system) => `${system.label}: ${cell(displayRow[system.key])}`,
+      ),
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -188,10 +234,16 @@ export default function ShoeClothingSizeConverter() {
     const csv = [
       columns.map((field) => `"${field.label}"`).join(","),
       ...rows
-        .map((row) => columns.map((field) => `"${cell(row[field.key])}"`).join(","))
+        .map((row) =>
+          columns.map((field) => `"${cell(row[field.key])}"`).join(","),
+        )
         .join("\n"),
     ].join("\n");
-    downloadText(csv, `toolstrek-${chartKey}-chart.csv`, "text/csv;charset=utf-8");
+    downloadText(
+      csv,
+      `toolstrek-${chartKey}-chart.csv`,
+      "text/csv;charset=utf-8",
+    );
     toast.success("Size chart exported as CSV");
   };
 
@@ -205,7 +257,11 @@ export default function ShoeClothingSizeConverter() {
       fields: chart.fields,
       rows: isCustomChart ? state.customCharts[chartKey] : chart.rows,
     };
-    downloadText(JSON.stringify(payload, null, 2), `toolstrek-${chartKey}-chart.json`, "application/json");
+    downloadText(
+      JSON.stringify(payload, null, 2),
+      `toolstrek-${chartKey}-chart.json`,
+      "application/json",
+    );
   };
 
   const importChartJson = async (file) => {
@@ -219,7 +275,12 @@ export default function ShoeClothingSizeConverter() {
       const next = {};
       chart.fields.forEach((field) => {
         const raw = row[field.key];
-        next[field.key] = field.type === "number" ? (raw === "" || raw === null || raw === undefined ? null : Number(raw)) : String(raw ?? "");
+        next[field.key] =
+          field.type === "number"
+            ? raw === "" || raw === null || raw === undefined
+              ? null
+              : Number(raw)
+            : String(raw ?? "");
       });
       return next;
     });
@@ -235,32 +296,47 @@ export default function ShoeClothingSizeConverter() {
     if (isCustomChart) return;
     setState((current) => ({
       ...current,
-      customCharts: { ...current.customCharts, [chartKey]: chart.rows.map((row) => ({ ...row })) },
+      customCharts: {
+        ...current.customCharts,
+        [chartKey]: chart.rows.map((row) => ({ ...row })),
+      },
     }));
   };
 
   const updateCustomRow = (index, fieldKey, raw, type) => {
     setState((current) => {
-      const source = current.customCharts[chartKey] || chart.rows.map((row) => ({ ...row }));
+      const source =
+        current.customCharts[chartKey] || chart.rows.map((row) => ({ ...row }));
       const next = source.map((row, rowIndex) =>
         rowIndex === index
-          ? { ...row, [fieldKey]: type === "number" ? (raw === "" ? null : Number(raw)) : raw }
+          ? {
+              ...row,
+              [fieldKey]:
+                type === "number" ? (raw === "" ? null : Number(raw)) : raw,
+            }
           : row,
       );
-      return { ...current, customCharts: { ...current.customCharts, [chartKey]: next } };
+      return {
+        ...current,
+        customCharts: { ...current.customCharts, [chartKey]: next },
+      };
     });
   };
 
   const addCustomRow = () => {
     setState((current) => {
-      const source = current.customCharts[chartKey] || chart.rows.map((row) => ({ ...row }));
+      const source =
+        current.customCharts[chartKey] || chart.rows.map((row) => ({ ...row }));
       const blank = {};
       chart.fields.forEach((field) => {
         blank[field.key] = field.type === "number" ? null : "";
       });
       return {
         ...current,
-        customCharts: { ...current.customCharts, [chartKey]: [...source, blank] },
+        customCharts: {
+          ...current.customCharts,
+          [chartKey]: [...source, blank],
+        },
       };
     });
     toast.success("Blank row added — fill in your brand's sizes");
@@ -270,12 +346,21 @@ export default function ShoeClothingSizeConverter() {
     setState((current) => {
       const source = current.customCharts[chartKey] || [];
       const next = source.filter((_, rowIndex) => rowIndex !== index);
-      return { ...current, customCharts: { ...current.customCharts, [chartKey]: next } };
+      return {
+        ...current,
+        customCharts: { ...current.customCharts, [chartKey]: next },
+      };
     });
   };
 
   const resetChart = () => {
-    if (typeof window !== "undefined" && !window.confirm("Remove your custom chart and restore the standard chart?")) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm(
+        "Remove your custom chart and restore the standard chart?",
+      )
+    )
+      return;
     setState((current) => {
       const next = { ...current.customCharts };
       delete next[chartKey];
@@ -335,15 +420,6 @@ export default function ShoeClothingSizeConverter() {
       `}</style>
 
       <div className="size-converter space-y-6">
-        <Hero
-          tone={TONE}
-          eyebrow="Shoe & clothing sizing"
-          icon={Ruler}
-          title="Shoe & Clothing Size Converter"
-          description="Convert shoes and clothing between US, UK, EU, AU, BR and JP sizing, or find your size from a measurement. Build your own brand chart, account for fit and width, and export the result — all locally."
-          badges={["Blank by default", "Custom brand charts", "Metric & imperial", "No uploads"]}
-        />
-
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
             <SectionCard
@@ -351,11 +427,7 @@ export default function ShoeClothingSizeConverter() {
               tone={TONE}
               title="1 · What are you converting?"
               description="Shoes and clothing use different scales, so each category has its own chart."
-              actions={
-                <Chip tone={TONE}>
-                  {chart.label}
-                </Chip>
-              }
+              actions={<Chip tone={TONE}>{chart.label}</Chip>}
             >
               <div className="space-y-5">
                 <Segmented
@@ -363,7 +435,9 @@ export default function ShoeClothingSizeConverter() {
                   tone={TONE}
                   value={state.group}
                   options={GROUPS}
-                  onChange={(value) => update({ group: value, sizeValue: "", offset: 0 })}
+                  onChange={(value) =>
+                    update({ group: value, sizeValue: "", offset: 0 })
+                  }
                   columns={2}
                 />
                 <Segmented
@@ -373,9 +447,17 @@ export default function ShoeClothingSizeConverter() {
                   options={AUDIENCES.map((item) => ({
                     ...item,
                     icon:
-                      item.value === "kids" ? <Baby className="h-4 w-4" /> : item.value === "women" ? <Shirt className="h-4 w-4" /> : <Footprints className="h-4 w-4" />,
+                      item.value === "kids" ? (
+                        <Baby className="h-4 w-4" />
+                      ) : item.value === "women" ? (
+                        <Shirt className="h-4 w-4" />
+                      ) : (
+                        <Footprints className="h-4 w-4" />
+                      ),
                   }))}
-                  onChange={(value) => update({ audience: value, sizeValue: "", offset: 0 })}
+                  onChange={(value) =>
+                    update({ audience: value, sizeValue: "", offset: 0 })
+                  }
                   columns={3}
                 />
               </div>
@@ -417,8 +499,12 @@ export default function ShoeClothingSizeConverter() {
                           step="0.1"
                           inputMode="decimal"
                           value={state.measurement}
-                          onChange={(event) => update({ measurement: event.target.value })}
-                          placeholder={chart.group === "shoes" ? "e.g. 26.5" : "e.g. 92"}
+                          onChange={(event) =>
+                            update({ measurement: event.target.value })
+                          }
+                          placeholder={
+                            chart.group === "shoes" ? "e.g. 26.5" : "e.g. 92"
+                          }
                           className={fieldClass(false, TONE)}
                           aria-label={`${chart.anchorLabel} in ${state.unit}`}
                         />
@@ -444,13 +530,27 @@ export default function ShoeClothingSizeConverter() {
 
                     <Field
                       label="Fit preference"
-                      hint={chart.group === "shoes" ? "Compensate for your preferred width." : "Adds or removes wearing ease before matching."}
+                      hint={
+                        chart.group === "shoes"
+                          ? "Compensate for your preferred width."
+                          : "Adds or removes wearing ease before matching."
+                      }
                     >
                       <Segmented
                         tone={TONE}
-                        value={chart.group === "shoes" ? state.width : state.fit}
-                        options={chart.group === "shoes" ? WIDTH_OPTIONS : FIT_OPTIONS}
-                        onChange={(value) => update(chart.group === "shoes" ? { width: value } : { fit: value })}
+                        value={
+                          chart.group === "shoes" ? state.width : state.fit
+                        }
+                        options={
+                          chart.group === "shoes" ? WIDTH_OPTIONS : FIT_OPTIONS
+                        }
+                        onChange={(value) =>
+                          update(
+                            chart.group === "shoes"
+                              ? { width: value }
+                              : { fit: value },
+                          )
+                        }
                         columns={3}
                       />
                     </Field>
@@ -460,7 +560,11 @@ export default function ShoeClothingSizeConverter() {
                         tone={TONE}
                         checked={state.allowance}
                         onChange={(checked) => update({ allowance: checked })}
-                        label={chart.group === "shoes" ? "Add 0.5 cm toe room" : "Add 2 cm comfort ease"}
+                        label={
+                          chart.group === "shoes"
+                            ? "Add 0.5 cm toe room"
+                            : "Add 2 cm comfort ease"
+                        }
                         description={
                           chart.group === "shoes"
                             ? "Recommended for closed shoes, thick socks and growing children."
@@ -471,10 +575,15 @@ export default function ShoeClothingSizeConverter() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <Field label="Size system" hint="Pick the system printed on the label you already own.">
+                    <Field
+                      label="Size system"
+                      hint="Pick the system printed on the label you already own."
+                    >
                       <select
                         value={activeSystem}
-                        onChange={(event) => update({ sizeSystem: event.target.value })}
+                        onChange={(event) =>
+                          update({ sizeSystem: event.target.value })
+                        }
                         className={fieldClass(false, TONE)}
                       >
                         {chart.systems.map((system) => (
@@ -484,12 +593,19 @@ export default function ShoeClothingSizeConverter() {
                         ))}
                       </select>
                     </Field>
-                    <Field label="Size you wear" hint="Ranges such as 8-10 are matched on their first number.">
+                    <Field
+                      label="Size you wear"
+                      hint="Ranges such as 8-10 are matched on their first number."
+                    >
                       <input
                         type="text"
                         value={state.sizeValue}
-                        onChange={(event) => update({ sizeValue: event.target.value })}
-                        placeholder={chart.audience === "kids" ? "e.g. 3T" : "e.g. 9.5"}
+                        onChange={(event) =>
+                          update({ sizeValue: event.target.value })
+                        }
+                        placeholder={
+                          chart.audience === "kids" ? "e.g. 3T" : "e.g. 9.5"
+                        }
                         className={fieldClass(false, TONE)}
                       />
                     </Field>
@@ -497,7 +613,10 @@ export default function ShoeClothingSizeConverter() {
                 )}
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <Field label="Neighbouring size" hint="Charts round differently — compare the size either side.">
+                  <Field
+                    label="Neighbouring size"
+                    hint="Charts round differently — compare the size either side."
+                  >
                     <Segmented
                       tone={TONE}
                       value={Number(state.offset)}
@@ -511,20 +630,37 @@ export default function ShoeClothingSizeConverter() {
                       tone={TONE}
                       label="Chart used"
                       value={isCustomChart ? "Custom" : "Standard guide"}
-                      hint={isCustomChart ? "Saved in this browser" : "Editable below"}
+                      hint={
+                        isCustomChart
+                          ? "Saved in this browser"
+                          : "Editable below"
+                      }
                       icon={isCustomChart ? Settings2 : CheckCircle2}
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-                  <ActionButton tone={TONE} variant="primary" icon={Wand2} onClick={loadDemo}>
+                  <ActionButton
+                    tone={TONE}
+                    variant="primary"
+                    icon={Wand2}
+                    onClick={loadDemo}
+                  >
                     Load demo data
                   </ActionButton>
-                  <ActionButton tone={TONE} icon={RotateCcw} onClick={clearInputs}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={RotateCcw}
+                    onClick={clearInputs}
+                  >
                     Clear inputs
                   </ActionButton>
-                  <ActionButton tone={TONE} icon={Settings2} onClick={startEditing}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={Settings2}
+                    onClick={startEditing}
+                  >
                     Customize chart
                   </ActionButton>
                   <span className="text-[13px] font-medium text-slate-400">
@@ -541,13 +677,28 @@ export default function ShoeClothingSizeConverter() {
               description="Replace the standard guide with the exact chart from your favourite brand. Rows are saved locally and can be imported or exported."
               actions={
                 <div className="flex flex-wrap gap-2">
-                  <ActionButton tone={TONE} variant="secondary" icon={ChevronDown} onClick={() => (editorOpen ? setEditorOpen(false) : startEditing())}>
+                  <ActionButton
+                    tone={TONE}
+                    variant="secondary"
+                    icon={ChevronDown}
+                    onClick={() =>
+                      editorOpen ? setEditorOpen(false) : startEditing()
+                    }
+                  >
                     {editorOpen ? "Hide editor" : "Open editor"}
                   </ActionButton>
-                  <ActionButton tone={TONE} icon={Upload} onClick={() => importRef.current?.click()}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={Upload}
+                    onClick={() => importRef.current?.click()}
+                  >
                     Import
                   </ActionButton>
-                  <ActionButton tone={TONE} icon={FileJson} onClick={exportChartJson}>
+                  <ActionButton
+                    tone={TONE}
+                    icon={FileJson}
+                    onClick={exportChartJson}
+                  >
                     Export JSON
                   </ActionButton>
                 </div>
@@ -567,14 +718,17 @@ export default function ShoeClothingSizeConverter() {
 
               {!editorOpen ? (
                 <Callout tone={TONE} variant="info">
-                  The standard {chart.label.toLowerCase()} chart is active. Open the editor to change any value, add your own
-                  rows, or paste a brand chart you trust.
+                  The standard {chart.label.toLowerCase()} chart is active. Open
+                  the editor to change any value, add your own rows, or paste a
+                  brand chart you trust.
                 </Callout>
               ) : (
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip tone={TONE}>{rows.length} rows</Chip>
-                    <Chip tone={isCustomChart ? "amber" : "emerald"}>{isCustomChart ? "Custom chart active" : "Standard chart"}</Chip>
+                    <Chip tone={isCustomChart ? "amber" : "emerald"}>
+                      {isCustomChart ? "Custom chart active" : "Standard chart"}
+                    </Chip>
                     <span className="text-[13px] font-medium text-slate-400">
                       Changes apply instantly to the converter on this page.
                     </span>
@@ -585,7 +739,10 @@ export default function ShoeClothingSizeConverter() {
                       <thead className="bg-slate-50 dark:bg-slate-800/60">
                         <tr>
                           {chart.fields.map((field) => (
-                            <th key={field.key} className="px-2 py-2 text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                            <th
+                              key={field.key}
+                              className="px-2 py-2 text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                            >
                               {field.label}
                             </th>
                           ))}
@@ -596,14 +753,30 @@ export default function ShoeClothingSizeConverter() {
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {rows.map((row, index) => (
-                          <tr key={index} className={index === displayIndex ? "bg-sky-50/70 dark:bg-sky-950/30" : ""}>
+                          <tr
+                            key={index}
+                            className={
+                              index === displayIndex
+                                ? "bg-sky-50/70 dark:bg-sky-950/30"
+                                : ""
+                            }
+                          >
                             {chart.fields.map((field) => (
                               <td key={field.key} className="px-1.5 py-1.5">
                                 <input
-                                  type={field.type === "number" ? "number" : "text"}
+                                  type={
+                                    field.type === "number" ? "number" : "text"
+                                  }
                                   step={field.step || "any"}
                                   value={row[field.key] ?? ""}
-                                  onChange={(event) => updateCustomRow(index, field.key, event.target.value, field.type)}
+                                  onChange={(event) =>
+                                    updateCustomRow(
+                                      index,
+                                      field.key,
+                                      event.target.value,
+                                      field.type,
+                                    )
+                                  }
                                   aria-label={`${field.label} row ${index + 1}`}
                                   className="w-full min-w-[64px] rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                 />
@@ -626,13 +799,27 @@ export default function ShoeClothingSizeConverter() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <ActionButton tone={TONE} icon={Plus} onClick={addCustomRow}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={Plus}
+                      onClick={addCustomRow}
+                    >
                       Add row
                     </ActionButton>
-                    <ActionButton tone={TONE} icon={Download} onClick={exportChartJson}>
+                    <ActionButton
+                      tone={TONE}
+                      icon={Download}
+                      onClick={exportChartJson}
+                    >
                       Download chart
                     </ActionButton>
-                    <ActionButton tone="rose" variant="danger" icon={RotateCcw} onClick={resetChart} disabled={!isCustomChart}>
+                    <ActionButton
+                      tone="rose"
+                      variant="danger"
+                      icon={RotateCcw}
+                      onClick={resetChart}
+                      disabled={!isCustomChart}
+                    >
                       Restore standard chart
                     </ActionButton>
                   </div>
@@ -656,7 +843,9 @@ export default function ShoeClothingSizeConverter() {
                 {!result.valid ? (
                   <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-6 text-center dark:border-slate-700 dark:bg-slate-800/30">
                     <Ruler className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" />
-                    <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">No size yet</p>
+                    <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">
+                      No size yet
+                    </p>
                     <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
                       {state.mode === "measure"
                         ? "Enter a measurement, or load the demo data to see how the converter works."
@@ -667,7 +856,11 @@ export default function ShoeClothingSizeConverter() {
                   <div className="space-y-4">
                     <div className="rounded-2xl bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-600 p-5 text-white shadow-lg shadow-sky-500/20">
                       <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-white/80">
-                        {state.offset === 0 ? "Your size" : state.offset > 0 ? "One size up" : "One size down"}
+                        {state.offset === 0
+                          ? "Your size"
+                          : state.offset > 0
+                            ? "One size up"
+                            : "One size down"}
                       </p>
                       <p className="mt-1 text-4xl font-black tracking-tight">
                         {cell(displayRow[chart.systems[0].key])}
@@ -677,7 +870,11 @@ export default function ShoeClothingSizeConverter() {
                       </p>
                       <p className="mt-2 text-[13px] text-white/75">
                         {chart.anchorLabel}: {cell(displayRow[chart.anchorKey])}
-                        {Number.isFinite(displayRow[`${chart.anchorKey.replace(/Min$/, "")}Max`])
+                        {Number.isFinite(
+                          displayRow[
+                            `${chart.anchorKey.replace(/Min$/, "")}Max`
+                          ],
+                        )
                           ? `–${displayRow[`${chart.anchorKey.replace(/Min$/, "")}Max`]}`
                           : ""}{" "}
                         {chart.anchorUnit}
@@ -691,7 +888,9 @@ export default function ShoeClothingSizeConverter() {
                           key={system.key}
                           className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/40"
                         >
-                          <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">{system.label}</span>
+                          <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                            {system.label}
+                          </span>
                           <span className="text-sm font-black tabular-nums text-slate-900 dark:text-white">
                             {cell(displayRow[system.key])}
                           </span>
@@ -700,28 +899,50 @@ export default function ShoeClothingSizeConverter() {
                     </div>
 
                     {!result.exact && (
-                      <Callout tone="amber" variant="warning" title="Closest match">
-                        That value sits between two chart rows. The closest size is shown — compare the neighbouring size
-                        before ordering.
+                      <Callout
+                        tone="amber"
+                        variant="warning"
+                        title="Closest match"
+                      >
+                        That value sits between two chart rows. The closest size
+                        is shown — compare the neighbouring size before
+                        ordering.
                       </Callout>
                     )}
 
-                    {state.mode === "measure" && Number.isFinite(adjustedMeasurement) && (
-                      <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                        Matched against <strong>{adjustedMeasurement.toFixed(1)} cm</strong>
-                        {ease ? ` (includes ${ease} cm allowance)` : ""}
-                        {fitDelta ? ` (includes ${fitDelta > 0 ? "+" : ""}${fitDelta} cm ${state.fit} fit)` : ""}.
-                      </p>
-                    )}
+                    {state.mode === "measure" &&
+                      Number.isFinite(adjustedMeasurement) && (
+                        <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
+                          Matched against{" "}
+                          <strong>{adjustedMeasurement.toFixed(1)} cm</strong>
+                          {ease ? ` (includes ${ease} cm allowance)` : ""}
+                          {fitDelta
+                            ? ` (includes ${fitDelta > 0 ? "+" : ""}${fitDelta} cm ${state.fit} fit)`
+                            : ""}
+                          .
+                        </p>
+                      )}
 
                     <div className="flex flex-wrap gap-2">
-                      <ActionButton tone={TONE} icon={Copy} onClick={copySummary}>
+                      <ActionButton
+                        tone={TONE}
+                        icon={Copy}
+                        onClick={copySummary}
+                      >
                         Copy
                       </ActionButton>
-                      <ActionButton tone={TONE} icon={Download} onClick={exportCsv}>
+                      <ActionButton
+                        tone={TONE}
+                        icon={Download}
+                        onClick={exportCsv}
+                      >
                         CSV
                       </ActionButton>
-                      <ActionButton tone={TONE} icon={Printer} onClick={() => window.print()}>
+                      <ActionButton
+                        tone={TONE}
+                        icon={Printer}
+                        onClick={() => window.print()}
+                      >
                         Print
                       </ActionButton>
                     </div>
@@ -729,16 +950,25 @@ export default function ShoeClothingSizeConverter() {
                 )}
               </SectionCard>
 
-              <SectionCard icon={Info} tone={TONE} title="Nearby sizes" description="Same chart, one step either way.">
+              <SectionCard
+                icon={Info}
+                tone={TONE}
+                title="Nearby sizes"
+                description="Same chart, one step either way."
+              >
                 <div className="space-y-2">
                   {nearby.length === 0 ? (
-                    <p className="text-[13px] text-slate-500 dark:text-slate-400">Add a measurement to compare neighbouring sizes.</p>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400">
+                      Add a measurement to compare neighbouring sizes.
+                    </p>
                   ) : (
                     nearby.map((entry) => (
                       <button
                         key={entry.index}
                         type="button"
-                        onClick={() => update({ offset: entry.index - result.index })}
+                        onClick={() =>
+                          update({ offset: entry.index - result.index })
+                        }
                         className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left transition ${
                           entry.index === displayIndex
                             ? "border-sky-300 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/40"
@@ -749,7 +979,8 @@ export default function ShoeClothingSizeConverter() {
                           {cell(entry.row[chart.systems[0].key])}
                         </span>
                         <span className="text-[13px] text-slate-500 dark:text-slate-400">
-                          {chart.anchorLabel} {cell(entry.row[chart.anchorKey])} {chart.anchorUnit}
+                          {chart.anchorLabel} {cell(entry.row[chart.anchorKey])}{" "}
+                          {chart.anchorUnit}
                         </span>
                       </button>
                     ))
@@ -757,7 +988,12 @@ export default function ShoeClothingSizeConverter() {
                 </div>
               </SectionCard>
 
-              <SectionCard icon={Shirt} tone={TONE} title="Fit guidance" description="Small adjustments that make a real difference.">
+              <SectionCard
+                icon={Shirt}
+                tone={TONE}
+                title="Fit guidance"
+                description="Small adjustments that make a real difference."
+              >
                 <div className="space-y-3 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                   <p>{widthNote}</p>
                   <p>
@@ -766,8 +1002,9 @@ export default function ShoeClothingSizeConverter() {
                       : "If you are between sizes, size up for woven or non-stretch fabrics and consider your preferred layering."}
                   </p>
                   <p className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
-                    Brand tolerance can move a size either way. When a shop offers free returns, order both neighbouring
-                    sizes and keep the better fit.
+                    Brand tolerance can move a size either way. When a shop
+                    offers free returns, order both neighbouring sizes and keep
+                    the better fit.
                   </p>
                 </div>
               </SectionCard>
@@ -775,7 +1012,11 @@ export default function ShoeClothingSizeConverter() {
           </div>
         </div>
 
-        <FaqAccordion tone={TONE} items={SIZE_FAQS} title="Shoe & clothing size questions" />
+        <FaqAccordion
+          tone={TONE}
+          items={SIZE_FAQS}
+          title="Shoe & clothing size questions"
+        />
       </div>
     </div>
   );

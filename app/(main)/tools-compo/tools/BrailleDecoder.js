@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useCallback, useEffect, useMemo, useRef } from "react";
+import React, {
+  useState,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 import {
   BookOpen,
   ChevronDown,
@@ -18,39 +24,88 @@ import ToolPageShell from "../ToolPageShell";
 // ─── Bangla Braille Map ────────────────────────────────────────────────────────
 const BANGLA_BRAILLE_MAP = {
   // ── Independent Vowels (স্বরবর্ণ)
-  "অ": "⠁", "আ": "⠜", "ই": "⠔", "ঈ": "⠊", "উ": "⠥", "ঊ": "⠳",
-  "ঋ": "⠐", "এ": "⠑", "ঐ": "⠌", "ও": "⠕", "ঔ": "⠪",
+  অ: "⠁",
+  আ: "⠜",
+  ই: "⠔",
+  ঈ: "⠊",
+  উ: "⠥",
+  ঊ: "⠳",
+  ঋ: "⠐",
+  এ: "⠑",
+  ঐ: "⠌",
+  ও: "⠕",
+  ঔ: "⠪",
   // ── Vowel Signs / Matra (মাত্রা)
-  "া": "⠣", "ি": "⠱", "ী": "⠩", "ু": "⠧", "ূ": "⠯",
-  "ৃ": "⠈", "ে": "⠢", "ৈ": "⠬", "ো": "⠭", "ৌ": "⠫", "্": "⠄",
+  "া": "⠣",
+  "ি": "⠱",
+  "ী": "⠩",
+  "ু": "⠧",
+  "ূ": "⠯",
+  "ৃ": "⠈",
+  "ে": "⠢",
+  "ৈ": "⠬",
+  "ো": "⠭",
+  "ৌ": "⠫",
+  "্": "⠄",
   // ── Consonants – Group 1 (ক–ঞ)
-  "ক": "⠅", "খ": "⠨", "গ": "⠛", "ঘ": "⠷", "ঙ": "⠒",
-  "চ": "⠉", "ছ": "⠡", "জ": "⠚", "ঝ": "⠺", "ঞ": "⠖",
+  ক: "⠅",
+  খ: "⠨",
+  গ: "⠛",
+  ঘ: "⠷",
+  ঙ: "⠒",
+  চ: "⠉",
+  ছ: "⠡",
+  জ: "⠚",
+  ঝ: "⠺",
+  ঞ: "⠖",
   // ── Consonants – Group 2 (ট–ন)
-  "ট": "⠾", "ঠ": "⠟", "ড": "⠮", "ঢ": "⠴", "ণ": "⠸",
-  "ত": "⠞", "থ": "⠹", "দ": "⠙", "ধ": "⠰", "ন": "⠝",
+  ট: "⠾",
+  ঠ: "⠟",
+  ড: "⠮",
+  ঢ: "⠴",
+  ণ: "⠸",
+  ত: "⠞",
+  থ: "⠹",
+  দ: "⠙",
+  ধ: "⠰",
+  ন: "⠝",
   // ── Consonants – Group 3 (প–হ)
-  "প": "⠏", "ফ": "⠋", "ব": "⠃", "ভ": "⠿", "ম": "⠍",
-  "য": "⠽", "র": "⠗", "ল": "⠇", "শ": "⠆", "ষ": "⠶",
-  "স": "⠎", "হ": "⠓",
+  প: "⠏",
+  ফ: "⠋",
+  ব: "⠃",
+  ভ: "⠿",
+  ম: "⠍",
+  য: "⠽",
+  র: "⠗",
+  ল: "⠇",
+  শ: "⠆",
+  ষ: "⠶",
+  স: "⠎",
+  হ: "⠓",
   // ── Extra Consonants
-  "ড়": "⠘", "ঢ়": "⠦", "য়": "⠵", "ৎ": "⠂",
+  ড়: "⠘",
+  ঢ়: "⠦",
+  য়: "⠵",
+  ৎ: "⠂",
   // ── Special Characters (বিশেষ)
-  "ং": "⠻", "ঃ": "⠼", "ঁ": "⠤", "।": "⠲",
+  "ং": "⠻",
+  "ঃ": "⠼",
+  "ঁ": "⠤",
+  "।": "⠲",
   // ── Space
   " ": "⠀",
 };
 
 // Build a reverse map that outputs NFC-normalised Bangla
 const REVERSE_BANGLA = Object.fromEntries(
-  Object.entries(BANGLA_BRAILLE_MAP).map(([k, v]) => [v, k.normalize("NFC")])
+  Object.entries(BANGLA_BRAILLE_MAP).map(([k, v]) => [v, k.normalize("NFC")]),
 );
 
 // NFC-normalised lookup map for the encoder.
 // Map keys are normalised so that either form (precomposed U+09DC or
 // decomposed ড+়) resolves to the same Braille cell.
 const BANGLA_MAP_NFC = Object.fromEntries(
-  Object.entries(BANGLA_BRAILLE_MAP).map(([k, v]) => [k.normalize("NFC"), v])
+  Object.entries(BANGLA_BRAILLE_MAP).map(([k, v]) => [k.normalize("NFC"), v]),
 );
 // Also register the explicit 2-codepoint decomposed sequences that keyboards
 // often produce. NFC may or may not compose these depending on the platform.
@@ -66,16 +121,40 @@ const BANGLA_NUM_IND = "\u2820"; // ⠠
 // Digit-cell map shared by Bengali (০–৯) and Arabic (0–9) digits.
 // The digit cell is the same as English Grade-1 (a=1 … j=0).
 const BANGLA_DIGIT_CELLS = {
-  "০": "\u281a", "১": "\u2801", "২": "\u2803", "৩": "\u2809", "৪": "\u2819",
-  "৫": "\u2811", "৬": "\u280b", "৭": "\u281b", "৮": "\u2813", "৯": "\u280a",
-  "0":  "\u281a", "1":  "\u2801", "2":  "\u2803", "3":  "\u2809", "4":  "\u2819",
-  "5":  "\u2811", "6":  "\u280b", "7":  "\u281b", "8":  "\u2813", "9":  "\u280a",
+  "০": "\u281a",
+  "১": "\u2801",
+  "২": "\u2803",
+  "৩": "\u2809",
+  "৪": "\u2819",
+  "৫": "\u2811",
+  "৬": "\u280b",
+  "৭": "\u281b",
+  "৮": "\u2813",
+  "৯": "\u280a",
+  0: "\u281a",
+  1: "\u2801",
+  2: "\u2803",
+  3: "\u2809",
+  4: "\u2819",
+  5: "\u2811",
+  6: "\u280b",
+  7: "\u281b",
+  8: "\u2813",
+  9: "\u280a",
 };
 
 // Reverse map: digit cell → Bengali digit (used by decoder).
 const REV_BANGLA_DIGIT_CELLS = {
-  "\u281a": "০", "\u2801": "১", "\u2803": "২", "\u2809": "৩", "\u2819": "৪",
-  "\u2811": "৫", "\u280b": "৬", "\u281b": "৭", "\u2813": "৮", "\u280a": "৯",
+  "\u281a": "০",
+  "\u2801": "১",
+  "\u2803": "২",
+  "\u2809": "৩",
+  "\u2819": "৪",
+  "\u2811": "৫",
+  "\u280b": "৬",
+  "\u281b": "৭",
+  "\u2813": "৮",
+  "\u280a": "৯",
 };
 
 // Register all digit entries into BANGLA_MAP_NFC (indicator + digit cell).
@@ -85,26 +164,68 @@ for (const [digit, cell] of Object.entries(BANGLA_DIGIT_CELLS)) {
 
 // ─── English Braille Map ───────────────────────────────────────────────────────
 const EN_LETTERS = {
-  a: "⠁", b: "⠃", c: "⠉", d: "⠙", e: "⠑", f: "⠋", g: "⠛",
-  h: "⠓", i: "⠊", j: "⠚", k: "⠅", l: "⠇", m: "⠍", n: "⠝",
-  o: "⠕", p: "⠏", q: "⠟", r: "⠗", s: "⠎", t: "⠞", u: "⠥",
-  v: "⠧", w: "⠺", x: "⠭", y: "⠽", z: "⠵",
+  a: "⠁",
+  b: "⠃",
+  c: "⠉",
+  d: "⠙",
+  e: "⠑",
+  f: "⠋",
+  g: "⠛",
+  h: "⠓",
+  i: "⠊",
+  j: "⠚",
+  k: "⠅",
+  l: "⠇",
+  m: "⠍",
+  n: "⠝",
+  o: "⠕",
+  p: "⠏",
+  q: "⠟",
+  r: "⠗",
+  s: "⠎",
+  t: "⠞",
+  u: "⠥",
+  v: "⠧",
+  w: "⠺",
+  x: "⠭",
+  y: "⠽",
+  z: "⠵",
 };
 const EN_DIGITS = {
-  "1": "⠁", "2": "⠃", "3": "⠉", "4": "⠙", "5": "⠑",
-  "6": "⠋", "7": "⠛", "8": "⠓", "9": "⠊", "0": "⠚",
+  1: "⠁",
+  2: "⠃",
+  3: "⠉",
+  4: "⠙",
+  5: "⠑",
+  6: "⠋",
+  7: "⠛",
+  8: "⠓",
+  9: "⠊",
+  0: "⠚",
 };
 const EN_PUNCT = {
-  ".": "⠲", ",": "⠂", "?": "⠦", "!": "⠖",
-  "'": "⠄", ":": "⠒", ";": "⠆", "-": "⠤",
+  ".": "⠲",
+  ",": "⠂",
+  "?": "⠦",
+  "!": "⠖",
+  "'": "⠄",
+  ":": "⠒",
+  ";": "⠆",
+  "-": "⠤",
 };
-const NUM_IND     = "⠼";
-const CAP_IND     = "⠠";
+const NUM_IND = "⠼";
+const CAP_IND = "⠠";
 const BRAILLE_SPC = "⠀";
 
-const REV_EN_LETTERS = Object.fromEntries(Object.entries(EN_LETTERS).map(([k, v]) => [v, k]));
-const REV_EN_DIGITS  = Object.fromEntries(Object.entries(EN_DIGITS).map(([k, v]) => [v, k]));
-const REV_EN_PUNCT   = Object.fromEntries(Object.entries(EN_PUNCT).map(([k, v]) => [v, k]));
+const REV_EN_LETTERS = Object.fromEntries(
+  Object.entries(EN_LETTERS).map(([k, v]) => [v, k]),
+);
+const REV_EN_DIGITS = Object.fromEntries(
+  Object.entries(EN_DIGITS).map(([k, v]) => [v, k]),
+);
+const REV_EN_PUNCT = Object.fromEntries(
+  Object.entries(EN_PUNCT).map(([k, v]) => [v, k]),
+);
 
 // ─── Translation Helpers ──────────────────────────────────────────────────────
 /**
@@ -162,12 +283,13 @@ function banglaDecode(braille) {
 function englishEncode(text) {
   let out = "";
   for (const ch of text) {
-    if (ch === " ")                          out += BRAILLE_SPC;
-    else if (ch >= "A" && ch <= "Z")        out += CAP_IND + EN_LETTERS[ch.toLowerCase()];
-    else if (EN_LETTERS[ch])                out += EN_LETTERS[ch];
-    else if (EN_DIGITS[ch])                 out += NUM_IND + EN_DIGITS[ch];
-    else if (EN_PUNCT[ch])                  out += EN_PUNCT[ch];
-    else                                    out += ch;
+    if (ch === " ") out += BRAILLE_SPC;
+    else if (ch >= "A" && ch <= "Z")
+      out += CAP_IND + EN_LETTERS[ch.toLowerCase()];
+    else if (EN_LETTERS[ch]) out += EN_LETTERS[ch];
+    else if (EN_DIGITS[ch]) out += NUM_IND + EN_DIGITS[ch];
+    else if (EN_PUNCT[ch]) out += EN_PUNCT[ch];
+    else out += ch;
   }
   return out;
 }
@@ -179,7 +301,8 @@ function englishDecode(braille) {
   while (i < chars.length) {
     const ch = chars[i];
     if (ch === BRAILLE_SPC) {
-      out += " "; i++;
+      out += " ";
+      i++;
     } else if (ch === CAP_IND && chars[i + 1]) {
       out += (REV_EN_LETTERS[chars[i + 1]] ?? chars[i + 1]).toUpperCase();
       i += 2;
@@ -187,11 +310,14 @@ function englishDecode(braille) {
       out += REV_EN_DIGITS[chars[i + 1]] ?? chars[i + 1];
       i += 2;
     } else if (REV_EN_PUNCT[ch]) {
-      out += REV_EN_PUNCT[ch]; i++;
+      out += REV_EN_PUNCT[ch];
+      i++;
     } else if (REV_EN_LETTERS[ch]) {
-      out += REV_EN_LETTERS[ch]; i++;
+      out += REV_EN_LETTERS[ch];
+      i++;
     } else {
-      out += ch; i++;
+      out += ch;
+      i++;
     }
   }
   return out;
@@ -206,15 +332,16 @@ function BrailleCell({ cell, dotSize = 8 }) {
   // Render order in a 2-column grid: dot1,dot4,dot2,dot5,dot3,dot6
   const positions = [0, 3, 1, 4, 2, 5];
   return (
-    <div className="grid grid-cols-2" style={{ gap: 3, width: dotSize * 2 + 3 }}>
+    <div
+      className="grid grid-cols-2"
+      style={{ gap: 3, width: dotSize * 2 + 3 }}
+    >
       {positions.map((bit, i) => (
         <div
           key={i}
           style={{ width: dotSize, height: dotSize }}
           className={`rounded-full ${
-            bits & (1 << bit)
-              ? "bg-brandColor"
-              : "bg-gray-300 dark:bg-gray-600"
+            bits & (1 << bit) ? "bg-brandColor" : "bg-gray-300 dark:bg-gray-600"
           }`}
         />
       ))}
@@ -226,32 +353,36 @@ function BrailleCell({ cell, dotSize = 8 }) {
 const BANGLA_REF_GROUPS = {
   vowels: {
     label: "স্বরবর্ণ (Vowels)",
-    items: ["অ", "আ", "ই", "ঈ", "উ", "ঊ", "ঋ", "এ", "ঐ", "ও", "ঔ"].map(
-      (c) => [c, BANGLA_BRAILLE_MAP[c]]
-    ),
+    items: ["অ", "আ", "ই", "ঈ", "উ", "ঊ", "ঋ", "এ", "ঐ", "ও", "ঔ"].map((c) => [
+      c,
+      BANGLA_BRAILLE_MAP[c],
+    ]),
   },
   matra: {
     label: "মাত্রা (Vowel Signs)",
-    items: ["া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ", "্"].map(
-      (c) => [c, BANGLA_BRAILLE_MAP[c]]
-    ),
+    items: ["া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ", "্"].map((c) => [
+      c,
+      BANGLA_BRAILLE_MAP[c],
+    ]),
   },
   con1: {
     label: "ব্যঞ্জন ক–ঞ",
-    items: ["ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"].map(
-      (c) => [c, BANGLA_BRAILLE_MAP[c]]
-    ),
+    items: ["ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"].map((c) => [
+      c,
+      BANGLA_BRAILLE_MAP[c],
+    ]),
   },
   con2: {
     label: "ব্যঞ্জন ট–ন",
-    items: ["ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন"].map(
-      (c) => [c, BANGLA_BRAILLE_MAP[c]]
-    ),
+    items: ["ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন"].map((c) => [
+      c,
+      BANGLA_BRAILLE_MAP[c],
+    ]),
   },
   con3: {
     label: "ব্যঞ্জন প–হ",
     items: ["প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স", "হ"].map(
-      (c) => [c, BANGLA_BRAILLE_MAP[c]]
+      (c) => [c, BANGLA_BRAILLE_MAP[c]],
     ),
   },
   special: {
@@ -260,11 +391,11 @@ const BANGLA_REF_GROUPS = {
       ["ড়", BANGLA_BRAILLE_MAP["ড়"]],
       ["ঢ়", BANGLA_BRAILLE_MAP["ঢ়"]],
       ["য়", BANGLA_BRAILLE_MAP["য়"]],
-      ["ৎ",  BANGLA_BRAILLE_MAP["ৎ"]],
-      ["ং",  BANGLA_BRAILLE_MAP["ং"]],
-      ["ঃ",  BANGLA_BRAILLE_MAP["ঃ"]],
-      ["ঁ",  BANGLA_BRAILLE_MAP["ঁ"]],
-      ["।",  BANGLA_BRAILLE_MAP["।"]],
+      ["ৎ", BANGLA_BRAILLE_MAP["ৎ"]],
+      ["ং", BANGLA_BRAILLE_MAP["ং"]],
+      ["ঃ", BANGLA_BRAILLE_MAP["ঃ"]],
+      ["ঁ", BANGLA_BRAILLE_MAP["ঁ"]],
+      ["।", BANGLA_BRAILLE_MAP["।"]],
     ],
   },
   numbers: {
@@ -319,10 +450,10 @@ const LANGUAGES = [
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function BrailleDecoder() {
   const [language, setLanguage] = useState("bangla");
-  const [mode, setMode]         = useState("encode");
-  const [input, setInput]       = useState("");
-  const [copied, setCopied]     = useState(false);
-  const [showRef, setShowRef]   = useState(false);
+  const [mode, setMode] = useState("encode");
+  const [input, setInput] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [showRef, setShowRef] = useState(false);
   const [activeTab, setActiveTab] = useState("vowels");
   const [dropOpen, setDropOpen] = useState(false);
   const dropRef = useRef(null);
@@ -368,7 +499,9 @@ export default function BrailleDecoder() {
     URL.revokeObjectURL(a.href);
   };
 
-  const handleClear = () => { setInput(""); };
+  const handleClear = () => {
+    setInput("");
+  };
 
   const handleLangChange = (lang) => {
     setLanguage(lang);
@@ -383,58 +516,36 @@ export default function BrailleDecoder() {
     setInput("");
   };
 
-  const curLang   = LANGUAGES.find((l) => l.id === language);
-  const refGroups = language === "bangla" ? BANGLA_REF_GROUPS : ENGLISH_REF_GROUPS;
-  const tabKeys   = Object.keys(refGroups);
+  const curLang = LANGUAGES.find((l) => l.id === language);
+  const refGroups =
+    language === "bangla" ? BANGLA_REF_GROUPS : ENGLISH_REF_GROUPS;
+  const tabKeys = Object.keys(refGroups);
 
-  const inputLabel  =
+  const inputLabel =
     mode === "encode"
-      ? language === "bangla" ? "📝 বাংলা টেক্সট" : "📝 English Text"
+      ? language === "bangla"
+        ? "📝 বাংলা টেক্সট"
+        : "📝 English Text"
       : "⠿ Braille Code";
   const outputLabel =
     mode === "encode"
       ? "⠿ Braille Output"
-      : language === "bangla" ? "📝 ডিকোডেড টেক্সট" : "📝 Decoded Text";
+      : language === "bangla"
+        ? "📝 ডিকোডেড টেক্সট"
+        : "📝 Decoded Text";
   const inputPlaceholder =
     mode === "encode"
       ? language === "bangla"
         ? "এখানে বাংলা লিখুন… যেমন: আমার সোনার বাংলা"
         : "Type English text here… e.g. Hello World"
       : language === "bangla"
-      ? "এখানে ব্রেইল লিখুন… যেমন: ⠁⠍⠣⠗"
-      : "Enter Braille here… e.g. ⠠⠓⠑⠇⠇⠕";
+        ? "এখানে ব্রেইল লিখুন… যেমন: ⠁⠍⠣⠗"
+        : "Enter Braille here… e.g. ⠠⠓⠑⠇⠇⠕";
 
   return (
     <ToolPageShell>
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-sm font-semibold tracking-wider text-brandColor uppercase bg-brandColor/10 rounded-full">
-          <span className="text-base leading-none">⠿</span>
-          Braille Tool
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
-          Braille{" "}
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-brandColor to-purple-400">
-            Encoder &amp; Decoder
-          </span>
-        </h1>
-        <p className="mt-3 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Instantly convert text to Braille or decode Braille back to readable
-          text — supporting{" "}
-          <span className="font-semibold text-gray-800 dark:text-gray-200">
-            বাংলা
-          </span>{" "}
-          and{" "}
-          <span className="font-semibold text-gray-800 dark:text-gray-200">
-            English
-          </span>{" "}
-          with a full visual reference chart.
-        </p>
-      </div>
-
       {/* ── Controls Bar ────────────────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-
         {/* Language Dropdown */}
         <div className="relative" ref={dropRef}>
           <button
@@ -503,7 +614,6 @@ export default function BrailleDecoder() {
 
       {/* ── Translator Panels ────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-
         {/* Input Panel */}
         <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800">
@@ -521,7 +631,10 @@ export default function BrailleDecoder() {
             placeholder={inputPlaceholder}
             rows={8}
             spellCheck={mode === "encode" && language === "english"}
-            style={{ fontSize: mode === "decode" ? "1.6rem" : "1rem", lineHeight: mode === "decode" ? "2.6rem" : "1.75rem" }}
+            style={{
+              fontSize: mode === "decode" ? "1.6rem" : "1rem",
+              lineHeight: mode === "decode" ? "2.6rem" : "1.75rem",
+            }}
             className="flex-1 w-full px-5 py-4 text-gray-800 dark:text-gray-100 bg-transparent resize-none focus:outline-none placeholder-gray-400 dark:placeholder-gray-600 font-mono"
           />
           <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-gray-100 dark:border-gray-800">
@@ -608,7 +721,7 @@ export default function BrailleDecoder() {
           <div className="flex flex-wrap gap-4 items-end">
             {(() => {
               // Pair input chars with output Braille cells (best-effort, character-aligned for Bangla)
-              const inputChars  = [...input];
+              const inputChars = [...input];
               const outputCells = [...output];
               let oi = 0;
               return inputChars.map((ch, ii) => {
@@ -618,14 +731,13 @@ export default function BrailleDecoder() {
                 const isBraille = cp >= 0x2800 && cp <= 0x28ff;
                 oi++;
                 return (
-                  <div
-                    key={ii}
-                    className="flex flex-col items-center gap-2"
-                  >
+                  <div key={ii} className="flex flex-col items-center gap-2">
                     {isBraille ? (
                       <BrailleCell cell={brailleChar} dotSize={10} />
                     ) : (
-                      <span className="text-gray-500 text-xs font-mono">{brailleChar}</span>
+                      <span className="text-gray-500 text-xs font-mono">
+                        {brailleChar}
+                      </span>
                     )}
                     <span className="text-gray-400 text-xs font-sans">
                       {ch === " " ? "⎵" : ch}
@@ -678,8 +790,7 @@ export default function BrailleDecoder() {
                 <button
                   key={char}
                   onClick={() => {
-                    const toInsert =
-                      mode === "encode" ? char : brailleCode;
+                    const toInsert = mode === "encode" ? char : brailleCode;
                     setInput((prev) => prev + toInsert);
                   }}
                   title={
@@ -699,7 +810,10 @@ export default function BrailleDecoder() {
                       const cp = cell.codePointAt(0);
                       if (!cp || cp < 0x2800 || cp > 0x28ff)
                         return (
-                          <span key={ci} className="text-xs text-brandColor font-mono">
+                          <span
+                            key={ci}
+                            className="text-xs text-brandColor font-mono"
+                          >
                             {cell}
                           </span>
                         );
@@ -717,7 +831,8 @@ export default function BrailleDecoder() {
             <p className="mt-4 flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-500">
               <Info size={12} />
               Click any card to insert the{" "}
-              {mode === "encode" ? "character" : "Braille code"} into your input.
+              {mode === "encode" ? "character" : "Braille code"} into your
+              input.
             </p>
           </div>
         )}
@@ -743,8 +858,12 @@ export default function BrailleDecoder() {
             key={tip.title}
             className="p-4 bg-brandColor/5 border border-brandColor/15 rounded-xl"
           >
-            <p className="text-xs font-bold text-brandColor mb-1">{tip.title}</p>
-            <p className="text-xs text-gray-600 dark:text-gray-400">{tip.desc}</p>
+            <p className="text-xs font-bold text-brandColor mb-1">
+              {tip.title}
+            </p>
+            <p className="text-xs text-gray-600 dark:text-gray-400">
+              {tip.desc}
+            </p>
           </div>
         ))}
       </div>

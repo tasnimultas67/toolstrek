@@ -8,14 +8,12 @@ import {
   Download,
   Keyboard,
   History,
-  Sparkles,
   Check,
   FileText,
   ArrowRightLeft,
   Sliders,
   Info,
   Bookmark,
-  Share2
 } from "lucide-react";
 import { ConvertToUnicode, ConvertToASCII } from "./converter-utils";
 
@@ -26,7 +24,7 @@ export default function BijoyUnicodeConverter() {
   const [isBijoyToUnicode, setIsBijoyToUnicode] = useState(true);
   const [conversionLayout, setConversionLayout] = useState("bijoy"); // bijoy, somewherein, boisakhi
   const [isLive, setIsLive] = useState(true);
-  
+
   // Font sizes: min mobile is 12px, laptop is 14px
   const [fontSize, setFontSize] = useState(16);
   const [isMobile, setIsMobile] = useState(false);
@@ -72,7 +70,11 @@ export default function BijoyUnicodeConverter() {
   }, []);
 
   // Handle conversion trigger
-  const runConversion = (textVal, direct = isBijoyToUnicode, layout = conversionLayout) => {
+  const runConversion = (
+    textVal,
+    direct = isBijoyToUnicode,
+    layout = conversionLayout,
+  ) => {
     if (!textVal) {
       setOutputText("");
       return;
@@ -124,12 +126,15 @@ export default function BijoyUnicodeConverter() {
     if (!inputText.trim()) return;
     const newItem = {
       id: Date.now(),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
       source: inputText.substring(0, 50) + (inputText.length > 50 ? "..." : ""),
       inputText: inputText,
       outputText: outputText,
       layout: conversionLayout,
-      direction: isBijoyToUnicode ? "Bijoy ➔ Unicode" : "Unicode ➔ Bijoy"
+      direction: isBijoyToUnicode ? "Bijoy ➔ Unicode" : "Unicode ➔ Bijoy",
     };
     const updated = [newItem, ...historyList.slice(0, 19)];
     setHistoryList(updated);
@@ -154,7 +159,7 @@ export default function BijoyUnicodeConverter() {
   // Delete single history item
   const deleteHistoryItem = (id, e) => {
     e.stopPropagation();
-    const updated = historyList.filter(item => item.id !== id);
+    const updated = historyList.filter((item) => item.id !== id);
     setHistoryList(updated);
     localStorage.setItem("toolstrek_bijoy_history", JSON.stringify(updated));
   };
@@ -223,7 +228,7 @@ export default function BijoyUnicodeConverter() {
     const newVal = val.substring(0, start) + char + val.substring(end);
     setInputText(newVal);
     runConversion(newVal, isBijoyToUnicode, conversionLayout);
-    
+
     // Focus back and set cursor position
     setTimeout(() => {
       input.focus();
@@ -237,49 +242,67 @@ export default function BijoyUnicodeConverter() {
     chars: inputText.length,
     banglaChars: (inputText.match(/[\u0980-\u09FF]/g) || []).length,
     engChars: (inputText.match(/[a-zA-Z]/g) || []).length,
-    lines: inputText.split(/\r\n|\r|\n/).filter(Boolean).length
+    lines: inputText.split(/\r\n|\r|\n/).filter(Boolean).length,
   };
 
   // Vowels reference map
   const sworoborno = ["অ", "আ", "ই", "ঈ", "উ", "ঊ", "ঋ", "এ", "ঐ", "ও", "ঔ"];
   const kars = ["া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ"];
   const banjonborno = [
-    "ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ",
-    "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন",
-    "প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ",
-    "স", "হ", "ড়", "ঢ়", "য়", "ৎ"
+    "ক",
+    "খ",
+    "গ",
+    "ঘ",
+    "ঙ",
+    "চ",
+    "ছ",
+    "জ",
+    "ঝ",
+    "ঞ",
+    "ট",
+    "ঠ",
+    "ড",
+    "ঢ",
+    "ণ",
+    "ত",
+    "থ",
+    "দ",
+    "ধ",
+    "ন",
+    "প",
+    "ফ",
+    "ব",
+    "ভ",
+    "ম",
+    "য",
+    "র",
+    "ল",
+    "শ",
+    "ষ",
+    "স",
+    "হ",
+    "ড়",
+    "ঢ়",
+    "য়",
+    "ৎ",
   ];
   const conjunctHelpers = ["ং", "ঃ", "ঁ", "্", "।", "‌", "‍"];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-gray-950 px-3 md:px-6 pb-12 pt-24 font-sans text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <div className="">
       <div className="max-w-7xl mx-auto space-y-6">
-        
         {/* Top Header Card */}
-        <div className="relative overflow-hidden bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl border border-gray-100 dark:border-gray-800 rounded-3xl p-6 md:p-8 shadow-xl">
-          <div className="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 -mb-8 -ml-8 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl"></div>
-          
+        <div className="">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-linear-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-lg shadow-indigo-500/20 text-white">
-                <Languages size={28} />
-              </div>
-              <div>
-                <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-linear-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
-                  Bijoy ⇄ Unicode Converter
-                </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  Professional Bengali font engine with layout reordering support.
-                </p>
-              </div>
-            </div>
-
             {/* Quick Layout Controls */}
             <div className="flex flex-wrap gap-2 items-center bg-gray-100/80 dark:bg-gray-800/80 p-1.5 rounded-2xl border border-gray-200/50 dark:border-gray-700/50 w-full md:w-auto">
               <button
                 id="layout-btn-bijoy"
-                onClick={() => { setConversionLayout("bijoy"); if (isLive) runConversion(inputText, isBijoyToUnicode, "bijoy"); }}
+                onClick={() => {
+                  setConversionLayout("bijoy");
+                  if (isLive)
+                    runConversion(inputText, isBijoyToUnicode, "bijoy");
+                }}
                 className={`flex-1 md:flex-none px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                   conversionLayout === "bijoy"
                     ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-300 shadow-sm"
@@ -290,7 +313,11 @@ export default function BijoyUnicodeConverter() {
               </button>
               <button
                 id="layout-btn-somewherein"
-                onClick={() => { setConversionLayout("somewherein"); if (isLive) runConversion(inputText, isBijoyToUnicode, "somewherein"); }}
+                onClick={() => {
+                  setConversionLayout("somewherein");
+                  if (isLive)
+                    runConversion(inputText, isBijoyToUnicode, "somewherein");
+                }}
                 className={`flex-1 md:flex-none px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                   conversionLayout === "somewherein"
                     ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-300 shadow-sm"
@@ -301,7 +328,11 @@ export default function BijoyUnicodeConverter() {
               </button>
               <button
                 id="layout-btn-boisakhi"
-                onClick={() => { setConversionLayout("boisakhi"); if (isLive) runConversion(inputText, isBijoyToUnicode, "boisakhi"); }}
+                onClick={() => {
+                  setConversionLayout("boisakhi");
+                  if (isLive)
+                    runConversion(inputText, isBijoyToUnicode, "boisakhi");
+                }}
                 className={`flex-1 md:flex-none px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                   conversionLayout === "boisakhi"
                     ? "bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-300 shadow-sm"
@@ -317,7 +348,6 @@ export default function BijoyUnicodeConverter() {
         {/* Floating Settings/Options Toolbar */}
         <div className="bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-gray-100 dark:border-gray-800/80 rounded-2xl p-4 flex flex-wrap gap-4 items-center justify-between shadow-xs">
           <div className="flex flex-wrap gap-4 items-center">
-            
             {/* Live conversion switch */}
             <label className="flex items-center gap-2 text-sm font-semibold cursor-pointer">
               <input
@@ -348,7 +378,6 @@ export default function BijoyUnicodeConverter() {
           </div>
 
           <div className="flex items-center gap-6 w-full sm:w-auto justify-between sm:justify-end">
-            
             {/* Font size control */}
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <Sliders className="text-gray-400 w-4 h-4 shrink-0" />
@@ -411,10 +440,12 @@ export default function BijoyUnicodeConverter() {
                 ✕
               </button>
             </div>
-            
+
             <div className="space-y-4 text-xs font-semibold">
               <div>
-                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">Vowels (স্বরবর্ণ):</span>
+                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">
+                  Vowels (স্বরবর্ণ):
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {sworoborno.map((char) => (
                     <button
@@ -427,9 +458,11 @@ export default function BijoyUnicodeConverter() {
                   ))}
                 </div>
               </div>
-              
+
               <div>
-                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">Vowel Signs (কার):</span>
+                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">
+                  Vowel Signs (কার):
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {kars.map((char) => (
                     <button
@@ -442,9 +475,11 @@ export default function BijoyUnicodeConverter() {
                   ))}
                 </div>
               </div>
-              
+
               <div>
-                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">Consonants (ব্যঞ্জনবর্ণ):</span>
+                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">
+                  Consonants (ব্যঞ্জনবর্ণ):
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {banjonborno.map((char) => (
                     <button
@@ -459,7 +494,9 @@ export default function BijoyUnicodeConverter() {
               </div>
 
               <div>
-                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">Special / Link Vowels:</span>
+                <span className="text-indigo-600 dark:text-indigo-400 block mb-2 font-bold">
+                  Special / Link Vowels:
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {conjunctHelpers.map((char) => (
                     <button
@@ -467,7 +504,11 @@ export default function BijoyUnicodeConverter() {
                       onClick={() => insertChar(char)}
                       className="px-3 py-1.5 bg-indigo-50/50 hover:bg-indigo-500 hover:text-white dark:bg-gray-850 dark:hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 rounded-md border border-indigo-100/50 dark:border-gray-700 cursor-pointer text-sm transition-all"
                     >
-                      {char === "‌" ? "Zero Width Non-Joiner" : char === "‍" ? "Zero Width Joiner" : char}
+                      {char === "‌"
+                        ? "Zero Width Non-Joiner"
+                        : char === "‍"
+                          ? "Zero Width Joiner"
+                          : char}
                     </button>
                   ))}
                 </div>
@@ -501,7 +542,7 @@ export default function BijoyUnicodeConverter() {
                 </button>
               </div>
             </div>
-            
+
             {historyList.length === 0 ? (
               <div className="text-center py-6 text-sm text-gray-400 font-medium">
                 No past conversions found. Use the save button to add records!
@@ -540,7 +581,6 @@ export default function BijoyUnicodeConverter() {
 
         {/* Dual Panels Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          
           {/* Input Panel */}
           <div
             onDragOver={handleDragOver}
@@ -609,7 +649,9 @@ export default function BijoyUnicodeConverter() {
                 className="w-full min-h-[300px] p-6 border-none outline-hidden resize-y placeholder-gray-400 dark:placeholder-gray-500 text-gray-700 dark:text-gray-250 focus:ring-0 bg-transparent"
                 style={{
                   fontSize: `${fontSize}px`,
-                  fontFamily: isBijoyToUnicode ? "Courier New, monospace" : "inherit"
+                  fontFamily: isBijoyToUnicode
+                    ? "Courier New, monospace"
+                    : "inherit",
                 }}
                 placeholder={
                   isBijoyToUnicode
@@ -623,10 +665,30 @@ export default function BijoyUnicodeConverter() {
 
             {/* Input Info Footer */}
             <div className="px-6 py-3 bg-gray-50/50 dark:bg-gray-900/50 border-t border-gray-100 dark:border-gray-800 flex flex-wrap gap-4 text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-              <div>Chars: <span className="text-gray-700 dark:text-gray-300 text-xs">{stats.chars}</span></div>
-              <div>Words: <span className="text-gray-700 dark:text-gray-300 text-xs">{stats.words}</span></div>
-              <div>Lines: <span className="text-gray-700 dark:text-gray-300 text-xs">{stats.lines}</span></div>
-              <div>Bangla Chars: <span className="text-gray-700 dark:text-gray-300 text-xs">{stats.banglaChars}</span></div>
+              <div>
+                Chars:{" "}
+                <span className="text-gray-700 dark:text-gray-300 text-xs">
+                  {stats.chars}
+                </span>
+              </div>
+              <div>
+                Words:{" "}
+                <span className="text-gray-700 dark:text-gray-300 text-xs">
+                  {stats.words}
+                </span>
+              </div>
+              <div>
+                Lines:{" "}
+                <span className="text-gray-700 dark:text-gray-300 text-xs">
+                  {stats.lines}
+                </span>
+              </div>
+              <div>
+                Bangla Chars:{" "}
+                <span className="text-gray-700 dark:text-gray-300 text-xs">
+                  {stats.banglaChars}
+                </span>
+              </div>
               {isBijoyToUnicode && (
                 <div className="ml-auto text-indigo-500 dark:text-indigo-400 normal-case font-semibold">
                   *Styled as ANSI Courier for formatting safety
@@ -659,7 +721,6 @@ export default function BijoyUnicodeConverter() {
 
           {/* Output Panel */}
           <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 rounded-3xl overflow-hidden shadow-xs relative">
-            
             {/* Card Header */}
             <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/50 backdrop-blur-xs">
               <div className="flex items-center gap-2">
@@ -683,7 +744,7 @@ export default function BijoyUnicodeConverter() {
                     >
                       <Bookmark size={16} />
                     </button>
-                    
+
                     <button
                       id="btn-download-output"
                       onClick={downloadText}
@@ -694,7 +755,7 @@ export default function BijoyUnicodeConverter() {
                     </button>
                   </>
                 )}
-                
+
                 <button
                   id="btn-copy-output"
                   onClick={copyToClipboard}
@@ -721,7 +782,12 @@ export default function BijoyUnicodeConverter() {
                   ${!isBijoyToUnicode && previewLegacyFont ? "font-sutonny" : ""}`}
                 style={{
                   fontSize: `${fontSize}px`,
-                  fontFamily: (!isBijoyToUnicode && previewLegacyFont) ? "SutonnyMJ, 'SutonnyMJ-Regular', sans-serif" : (isBijoyToUnicode ? "inherit" : "Courier New, monospace")
+                  fontFamily:
+                    !isBijoyToUnicode && previewLegacyFont
+                      ? "SutonnyMJ, 'SutonnyMJ-Regular', sans-serif"
+                      : isBijoyToUnicode
+                        ? "inherit"
+                        : "Courier New, monospace",
                 }}
                 placeholder={
                   isBijoyToUnicode
@@ -735,9 +801,12 @@ export default function BijoyUnicodeConverter() {
             {/* Output Info Footer */}
             <div className="px-6 py-3 bg-gray-50/50 dark:bg-gray-900/50 border-t border-gray-100 dark:border-gray-800 flex justify-between items-center text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
               <div>
-                Output Length: <span className="text-gray-700 dark:text-gray-300 text-xs">{outputText.length}</span>
+                Output Length:{" "}
+                <span className="text-gray-700 dark:text-gray-300 text-xs">
+                  {outputText.length}
+                </span>
               </div>
-              
+
               {!isBijoyToUnicode && previewLegacyFont && (
                 <div className="text-indigo-500 dark:text-indigo-400 normal-case font-semibold">
                   *Styled as SutonnyMJ preview layout
@@ -759,7 +828,7 @@ export default function BijoyUnicodeConverter() {
             <ArrowRightLeft size={16} />
             <span>Swap Direction</span>
           </button>
-          
+
           {!isLive && (
             <button
               id="desktop-convert-btn"
@@ -787,10 +856,26 @@ export default function BijoyUnicodeConverter() {
                 1. Bijoy to Unicode Conversion (Legacy to Modern)
               </h3>
               <ul className="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed pl-2">
-                <li>Paste legacy text written using fonts like <span className="font-bold dark:text-white">SutonnyMJ</span> in the input box.</li>
-                <li>Make sure the direction matches <span className="font-bold dark:text-white">Bijoy ANSI ➔ Unicode</span>.</li>
-                <li>The engine will dynamically fix vowel placements and conjunct layouts to create clean Unicode text.</li>
-                <li>You can copy the result and paste it directly on social media, websites, or emails.</li>
+                <li>
+                  Paste legacy text written using fonts like{" "}
+                  <span className="font-bold dark:text-white">SutonnyMJ</span>{" "}
+                  in the input box.
+                </li>
+                <li>
+                  Make sure the direction matches{" "}
+                  <span className="font-bold dark:text-white">
+                    Bijoy ANSI ➔ Unicode
+                  </span>
+                  .
+                </li>
+                <li>
+                  The engine will dynamically fix vowel placements and conjunct
+                  layouts to create clean Unicode text.
+                </li>
+                <li>
+                  You can copy the result and paste it directly on social media,
+                  websites, or emails.
+                </li>
               </ul>
             </div>
 
@@ -799,15 +884,30 @@ export default function BijoyUnicodeConverter() {
                 2. Unicode to Bijoy Conversion (Modern to Legacy)
               </h3>
               <ul className="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed pl-2">
-                <li>Paste modern Unicode text typed in Avro, Gboard, or standard phonetic layouts.</li>
-                <li>Click <span className="font-bold dark:text-white">Swap Direction</span> to change the conversion mode.</li>
-                <li>Copy the output and paste it into applications like Adobe Illustrator or MS Word.</li>
-                <li>Ensure you style the output text with the <span className="font-bold dark:text-white">SutonnyMJ</span> font inside those programs to render correctly.</li>
+                <li>
+                  Paste modern Unicode text typed in Avro, Gboard, or standard
+                  phonetic layouts.
+                </li>
+                <li>
+                  Click{" "}
+                  <span className="font-bold dark:text-white">
+                    Swap Direction
+                  </span>{" "}
+                  to change the conversion mode.
+                </li>
+                <li>
+                  Copy the output and paste it into applications like Adobe
+                  Illustrator or MS Word.
+                </li>
+                <li>
+                  Ensure you style the output text with the{" "}
+                  <span className="font-bold dark:text-white">SutonnyMJ</span>{" "}
+                  font inside those programs to render correctly.
+                </li>
               </ul>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

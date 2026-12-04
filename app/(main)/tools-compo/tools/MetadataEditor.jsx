@@ -35,83 +35,359 @@ const EXIF_SPEC = {
   "0th": {
     256: { name: "ImageWidth", label: "Image Width", type: "number" },
     257: { name: "ImageLength", label: "Image Height", type: "number" },
-    258: { name: "BitsPerSample", label: "Bits Per Sample (Array)", type: "number_array" },
+    258: {
+      name: "BitsPerSample",
+      label: "Bits Per Sample (Array)",
+      type: "number_array",
+    },
     259: { name: "Compression", label: "Compression Mode", type: "number" },
-    270: { name: "ImageDescription", label: "Image Description", type: "string" },
+    270: {
+      name: "ImageDescription",
+      label: "Image Description",
+      type: "string",
+    },
     271: { name: "Make", label: "Camera Manufacturer", type: "string" },
     272: { name: "Model", label: "Camera Model", type: "string" },
-    274: { name: "Orientation", label: "Orientation", type: "number", select: { 1: "Normal", 2: "Flip Horizontal", 3: "Rotate 180°", 4: "Flip Vertical", 6: "Rotate 90° CW", 8: "Rotate 90° CCW" } },
-    282: { name: "XResolution", label: "Horizontal Resolution", type: "rational" },
-    283: { name: "YResolution", label: "Vertical Resolution", type: "rational" },
-    296: { name: "ResolutionUnit", label: "Resolution Unit", type: "number", select: { 1: "None", 2: "Inches", 3: "Centimeters" } },
+    274: {
+      name: "Orientation",
+      label: "Orientation",
+      type: "number",
+      select: {
+        1: "Normal",
+        2: "Flip Horizontal",
+        3: "Rotate 180°",
+        4: "Flip Vertical",
+        6: "Rotate 90° CW",
+        8: "Rotate 90° CCW",
+      },
+    },
+    282: {
+      name: "XResolution",
+      label: "Horizontal Resolution",
+      type: "rational",
+    },
+    283: {
+      name: "YResolution",
+      label: "Vertical Resolution",
+      type: "rational",
+    },
+    296: {
+      name: "ResolutionUnit",
+      label: "Resolution Unit",
+      type: "number",
+      select: { 1: "None", 2: "Inches", 3: "Centimeters" },
+    },
     305: { name: "Software", label: "Processing Software", type: "string" },
     306: { name: "DateTime", label: "Modify Date & Time", type: "date" },
     315: { name: "Artist", label: "Artist / Photographer", type: "string" },
     33432: { name: "Copyright", label: "Copyright Notice", type: "string" },
   },
-  "Exif": {
-    33434: { name: "ExposureTime", label: "Shutter Speed (sec)", type: "rational_shutter" },
+  Exif: {
+    33434: {
+      name: "ExposureTime",
+      label: "Shutter Speed (sec)",
+      type: "rational_shutter",
+    },
     33437: { name: "FNumber", label: "Aperture (f-stop)", type: "rational" },
-    34850: { name: "ExposureProgram", label: "Exposure Program", type: "number", select: { 0: "Manual / Not Defined", 1: "Manual", 2: "Normal Program", 3: "Aperture Priority", 4: "Shutter Priority", 5: "Creative Program", 6: "Action Program", 7: "Portrait Mode", 8: "Landscape Mode" } },
-    34855: { name: "ISOSpeedRatings", label: "ISO Speed Rating", type: "number_array" },
+    34850: {
+      name: "ExposureProgram",
+      label: "Exposure Program",
+      type: "number",
+      select: {
+        0: "Manual / Not Defined",
+        1: "Manual",
+        2: "Normal Program",
+        3: "Aperture Priority",
+        4: "Shutter Priority",
+        5: "Creative Program",
+        6: "Action Program",
+        7: "Portrait Mode",
+        8: "Landscape Mode",
+      },
+    },
+    34855: {
+      name: "ISOSpeedRatings",
+      label: "ISO Speed Rating",
+      type: "number_array",
+    },
     36864: { name: "ExifVersion", label: "EXIF Version", type: "string" },
     36867: { name: "DateTimeOriginal", label: "Date Created", type: "date" },
     36868: { name: "DateTimeDigitized", label: "Date Digitized", type: "date" },
-    37377: { name: "ShutterSpeedValue", label: "Shutter Speed Value (APEX)", type: "rational" },
-    37378: { name: "ApertureValue", label: "Aperture Value (APEX)", type: "rational" },
-    37379: { name: "BrightnessValue", label: "Brightness Value", type: "rational" },
-    37380: { name: "ExposureBiasValue", label: "Exposure Bias", type: "rational" },
-    37381: { name: "MaxApertureValue", label: "Max Aperture Value", type: "rational" },
-    37382: { name: "SubjectDistance", label: "Subject Distance (meters)", type: "rational" },
-    37383: { name: "MeteringMode", label: "Metering Mode", type: "number", select: { 0: "Unknown", 1: "Average", 2: "Center Weighted Average", 3: "Spot", 4: "MultiSpot", 5: "Pattern / Matrix", 6: "Partial" } },
-    37384: { name: "LightSource", label: "Light Source", type: "number", select: { 0: "Unknown", 1: "Daylight", 2: "Fluorescent", 3: "Tungsten (Incandescent)", 4: "Flash", 9: "Fine Weather", 10: "Cloudy Weather", 11: "Shade" } },
-    37385: { name: "Flash", label: "Flash Mode", type: "number", select: { 0: "No Flash", 1: "Flash Fired", 9: "Compulsory Fired", 16: "Compulsory Suppressed", 24: "Auto / No Flash", 25: "Auto / Fired" } },
-    37386: { name: "FocalLength", label: "Focal Length (mm)", type: "rational" },
-    37510: { name: "UserComment", label: "User Comment Annotation", type: "string_comment" },
-    40961: { name: "ColorSpace", label: "Color Space Profile", type: "number", select: { 1: "sRGB", 65535: "Uncalibrated" } },
+    37377: {
+      name: "ShutterSpeedValue",
+      label: "Shutter Speed Value (APEX)",
+      type: "rational",
+    },
+    37378: {
+      name: "ApertureValue",
+      label: "Aperture Value (APEX)",
+      type: "rational",
+    },
+    37379: {
+      name: "BrightnessValue",
+      label: "Brightness Value",
+      type: "rational",
+    },
+    37380: {
+      name: "ExposureBiasValue",
+      label: "Exposure Bias",
+      type: "rational",
+    },
+    37381: {
+      name: "MaxApertureValue",
+      label: "Max Aperture Value",
+      type: "rational",
+    },
+    37382: {
+      name: "SubjectDistance",
+      label: "Subject Distance (meters)",
+      type: "rational",
+    },
+    37383: {
+      name: "MeteringMode",
+      label: "Metering Mode",
+      type: "number",
+      select: {
+        0: "Unknown",
+        1: "Average",
+        2: "Center Weighted Average",
+        3: "Spot",
+        4: "MultiSpot",
+        5: "Pattern / Matrix",
+        6: "Partial",
+      },
+    },
+    37384: {
+      name: "LightSource",
+      label: "Light Source",
+      type: "number",
+      select: {
+        0: "Unknown",
+        1: "Daylight",
+        2: "Fluorescent",
+        3: "Tungsten (Incandescent)",
+        4: "Flash",
+        9: "Fine Weather",
+        10: "Cloudy Weather",
+        11: "Shade",
+      },
+    },
+    37385: {
+      name: "Flash",
+      label: "Flash Mode",
+      type: "number",
+      select: {
+        0: "No Flash",
+        1: "Flash Fired",
+        9: "Compulsory Fired",
+        16: "Compulsory Suppressed",
+        24: "Auto / No Flash",
+        25: "Auto / Fired",
+      },
+    },
+    37386: {
+      name: "FocalLength",
+      label: "Focal Length (mm)",
+      type: "rational",
+    },
+    37510: {
+      name: "UserComment",
+      label: "User Comment Annotation",
+      type: "string_comment",
+    },
+    40961: {
+      name: "ColorSpace",
+      label: "Color Space Profile",
+      type: "number",
+      select: { 1: "sRGB", 65535: "Uncalibrated" },
+    },
     40962: { name: "PixelXDimension", label: "EXIF Width", type: "number" },
     40963: { name: "PixelYDimension", label: "EXIF Height", type: "number" },
-    41985: { name: "CustomRendered", label: "Custom Rendered", type: "number", select: { 0: "Normal Process", 1: "Custom Process" } },
-    41986: { name: "ExposureMode", label: "Exposure Mode", type: "number", select: { 0: "Auto", 1: "Manual", 2: "Auto Bracket" } },
-    41987: { name: "WhiteBalance", label: "White Balance Mode", type: "number", select: { 0: "Auto", 1: "Manual" } },
-    41988: { name: "DigitalZoomRatio", label: "Digital Zoom Ratio", type: "rational" },
-    41989: { name: "FocalLengthIn35mmFilm", label: "Focal Length 35mm Equiv", type: "number" },
-    41990: { name: "SceneCaptureType", label: "Scene Capture Type", type: "number", select: { 0: "Standard", 1: "Landscape", 2: "Portrait", 3: "Night Scene" } },
-    41991: { name: "GainControl", label: "Gain Control", type: "number", select: { 0: "None", 1: "Low Gain Up", 2: "High Gain Up", 3: "Low Gain Down", 4: "High Gain Down" } },
-    41992: { name: "Contrast", label: "Contrast Mode", type: "number", select: { 0: "Normal", 1: "Soft", 2: "Hard" } },
-    41993: { name: "Saturation", label: "Saturation Mode", type: "number", select: { 0: "Normal", 1: "Low", 2: "High" } },
-    41994: { name: "Sharpness", label: "Sharpness Mode", type: "number", select: { 0: "Normal", 1: "Soft", 2: "Hard" } },
-    41996: { name: "SubjectDistanceRange", label: "Subject Distance Range", type: "number", select: { 0: "Unknown", 1: "Macro", 2: "Close View", 3: "Distant View" } },
+    41985: {
+      name: "CustomRendered",
+      label: "Custom Rendered",
+      type: "number",
+      select: { 0: "Normal Process", 1: "Custom Process" },
+    },
+    41986: {
+      name: "ExposureMode",
+      label: "Exposure Mode",
+      type: "number",
+      select: { 0: "Auto", 1: "Manual", 2: "Auto Bracket" },
+    },
+    41987: {
+      name: "WhiteBalance",
+      label: "White Balance Mode",
+      type: "number",
+      select: { 0: "Auto", 1: "Manual" },
+    },
+    41988: {
+      name: "DigitalZoomRatio",
+      label: "Digital Zoom Ratio",
+      type: "rational",
+    },
+    41989: {
+      name: "FocalLengthIn35mmFilm",
+      label: "Focal Length 35mm Equiv",
+      type: "number",
+    },
+    41990: {
+      name: "SceneCaptureType",
+      label: "Scene Capture Type",
+      type: "number",
+      select: {
+        0: "Standard",
+        1: "Landscape",
+        2: "Portrait",
+        3: "Night Scene",
+      },
+    },
+    41991: {
+      name: "GainControl",
+      label: "Gain Control",
+      type: "number",
+      select: {
+        0: "None",
+        1: "Low Gain Up",
+        2: "High Gain Up",
+        3: "Low Gain Down",
+        4: "High Gain Down",
+      },
+    },
+    41992: {
+      name: "Contrast",
+      label: "Contrast Mode",
+      type: "number",
+      select: { 0: "Normal", 1: "Soft", 2: "Hard" },
+    },
+    41993: {
+      name: "Saturation",
+      label: "Saturation Mode",
+      type: "number",
+      select: { 0: "Normal", 1: "Low", 2: "High" },
+    },
+    41994: {
+      name: "Sharpness",
+      label: "Sharpness Mode",
+      type: "number",
+      select: { 0: "Normal", 1: "Soft", 2: "Hard" },
+    },
+    41996: {
+      name: "SubjectDistanceRange",
+      label: "Subject Distance Range",
+      type: "number",
+      select: { 0: "Unknown", 1: "Macro", 2: "Close View", 3: "Distant View" },
+    },
     42016: { name: "ImageUniqueID", label: "Unique Image ID", type: "string" },
-    42032: { name: "CameraOwnerName", label: "Camera Owner Name", type: "string" },
-    42033: { name: "BodySerialNumber", label: "Camera Body Serial", type: "string" },
-    42034: { name: "LensSpecification", label: "Lens Spec Array", type: "rational_array" },
+    42032: {
+      name: "CameraOwnerName",
+      label: "Camera Owner Name",
+      type: "string",
+    },
+    42033: {
+      name: "BodySerialNumber",
+      label: "Camera Body Serial",
+      type: "string",
+    },
+    42034: {
+      name: "LensSpecification",
+      label: "Lens Spec Array",
+      type: "rational_array",
+    },
     42035: { name: "LensMake", label: "Lens Manufacturer", type: "string" },
     42036: { name: "LensModel", label: "Lens Model", type: "string" },
-    42037: { name: "LensSerialNumber", label: "Lens Serial Number", type: "string" },
+    42037: {
+      name: "LensSerialNumber",
+      label: "Lens Serial Number",
+      type: "string",
+    },
   },
-  "GPS": {
+  GPS: {
     0: { name: "GPSVersionID", label: "GPS Version ID", type: "number_array" },
-    1: { name: "GPSLatitudeRef", label: "GPS Latitude Ref", type: "string", select: { "N": "North Latitude", "S": "South Latitude" } },
-    2: { name: "GPSLatitude", label: "GPS Latitude Coordinates", type: "gps_coords" },
-    3: { name: "GPSLongitudeRef", label: "GPS Longitude Ref", type: "string", select: { "E": "East Longitude", "W": "West Longitude" } },
-    4: { name: "GPSLongitude", label: "GPS Longitude Coordinates", type: "gps_coords" },
-    5: { name: "GPSAltitudeRef", label: "GPS Altitude Ref", type: "number", select: { 0: "Above Sea Level", 1: "Below Sea Level" } },
+    1: {
+      name: "GPSLatitudeRef",
+      label: "GPS Latitude Ref",
+      type: "string",
+      select: { N: "North Latitude", S: "South Latitude" },
+    },
+    2: {
+      name: "GPSLatitude",
+      label: "GPS Latitude Coordinates",
+      type: "gps_coords",
+    },
+    3: {
+      name: "GPSLongitudeRef",
+      label: "GPS Longitude Ref",
+      type: "string",
+      select: { E: "East Longitude", W: "West Longitude" },
+    },
+    4: {
+      name: "GPSLongitude",
+      label: "GPS Longitude Coordinates",
+      type: "gps_coords",
+    },
+    5: {
+      name: "GPSAltitudeRef",
+      label: "GPS Altitude Ref",
+      type: "number",
+      select: { 0: "Above Sea Level", 1: "Below Sea Level" },
+    },
     6: { name: "GPSAltitude", label: "GPS Altitude", type: "rational" },
-    7: { name: "GPSTimeStamp", label: "GPS Time Stamp Array", type: "rational_array" },
-    8: { name: "GPSSatellites", label: "GPS Satellites Tracked", type: "string" },
-    9: { name: "GPSStatus", label: "GPS Receiver Status", type: "string", select: { "A": "Measurement Active", "V": "Interoperability / Warning" } },
-    10: { name: "GPSMeasureMode", label: "GPS Measurement Mode", type: "string", select: { "2": "2-Dimensional", "3": "3-Dimensional" } },
+    7: {
+      name: "GPSTimeStamp",
+      label: "GPS Time Stamp Array",
+      type: "rational_array",
+    },
+    8: {
+      name: "GPSSatellites",
+      label: "GPS Satellites Tracked",
+      type: "string",
+    },
+    9: {
+      name: "GPSStatus",
+      label: "GPS Receiver Status",
+      type: "string",
+      select: { A: "Measurement Active", V: "Interoperability / Warning" },
+    },
+    10: {
+      name: "GPSMeasureMode",
+      label: "GPS Measurement Mode",
+      type: "string",
+      select: { 2: "2-Dimensional", 3: "3-Dimensional" },
+    },
     11: { name: "GPSDOP", label: "GPS Precision DOP", type: "rational" },
-    12: { name: "GPSSpeedRef", label: "GPS Speed Unit", type: "string", select: { "K": "km/h", "M": "mph", "N": "knots" } },
+    12: {
+      name: "GPSSpeedRef",
+      label: "GPS Speed Unit",
+      type: "string",
+      select: { K: "km/h", M: "mph", N: "knots" },
+    },
     13: { name: "GPSSpeed", label: "GPS Speed", type: "rational" },
-    14: { name: "GPSTrackRef", label: "GPS Track Ref", type: "string", select: { "T": "True Direction", "M": "Magnetic Direction" } },
+    14: {
+      name: "GPSTrackRef",
+      label: "GPS Track Ref",
+      type: "string",
+      select: { T: "True Direction", M: "Magnetic Direction" },
+    },
     15: { name: "GPSTrack", label: "GPS Track Direction", type: "rational" },
-    16: { name: "GPSImgDirectionRef", label: "GPS Image Direction Ref", type: "string", select: { "T": "True Direction", "M": "Magnetic Direction" } },
-    17: { name: "GPSImgDirection", label: "GPS Image Direction", type: "rational" },
-    18: { name: "GPSMapDatum", label: "GPS Map Geodetic Datum", type: "string" },
+    16: {
+      name: "GPSImgDirectionRef",
+      label: "GPS Image Direction Ref",
+      type: "string",
+      select: { T: "True Direction", M: "Magnetic Direction" },
+    },
+    17: {
+      name: "GPSImgDirection",
+      label: "GPS Image Direction",
+      type: "rational",
+    },
+    18: {
+      name: "GPSMapDatum",
+      label: "GPS Map Geodetic Datum",
+      type: "string",
+    },
     29: { name: "GPSDateStamp", label: "GPS Date Stamp", type: "string" },
-  }
+  },
 };
 
 /* ─────────────────────────── Formatting Helpers ─────────────────────────── */
@@ -126,7 +402,9 @@ function formatBytes(bytes) {
 
 function detectMime(buffer) {
   const b = new Uint8Array(buffer, 0, Math.min(16, buffer.byteLength));
-  const hex = Array.from(b).map((x) => x.toString(16).padStart(2, "0")).join(" ");
+  const hex = Array.from(b)
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join(" ");
   if (hex.startsWith("ff d8 ff")) return "image/jpeg";
   if (hex.startsWith("89 50 4e 47")) return "image/png";
   if (hex.startsWith("25 50 44 46")) return "application/pdf";
@@ -193,14 +471,20 @@ function DiffRow({ label, original, modified }) {
   const isChanged = original !== modified;
   if (!original && !modified) return null;
   return (
-    <div className={`grid grid-cols-3 gap-2 py-2 px-3 rounded-lg border text-xs font-mono transition-all duration-200 ${
-      isChanged 
-        ? "bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-300" 
-        : "bg-black/5 dark:bg-white/5 border-transparent text-gray-500 dark:text-white/40"
-    }`}>
+    <div
+      className={`grid grid-cols-3 gap-2 py-2 px-3 rounded-lg border text-xs font-mono transition-all duration-200 ${
+        isChanged
+          ? "bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-300"
+          : "bg-black/5 dark:bg-white/5 border-transparent text-gray-500 dark:text-white/40"
+      }`}
+    >
       <span className="truncate font-semibold">{label}</span>
-      <span className="truncate border-r border-dashed border-gray-300 dark:border-white/10 pr-2">{original || "—"}</span>
-      <span className="truncate font-bold text-gray-800 dark:text-white pl-2">{modified || "—"}</span>
+      <span className="truncate border-r border-dashed border-gray-300 dark:border-white/10 pr-2">
+        {original || "—"}
+      </span>
+      <span className="truncate font-bold text-gray-800 dark:text-white pl-2">
+        {modified || "—"}
+      </span>
     </div>
   );
 }
@@ -210,17 +494,29 @@ function HexPreview({ buffer }) {
   const lines = [];
   for (let i = 0; i < bytes.length; i += 16) {
     const chunk = bytes.slice(i, i + 16);
-    const hex = Array.from(chunk).map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
-    const ascii = Array.from(chunk).map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : "·")).join("");
-    lines.push({ offset: i.toString(16).padStart(8, "0").toUpperCase(), hex, ascii });
+    const hex = Array.from(chunk)
+      .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
+      .join(" ");
+    const ascii = Array.from(chunk)
+      .map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : "·"))
+      .join("");
+    lines.push({
+      offset: i.toString(16).padStart(8, "0").toUpperCase(),
+      hex,
+      ascii,
+    });
   }
 
   return (
     <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0d0d14] overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 dark:border-white/10">
         <Eye className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
-        <span className="text-sm font-medium text-gray-700 dark:text-white/80">Header Hex Preview</span>
-        <span className="text-xs text-gray-400 dark:text-white/30 ml-auto">First 256 bytes</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-white/80">
+          Header Hex Preview
+        </span>
+        <span className="text-xs text-gray-400 dark:text-white/30 ml-auto">
+          First 256 bytes
+        </span>
       </div>
       <div className="p-4 font-mono text-[10px] sm:text-xs leading-relaxed overflow-x-auto">
         <div className="flex gap-6 text-gray-400 dark:text-white/20 mb-2 uppercase tracking-widest text-[9px]">
@@ -229,10 +525,19 @@ function HexPreview({ buffer }) {
           <span>ASCII</span>
         </div>
         {lines.map((line) => (
-          <div key={line.offset} className="flex gap-6 hover:bg-black/5 dark:hover:bg-white/5 rounded px-1 py-0.5">
-            <span className="w-16 text-emerald-600 dark:text-emerald-500/70 shrink-0">{line.offset}</span>
-            <span className="text-blue-600 dark:text-blue-300/70 flex-1 whitespace-pre">{line.hex.padEnd(47)}</span>
-            <span className="text-amber-600 dark:text-amber-300/60 whitespace-pre">{line.ascii}</span>
+          <div
+            key={line.offset}
+            className="flex gap-6 hover:bg-black/5 dark:hover:bg-white/5 rounded px-1 py-0.5"
+          >
+            <span className="w-16 text-emerald-600 dark:text-emerald-500/70 shrink-0">
+              {line.offset}
+            </span>
+            <span className="text-blue-600 dark:text-blue-300/70 flex-1 whitespace-pre">
+              {line.hex.padEnd(47)}
+            </span>
+            <span className="text-amber-600 dark:text-amber-300/60 whitespace-pre">
+              {line.ascii}
+            </span>
           </div>
         ))}
       </div>
@@ -251,7 +556,7 @@ export default function MetadataEditor() {
   const [imagePreview, setImagePreview] = useState(null);
   const [activeTab, setActiveTab] = useState("general");
   const [copiedHash, setCopiedHash] = useState(false);
-  
+
   // Originals vs Edited state dynamically mapping to all key fields
   const [originalMeta, setOriginalMeta] = useState({});
   const [editedMeta, setEditedMeta] = useState({});
@@ -264,7 +569,7 @@ export default function MetadataEditor() {
   const [injectCustomId, setInjectCustomId] = useState("");
   const [injectCustomName, setInjectCustomName] = useState("");
   const [showInjectPanel, setShowInjectPanel] = useState(false);
-  
+
   const inputRef = useRef(null);
 
   const reset = () => {
@@ -284,13 +589,15 @@ export default function MetadataEditor() {
     setLoading(true);
     setFile(f);
     setActiveTab("general");
-    
+
     const buffer = await f.arrayBuffer();
     setHexBuffer(buffer);
-    
+
     try {
       const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
-      const hash = Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const hash = Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
       setShaHash(hash);
     } catch {}
 
@@ -314,38 +621,60 @@ export default function MetadataEditor() {
               if (exif[group]) {
                 for (const tagId of Object.keys(exif[group])) {
                   const spec = EXIF_SPEC[group]?.[tagId];
-                  const keyName = spec ? `${group}_${spec.name}` : `${group}_tag_${tagId}`;
+                  const keyName = spec
+                    ? `${group}_${spec.name}`
+                    : `${group}_tag_${tagId}`;
                   const rawValue = exif[group][tagId];
-                  
+
                   let displayValue = "";
                   if (spec) {
                     if (spec.type === "date") {
                       displayValue = exifDateTimeToHtml(rawValue);
                     } else if (spec.type === "gps_coords") {
-                      const refKey = group === "GPS" ? (tagId === "2" ? "1" : "3") : "";
+                      const refKey =
+                        group === "GPS" ? (tagId === "2" ? "1" : "3") : "";
                       const refVal = exif["GPS"]?.[refKey] || "";
                       displayValue = gpsToDecimal(rawValue, refVal) || "";
                     } else if (spec.type === "rational") {
-                      displayValue = Array.isArray(rawValue) ? (rawValue[0] / rawValue[1]).toString() : rawValue.toString();
+                      displayValue = Array.isArray(rawValue)
+                        ? (rawValue[0] / rawValue[1]).toString()
+                        : rawValue.toString();
                     } else if (spec.type === "rational_shutter") {
                       if (Array.isArray(rawValue)) {
-                        displayValue = rawValue[0] === 1 && rawValue[1] > 1 ? `1/${rawValue[1]}` : (rawValue[0] / rawValue[1]).toString();
+                        displayValue =
+                          rawValue[0] === 1 && rawValue[1] > 1
+                            ? `1/${rawValue[1]}`
+                            : (rawValue[0] / rawValue[1]).toString();
                       } else {
                         displayValue = rawValue.toString();
                       }
                     } else if (spec.type === "rational_array") {
-                      displayValue = Array.isArray(rawValue) ? rawValue.map(v => Array.isArray(v) ? (v[0]/v[1]).toFixed(4) : v).join(", ") : rawValue.toString();
+                      displayValue = Array.isArray(rawValue)
+                        ? rawValue
+                            .map((v) =>
+                              Array.isArray(v) ? (v[0] / v[1]).toFixed(4) : v,
+                            )
+                            .join(", ")
+                        : rawValue.toString();
                     } else if (spec.type === "number_array") {
-                      displayValue = Array.isArray(rawValue) ? rawValue.join(", ") : rawValue.toString();
+                      displayValue = Array.isArray(rawValue)
+                        ? rawValue.join(", ")
+                        : rawValue.toString();
                     } else if (spec.type === "string_comment") {
-                      displayValue = typeof rawValue === "string" && rawValue.startsWith("ASCII\0\0\0") ? rawValue.substring(8) : rawValue;
+                      displayValue =
+                        typeof rawValue === "string" &&
+                        rawValue.startsWith("ASCII\0\0\0")
+                          ? rawValue.substring(8)
+                          : rawValue;
                     } else {
                       displayValue = rawValue.toString();
                     }
                   } else {
-                    displayValue = Array.isArray(rawValue) ? rawValue.join(", ") : rawValue.toString();
+                    displayValue = Array.isArray(rawValue)
+                      ? rawValue.join(", ")
+                      : rawValue.toString();
                   }
-                  
+
                   initial[keyName] = displayValue;
                 }
               }
@@ -368,12 +697,14 @@ export default function MetadataEditor() {
         initial.pdfKeywords = pdfDoc.getKeywords() || "";
         initial.pdfCreator = pdfDoc.getCreator() || "";
         initial.pdfProducer = pdfDoc.getProducer() || "";
-        
+
         const cDate = pdfDoc.getCreationDate();
         const mDate = pdfDoc.getModificationDate();
-        
-        if (cDate && !isNaN(cDate)) initial.pdfCreationDate = cDate.toISOString().slice(0, 16);
-        if (mDate && !isNaN(mDate)) initial.pdfModDate = mDate.toISOString().slice(0, 16);
+
+        if (cDate && !isNaN(cDate))
+          initial.pdfCreationDate = cDate.toISOString().slice(0, 16);
+        if (mDate && !isNaN(mDate))
+          initial.pdfModDate = mDate.toISOString().slice(0, 16);
       } catch (err) {
         console.warn("Failed to load PDF properties", err);
       }
@@ -390,12 +721,15 @@ export default function MetadataEditor() {
     }
   }, []);
 
-  const onDrop = useCallback((e) => {
-    e.preventDefault();
-    setDragActive(false);
-    const f = e.dataTransfer.files[0];
-    if (f) processFile(f);
-  }, [processFile]);
+  const onDrop = useCallback(
+    (e) => {
+      e.preventDefault();
+      setDragActive(false);
+      const f = e.dataTransfer.files[0];
+      if (f) processFile(f);
+    },
+    [processFile],
+  );
 
   const updateField = (key, value) => {
     setEditedMeta((prev) => ({ ...prev, [key]: value }));
@@ -424,24 +758,30 @@ export default function MetadataEditor() {
         const reader = new FileReader();
         reader.onload = async (e) => {
           const originalDataUrl = e.target.result;
-          let exif = { "0th": {}, "Exif": {}, "GPS": {} };
+          let exif = { "0th": {}, Exif: {}, GPS: {} };
           try {
             exif = piexif.load(originalDataUrl);
           } catch {}
 
           // Build modified EXIF structure based on state keys
-          const newExif = { "0th": {}, "Exif": {}, "GPS": {} };
+          const newExif = { "0th": {}, Exif: {}, GPS: {} };
 
           for (const key of Object.keys(editedMeta)) {
-            if (key === "fileName" || key === "fileSize" || key === "mimeType" || key.startsWith("pdf")) continue;
-            
+            if (
+              key === "fileName" ||
+              key === "fileSize" ||
+              key === "mimeType" ||
+              key.startsWith("pdf")
+            )
+              continue;
+
             const parts = key.split("_");
             const group = parts[0]; // "0th", "Exif", "GPS"
             const nameOrTag = parts.slice(1).join("_");
-            
+
             let tagId = null;
             let spec = null;
-            
+
             if (EXIF_SPEC[group]) {
               for (const [tid, s] of Object.entries(EXIF_SPEC[group])) {
                 if (s.name === nameOrTag) {
@@ -451,18 +791,18 @@ export default function MetadataEditor() {
                 }
               }
             }
-            
+
             if (!tagId && nameOrTag.startsWith("tag_")) {
               tagId = parseInt(nameOrTag.substring(4));
             }
-            
+
             if (!tagId) continue;
-            
+
             const rawVal = editedMeta[key];
             if (rawVal === "" || rawVal === undefined || rawVal === null) {
               continue; // If cleared, we don't serialize it
             }
-            
+
             let writeVal = rawVal;
             if (spec) {
               if (spec.type === "date") {
@@ -482,12 +822,12 @@ export default function MetadataEditor() {
                   writeVal = [Math.round(fVal * 1000), 1000];
                 }
               } else if (spec.type === "rational_array") {
-                writeVal = rawVal.split(",").map(v => {
+                writeVal = rawVal.split(",").map((v) => {
                   const fVal = parseFloat(v.trim());
                   return [Math.round(fVal * 10000), 10000];
                 });
               } else if (spec.type === "number_array") {
-                writeVal = rawVal.split(",").map(v => parseInt(v.trim()));
+                writeVal = rawVal.split(",").map((v) => parseInt(v.trim()));
               } else if (spec.type === "string_comment") {
                 writeVal = "ASCII\0\0\0" + rawVal;
               } else if (spec.type === "number") {
@@ -498,27 +838,30 @@ export default function MetadataEditor() {
                 writeVal = parseInt(rawVal);
               }
             }
-            
+
             newExif[group][tagId] = writeVal;
           }
 
           // Inject coordinate direction refs automatically if coords are present
-          if (newExif["GPS"][2]) { // GPSLatitude
+          if (newExif["GPS"][2]) {
+            // GPSLatitude
             const lat = parseFloat(editedMeta["GPS_GPSLatitude"]);
             newExif["GPS"][1] = lat >= 0 ? "N" : "S";
           }
-          if (newExif["GPS"][4]) { // GPSLongitude
+          if (newExif["GPS"][4]) {
+            // GPSLongitude
             const lon = parseFloat(editedMeta["GPS_GPSLongitude"]);
             newExif["GPS"][3] = lon >= 0 ? "E" : "W";
           }
-          if (newExif["GPS"][6]) { // GPSAltitude
+          if (newExif["GPS"][6]) {
+            // GPSAltitude
             const alt = parseFloat(editedMeta["GPS_GPSAltitude"]);
             newExif["GPS"][5] = alt >= 0 ? 0 : 1;
           }
 
           const exifBytes = piexif.dump(newExif);
           const modifiedDataUrl = piexif.insert(exifBytes, originalDataUrl);
-          
+
           const response = await fetch(modifiedDataUrl);
           const blob = await response.blob();
           triggerDownload(blob, editedMeta.fileName || file.name);
@@ -528,25 +871,31 @@ export default function MetadataEditor() {
       } else if (fileType === "application/pdf") {
         const buffer = await file.arrayBuffer();
         const pdfDoc = await PDFDocument.load(buffer);
-        
+
         pdfDoc.setTitle(editedMeta.pdfTitle || "");
         pdfDoc.setAuthor(editedMeta.pdfAuthor || "");
         pdfDoc.setSubject(editedMeta.pdfSubject || "");
-        
+
         const kw = editedMeta.pdfKeywords || "";
-        const kwArray = typeof kw === "string" 
-          ? kw.split(",").map(k => k.trim()).filter(Boolean) 
-          : Array.isArray(kw) 
-            ? kw 
-            : [];
+        const kwArray =
+          typeof kw === "string"
+            ? kw
+                .split(",")
+                .map((k) => k.trim())
+                .filter(Boolean)
+            : Array.isArray(kw)
+              ? kw
+              : [];
         pdfDoc.setKeywords(kwArray);
-        
+
         pdfDoc.setCreator(editedMeta.pdfCreator || "ToolsTrek Metadata Editor");
         pdfDoc.setProducer(editedMeta.pdfProducer || "pdf-lib Client");
-        
-        if (editedMeta.pdfCreationDate) pdfDoc.setCreationDate(new Date(editedMeta.pdfCreationDate));
-        if (editedMeta.pdfModDate) pdfDoc.setModificationDate(new Date(editedMeta.pdfModDate));
-        
+
+        if (editedMeta.pdfCreationDate)
+          pdfDoc.setCreationDate(new Date(editedMeta.pdfCreationDate));
+        if (editedMeta.pdfModDate)
+          pdfDoc.setModificationDate(new Date(editedMeta.pdfModDate));
+
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: "application/pdf" });
         triggerDownload(blob, editedMeta.fileName || file.name);
@@ -654,7 +1003,9 @@ export default function MetadataEditor() {
     if (key === "fileName") {
       return (
         <div key={key} className="mb-4">
-          <label className="block text-xs font-bold text-gray-500 dark:text-white/45 mb-1.5 uppercase">File Name</label>
+          <label className="block text-xs font-bold text-gray-500 dark:text-white/45 mb-1.5 uppercase">
+            File Name
+          </label>
           <input
             type="text"
             value={editedMeta[key] || ""}
@@ -679,14 +1030,21 @@ export default function MetadataEditor() {
       }
     }
 
-    const label = spec ? spec.label : `Custom Tag [ID: ${nameOrTag.replace("tag_", "")}]`;
+    const label = spec
+      ? spec.label
+      : `Custom Tag [ID: ${nameOrTag.replace("tag_", "")}]`;
     const type = spec ? spec.type : "string";
     const val = editedMeta[key] || "";
 
     return (
-      <div key={key} className="p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-black/5 dark:bg-white/2 hover:border-violet-500/20 transition-all duration-150 flex flex-col gap-2 relative group/field">
+      <div
+        key={key}
+        className="p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-black/5 dark:bg-white/2 hover:border-violet-500/20 transition-all duration-150 flex flex-col gap-2 relative group/field"
+      >
         <div className="flex justify-between items-center">
-          <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-white/35 font-mono tracking-wider">{label}</span>
+          <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-white/35 font-mono tracking-wider">
+            {label}
+          </span>
           <button
             type="button"
             onClick={() => deleteField(key)}
@@ -717,13 +1075,17 @@ export default function MetadataEditor() {
             onChange={(e) => updateField(key, e.target.value)}
             className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 dark:text-white transition-all duration-200"
           />
-        ) : type === "rational" || type === "rational_shutter" || type === "number" ? (
+        ) : type === "rational" ||
+          type === "rational_shutter" ||
+          type === "number" ? (
           <input
             type="text"
             value={val}
             onChange={(e) => updateField(key, e.target.value)}
             className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 dark:text-white transition-all duration-200 font-mono"
-            placeholder={type === "rational_shutter" ? "1/125 or 0.5" : "Number"}
+            placeholder={
+              type === "rational_shutter" ? "1/125 or 0.5" : "Number"
+            }
           />
         ) : (
           <input
@@ -742,24 +1104,6 @@ export default function MetadataEditor() {
     <div className="min-h-screen relative pb-16">
       {/* Background Radial Glow */}
       <div className="absolute top-[-10%] left-[5%] right-[5%] h-[400px] bg-gradient-to-br from-violet-600/10 via-fuchsia-600/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
-
-      {/* Header Info */}
-      <div className="relative text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-100 dark:bg-violet-500/10 border border-violet-300 dark:border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold mb-4 tracking-widest uppercase">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          100% Client-Side Privacy Shield
-        </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-3 leading-tight tracking-tight">
-          <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 dark:from-violet-400 dark:via-fuchsia-400 dark:to-cyan-400 bg-clip-text text-transparent">
-            File Metadata
-          </span>{" "}
-          Editor
-        </h1>
-        <p className="text-gray-500 dark:text-white/50 text-base max-w-xl mx-auto">
-          Securely spoof camera settings, modify dates, inject GPS coordinates, or completely strip hidden parameters from your images and documents instantly.
-        </p>
-      </div>
-
       {/* Drop Zone */}
       {!file && (
         <div
@@ -769,28 +1113,51 @@ export default function MetadataEditor() {
           onDrop={onDrop}
           onClick={() => inputRef.current?.click()}
           className={`relative rounded-3xl border-2 border-dashed cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-5 py-24 px-8 text-center group overflow-hidden
-            ${dragActive
-              ? "border-violet-400 bg-violet-50 dark:bg-violet-500/10 scale-[1.01] shadow-2xl shadow-violet-500/5"
-              : "border-gray-300 dark:border-white/10 bg-gray-50 dark:bg-white/5 hover:border-violet-500/60 hover:bg-violet-50/50 dark:hover:bg-white/[0.07] hover:shadow-xl hover:shadow-violet-500/2"
+            ${
+              dragActive
+                ? "border-violet-400 bg-violet-50 dark:bg-violet-500/10 scale-[1.01] shadow-2xl shadow-violet-500/5"
+                : "border-gray-300 dark:border-white/10 bg-gray-50 dark:bg-white/5 hover:border-violet-500/60 hover:bg-violet-50/50 dark:hover:bg-white/[0.07] hover:shadow-xl hover:shadow-violet-500/2"
             }`}
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/0 via-fuchsia-500/0 to-cyan-500/0 group-hover:from-violet-500/5 group-hover:via-fuchsia-500/2 group-hover:to-cyan-500/5 transition-all duration-500 pointer-events-none" />
 
-          <div className={`w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-300 ${dragActive ? "bg-violet-100 dark:bg-violet-500/20 scale-110" : "bg-gray-100 dark:bg-white/10 group-hover:bg-violet-500/10 group-hover:scale-105"}`}>
-            <Upload className={`w-9 h-9 transition-colors duration-300 ${dragActive ? "text-violet-500" : "text-gray-400 dark:text-white/50 group-hover:text-violet-500"}`} />
+          <div
+            className={`w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-300 ${dragActive ? "bg-violet-100 dark:bg-violet-500/20 scale-110" : "bg-gray-100 dark:bg-white/10 group-hover:bg-violet-500/10 group-hover:scale-105"}`}
+          >
+            <Upload
+              className={`w-9 h-9 transition-colors duration-300 ${dragActive ? "text-violet-500" : "text-gray-400 dark:text-white/50 group-hover:text-violet-500"}`}
+            />
           </div>
           <div>
-            <p className="text-gray-800 dark:text-white font-bold text-xl">Upload your file to edit</p>
-            <p className="text-gray-400 dark:text-white/40 text-sm mt-1 max-w-sm mx-auto">Click to browse or drop JPEGs, PNGs, and PDFs. Edited files download immediately.</p>
+            <p className="text-gray-800 dark:text-white font-bold text-xl">
+              Upload your file to edit
+            </p>
+            <p className="text-gray-400 dark:text-white/40 text-sm mt-1 max-w-sm mx-auto">
+              Click to browse or drop JPEGs, PNGs, and PDFs. Edited files
+              download immediately.
+            </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2 mt-2">
             {["JPEG", "PNG", "PDF", "WEBP"].map((t) => (
-              <span key={t} className="px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/40 text-xs font-mono font-semibold">
+              <span
+                key={t}
+                className="px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/40 text-xs font-mono font-semibold"
+              >
                 .{t.toLowerCase()}
               </span>
             ))}
           </div>
-          <input ref={inputRef} type="file" className="hidden" onChange={(e) => { const f = e.target.files[0]; if (f) processFile(f); }} id="metadata-editor-file-input" accept=".jpg,.jpeg,.png,.pdf" />
+          <input
+            ref={inputRef}
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files[0];
+              if (f) processFile(f);
+            }}
+            id="metadata-editor-file-input"
+            accept=".jpg,.jpeg,.png,.pdf"
+          />
         </div>
       )}
 
@@ -802,14 +1169,15 @@ export default function MetadataEditor() {
             <div className="absolute inset-2 rounded-full border-4 border-violet-600 border-t-transparent animate-spin" />
             <Compass className="absolute inset-0 m-auto w-7 h-7 text-violet-500 animate-pulse" />
           </div>
-          <p className="text-gray-500 dark:text-white/50 text-sm tracking-wide">Processing metadata structures...</p>
+          <p className="text-gray-500 dark:text-white/50 text-sm tracking-wide">
+            Processing metadata structures...
+          </p>
         </div>
       )}
 
       {/* Loaded Content and Forms */}
       {!loading && file && (
         <div className="space-y-6 animate-fadeIn">
-          
           {/* File Action Topbar */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl border border-gray-200 dark:border-white/15 bg-white/50 dark:bg-[#12121e]/50 backdrop-blur-md">
             <div className="flex items-center gap-3">
@@ -817,7 +1185,10 @@ export default function MetadataEditor() {
                 <FileEdit className="w-6 h-6 text-white" />
               </div>
               <div className="min-w-0">
-                <p className="font-bold text-gray-900 dark:text-white text-base truncate max-w-[280px]" title={file.name}>
+                <p
+                  className="font-bold text-gray-900 dark:text-white text-base truncate max-w-[280px]"
+                  title={file.name}
+                >
                   {file.name}
                 </p>
                 <p className="text-gray-400 dark:text-white/40 text-xs">
@@ -847,29 +1218,37 @@ export default function MetadataEditor() {
 
           {/* Main Dual-Column Panel */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
             {/* Left Column: Previews & Info */}
             <div className="lg:col-span-5 space-y-6">
-              
               {/* File Preview */}
               <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white/20 dark:bg-white/5 overflow-hidden">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-black/10">
                   <ImageIcon className="w-4 h-4 text-violet-500" />
-                  <span className="text-sm font-bold text-gray-700 dark:text-white/80">File Preview</span>
+                  <span className="text-sm font-bold text-gray-700 dark:text-white/80">
+                    File Preview
+                  </span>
                 </div>
                 <div className="p-6 flex justify-center items-center bg-gray-50/30 dark:bg-[#06060c]/30 min-h-[220px]">
                   {imagePreview ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={imagePreview} alt="Preview" className="max-h-64 rounded-xl object-contain shadow-md" />
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
+                      className="max-h-64 rounded-xl object-contain shadow-md"
+                    />
                   ) : fileType === "application/pdf" ? (
                     <div className="flex flex-col items-center gap-3">
                       <FileText className="w-20 h-20 text-red-500/80 animate-bounce" />
-                      <span className="text-sm text-gray-500 dark:text-white/40 font-semibold font-mono">Portable Document Format</span>
+                      <span className="text-sm text-gray-500 dark:text-white/40 font-semibold font-mono">
+                        Portable Document Format
+                      </span>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-3">
                       <FileCode className="w-16 h-16 text-cyan-500" />
-                      <span className="text-sm text-gray-500 dark:text-white/40 font-mono">Unrecognized Binary</span>
+                      <span className="text-sm text-gray-500 dark:text-white/40 font-mono">
+                        Unrecognized Binary
+                      </span>
                     </div>
                   )}
                 </div>
@@ -881,7 +1260,9 @@ export default function MetadataEditor() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Hash className="w-4 h-4 text-cyan-500" />
-                      <span className="text-sm font-bold text-gray-800 dark:text-white/95">Integrity & Checksum</span>
+                      <span className="text-sm font-bold text-gray-800 dark:text-white/95">
+                        Integrity & Checksum
+                      </span>
                     </div>
                     <button
                       onClick={() => {
@@ -891,13 +1272,21 @@ export default function MetadataEditor() {
                       }}
                       className="text-xs text-violet-600 dark:text-violet-400 font-semibold hover:underline flex items-center gap-1"
                     >
-                      {copiedHash ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedHash ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
                       {copiedHash ? "Copied" : "Copy SHA"}
                     </button>
                   </div>
                   <div className="bg-black/5 dark:bg-black/25 px-3 py-2 rounded-xl border border-black/5 dark:border-white/5">
-                    <p className="text-[10px] font-mono text-gray-400 dark:text-white/30 uppercase tracking-wider mb-0.5">SHA-256 Checksum</p>
-                    <p className="text-xs font-mono text-gray-700 dark:text-white/70 break-all">{shaHash}</p>
+                    <p className="text-[10px] font-mono text-gray-400 dark:text-white/30 uppercase tracking-wider mb-0.5">
+                      SHA-256 Checksum
+                    </p>
+                    <p className="text-xs font-mono text-gray-700 dark:text-white/70 break-all">
+                      {shaHash}
+                    </p>
                   </div>
                 </div>
               )}
@@ -908,10 +1297,8 @@ export default function MetadataEditor() {
 
             {/* Right Column: Editing Form */}
             <div className="lg:col-span-7 space-y-6">
-              
               {/* Form Card Container */}
               <div className="rounded-3xl border border-gray-200 dark:border-white/15 bg-white/60 dark:bg-[#12121e]/75 backdrop-blur-xl shadow-xl overflow-hidden">
-                
                 {/* Tabs bar */}
                 <div className="flex border-b border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-[#0c0c14]/40 p-2 gap-1 overflow-x-auto">
                   <button
@@ -923,7 +1310,9 @@ export default function MetadataEditor() {
                     }`}
                   >
                     <FileText className="w-4 h-4" />
-                    {fileType === "application/pdf" ? "Document Info" : "General Info (IFD0)"}
+                    {fileType === "application/pdf"
+                      ? "Document Info"
+                      : "General Info (IFD0)"}
                   </button>
 
                   {fileType === "image/jpeg" && (
@@ -956,7 +1345,6 @@ export default function MetadataEditor() {
 
                 {/* Tab Contents */}
                 <div className="p-6 space-y-6">
-                  
                   {/* General / PDF tab */}
                   {activeTab === "general" && (
                     <div className="space-y-4">
@@ -965,15 +1353,33 @@ export default function MetadataEditor() {
 
                       {fileType === "application/pdf" ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          {["pdfTitle", "pdfAuthor", "pdfSubject", "pdfKeywords", "pdfCreator", "pdfProducer", "pdfCreationDate", "pdfModDate"].map((field) => (
+                          {[
+                            "pdfTitle",
+                            "pdfAuthor",
+                            "pdfSubject",
+                            "pdfKeywords",
+                            "pdfCreator",
+                            "pdfProducer",
+                            "pdfCreationDate",
+                            "pdfModDate",
+                          ].map((field) => (
                             <div key={field} className="flex flex-col gap-1.5">
                               <label className="text-xs font-bold text-gray-500 dark:text-white/45 uppercase">
-                                {field.substring(3).replace(/([A-Z])/g, " $1").trim()}
+                                {field
+                                  .substring(3)
+                                  .replace(/([A-Z])/g, " $1")
+                                  .trim()}
                               </label>
                               <input
-                                type={field.endsWith("Date") ? "datetime-local" : "text"}
+                                type={
+                                  field.endsWith("Date")
+                                    ? "datetime-local"
+                                    : "text"
+                                }
                                 value={editedMeta[field] || ""}
-                                onChange={(e) => updateField(field, e.target.value)}
+                                onChange={(e) =>
+                                  updateField(field, e.target.value)
+                                }
                                 className="w-full bg-black/5 dark:bg-[#0c0c14] border border-gray-300 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 dark:text-white transition-all duration-200"
                                 placeholder={`Edit ${field.substring(3)}`}
                               />
@@ -1007,7 +1413,9 @@ export default function MetadataEditor() {
                     <div className="space-y-6 animate-fadeIn">
                       {/* Presets Grid */}
                       <div>
-                        <span className="block text-xs font-bold text-gray-500 dark:text-white/45 mb-3 uppercase">Quick Location Targets</span>
+                        <span className="block text-xs font-bold text-gray-500 dark:text-white/45 mb-3 uppercase">
+                          Quick Location Targets
+                        </span>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                           {GPS_PRESETS.map((p) => (
                             <button
@@ -1016,8 +1424,12 @@ export default function MetadataEditor() {
                               onClick={() => applyGPSPreset(p)}
                               className="px-3 py-2 rounded-xl text-left border border-gray-300 dark:border-white/10 hover:border-violet-500 hover:bg-violet-500/5 transition-all text-xs font-medium text-gray-700 dark:text-white/80 cursor-pointer"
                             >
-                              <div className="font-semibold text-gray-900 dark:text-white">{p.name.split(",")[0]}</div>
-                              <div className="text-[10px] text-gray-400 dark:text-white/30 truncate">{p.lat}, {p.lon}</div>
+                              <div className="font-semibold text-gray-900 dark:text-white">
+                                {p.name.split(",")[0]}
+                              </div>
+                              <div className="text-[10px] text-gray-400 dark:text-white/30 truncate">
+                                {p.lat}, {p.lon}
+                              </div>
                             </button>
                           ))}
                         </div>
@@ -1025,17 +1437,33 @@ export default function MetadataEditor() {
 
                       {/* GPS Fields (Dynamic input mapper) */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {["GPS_GPSLatitude", "GPS_GPSLongitude", "GPS_GPSAltitude"].map((field) => {
+                        {[
+                          "GPS_GPSLatitude",
+                          "GPS_GPSLongitude",
+                          "GPS_GPSAltitude",
+                        ].map((field) => {
                           const val = editedMeta[field] || "";
-                          const label = field === "GPS_GPSLatitude" ? "Latitude" : field === "GPS_GPSLongitude" ? "Longitude" : "Altitude (meters)";
+                          const label =
+                            field === "GPS_GPSLatitude"
+                              ? "Latitude"
+                              : field === "GPS_GPSLongitude"
+                                ? "Longitude"
+                                : "Altitude (meters)";
                           return (
-                            <div key={field} className="flex flex-col gap-1.5 p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-black/5 dark:bg-white/2">
-                              <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-white/35 font-mono">{label}</span>
+                            <div
+                              key={field}
+                              className="flex flex-col gap-1.5 p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-black/5 dark:bg-white/2"
+                            >
+                              <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-white/35 font-mono">
+                                {label}
+                              </span>
                               <input
                                 type="number"
                                 step="any"
                                 value={val}
-                                onChange={(e) => updateField(field, e.target.value)}
+                                onChange={(e) =>
+                                  updateField(field, e.target.value)
+                                }
                                 className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 dark:text-white transition-all duration-200 font-mono"
                                 placeholder={`Enter ${label.toLowerCase()}`}
                               />
@@ -1047,35 +1475,49 @@ export default function MetadataEditor() {
                       {/* Render other custom/lesser-used GPS tags */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-dashed border-gray-300 dark:border-white/10 pt-4">
                         {Object.keys(editedMeta)
-                          .filter((k) => k.startsWith("GPS_") && k !== "GPS_GPSLatitude" && k !== "GPS_GPSLongitude" && k !== "GPS_GPSAltitude" && k !== "GPS_GPSLatitudeRef" && k !== "GPS_GPSLongitudeRef" && k !== "GPS_GPSAltitudeRef")
+                          .filter(
+                            (k) =>
+                              k.startsWith("GPS_") &&
+                              k !== "GPS_GPSLatitude" &&
+                              k !== "GPS_GPSLongitude" &&
+                              k !== "GPS_GPSAltitude" &&
+                              k !== "GPS_GPSLatitudeRef" &&
+                              k !== "GPS_GPSLongitudeRef" &&
+                              k !== "GPS_GPSAltitudeRef",
+                          )
                           .map((k) => renderDynamicInput(k))}
                       </div>
 
                       {/* Compass status badge */}
-                      {editedMeta.GPS_GPSLatitude && editedMeta.GPS_GPSLongitude && (
-                        <div className="flex items-center gap-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400">
-                          <Compass className="w-8 h-8 animate-spin-slow shrink-0" />
-                          <div>
-                            <p className="text-xs font-bold uppercase tracking-wider">Target Geotag Active</p>
-                            <p className="text-xs font-mono">{editedMeta.GPS_GPSLatitude}, {editedMeta.GPS_GPSLongitude}</p>
+                      {editedMeta.GPS_GPSLatitude &&
+                        editedMeta.GPS_GPSLongitude && (
+                          <div className="flex items-center gap-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400">
+                            <Compass className="w-8 h-8 animate-spin-slow shrink-0" />
+                            <div>
+                              <p className="text-xs font-bold uppercase tracking-wider">
+                                Target Geotag Active
+                              </p>
+                              <p className="text-xs font-mono">
+                                {editedMeta.GPS_GPSLatitude},{" "}
+                                {editedMeta.GPS_GPSLongitude}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                deleteField("GPS_GPSLatitude");
+                                deleteField("GPS_GPSLongitude");
+                                deleteField("GPS_GPSAltitude");
+                              }}
+                              className="ml-auto p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-gray-500 hover:text-gray-900 cursor-pointer"
+                              title="Clear GPS tag"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              deleteField("GPS_GPSLatitude");
-                              deleteField("GPS_GPSLongitude");
-                              deleteField("GPS_GPSAltitude");
-                            }}
-                            className="ml-auto p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-gray-500 hover:text-gray-900 cursor-pointer"
-                            title="Clear GPS tag"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-                      )}
+                        )}
                     </div>
                   )}
-
                 </div>
 
                 {/* Add new field Injection panel */}
@@ -1084,7 +1526,9 @@ export default function MetadataEditor() {
                     {showInjectPanel ? (
                       <div className="p-4 rounded-2xl border border-violet-500/30 bg-violet-500/5 space-y-4">
                         <div className="flex justify-between items-center border-b border-violet-500/10 pb-2">
-                          <span className="text-xs font-bold text-gray-800 dark:text-violet-300 uppercase tracking-wide">Inject Metadata Tag</span>
+                          <span className="text-xs font-bold text-gray-800 dark:text-violet-300 uppercase tracking-wide">
+                            Inject Metadata Tag
+                          </span>
                           <button
                             type="button"
                             onClick={() => setShowInjectPanel(false)}
@@ -1095,7 +1539,9 @@ export default function MetadataEditor() {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">Tag Group Namespace</label>
+                            <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">
+                              Tag Group Namespace
+                            </label>
                             <select
                               value={injectGroup}
                               onChange={(e) => {
@@ -1104,27 +1550,45 @@ export default function MetadataEditor() {
                               }}
                               className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-violet-500 dark:text-white"
                             >
-                              <option value="0th">0th IFD (General File Tags)</option>
-                              <option value="Exif">Exif IFD (Camera & Capture Settings)</option>
-                              <option value="GPS">GPS IFD (Geotag Details)</option>
+                              <option value="0th">
+                                0th IFD (General File Tags)
+                              </option>
+                              <option value="Exif">
+                                Exif IFD (Camera & Capture Settings)
+                              </option>
+                              <option value="GPS">
+                                GPS IFD (Geotag Details)
+                              </option>
                             </select>
                           </div>
                           <div>
-                            <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">Standard Field Selection</label>
+                            <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">
+                              Standard Field Selection
+                            </label>
                             <select
                               value={selectedTagToInject}
-                              onChange={(e) => setSelectedTagToInject(e.target.value)}
+                              onChange={(e) =>
+                                setSelectedTagToInject(e.target.value)
+                              }
                               className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-violet-500 dark:text-white"
                             >
-                              <option value="">-- Choose standard field --</option>
-                              {EXIF_SPEC[injectGroup] && Object.entries(EXIF_SPEC[injectGroup])
-                                .filter(([, s]) => !editedMeta[`${injectGroup}_${s.name}`])
-                                .map(([id, s]) => (
-                                  <option key={id} value={id}>
-                                    {s.label} ({s.name})
-                                  </option>
-                                ))}
-                              <option value="custom">-- Custom tag by numeric ID --</option>
+                              <option value="">
+                                -- Choose standard field --
+                              </option>
+                              {EXIF_SPEC[injectGroup] &&
+                                Object.entries(EXIF_SPEC[injectGroup])
+                                  .filter(
+                                    ([, s]) =>
+                                      !editedMeta[`${injectGroup}_${s.name}`],
+                                  )
+                                  .map(([id, s]) => (
+                                    <option key={id} value={id}>
+                                      {s.label} ({s.name})
+                                    </option>
+                                  ))}
+                              <option value="custom">
+                                -- Custom tag by numeric ID --
+                              </option>
                             </select>
                           </div>
                         </div>
@@ -1132,21 +1596,29 @@ export default function MetadataEditor() {
                         {selectedTagToInject === "custom" && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-dashed border-violet-500/10 pt-3">
                             <div>
-                              <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">Custom Numeric Tag ID</label>
+                              <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">
+                                Custom Numeric Tag ID
+                              </label>
                               <input
                                 type="number"
                                 value={injectCustomId}
-                                onChange={(e) => setInjectCustomId(e.target.value)}
+                                onChange={(e) =>
+                                  setInjectCustomId(e.target.value)
+                                }
                                 className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-violet-500 dark:text-white"
                                 placeholder="e.g. 270"
                               />
                             </div>
                             <div>
-                              <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">Custom Label Name</label>
+                              <label className="block text-[10px] font-bold text-gray-400 dark:text-white/40 uppercase mb-1">
+                                Custom Label Name
+                              </label>
                               <input
                                 type="text"
                                 value={injectCustomName}
-                                onChange={(e) => setInjectCustomName(e.target.value)}
+                                onChange={(e) =>
+                                  setInjectCustomName(e.target.value)
+                                }
                                 className="w-full bg-white dark:bg-[#0c0c14] border border-gray-300 dark:border-white/15 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-violet-500 dark:text-white"
                                 placeholder="e.g. VendorSerial"
                               />
@@ -1198,7 +1670,6 @@ export default function MetadataEditor() {
                     Apply & Download
                   </button>
                 </div>
-
               </div>
 
               {/* Comparative Diff Section */}
@@ -1206,15 +1677,28 @@ export default function MetadataEditor() {
                 <div className="rounded-3xl border border-amber-500/30 bg-amber-500/5 p-6 space-y-4 animate-slideDown">
                   <div className="flex items-center gap-2 border-b border-amber-500/20 pb-3">
                     <Sliders className="w-4.5 h-4.5 text-amber-500" />
-                    <span className="text-sm font-bold text-gray-800 dark:text-amber-200">Comparative Meta Diff</span>
-                    <span className="text-xs text-amber-500/60 ml-auto font-mono">Original vs Modified</span>
+                    <span className="text-sm font-bold text-gray-800 dark:text-amber-200">
+                      Comparative Meta Diff
+                    </span>
+                    <span className="text-xs text-amber-500/60 ml-auto font-mono">
+                      Original vs Modified
+                    </span>
                   </div>
-                  
+
                   <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                     {Object.keys(editedMeta).map((key) => (
                       <DiffRow
                         key={key}
-                        label={key.includes("_") ? key.split("_").slice(1).join(" ").replace(/([A-Z])/g, " $1").trim() : key}
+                        label={
+                          key.includes("_")
+                            ? key
+                                .split("_")
+                                .slice(1)
+                                .join(" ")
+                                .replace(/([A-Z])/g, " $1")
+                                .trim()
+                            : key
+                        }
                         original={originalMeta[key]}
                         modified={editedMeta[key]}
                       />
@@ -1222,11 +1706,8 @@ export default function MetadataEditor() {
                   </div>
                 </div>
               )}
-
             </div>
-
           </div>
-
         </div>
       )}
 

@@ -458,23 +458,8 @@ export default function FaviconGenerator() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      {/* ── Page Header ── */}
-      <div className="px-4  pb-6 text-center">
-        <div className="inline-flex items-center gap-2 bg-[#7c00fe]/10 text-[#7c00fe] dark:bg-[#7c00fe]/20 dark:text-purple-300 rounded-full px-4 py-1.5 text-sm font-semibold mb-4">
-          <Sparkles className="w-4 h-4" />
-          Favicon Generator
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
-          Advanced Favicon Generator
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto text-base">
-          Upload an image or craft a text icon, fine-tune shape and style, then
-          download a complete favicon pack — all in your browser.
-        </p>
-      </div>
-
       {/* ── Two-column layout ── */}
-      <div className="px-4 pb-12 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6">
+      <div className="pb-12 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6">
         {/* ═══ LEFT: Input + Config ═══ */}
         <div className="flex flex-col gap-5">
           {/* Tabs */}

@@ -1182,22 +1182,8 @@ export default function FancyTextGenerator() {
   }, [searchQuery, STYLES]);
 
   return (
-    <ToolPageShell widthClassName="max-w-7xl px-4 pt-26 pb-10">
+    <ToolPageShell widthClassName="max-w-7xl pt-26 pb-10">
       <div className="dark:text-slate-100 font-sans">
-        {/* Header Section */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center p-2 bg-brandColor/10 text-brandColor rounded-full mb-3">
-            <Sparkles className="w-6 h-6 animate-pulse" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-3 dark:from-slate-200 dark:to-slate-400">
-            Fancy Text Generator
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mx-auto dark:text-slate-400">
-            Transform plain text into cool Unicode styles, cursive fonts, gothic
-            calligraphy, and glitch styles for profiles and social posts.
-          </p>
-        </div>
-
         {/* Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
           {/* Left Column - Input and Options (5 Columns) */}
@@ -1533,7 +1519,10 @@ export default function FancyTextGenerator() {
                             {style.category}
                           </span>
                         </div>
-                        <p suppressHydrationWarning className="text-[15px] font-mono leading-relaxed break-all font-medium text-slate-800 dark:text-slate-100">
+                        <p
+                          suppressHydrationWarning
+                          className="text-[15px] font-mono leading-relaxed break-all font-medium text-slate-800 dark:text-slate-100"
+                        >
                           {outputVal}
                         </p>
                       </div>

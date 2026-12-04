@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -60,7 +66,11 @@ import {
   resumePlainText,
 } from "./resumeData";
 
-const TOOL_META = { title: "Resume / CV Builder", link: "/tools/resume-builder", icon: "IdCard" };
+const TOOL_META = {
+  title: "Resume / CV Builder",
+  link: "/tools/resume-builder",
+  icon: "IdCard",
+};
 
 const SECTION_ICONS = {
   summary: Sparkles,
@@ -81,19 +91,35 @@ const REPEATABLE_CONFIG = {
   experience: {
     addLabel: "Add experience",
     fields: [
-      { key: "role", label: "Job title", col: 2, placeholder: "Senior Product Designer" },
+      {
+        key: "role",
+        label: "Job title",
+        col: 2,
+        placeholder: "Senior Product Designer",
+      },
       { key: "company", label: "Company", placeholder: "Northstar Analytics" },
       { key: "location", label: "Location", placeholder: "San Francisco, CA" },
       { key: "start", label: "Start", placeholder: "Jan 2021" },
       { key: "end", label: "End", placeholder: "Present" },
-      { key: "bullets", label: "Achievements (one per line)", type: "textarea", col: 2, rows: 4 },
+      {
+        key: "bullets",
+        label: "Achievements (one per line)",
+        type: "textarea",
+        col: 2,
+        rows: 4,
+      },
     ],
     summary: (item) => item.role || item.company || "Untitled role",
   },
   education: {
     addLabel: "Add education",
     fields: [
-      { key: "degree", label: "Degree", col: 2, placeholder: "BSc Computer Science" },
+      {
+        key: "degree",
+        label: "Degree",
+        col: 2,
+        placeholder: "BSc Computer Science",
+      },
       { key: "school", label: "School", placeholder: "University of Example" },
       { key: "location", label: "Location", placeholder: "Boston, MA" },
       { key: "start", label: "Start", placeholder: "2016" },
@@ -106,23 +132,43 @@ const REPEATABLE_CONFIG = {
     addLabel: "Add skill group",
     fields: [
       { key: "category", label: "Category", placeholder: "Design" },
-      { key: "items", label: "Skills (comma separated)", col: 2, placeholder: "Figma, Prototyping, Design systems" },
+      {
+        key: "items",
+        label: "Skills (comma separated)",
+        col: 2,
+        placeholder: "Figma, Prototyping, Design systems",
+      },
     ],
     summary: (item) => item.category || item.items || "Untitled skill group",
   },
   projects: {
     addLabel: "Add project",
     fields: [
-      { key: "name", label: "Project name", placeholder: "Atlas Design System" },
+      {
+        key: "name",
+        label: "Project name",
+        placeholder: "Atlas Design System",
+      },
       { key: "link", label: "Link", placeholder: "github.com/you/project" },
-      { key: "description", label: "Description", type: "textarea", col: 2, rows: 3 },
+      {
+        key: "description",
+        label: "Description",
+        type: "textarea",
+        col: 2,
+        rows: 3,
+      },
     ],
     summary: (item) => item.name || "Untitled project",
   },
   certifications: {
     addLabel: "Add certification",
     fields: [
-      { key: "name", label: "Certification", col: 2, placeholder: "Certified Professional" },
+      {
+        key: "name",
+        label: "Certification",
+        col: 2,
+        placeholder: "Certified Professional",
+      },
       { key: "issuer", label: "Issuer", placeholder: "IAAP" },
       { key: "date", label: "Date", placeholder: "2023" },
     ],
@@ -132,14 +178,23 @@ const REPEATABLE_CONFIG = {
     addLabel: "Add language",
     fields: [
       { key: "name", label: "Language", placeholder: "Spanish" },
-      { key: "level", label: "Proficiency", placeholder: "Professional working proficiency" },
+      {
+        key: "level",
+        label: "Proficiency",
+        placeholder: "Professional working proficiency",
+      },
     ],
     summary: (item) => item.name || "Untitled language",
   },
   awards: {
     addLabel: "Add award",
     fields: [
-      { key: "title", label: "Award", col: 2, placeholder: "Best Enterprise Product" },
+      {
+        key: "title",
+        label: "Award",
+        col: 2,
+        placeholder: "Best Enterprise Product",
+      },
       { key: "issuer", label: "Issuer", placeholder: "Design Awards" },
       { key: "date", label: "Date", placeholder: "2023" },
     ],
@@ -149,10 +204,20 @@ const REPEATABLE_CONFIG = {
     addLabel: "Add volunteer role",
     fields: [
       { key: "role", label: "Role", col: 2, placeholder: "Mentor" },
-      { key: "organization", label: "Organisation", placeholder: "Design Access Collective" },
+      {
+        key: "organization",
+        label: "Organisation",
+        placeholder: "Design Access Collective",
+      },
       { key: "start", label: "Start", placeholder: "2022" },
       { key: "end", label: "End", placeholder: "Present" },
-      { key: "description", label: "Description", type: "textarea", col: 2, rows: 3 },
+      {
+        key: "description",
+        label: "Description",
+        type: "textarea",
+        col: 2,
+        rows: 3,
+      },
     ],
     summary: (item) => item.role || item.organization || "Untitled role",
   },
@@ -162,7 +227,12 @@ const REPEATABLE_CONFIG = {
       { key: "name", label: "Name", placeholder: "Jordan Lee" },
       { key: "role", label: "Role", placeholder: "VP Product" },
       { key: "company", label: "Company", placeholder: "Northstar Analytics" },
-      { key: "contact", label: "Contact", col: 2, placeholder: "jordan.lee@example.com" },
+      {
+        key: "contact",
+        label: "Contact",
+        col: 2,
+        placeholder: "jordan.lee@example.com",
+      },
     ],
     summary: (item) => item.name || "Untitled reference",
   },
@@ -176,7 +246,9 @@ const REPEATABLE_CONFIG = {
   },
 };
 
-const SECTION_BY_KEY = Object.fromEntries(SECTION_DEFS.map((section) => [section.key, section]));
+const SECTION_BY_KEY = Object.fromEntries(
+  SECTION_DEFS.map((section) => [section.key, section]),
+);
 
 function sectionHasContent(key, data) {
   if (key === "summary") return Boolean(data.summary?.trim());
@@ -185,7 +257,8 @@ function sectionHasContent(key, data) {
   if (!Array.isArray(value)) return false;
   return value.some((item) =>
     Object.entries(item || {}).some(
-      ([field, entry]) => field !== "id" && typeof entry === "string" && entry.trim(),
+      ([field, entry]) =>
+        field !== "id" && typeof entry === "string" && entry.trim(),
     ),
   );
 }
@@ -230,14 +303,17 @@ function downloadBlob(blob, fileName) {
 function ResumeDocument({ data, settings }) {
   const page = PAGE_SIZES[settings.pageSize] || PAGE_SIZES.a4;
   const palette = settings.accent || "#0f766e";
-  const font = RESUME_FONTS.find((item) => item.value === settings.font) || RESUME_FONTS[0];
+  const font =
+    RESUME_FONTS.find((item) => item.value === settings.font) ||
+    RESUME_FONTS[0];
   const base = 13.2 * settings.fontScale;
   const spacing = settings.spacing;
   const personal = data.personal || {};
   const template = settings.template;
   const hidden = new Set(settings.hiddenSections || []);
-  const visibleSections = (settings.sectionOrder || [])
-    .filter((key) => !hidden.has(key) && sectionHasContent(key, data));
+  const visibleSections = (settings.sectionOrder || []).filter(
+    (key) => !hidden.has(key) && sectionHasContent(key, data),
+  );
 
   const nameStyle = {
     margin: 0,
@@ -245,13 +321,23 @@ function ResumeDocument({ data, settings }) {
     lineHeight: 1.08,
     letterSpacing: "-0.02em",
     fontWeight: 800,
-    color: template === "executive" ? "#ffffff" : template === "modern" ? palette : "#111827",
+    color:
+      template === "executive"
+        ? "#ffffff"
+        : template === "modern"
+          ? palette
+          : "#111827",
   };
   const titleStyle = {
     margin: "5px 0 0",
     fontSize: `${base * 1.06}px`,
     fontWeight: 600,
-    color: template === "executive" ? "rgba(255,255,255,0.9)" : template === "modern" ? "#334155" : "#475569",
+    color:
+      template === "executive"
+        ? "rgba(255,255,255,0.9)"
+        : template === "modern"
+          ? "#334155"
+          : "#475569",
   };
   const contactStyle = {
     margin: "8px 0 0",
@@ -303,9 +389,18 @@ function ResumeDocument({ data, settings }) {
             color: "#ffffff",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 20,
+            }}
+          >
             <div style={{ minWidth: 0 }}>
-              {personal.fullName && <h1 style={nameStyle}>{personal.fullName}</h1>}
+              {personal.fullName && (
+                <h1 style={nameStyle}>{personal.fullName}</h1>
+              )}
               {personal.title && <p style={titleStyle}>{personal.title}</p>}
               {contactItems.length > 0 && (
                 <p style={contactStyle}>
@@ -334,22 +429,51 @@ function ResumeDocument({ data, settings }) {
             marginBottom: 18 * spacing,
           }}
         >
-          {photo && <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>{photo}</div>}
+          {photo && (
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginBottom: 10,
+              }}
+            >
+              {photo}
+            </div>
+          )}
           {personal.fullName && <h1 style={nameStyle}>{personal.fullName}</h1>}
           {personal.title && <p style={titleStyle}>{personal.title}</p>}
-          {contactItems.length > 0 && <p style={contactStyle}>{contactItems.join("  ·  ")}</p>}
+          {contactItems.length > 0 && (
+            <p style={contactStyle}>{contactItems.join("  ·  ")}</p>
+          )}
         </header>
       );
     }
 
     if (template === "minimal") {
       return (
-        <header style={{ borderBottom: "1px solid #e5e7eb", paddingBottom: 14, marginBottom: 18 * spacing }}>
-          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20 }}>
+        <header
+          style={{
+            borderBottom: "1px solid #e5e7eb",
+            paddingBottom: 14,
+            marginBottom: 18 * spacing,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "space-between",
+              gap: 20,
+            }}
+          >
             <div style={{ minWidth: 0 }}>
-              {personal.fullName && <h1 style={nameStyle}>{personal.fullName}</h1>}
+              {personal.fullName && (
+                <h1 style={nameStyle}>{personal.fullName}</h1>
+              )}
               {personal.title && <p style={titleStyle}>{personal.title}</p>}
-              {contactItems.length > 0 && <p style={contactStyle}>{contactItems.join("  ·  ")}</p>}
+              {contactItems.length > 0 && (
+                <p style={contactStyle}>{contactItems.join("  ·  ")}</p>
+              )}
             </div>
             {photo}
           </div>
@@ -365,11 +489,22 @@ function ResumeDocument({ data, settings }) {
           marginBottom: 18 * spacing,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 20,
+          }}
+        >
           <div style={{ minWidth: 0 }}>
-            {personal.fullName && <h1 style={nameStyle}>{personal.fullName}</h1>}
+            {personal.fullName && (
+              <h1 style={nameStyle}>{personal.fullName}</h1>
+            )}
             {personal.title && <p style={titleStyle}>{personal.title}</p>}
-            {contactItems.length > 0 && <p style={contactStyle}>{contactItems.join("  ·  ")}</p>}
+            {contactItems.length > 0 && (
+              <p style={contactStyle}>{contactItems.join("  ·  ")}</p>
+            )}
           </div>
           {photo}
         </div>
@@ -383,7 +518,8 @@ function ResumeDocument({ data, settings }) {
     fontWeight: 800,
     textTransform: "uppercase",
     letterSpacing: "0.11em",
-    color: template === "modern" || template === "executive" ? palette : "#111827",
+    color:
+      template === "modern" || template === "executive" ? palette : "#111827",
     ...(template === "classic"
       ? { borderBottom: "1px solid #111827", paddingBottom: 4 }
       : template === "minimal"
@@ -399,7 +535,12 @@ function ResumeDocument({ data, settings }) {
 
   const muted = { color: "#475569" };
   const small = { fontSize: `${base * 0.88}px`, ...muted };
-  const row = { display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" };
+  const row = {
+    display: "flex",
+    justifyContent: "space-between",
+    gap: 12,
+    alignItems: "baseline",
+  };
   const bulletList = { margin: "4px 0 0", paddingLeft: 16 };
   const bulletItem = { marginBottom: 2.5 };
 
@@ -429,10 +570,18 @@ function ResumeDocument({ data, settings }) {
             <div style={row}>
               <div style={{ minWidth: 0 }}>
                 <span style={{ fontWeight: 700 }}>{item.role}</span>
-                {item.company && <span style={{ ...muted }}> · {item.company}</span>}
-                {item.location && <span style={{ ...muted }}> — {item.location}</span>}
+                {item.company && (
+                  <span style={{ ...muted }}> · {item.company}</span>
+                )}
+                {item.location && (
+                  <span style={{ ...muted }}> — {item.location}</span>
+                )}
               </div>
-              {dateRange(item.start, item.end) && <span style={{ ...small, whiteSpace: "nowrap" }}>{dateRange(item.start, item.end)}</span>}
+              {dateRange(item.start, item.end) && (
+                <span style={{ ...small, whiteSpace: "nowrap" }}>
+                  {dateRange(item.start, item.end)}
+                </span>
+              )}
             </div>
             {bullets.length > 0 && (
               <ul style={bulletList}>
@@ -453,12 +602,22 @@ function ResumeDocument({ data, settings }) {
           <div style={row}>
             <div style={{ minWidth: 0 }}>
               <span style={{ fontWeight: 700 }}>{item.degree}</span>
-              {item.school && <span style={{ ...muted }}> · {item.school}</span>}
-              {item.location && <span style={{ ...muted }}> — {item.location}</span>}
+              {item.school && (
+                <span style={{ ...muted }}> · {item.school}</span>
+              )}
+              {item.location && (
+                <span style={{ ...muted }}> — {item.location}</span>
+              )}
             </div>
-            {dateRange(item.start, item.end) && <span style={{ ...small, whiteSpace: "nowrap" }}>{dateRange(item.start, item.end)}</span>}
+            {dateRange(item.start, item.end) && (
+              <span style={{ ...small, whiteSpace: "nowrap" }}>
+                {dateRange(item.start, item.end)}
+              </span>
+            )}
           </div>
-          {item.details && <p style={{ margin: "3px 0 0", ...muted }}>{item.details}</p>}
+          {item.details && (
+            <p style={{ margin: "3px 0 0", ...muted }}>{item.details}</p>
+          )}
         </div>
       ));
     }
@@ -467,7 +626,11 @@ function ResumeDocument({ data, settings }) {
         <div key={key} style={{ display: "grid", gap: 4 }}>
           {data.skills.map((item) => (
             <p key={item.id} style={{ margin: 0, ...muted }}>
-              {item.category && <span style={{ fontWeight: 700, color: "#111827" }}>{item.category}: </span>}
+              {item.category && (
+                <span style={{ fontWeight: 700, color: "#111827" }}>
+                  {item.category}:{" "}
+                </span>
+              )}
               {item.items}
             </p>
           ))}
@@ -479,9 +642,17 @@ function ResumeDocument({ data, settings }) {
         <div key={item.id} style={{ marginBottom: 9 }}>
           <div style={row}>
             <span style={{ fontWeight: 700 }}>{item.name}</span>
-            {item.link && <span style={{ ...small, color: palette, wordBreak: "break-word" }}>{item.link}</span>}
+            {item.link && (
+              <span
+                style={{ ...small, color: palette, wordBreak: "break-word" }}
+              >
+                {item.link}
+              </span>
+            )}
           </div>
-          {item.description && <p style={{ margin: "2px 0 0", ...muted }}>{item.description}</p>}
+          {item.description && (
+            <p style={{ margin: "2px 0 0", ...muted }}>{item.description}</p>
+          )}
         </div>
       ));
     }
@@ -492,13 +663,18 @@ function ResumeDocument({ data, settings }) {
             <span style={{ fontWeight: 700 }}>{item.name}</span>
             {item.issuer && <span style={{ ...muted }}> · {item.issuer}</span>}
           </span>
-          {item.date && <span style={{ ...small, whiteSpace: "nowrap" }}>{item.date}</span>}
+          {item.date && (
+            <span style={{ ...small, whiteSpace: "nowrap" }}>{item.date}</span>
+          )}
         </div>
       ));
     }
     if (key === "languages") {
       return (
-        <div key={key} style={{ display: "flex", flexWrap: "wrap", gap: "4px 18px" }}>
+        <div
+          key={key}
+          style={{ display: "flex", flexWrap: "wrap", gap: "4px 18px" }}
+        >
           {data.languages.map((item) => (
             <span key={item.id}>
               <span style={{ fontWeight: 700 }}>{item.name}</span>
@@ -515,7 +691,9 @@ function ResumeDocument({ data, settings }) {
             <span style={{ fontWeight: 700 }}>{item.title}</span>
             {item.issuer && <span style={{ ...muted }}> · {item.issuer}</span>}
           </span>
-          {item.date && <span style={{ ...small, whiteSpace: "nowrap" }}>{item.date}</span>}
+          {item.date && (
+            <span style={{ ...small, whiteSpace: "nowrap" }}>{item.date}</span>
+          )}
         </div>
       ));
     }
@@ -525,11 +703,19 @@ function ResumeDocument({ data, settings }) {
           <div style={row}>
             <span>
               <span style={{ fontWeight: 700 }}>{item.role}</span>
-              {item.organization && <span style={{ ...muted }}> · {item.organization}</span>}
+              {item.organization && (
+                <span style={{ ...muted }}> · {item.organization}</span>
+              )}
             </span>
-            {dateRange(item.start, item.end) && <span style={{ ...small, whiteSpace: "nowrap" }}>{dateRange(item.start, item.end)}</span>}
+            {dateRange(item.start, item.end) && (
+              <span style={{ ...small, whiteSpace: "nowrap" }}>
+                {dateRange(item.start, item.end)}
+              </span>
+            )}
           </div>
-          {item.description && <p style={{ margin: "2px 0 0", ...muted }}>{item.description}</p>}
+          {item.description && (
+            <p style={{ margin: "2px 0 0", ...muted }}>{item.description}</p>
+          )}
         </div>
       ));
     }
@@ -550,9 +736,13 @@ function ResumeDocument({ data, settings }) {
     if (key === "custom") {
       return data.custom.map((item) => (
         <div key={item.id} style={{ marginBottom: 9 }}>
-          {item.title && <p style={{ margin: 0, fontWeight: 700 }}>{item.title}</p>}
+          {item.title && (
+            <p style={{ margin: 0, fontWeight: 700 }}>{item.title}</p>
+          )}
           {item.content && (
-            <p style={{ margin: "2px 0 0", ...muted, whiteSpace: "pre-line" }}>{item.content}</p>
+            <p style={{ margin: "2px 0 0", ...muted, whiteSpace: "pre-line" }}>
+              {item.content}
+            </p>
           )}
         </div>
       ));
@@ -581,7 +771,9 @@ function ResumeDocument({ data, settings }) {
       {visibleSections.map((key) => (
         <section key={key} style={sectionWrap}>
           <h2 style={sectionTitleStyle}>
-            {key === "custom" ? "Additional information" : SECTION_BY_KEY[key]?.label || key}
+            {key === "custom"
+              ? "Additional information"
+              : SECTION_BY_KEY[key]?.label || key}
           </h2>
           <div style={{ marginTop: 8 }}>{renderSection(key)}</div>
         </section>
@@ -594,7 +786,14 @@ function ResumeDocument({ data, settings }) {
 /*  Form primitives                                                           */
 /* -------------------------------------------------------------------------- */
 
-function TextField({ label, value, onChange, placeholder, type = "text", className = "" }) {
+function TextField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  className = "",
+}) {
   return (
     <div className={className}>
       <span className={labelClass}>{label}</span>
@@ -609,7 +808,15 @@ function TextField({ label, value, onChange, placeholder, type = "text", classNa
   );
 }
 
-function TextAreaField({ label, value, onChange, placeholder, rows = 3, className = "", hint }) {
+function TextAreaField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  rows = 3,
+  className = "",
+  hint,
+}) {
   return (
     <div className={className}>
       <span className={labelClass}>{label}</span>
@@ -620,7 +827,11 @@ function TextAreaField({ label, value, onChange, placeholder, rows = 3, classNam
         rows={rows}
         className={`${fieldClass(false, "emerald")} resize-y`}
       />
-      {hint && <p className="mt-1 text-[13px] leading-snug text-slate-500 dark:text-slate-400">{hint}</p>}
+      {hint && (
+        <p className="mt-1 text-[13px] leading-snug text-slate-500 dark:text-slate-400">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
@@ -630,7 +841,9 @@ function RepeatableEditor({ sectionKey, items, onChange, tone = "emerald" }) {
   if (!config) return null;
 
   const updateItem = (id, patch) => {
-    onChange(items.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+    onChange(
+      items.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
   };
 
   const addItem = () => {
@@ -657,14 +870,20 @@ function RepeatableEditor({ sectionKey, items, onChange, tone = "emerald" }) {
     <div className="space-y-3">
       {items.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-5 text-center dark:border-slate-700 dark:bg-slate-800/30">
-          <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Nothing added yet</p>
+          <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+            Nothing added yet
+          </p>
           <p className="mx-auto mt-1 max-w-md text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-            Add your first entry. Every field is blank until you type, and you can remove or reorder entries at any time.
+            Add your first entry. Every field is blank until you type, and you
+            can remove or reorder entries at any time.
           </p>
         </div>
       ) : (
         items.map((item, index) => (
-          <div key={item.id} className="rounded-2xl border border-slate-200 bg-slate-50/50 p-3 dark:border-slate-700 dark:bg-slate-800/30">
+          <div
+            key={item.id}
+            className="rounded-2xl border border-slate-200 bg-slate-50/50 p-3 dark:border-slate-700 dark:bg-slate-800/30"
+          >
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-[13px] font-black text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                 {index + 1}
@@ -705,12 +924,19 @@ function RepeatableEditor({ sectionKey, items, onChange, tone = "emerald" }) {
                   key: field.key,
                   label: field.label,
                   value: item[field.key],
-                  onChange: (value) => updateItem(item.id, { [field.key]: value }),
+                  onChange: (value) =>
+                    updateItem(item.id, { [field.key]: value }),
                   placeholder: field.placeholder,
                   className: field.col === 2 ? "sm:col-span-2" : "",
                 };
                 if (field.type === "textarea") {
-                  return <TextAreaField key={field.key} {...common} rows={field.rows || 3} />;
+                  return (
+                    <TextAreaField
+                      key={field.key}
+                      {...common}
+                      rows={field.rows || 3}
+                    />
+                  );
                 }
                 return <TextField key={field.key} {...common} />;
               })}
@@ -753,7 +979,10 @@ export default function ResumeBuilderStudio() {
   const hasContent = useMemo(() => resumeHasContent(data), [data]);
   const score = useMemo(() => completenessScore(data), [data]);
   const match = useMemo(
-    () => (jobText.trim() ? keywordMatch(resumePlainText(data), jobText) : { matched: [], missing: [] }),
+    () =>
+      jobText.trim()
+        ? keywordMatch(resumePlainText(data), jobText)
+        : { matched: [], missing: [] },
     [data, jobText],
   );
 
@@ -779,13 +1008,20 @@ export default function ResumeBuilderStudio() {
           if (saved?.settings) {
             setSettings((current) => {
               const merged = { ...current, ...saved.settings };
-              merged.sectionOrder = SECTION_DEFS.map((section) => section.key).filter((key) =>
-                (saved.settings.sectionOrder || current.sectionOrder).includes(key),
+              merged.sectionOrder = SECTION_DEFS.map(
+                (section) => section.key,
+              ).filter((key) =>
+                (saved.settings.sectionOrder || current.sectionOrder).includes(
+                  key,
+                ),
               );
               SECTION_DEFS.forEach((section) => {
-                if (!merged.sectionOrder.includes(section.key)) merged.sectionOrder.push(section.key);
+                if (!merged.sectionOrder.includes(section.key))
+                  merged.sectionOrder.push(section.key);
               });
-              merged.hiddenSections = (saved.settings.hiddenSections || []).filter((key) =>
+              merged.hiddenSections = (
+                saved.settings.hiddenSections || []
+              ).filter((key) =>
                 SECTION_DEFS.some((section) => section.key === key),
               );
               return merged;
@@ -804,7 +1040,10 @@ export default function ResumeBuilderStudio() {
     if (!hydrated) return undefined;
     const timer = window.setTimeout(() => {
       try {
-        window.localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify({ data, settings }));
+        window.localStorage.setItem(
+          RESUME_STORAGE_KEY,
+          JSON.stringify({ data, settings }),
+        );
       } catch {
         // Photos can exceed the quota; editing still works.
       }
@@ -832,7 +1071,10 @@ export default function ResumeBuilderStudio() {
   }, [page.width, page.height, data, settings, hasContent]);
 
   const patchPersonal = (patch) => {
-    setData((current) => ({ ...current, personal: { ...current.personal, ...patch } }));
+    setData((current) => ({
+      ...current,
+      personal: { ...current.personal, ...patch },
+    }));
   };
 
   const toggleSection = (key) => {
@@ -849,7 +1091,8 @@ export default function ResumeBuilderStudio() {
       const order = [...current.sectionOrder];
       const index = order.indexOf(key);
       const nextIndex = index + direction;
-      if (index < 0 || nextIndex < 0 || nextIndex >= order.length) return current;
+      if (index < 0 || nextIndex < 0 || nextIndex >= order.length)
+        return current;
       const [moved] = order.splice(index, 1);
       order.splice(nextIndex, 0, moved);
       return { ...current, sectionOrder: order };
@@ -860,11 +1103,17 @@ export default function ResumeBuilderStudio() {
     setData(createDemoResume());
     setSettings((current) => ({ ...current, hiddenSections: [] }));
     setShowJobMatch(false);
-    toast.success("Demo resume loaded — replace every field with your own details");
+    toast.success(
+      "Demo resume loaded — replace every field with your own details",
+    );
   };
 
   const clearAll = () => {
-    if (typeof window !== "undefined" && !window.confirm("Clear every field and section? This cannot be undone.")) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm("Clear every field and section? This cannot be undone.")
+    )
+      return;
     setData(createEmptyResume());
     setJobText("");
     toast.success("Resume cleared");
@@ -894,7 +1143,13 @@ export default function ResumeBuilderStudio() {
       toast.error("Add some resume content first.");
       return;
     }
-    const html = printHtml(pageRef.current.parentElement?.parentElement?.querySelector(".resume-page") || pageRef.current, settings, data.personal.fullName);
+    const html = printHtml(
+      pageRef.current.parentElement?.parentElement?.querySelector(
+        ".resume-page",
+      ) || pageRef.current,
+      settings,
+      data.personal.fullName,
+    );
     const win = window.open("", "_blank");
     if (!win) {
       toast.error("The print window was blocked. Allow pop-ups for this site.");
@@ -916,14 +1171,25 @@ export default function ResumeBuilderStudio() {
   const exportHtml = () => {
     if (!pageRef.current || !hasContent) return;
     const html = printHtml(pageRef.current, settings, data.personal.fullName);
-    downloadBlob(new Blob([html], { type: "text/html" }), `${(data.personal.fullName || "resume").replace(/[^\w-]+/g, "-")}.html`);
+    downloadBlob(
+      new Blob([html], { type: "text/html" }),
+      `${(data.personal.fullName || "resume").replace(/[^\w-]+/g, "-")}.html`,
+    );
     toast.success("HTML resume downloaded");
   };
 
   const exportJson = () => {
-    const payload = { app: "toolstrek-resume", version: 1, exportedAt: new Date().toISOString(), data, settings };
+    const payload = {
+      app: "toolstrek-resume",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data,
+      settings,
+    };
     downloadBlob(
-      new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }),
+      new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      }),
       `${(data.personal.fullName || "resume").replace(/[^\w-]+/g, "-")}.json`,
     );
     toast.success("Resume project exported");
@@ -936,7 +1202,8 @@ export default function ResumeBuilderStudio() {
       try {
         const parsed = JSON.parse(String(reader.result || "{}"));
         const incoming = parsed.data || parsed;
-        if (!incoming || !incoming.personal) throw new Error("This file is not a resume project.");
+        if (!incoming || !incoming.personal)
+          throw new Error("This file is not a resume project.");
         const empty = createEmptyResume();
         setData({
           ...empty,
@@ -957,13 +1224,19 @@ export default function ResumeBuilderStudio() {
   const pageCount = Math.max(1, Math.ceil(docHeight / page.height));
 
   const tips = [];
-  if (!data.personal.fullName.trim()) tips.push("Add your full name at the top.");
-  if (!data.personal.email.trim()) tips.push("Add a professional email address.");
+  if (!data.personal.fullName.trim())
+    tips.push("Add your full name at the top.");
+  if (!data.personal.email.trim())
+    tips.push("Add a professional email address.");
   if (!data.summary.trim()) tips.push("Write a two-line professional summary.");
-  if (!data.experience.length) tips.push("Add at least one role with measurable achievements.");
-  if (!data.skills.length) tips.push("Group your strongest skills into categories.");
-  if (data.experience.some((item) => (item.bullets || "").length < 40)) tips.push("Turn duties into results with numbers.");
-  if (tips.length === 0) tips.push("Strong start — tailor the summary to the job advert next.");
+  if (!data.experience.length)
+    tips.push("Add at least one role with measurable achievements.");
+  if (!data.skills.length)
+    tips.push("Group your strongest skills into categories.");
+  if (data.experience.some((item) => (item.bullets || "").length < 40))
+    tips.push("Turn duties into results with numbers.");
+  if (tips.length === 0)
+    tips.push("Strong start — tailor the summary to the job advert next.");
 
   const renderSectionEditor = (key) => {
     const meta = SECTION_BY_KEY[key];
@@ -972,7 +1245,9 @@ export default function ResumeBuilderStudio() {
     const hidden = settings.hiddenSections.includes(key);
     const actions = (
       <>
-        <Chip tone={hidden ? "amber" : "emerald"}>{hidden ? "Hidden" : "Visible"}</Chip>
+        <Chip tone={hidden ? "amber" : "emerald"}>
+          {hidden ? "Hidden" : "Visible"}
+        </Chip>
         <ActionButton
           variant="ghost"
           icon={hidden ? EyeOff : Eye}
@@ -985,12 +1260,25 @@ export default function ResumeBuilderStudio() {
 
     if (key === "summary" || key === "interests") {
       return (
-        <SectionCard key={key} icon={Icon} title={meta.label} description={meta.hint} tone="emerald" actions={actions}>
+        <SectionCard
+          key={key}
+          icon={Icon}
+          title={meta.label}
+          description={meta.hint}
+          tone="emerald"
+          actions={actions}
+        >
           <TextAreaField
             label={meta.label}
             value={data[key]}
-            onChange={(value) => setData((current) => ({ ...current, [key]: value }))}
-            placeholder={key === "summary" ? "Two or three lines about your experience, strengths and what you want next…" : "What do you enjoy outside work?"}
+            onChange={(value) =>
+              setData((current) => ({ ...current, [key]: value }))
+            }
+            placeholder={
+              key === "summary"
+                ? "Two or three lines about your experience, strengths and what you want next…"
+                : "What do you enjoy outside work?"
+            }
             rows={key === "summary" ? 4 : 2}
           />
         </SectionCard>
@@ -998,11 +1286,20 @@ export default function ResumeBuilderStudio() {
     }
 
     return (
-      <SectionCard key={key} icon={Icon} title={meta.label} description={meta.hint} tone="emerald" actions={actions}>
+      <SectionCard
+        key={key}
+        icon={Icon}
+        title={meta.label}
+        description={meta.hint}
+        tone="emerald"
+        actions={actions}
+      >
         <RepeatableEditor
           sectionKey={key}
           items={data[key] || []}
-          onChange={(items) => setData((current) => ({ ...current, [key]: items }))}
+          onChange={(items) =>
+            setData((current) => ({ ...current, [key]: items }))
+          }
         />
       </SectionCard>
     );
@@ -1010,23 +1307,27 @@ export default function ResumeBuilderStudio() {
 
   return (
     <div className="tool-page-content space-y-5">
-      <Hero
-        eyebrow="Career studio"
-        icon={UserRound}
-        title="Resume / CV Builder"
-        description="Build a clean, ATS-friendly resume with live A4 or US Letter preview. Every field starts blank, every section can be reordered, and the finished document prints to a vector PDF directly from your browser."
-        badges={["Blank by default", "4 templates", "ATS-friendly text", "Print to PDF"]}
-        tone="emerald"
-      />
-
       <div className="flex flex-wrap items-center gap-2">
-        <ActionButton variant="primary" tone="emerald" icon={Printer} onClick={openPrintWindow} disabled={!hasContent}>
+        <ActionButton
+          variant="primary"
+          tone="emerald"
+          icon={Printer}
+          onClick={openPrintWindow}
+          disabled={!hasContent}
+        >
           Print / Save PDF
         </ActionButton>
-        <ActionButton icon={FileJson} onClick={exportJson} disabled={!hasContent}>
+        <ActionButton
+          icon={FileJson}
+          onClick={exportJson}
+          disabled={!hasContent}
+        >
           Export JSON
         </ActionButton>
-        <ActionButton icon={Upload} onClick={() => jsonInputRef.current?.click()}>
+        <ActionButton
+          icon={Upload}
+          onClick={() => jsonInputRef.current?.click()}
+        >
           Import JSON
         </ActionButton>
         <input
@@ -1042,7 +1343,12 @@ export default function ResumeBuilderStudio() {
         <ActionButton icon={Wand2} onClick={loadDemo}>
           Load demo data
         </ActionButton>
-        <ActionButton variant="ghost" icon={RefreshCw} onClick={clearAll} className="ml-auto">
+        <ActionButton
+          variant="ghost"
+          icon={RefreshCw}
+          onClick={clearAll}
+          className="ml-auto"
+        >
           Clear all
         </ActionButton>
       </div>
@@ -1054,7 +1360,11 @@ export default function ResumeBuilderStudio() {
             title="Personal details"
             description="These appear in the header. Leave anything you do not want to share blank."
             tone="emerald"
-            actions={<Chip tone="emerald">{hasContent ? "Drafting" : "Blank draft"}</Chip>}
+            actions={
+              <Chip tone="emerald">
+                {hasContent ? "Drafting" : "Blank draft"}
+              </Chip>
+            }
           >
             <div className="grid gap-3 sm:grid-cols-2">
               <TextField
@@ -1071,34 +1381,82 @@ export default function ResumeBuilderStudio() {
                 placeholder="Product Designer"
                 className="sm:col-span-2"
               />
-              <TextField label="Email" value={data.personal.email} onChange={(value) => patchPersonal({ email: value })} placeholder="you@example.com" />
-              <TextField label="Phone" value={data.personal.phone} onChange={(value) => patchPersonal({ phone: value })} placeholder="+1 555 000 0000" />
-              <TextField label="Location" value={data.personal.location} onChange={(value) => patchPersonal({ location: value })} placeholder="City, Country" />
-              <TextField label="Website" value={data.personal.website} onChange={(value) => patchPersonal({ website: value })} placeholder="yourname.com" />
-              <TextField label="LinkedIn" value={data.personal.linkedin} onChange={(value) => patchPersonal({ linkedin: value })} placeholder="linkedin.com/in/you" />
-              <TextField label="GitHub / portfolio" value={data.personal.github} onChange={(value) => patchPersonal({ github: value })} placeholder="github.com/you" />
+              <TextField
+                label="Email"
+                value={data.personal.email}
+                onChange={(value) => patchPersonal({ email: value })}
+                placeholder="you@example.com"
+              />
+              <TextField
+                label="Phone"
+                value={data.personal.phone}
+                onChange={(value) => patchPersonal({ phone: value })}
+                placeholder="+1 555 000 0000"
+              />
+              <TextField
+                label="Location"
+                value={data.personal.location}
+                onChange={(value) => patchPersonal({ location: value })}
+                placeholder="City, Country"
+              />
+              <TextField
+                label="Website"
+                value={data.personal.website}
+                onChange={(value) => patchPersonal({ website: value })}
+                placeholder="yourname.com"
+              />
+              <TextField
+                label="LinkedIn"
+                value={data.personal.linkedin}
+                onChange={(value) => patchPersonal({ linkedin: value })}
+                placeholder="linkedin.com/in/you"
+              />
+              <TextField
+                label="GitHub / portfolio"
+                value={data.personal.github}
+                onChange={(value) => patchPersonal({ github: value })}
+                placeholder="github.com/you"
+              />
             </div>
 
             <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-700 dark:bg-slate-800/30">
               <div className="flex flex-wrap items-center gap-3">
                 <div
                   className="h-16 w-16 shrink-0 rounded-full border border-slate-200 bg-slate-100 bg-cover bg-center dark:border-slate-600 dark:bg-slate-700"
-                  style={data.personal.photo ? { backgroundImage: `url(${data.personal.photo})` } : undefined}
+                  style={
+                    data.personal.photo
+                      ? { backgroundImage: `url(${data.personal.photo})` }
+                      : undefined
+                  }
                   role="img"
-                  aria-label={data.personal.photo ? "Profile photo preview" : "No profile photo"}
+                  aria-label={
+                    data.personal.photo
+                      ? "Profile photo preview"
+                      : "No profile photo"
+                  }
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">Profile photo</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    Profile photo
+                  </p>
                   <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Optional. Photos are embedded in this browser and never uploaded.
+                    Optional. Photos are embedded in this browser and never
+                    uploaded.
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <ActionButton icon={Upload} onClick={() => photoInputRef.current?.click()}>
+                  <ActionButton
+                    icon={Upload}
+                    onClick={() => photoInputRef.current?.click()}
+                  >
                     {data.personal.photo ? "Replace" : "Upload"}
                   </ActionButton>
                   {data.personal.photo && (
-                    <ActionButton variant="danger" icon={Trash2} onClick={() => patchPersonal({ photo: "" })}>
+                    <ActionButton
+                      variant="danger"
+                      icon={Trash2}
+                      onClick={() => patchPersonal({ photo: "" })}
+                    >
                       Remove
                     </ActionButton>
                   )}
@@ -1139,9 +1497,13 @@ export default function ResumeBuilderStudio() {
                     }`}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">{meta?.label || key}</span>
+                      <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">
+                        {meta?.label || key}
+                      </span>
                       <span className="block text-[13px] text-slate-500 dark:text-slate-400">
-                        {sectionHasContent(key, data) ? "Has content" : "Empty — hidden automatically"}
+                        {sectionHasContent(key, data)
+                          ? "Has content"
+                          : "Empty — hidden automatically"}
                       </span>
                     </span>
                     <button
@@ -1166,9 +1528,15 @@ export default function ResumeBuilderStudio() {
                       type="button"
                       onClick={() => toggleSection(key)}
                       className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 dark:hover:bg-slate-700"
-                      aria-label={hidden ? `Show ${meta?.label}` : `Hide ${meta?.label}`}
+                      aria-label={
+                        hidden ? `Show ${meta?.label}` : `Hide ${meta?.label}`
+                      }
                     >
-                      {hidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      {hidden ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
                     </button>
                   </div>
                 );
@@ -1198,7 +1566,12 @@ export default function ResumeBuilderStudio() {
                 className="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
                 style={{ height: Math.max(260, docHeight * scale) }}
               >
-                <div style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}>
+                <div
+                  style={{
+                    transform: `scale(${scale})`,
+                    transformOrigin: "top left",
+                  }}
+                >
                   <div ref={pageRef}>
                     <ResumeDocument data={data} settings={settings} />
                   </div>
@@ -1219,15 +1592,27 @@ export default function ResumeBuilderStudio() {
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                   <UserRound className="h-6 w-6" />
                 </span>
-                <p className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-100">Your resume starts blank</p>
+                <p className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-100">
+                  Your resume starts blank
+                </p>
                 <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Type your name to begin, or load a complete demo resume to explore the templates and print output.
+                  Type your name to begin, or load a complete demo resume to
+                  explore the templates and print output.
                 </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <ActionButton variant="primary" tone="emerald" icon={Wand2} onClick={loadDemo}>
+                  <ActionButton
+                    variant="primary"
+                    tone="emerald"
+                    icon={Wand2}
+                    onClick={loadDemo}
+                  >
                     Load demo data
                   </ActionButton>
-                  <ActionButton icon={Printer} onClick={openPrintWindow} disabled>
+                  <ActionButton
+                    icon={Printer}
+                    onClick={openPrintWindow}
+                    disabled
+                  >
                     Print unavailable
                   </ActionButton>
                 </div>
@@ -1235,16 +1620,31 @@ export default function ResumeBuilderStudio() {
             )}
 
             <div className="mt-3 flex flex-wrap gap-2">
-              <ActionButton variant="primary" tone="emerald" icon={Printer} onClick={openPrintWindow} disabled={!hasContent}>
+              <ActionButton
+                variant="primary"
+                tone="emerald"
+                icon={Printer}
+                onClick={openPrintWindow}
+                disabled={!hasContent}
+              >
                 Print / Save PDF
               </ActionButton>
-              <ActionButton icon={Download} onClick={exportHtml} disabled={!hasContent}>
+              <ActionButton
+                icon={Download}
+                onClick={exportHtml}
+                disabled={!hasContent}
+              >
                 Download HTML
               </ActionButton>
             </div>
           </SectionCard>
 
-          <SectionCard icon={Sparkles} title="Design" description="Templates, colour, type and spacing are saved with your draft." tone="violet">
+          <SectionCard
+            icon={Sparkles}
+            title="Design"
+            description="Templates, colour, type and spacing are saved with your draft."
+            tone="violet"
+          >
             <div className="space-y-4">
               <div>
                 <span className={labelClass}>Template</span>
@@ -1253,7 +1653,9 @@ export default function ResumeBuilderStudio() {
                     <button
                       key={template.value}
                       type="button"
-                      onClick={() => updateSetting({ template: template.value })}
+                      onClick={() =>
+                        updateSetting({ template: template.value })
+                      }
                       aria-pressed={settings.template === template.value}
                       className={`rounded-xl border p-2.5 text-left transition ${
                         settings.template === template.value
@@ -1262,18 +1664,36 @@ export default function ResumeBuilderStudio() {
                       }`}
                     >
                       <span className="mb-1.5 flex h-8 w-full flex-col gap-0.5 overflow-hidden rounded-md border border-slate-200 bg-white p-1 dark:border-slate-600">
-                        {template.value === "executive" && <span className="h-3 w-full rounded-sm" style={{ background: settings.accent }} />}
+                        {template.value === "executive" && (
+                          <span
+                            className="h-3 w-full rounded-sm"
+                            style={{ background: settings.accent }}
+                          />
+                        )}
                         <span className="h-1 w-10 rounded-full bg-slate-800" />
                         <span className="h-0.5 w-14 rounded-full bg-slate-300" />
-                        {template.value === "modern" && <span className="mt-0.5 h-0.5 w-full rounded-full" style={{ background: settings.accent }} />}
+                        {template.value === "modern" && (
+                          <span
+                            className="mt-0.5 h-0.5 w-full rounded-full"
+                            style={{ background: settings.accent }}
+                          />
+                        )}
                       </span>
-                      <span className="block text-sm font-black text-slate-900 dark:text-white">{template.label}</span>
-                      <span className="block text-[13px] text-slate-500 dark:text-slate-400">{template.blurb}</span>
+                      <span className="block text-sm font-black text-slate-900 dark:text-white">
+                        {template.label}
+                      </span>
+                      <span className="block text-[13px] text-slate-500 dark:text-slate-400">
+                        {template.blurb}
+                      </span>
                     </button>
                   ))}
                 </div>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  {RESUME_TEMPLATES.find((template) => template.value === settings.template)?.description}
+                  {
+                    RESUME_TEMPLATES.find(
+                      (template) => template.value === settings.template,
+                    )?.description
+                  }
                 </p>
               </div>
 
@@ -1288,7 +1708,9 @@ export default function ResumeBuilderStudio() {
                       aria-label={`Use ${accent.label} accent`}
                       aria-pressed={settings.accent === accent.value}
                       className={`h-9 w-9 rounded-full border-2 transition ${
-                        settings.accent === accent.value ? "scale-110 border-slate-900 dark:border-white" : "border-white dark:border-slate-800"
+                        settings.accent === accent.value
+                          ? "scale-110 border-slate-900 dark:border-white"
+                          : "border-white dark:border-slate-800"
                       }`}
                       style={{ background: accent.value }}
                     />
@@ -1296,7 +1718,9 @@ export default function ResumeBuilderStudio() {
                   <input
                     type="color"
                     value={settings.accent}
-                    onChange={(event) => updateSetting({ accent: event.target.value })}
+                    onChange={(event) =>
+                      updateSetting({ accent: event.target.value })
+                    }
                     aria-label="Custom accent colour"
                     className="h-9 w-12 cursor-pointer rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
                   />
@@ -1308,7 +1732,10 @@ export default function ResumeBuilderStudio() {
                 <Segmented
                   value={settings.font}
                   onChange={(value) => updateSetting({ font: value })}
-                  options={RESUME_FONTS.map((font) => ({ value: font.value, label: font.label }))}
+                  options={RESUME_FONTS.map((font) => ({
+                    value: font.value,
+                    label: font.label,
+                  }))}
                   columns={3}
                   tone="violet"
                 />
@@ -1383,9 +1810,16 @@ export default function ResumeBuilderStudio() {
             </div>
           </SectionCard>
 
-          <SectionCard icon={BadgeCheck} title="Resume health" description="A quick completeness check — not a hiring prediction." tone="sky">
+          <SectionCard
+            icon={BadgeCheck}
+            title="Resume health"
+            description="A quick completeness check — not a hiring prediction."
+            tone="sky"
+          >
             <div className="flex items-center gap-3">
-              <span className="text-3xl font-black tabular-nums text-slate-900 dark:text-white">{score}</span>
+              <span className="text-3xl font-black tabular-nums text-slate-900 dark:text-white">
+                {score}
+              </span>
               <div className="min-w-0 flex-1">
                 <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
                   <div
@@ -1393,7 +1827,9 @@ export default function ResumeBuilderStudio() {
                     style={{ width: `${score}%` }}
                   />
                 </div>
-                <p className="mt-1 text-[13px] font-semibold text-slate-500 dark:text-slate-400">out of 100</p>
+                <p className="mt-1 text-[13px] font-semibold text-slate-500 dark:text-slate-400">
+                  out of 100
+                </p>
               </div>
             </div>
             <ul className="mt-3 space-y-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
@@ -1405,9 +1841,17 @@ export default function ResumeBuilderStudio() {
               ))}
             </ul>
             <div className="mt-3 grid grid-cols-3 gap-2">
-              <Stat label="Roles" value={data.experience.length} tone="emerald" />
+              <Stat
+                label="Roles"
+                value={data.experience.length}
+                tone="emerald"
+              />
               <Stat label="Skills" value={data.skills.length} tone="violet" />
-              <Stat label="Pages" value={pageCount} tone={pageCount > 1 ? "amber" : "sky"} />
+              <Stat
+                label="Pages"
+                value={pageCount}
+                tone={pageCount > 1 ? "amber" : "sky"}
+              />
             </div>
           </SectionCard>
 
@@ -1417,7 +1861,10 @@ export default function ResumeBuilderStudio() {
             description="Paste an advert to see which keywords your resume already covers."
             tone="amber"
             actions={
-              <ActionButton variant="ghost" onClick={() => setShowJobMatch((value) => !value)}>
+              <ActionButton
+                variant="ghost"
+                onClick={() => setShowJobMatch((value) => !value)}
+              >
                 {showJobMatch ? "Hide" : "Open"}
               </ActionButton>
             }
@@ -1439,7 +1886,9 @@ export default function ResumeBuilderStudio() {
                     </div>
                     {match.matched.length > 0 && (
                       <div>
-                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">You already mention</p>
+                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                          You already mention
+                        </p>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
                           {match.matched.slice(0, 18).map((word) => (
                             <span
@@ -1454,7 +1903,9 @@ export default function ResumeBuilderStudio() {
                     )}
                     {match.missing.length > 0 && (
                       <div>
-                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Worth adding if true</p>
+                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                          Worth adding if true
+                        </p>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
                           {match.missing.slice(0, 18).map((word) => (
                             <span
@@ -1467,26 +1918,34 @@ export default function ResumeBuilderStudio() {
                         </div>
                       </div>
                     )}
-                    <Callout tone="amber" variant="warning" title="Use judgement">
-                      Only add keywords for skills you genuinely have. This panel matches words — it does not understand
-                      seniority or context.
+                    <Callout
+                      tone="amber"
+                      variant="warning"
+                      title="Use judgement"
+                    >
+                      Only add keywords for skills you genuinely have. This
+                      panel matches words — it does not understand seniority or
+                      context.
                     </Callout>
                   </>
                 ) : (
                   <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Nothing is compared until you paste an advert. Your job description stays in this browser.
+                    Nothing is compared until you paste an advert. Your job
+                    description stays in this browser.
                   </p>
                 )}
               </div>
             ) : (
               <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                Tailoring matters. Open this panel to compare your resume against a specific job advert before exporting.
+                Tailoring matters. Open this panel to compare your resume
+                against a specific job advert before exporting.
               </p>
             )}
           </SectionCard>
 
           <Callout tone="emerald" variant="success" title="Autosaved locally">
-            Your draft, design settings and photo are stored in this browser. Export JSON for a portable backup.
+            Your draft, design settings and photo are stored in this browser.
+            Export JSON for a portable backup.
           </Callout>
         </div>
       </div>

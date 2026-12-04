@@ -53,8 +53,16 @@ const MAX_DIMENSION = 10_000;
 
 const FORMAT_OPTIONS = [
   { value: "original", label: "Same as original", mime: null },
-  { value: "jpeg", label: "JPEG (smallest, no transparency)", mime: "image/jpeg" },
-  { value: "webp", label: "WebP (small, keeps transparency)", mime: "image/webp" },
+  {
+    value: "jpeg",
+    label: "JPEG (smallest, no transparency)",
+    mime: "image/jpeg",
+  },
+  {
+    value: "webp",
+    label: "WebP (small, keeps transparency)",
+    mime: "image/webp",
+  },
   { value: "png", label: "PNG (lossless, largest)", mime: "image/png" },
 ];
 
@@ -126,7 +134,10 @@ function getBatchConcurrency(queue) {
 }
 
 function makeId() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
   return `img-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -210,7 +221,10 @@ async function decodeImageFile(file) {
   }
 }
 
-async function compressWithCanvas(file, { maxDimension, mime, quality = 0.82 }) {
+async function compressWithCanvas(
+  file,
+  { maxDimension, mime, quality = 0.82 },
+) {
   const source = await decodeImageFile(file);
   let canvas;
 
@@ -418,8 +432,7 @@ export default function ImageCompressor() {
   }, [items]);
 
   // Keep queue and settings locked during batch compression and single retries.
-  const busy =
-    processing || items.some((item) => item.status === "processing");
+  const busy = processing || items.some((item) => item.status === "processing");
 
   const setSetting = (key, value) => {
     setSettings((current) => ({ ...current, [key]: value }));
@@ -428,7 +441,9 @@ export default function ImageCompressor() {
   const addFiles = useCallback(
     (fileList) => {
       if (busy) {
-        toast.error("Wait for the current compression to finish before adding more images.");
+        toast.error(
+          "Wait for the current compression to finish before adding more images.",
+        );
         return;
       }
 
@@ -522,8 +537,7 @@ export default function ImageCompressor() {
       if (!Number.isFinite(target) || target <= 0) {
         return "Enter a valid target file size.";
       }
-      const targetKb =
-        settings.targetUnit === "MB" ? target * 1024 : target;
+      const targetKb = settings.targetUnit === "MB" ? target * 1024 : target;
       if (targetKb < MIN_TARGET_KB) {
         return `Choose a target of at least ${MIN_TARGET_KB} KB.`;
       }
@@ -564,9 +578,8 @@ export default function ImageCompressor() {
       );
 
       try {
-        const { default: imageCompression } = await import(
-          "browser-image-compression"
-        );
+        const { default: imageCompression } =
+          await import("browser-image-compression");
 
         const format = FORMAT_OPTIONS.find(
           (option) => option.value === settings.format,
@@ -769,9 +782,7 @@ export default function ImageCompressor() {
     };
 
     try {
-      await Promise.all(
-        Array.from({ length: concurrency }, () => worker()),
-      );
+      await Promise.all(Array.from({ length: concurrency }, () => worker()));
     } finally {
       setProcessing(false);
     }
@@ -803,7 +814,8 @@ export default function ImageCompressor() {
       doneItems.forEach((item) => {
         if (!item.result?.blob) return;
 
-        let name = item.outputName || buildOutputName(item.name, item.result.type);
+        let name =
+          item.outputName || buildOutputName(item.name, item.result.type);
         if (usedNames.has(name)) {
           const dot = name.lastIndexOf(".");
           const base = dot > 0 ? name.slice(0, dot) : name;
@@ -838,7 +850,9 @@ export default function ImageCompressor() {
       );
     } catch (error) {
       console.error("ZIP creation failed:", error);
-      toast.error("Could not build the ZIP archive. Try downloading the images individually.");
+      toast.error(
+        "Could not build the ZIP archive. Try downloading the images individually.",
+      );
     } finally {
       setZipping(false);
       setZipProgress(0);
@@ -862,45 +876,6 @@ export default function ImageCompressor() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            Image &amp; Media Tools
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-emerald-700 sm:inline-flex dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            100% local processing
-          </span>
-          <FavoriteButton
-            tool={TOOL_META}
-            className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-          />
-        </div>
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 sm:text-sm dark:bg-emerald-950/40 dark:text-emerald-300">
-          <ImageDown className="h-3.5 w-3.5" />
-          Free Image Compressor
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Compress images{" "}
-          <span className="text-emerald-600 dark:text-emerald-400">
-            without the upload.
-          </span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Hit an exact file-size target or fine-tune quality and dimensions for
-          JPG, PNG, WebP and AVIF images. Batch-compress as many photos as your
-          browser can handle and download them individually or as one ZIP —
-          everything happens in your browser.
-        </p>
-      </div>
-
       {doneItems.length > 0 ? (
         <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard
@@ -1099,7 +1074,8 @@ export default function ImageCompressor() {
                 ))}
               </div>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-gray-400 dark:text-gray-500">
-                Use 0 to keep the original dimensions. Aspect ratio is always preserved.
+                Use 0 to keep the original dimensions. Aspect ratio is always
+                preserved.
               </p>
             </div>
 
@@ -1124,7 +1100,8 @@ export default function ImageCompressor() {
               </select>
               {activeFormat?.value === "png" ? (
                 <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-amber-600 dark:text-amber-400">
-                  PNG is lossless, so target-size compression works best with JPEG or WebP.
+                  PNG is lossless, so target-size compression works best with
+                  JPEG or WebP.
                 </p>
               ) : null}
             </div>
@@ -1134,7 +1111,8 @@ export default function ImageCompressor() {
                 <Sparkles className="h-3.5 w-3.5" />
                 Privacy built in
               </div>
-              Files never leave your device. Re-encoding also removes EXIF and GPS metadata.
+              Files never leave your device. Re-encoding also removes EXIF and
+              GPS metadata.
             </div>
 
             <div className="space-y-2">
@@ -1221,7 +1199,8 @@ export default function ImageCompressor() {
               Drop images here or click to browse
             </p>
             <p className="mt-1 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
-              JPG, PNG, WebP or AVIF · no batch or file-size limits · add as many as your browser can handle
+              JPG, PNG, WebP or AVIF · no batch or file-size limits · add as
+              many as your browser can handle
             </p>
             <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm sm:px-4 sm:py-2.5 sm:text-sm">
               <ImageIcon className="h-3.5 w-3.5" />
@@ -1262,7 +1241,9 @@ export default function ImageCompressor() {
             {items.map((item) => {
               const reduction =
                 item.result && item.originalSize > 0
-                  ? ((item.originalSize - item.result.size) / item.originalSize) * 100
+                  ? ((item.originalSize - item.result.size) /
+                      item.originalSize) *
+                    100
                   : 0;
 
               return (
@@ -1448,7 +1429,8 @@ export default function ImageCompressor() {
               </p>
               <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-gray-500 sm:text-sm dark:text-gray-400">
                 Add a few photos, choose a target size or quality level, then
-                hit compress. Metadata is stripped automatically for extra privacy.
+                hit compress. Metadata is stripped automatically for extra
+                privacy.
               </p>
             </div>
           ) : null}

@@ -155,7 +155,10 @@ function computeResult(mode, a, b, direction) {
 
   if (mode === "isWhat") {
     if (b === 0) {
-      return { error: "The whole value cannot be zero — division by zero is undefined." };
+      return {
+        error:
+          "The whole value cannot be zero — division by zero is undefined.",
+      };
     }
     const value = (a / b) * 100;
     return {
@@ -173,7 +176,10 @@ function computeResult(mode, a, b, direction) {
 
   if (mode === "change") {
     if (a === 0) {
-      return { error: "The original value cannot be zero. Percent change needs a non-zero starting point." };
+      return {
+        error:
+          "The original value cannot be zero. Percent change needs a non-zero starting point.",
+      };
     }
     const value = ((b - a) / Math.abs(a)) * 100;
     const difference = b - a;
@@ -218,7 +224,10 @@ function computeResult(mode, a, b, direction) {
 
   // reverse
   if (b === 0) {
-    return { error: "The percentage cannot be zero. A part cannot represent 0% of a whole." };
+    return {
+      error:
+        "The percentage cannot be zero. A part cannot represent 0% of a whole.",
+    };
   }
   const value = a / (b / 100);
   return {
@@ -359,39 +368,6 @@ export default function PercentageCalculator() {
 
   return (
     <ToolPageShell widthClassName="max-w-7xl">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <BackButton className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:bg-gray-800" />
-          <span className="text-xs text-gray-400">/</span>
-          <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">
-            Calculator Tools
-          </span>
-        </div>
-        <FavoriteButton
-          tool={TOOL_META}
-          className="border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-        />
-      </div>
-
-      <div className="mx-auto mb-8 max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-violet-700 sm:text-sm dark:bg-violet-950/40 dark:text-violet-300">
-          <Percent className="h-3.5 w-3.5" />
-          Free Percentage Calculator
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-          Percentages,{" "}
-          <span className="text-violet-600 dark:text-violet-400">
-            minus the guesswork.
-          </span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
-          Five calculators in one: find X% of Y, work out what percent one number
-          is of another, measure increase or decrease, add or subtract a
-          percentage, and reverse a percentage. Every answer comes with the
-          formula and step-by-step working.
-        </p>
-      </div>
-
       <div className="mb-6 overflow-x-auto pb-1">
         <div className="mx-auto flex w-max min-w-full gap-1.5 rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm sm:min-w-0 sm:w-fit dark:border-gray-800 dark:bg-gray-900">
           {Object.entries(MODES).map(([key, item]) => {
@@ -601,7 +577,9 @@ export default function PercentageCalculator() {
                 {displayValue}
               </p>
 
-              {mode === "change" && !result.error && result.difference !== undefined ? (
+              {mode === "change" &&
+              !result.error &&
+              result.difference !== undefined ? (
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs font-bold sm:text-sm">
                   {result.tone === "up" ? (
                     <TrendingUp className="h-3.5 w-3.5 text-emerald-300" />

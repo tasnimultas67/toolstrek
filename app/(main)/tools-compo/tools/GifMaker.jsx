@@ -10,8 +10,6 @@ import {
   Settings2,
   ChevronDown,
   ChevronUp,
-  Plus,
-  Minus,
   RotateCw,
   Shuffle,
   Layers,
@@ -140,13 +138,13 @@ export default function GifMaker() {
         img.onerror = () => reject(new Error(`Failed to load "${file.name}".`));
         img.src = url;
       }),
-    [globalDelay]
+    [globalDelay],
   );
 
   // ── Add frames ───────────────────────────────────────────────────────────────
   const addFiles = async (files) => {
     const imageFiles = Array.from(files).filter((f) =>
-      f.type.startsWith("image/")
+      f.type.startsWith("image/"),
     );
     if (!imageFiles.length) {
       toast.error("No valid image files found.");
@@ -156,7 +154,7 @@ export default function GifMaker() {
       const loaded = await Promise.all(imageFiles.map(loadImageFile));
       setFrames((prev) => [...prev, ...loaded]);
       toast.success(
-        `${loaded.length} frame${loaded.length > 1 ? "s" : ""} added!`
+        `${loaded.length} frame${loaded.length > 1 ? "s" : ""} added!`,
       );
     } catch (err) {
       toast.error(err.message);
@@ -229,7 +227,9 @@ export default function GifMaker() {
 
   const updateFrameDelay = (id, delay) => {
     setFrames((prev) =>
-      prev.map((f) => (f.id === id ? { ...f, delay: clamp(delay, 20, 5000) } : f))
+      prev.map((f) =>
+        f.id === id ? { ...f, delay: clamp(delay, 20, 5000) } : f,
+      ),
     );
   };
 
@@ -290,12 +290,16 @@ export default function GifMaker() {
     if (!window.GIF) {
       await new Promise((resolve, reject) => {
         const existing = document.getElementById("gifjs-script");
-        if (existing) { resolve(); return; }
+        if (existing) {
+          resolve();
+          return;
+        }
         const script = document.createElement("script");
         script.id = "gifjs-script";
         script.src = "/gif.js"; // served from /public/gif.js at same origin
         script.onload = resolve;
-        script.onerror = () => reject(new Error("Could not load /gif.js from public folder."));
+        script.onerror = () =>
+          reject(new Error("Could not load /gif.js from public folder."));
         document.head.appendChild(script);
       }).catch((err) => {
         toast.error("Failed to load GIF engine: " + err.message);
@@ -312,7 +316,8 @@ export default function GifMaker() {
       // Build the list of frames to render (with ping-pong if needed)
       let frameList = [...frames];
       if (reverseLoop) frameList = [...frameList].reverse();
-      if (pingPong) frameList = [...frameList, ...[...frameList].reverse().slice(1, -1)];
+      if (pingPong)
+        frameList = [...frameList, ...[...frameList].reverse().slice(1, -1)];
 
       // Determine output size
       let outW = outputWidth;
@@ -352,7 +357,10 @@ export default function GifMaker() {
               ctx.fillRect(0, 0, outW, outH);
             }
             // Fit the image into the canvas
-            const scale = Math.min(outW / img.naturalWidth, outH / img.naturalHeight);
+            const scale = Math.min(
+              outW / img.naturalWidth,
+              outH / img.naturalHeight,
+            );
             const dw = img.naturalWidth * scale;
             const dh = img.naturalHeight * scale;
             const dx = (outW - dw) / 2;
@@ -413,55 +421,17 @@ export default function GifMaker() {
 
   // ─────────────────────────────────────────────────────────────────────────────
   return (
-    <ToolPageShell widthClassName="max-w-7xl" className="py-6 px-4">
-      {/* ── Header ── */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center gap-2 mb-3">
-          <div className="relative">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 flex items-center justify-center shadow-lg shadow-violet-500/30">
-              <Film className="w-6 h-6 text-white" />
-            </div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full flex items-center justify-center">
-              <Sparkles className="w-2.5 h-2.5 text-white" />
-            </div>
-          </div>
-        </div>
-        <h1 className="text-[22px] sm:text-3xl lg:text-4xl font-extrabold bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 bg-clip-text text-transparent">
-          GIF Maker
-        </h1>
-        <p className="text-[12px] sm:text-[14px] text-gray-500 dark:text-gray-400 mt-2 max-w-2xl mx-auto leading-relaxed">
-          Transform images into animated GIFs entirely in your browser — no uploads, no servers, 100% private.
-          Drag &amp; drop frames, set delays, apply effects, and download in seconds.
-        </p>
-
-        {/* Info Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
-          {[
-            { icon: <Zap className="w-3 h-3" />, text: "Client-Side Only" },
-            { icon: <Eye className="w-3 h-3" />, text: "Live Preview" },
-            { icon: <Layers className="w-3 h-3" />, text: "Frame Control" },
-            { icon: <SlidersHorizontal className="w-3 h-3" />, text: "Advanced Options" },
-          ].map((p) => (
-            <span
-              key={p.text}
-              className="inline-flex items-center gap-1.5 text-[11px] sm:text-[13px] font-medium px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/60"
-            >
-              {p.icon}
-              {p.text}
-            </span>
-          ))}
-        </div>
-      </div>
-
+    <ToolPageShell widthClassName="max-w-7xl" className="">
       {/* ── Main Grid ── */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
         {/* ── LEFT: Frame Manager ─────────────────────────────────────────── */}
         <div className="xl:col-span-8 space-y-5">
-
           {/* Upload Zone */}
           <div
-            onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
@@ -483,17 +453,23 @@ export default function GifMaker() {
               className="hidden"
             />
             <div className="flex flex-col items-center gap-3">
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
-                isDragging
-                  ? "bg-violet-500 shadow-lg shadow-violet-500/40"
-                  : "bg-gradient-to-br from-violet-100 to-fuchsia-100 dark:from-violet-950/60 dark:to-fuchsia-950/40 group-hover:shadow-md"
-              }`}>
-                <UploadCloud className={`w-7 h-7 transition-colors ${isDragging ? "text-white" : "text-violet-600 dark:text-violet-400"}`} />
+              <div
+                className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                  isDragging
+                    ? "bg-violet-500 shadow-lg shadow-violet-500/40"
+                    : "bg-gradient-to-br from-violet-100 to-fuchsia-100 dark:from-violet-950/60 dark:to-fuchsia-950/40 group-hover:shadow-md"
+                }`}
+              >
+                <UploadCloud
+                  className={`w-7 h-7 transition-colors ${isDragging ? "text-white" : "text-violet-600 dark:text-violet-400"}`}
+                />
               </div>
               <div>
                 <p className="text-[13px] sm:text-[15px] font-semibold text-gray-800 dark:text-gray-200">
                   Drop images here or{" "}
-                  <span className="text-violet-600 dark:text-violet-400">Browse Files</span>
+                  <span className="text-violet-600 dark:text-violet-400">
+                    Browse Files
+                  </span>
                 </p>
                 <p className="text-[12px] sm:text-[13px] text-gray-400 dark:text-gray-500 mt-1">
                   Supports PNG, JPEG, WebP, GIF frames — Multiple files allowed
@@ -551,7 +527,10 @@ export default function GifMaker() {
                       onDragStart={() => handleFrameDragStart(frame.id)}
                       onDragOver={(e) => handleFrameDragOver(e, frame.id)}
                       onDrop={() => handleFrameDrop(frame.id)}
-                      onDragEnd={() => { setDraggingFrame(null); setDragOverFrame(null); }}
+                      onDragEnd={() => {
+                        setDraggingFrame(null);
+                        setDragOverFrame(null);
+                      }}
                       className={`relative group rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-grab active:cursor-grabbing ${
                         dragOverFrame === frame.id
                           ? "border-violet-500 scale-105 shadow-lg shadow-violet-500/20"
@@ -620,10 +599,17 @@ export default function GifMaker() {
                           max={5000}
                           step={10}
                           onClick={(e) => e.stopPropagation()}
-                          onChange={(e) => updateFrameDelay(frame.id, parseInt(e.target.value) || 100)}
+                          onChange={(e) =>
+                            updateFrameDelay(
+                              frame.id,
+                              parseInt(e.target.value) || 100,
+                            )
+                          }
                           className="w-full text-[11px] sm:text-[12px] bg-transparent text-gray-600 dark:text-gray-400 focus:outline-none text-center"
                         />
-                        <span className="text-[10px] text-gray-400 flex-shrink-0">ms</span>
+                        <span className="text-[10px] text-gray-400 flex-shrink-0">
+                          ms
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -638,8 +624,12 @@ export default function GifMaker() {
               <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-violet-100 to-fuchsia-100 dark:from-violet-950/40 dark:to-fuchsia-950/30 flex items-center justify-center mb-4">
                 <ImageIcon className="w-8 h-8 text-violet-400" />
               </div>
-              <p className="text-[13px] sm:text-[14px] font-medium text-gray-600 dark:text-gray-400">No frames yet</p>
-              <p className="text-[12px] sm:text-[13px] text-gray-400 dark:text-gray-500 mt-1">Upload images above to start building your GIF</p>
+              <p className="text-[13px] sm:text-[14px] font-medium text-gray-600 dark:text-gray-400">
+                No frames yet
+              </p>
+              <p className="text-[12px] sm:text-[13px] text-gray-400 dark:text-gray-500 mt-1">
+                Upload images above to start building your GIF
+              </p>
             </div>
           )}
 
@@ -704,7 +694,9 @@ export default function GifMaker() {
                   </>
                 ) : (
                   <div className="py-8 text-center">
-                    <p className="text-[12px] sm:text-[13px] text-gray-400">Click &quot;Generate GIF&quot; to render your animation</p>
+                    <p className="text-[12px] sm:text-[13px] text-gray-400">
+                      Click &quot;Generate GIF&quot; to render your animation
+                    </p>
                   </div>
                 )}
               </div>
@@ -716,12 +708,18 @@ export default function GifMaker() {
             <div className="bg-white dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
               <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100 dark:border-gray-700">
                 <Play className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                <span className="text-[13px] sm:text-[14px] font-bold text-gray-800 dark:text-gray-200 flex-1">Live Frame Preview</span>
+                <span className="text-[13px] sm:text-[14px] font-bold text-gray-800 dark:text-gray-200 flex-1">
+                  Live Frame Preview
+                </span>
                 <button
                   onClick={() => setPreviewPlaying((p) => !p)}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium bg-violet-100 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-950/80 transition-all cursor-pointer"
                 >
-                  {previewPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  {previewPlaying ? (
+                    <Pause className="w-3.5 h-3.5" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5" />
+                  )}
                   {previewPlaying ? "Pause" : "Play"}
                 </button>
               </div>
@@ -735,7 +733,8 @@ export default function GifMaker() {
                   />
                 </div>
                 <p className="text-[11px] sm:text-[12px] text-gray-400">
-                  Frame {(previewFrameIdx % frames.length) + 1} / {frames.length}
+                  Frame {(previewFrameIdx % frames.length) + 1} /{" "}
+                  {frames.length}
                 </p>
               </div>
             </div>
@@ -744,7 +743,6 @@ export default function GifMaker() {
 
         {/* ── RIGHT: Config Panel ─────────────────────────────────────────── */}
         <div className="xl:col-span-4 space-y-4">
-
           {/* Generate Button */}
           <button
             onClick={generateGif}
@@ -773,13 +771,23 @@ export default function GifMaker() {
           {frames.length > 0 && (
             <div className="grid grid-cols-3 gap-2">
               {[
-                { label: "Frames", value: pingPong ? `${frames.length * 2 - 2}` : frames.length },
+                {
+                  label: "Frames",
+                  value: pingPong ? `${frames.length * 2 - 2}` : frames.length,
+                },
                 { label: "Est. Size", value: estSize },
                 { label: "Output", value: `${estW || "?"}×${estH || "?"}` },
               ].map((s) => (
-                <div key={s.label} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-3 text-center">
-                  <div className="text-[11px] sm:text-[12px] text-gray-400 uppercase tracking-wider">{s.label}</div>
-                  <div className="text-[13px] sm:text-[14px] font-bold text-gray-800 dark:text-gray-200 mt-0.5">{s.value}</div>
+                <div
+                  key={s.label}
+                  className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-3 text-center"
+                >
+                  <div className="text-[11px] sm:text-[12px] text-gray-400 uppercase tracking-wider">
+                    {s.label}
+                  </div>
+                  <div className="text-[13px] sm:text-[14px] font-bold text-gray-800 dark:text-gray-200 mt-0.5">
+                    {s.value}
+                  </div>
                 </div>
               ))}
             </div>
@@ -881,10 +889,18 @@ export default function GifMaker() {
                       : "bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}
                 >
-                  <span className={quality === q.value ? q.color : "text-gray-600 dark:text-gray-400"}>
+                  <span
+                    className={
+                      quality === q.value
+                        ? q.color
+                        : "text-gray-600 dark:text-gray-400"
+                    }
+                  >
                     {q.label}
                   </span>
-                  {quality === q.value && <div className="w-1.5 h-1.5 rounded-full bg-fuchsia-500" />}
+                  {quality === q.value && (
+                    <div className="w-1.5 h-1.5 rounded-full bg-fuchsia-500" />
+                  )}
                 </button>
               ))}
             </div>
@@ -914,7 +930,9 @@ export default function GifMaker() {
             {/* Custom Size */}
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[11px] sm:text-[12px] text-gray-400 mb-1 block">Width (px)</label>
+                <label className="text-[11px] sm:text-[12px] text-gray-400 mb-1 block">
+                  Width (px)
+                </label>
                 <input
                   type="number"
                   value={customWidth}
@@ -929,7 +947,9 @@ export default function GifMaker() {
                 />
               </div>
               <div>
-                <label className="text-[11px] sm:text-[12px] text-gray-400 mb-1 block">Height (px)</label>
+                <label className="text-[11px] sm:text-[12px] text-gray-400 mb-1 block">
+                  Height (px)
+                </label>
                 <input
                   type="number"
                   value={customHeight}
@@ -953,11 +973,15 @@ export default function GifMaker() {
           >
             <div className="flex items-center gap-2">
               <Settings2 className="w-4 h-4 text-violet-400 group-hover:rotate-45 transition-transform duration-300" />
-              <span className="text-[13px] sm:text-[14px] font-bold">Advanced Options</span>
+              <span className="text-[13px] sm:text-[14px] font-bold">
+                Advanced Options
+              </span>
             </div>
             <div className="flex items-center gap-2">
               {showAdvanced && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-600 text-white font-bold">ON</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-600 text-white font-bold">
+                  ON
+                </span>
               )}
               {showAdvanced ? (
                 <ChevronUp className="w-4 h-4 text-violet-400" />
@@ -981,13 +1005,41 @@ export default function GifMaker() {
                 </p>
                 <div className="space-y-2.5">
                   {[
-                    { label: "Ping-Pong Loop", desc: "Plays forward then backward", state: pingPong, setState: setPingPong },
-                    { label: "Reverse Loop", desc: "Plays frames in reverse order", state: reverseLoop, setState: setReverseLoop },
-                    { label: "Dithering", desc: "Improves color transitions", state: dither, setState: setDither },
-                    { label: "Optimize Frames", desc: "Only encode changed pixels", state: optimizeFrames, setState: setOptimizeFrames },
-                    { label: "Transparency", desc: "Enable transparent background", state: transparency, setState: setTransparency },
+                    {
+                      label: "Ping-Pong Loop",
+                      desc: "Plays forward then backward",
+                      state: pingPong,
+                      setState: setPingPong,
+                    },
+                    {
+                      label: "Reverse Loop",
+                      desc: "Plays frames in reverse order",
+                      state: reverseLoop,
+                      setState: setReverseLoop,
+                    },
+                    {
+                      label: "Dithering",
+                      desc: "Improves color transitions",
+                      state: dither,
+                      setState: setDither,
+                    },
+                    {
+                      label: "Optimize Frames",
+                      desc: "Only encode changed pixels",
+                      state: optimizeFrames,
+                      setState: setOptimizeFrames,
+                    },
+                    {
+                      label: "Transparency",
+                      desc: "Enable transparent background",
+                      state: transparency,
+                      setState: setTransparency,
+                    },
                   ].map((opt) => (
-                    <label key={opt.label} className="flex items-start gap-3 cursor-pointer group">
+                    <label
+                      key={opt.label}
+                      className="flex items-start gap-3 cursor-pointer group"
+                    >
                       <div className="relative flex-shrink-0 mt-0.5">
                         <input
                           type="checkbox"
@@ -1002,7 +1054,9 @@ export default function GifMaker() {
                         <p className="text-[12px] sm:text-[13px] font-semibold text-gray-700 dark:text-gray-300 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
                           {opt.label}
                         </p>
-                        <p className="text-[11px] sm:text-[12px] text-gray-400 dark:text-gray-500">{opt.desc}</p>
+                        <p className="text-[11px] sm:text-[12px] text-gray-400 dark:text-gray-500">
+                          {opt.desc}
+                        </p>
                       </div>
                     </label>
                   ))}
@@ -1024,19 +1078,30 @@ export default function GifMaker() {
                       className="w-10 h-10 rounded-xl border-2 border-gray-200 dark:border-gray-700 cursor-pointer bg-transparent"
                     />
                     <div className="flex gap-1.5 flex-wrap">
-                      {["#000000", "#ffffff", "#ff0000", "#00ff00", "#0000ff", "#ffff00"].map((c) => (
+                      {[
+                        "#000000",
+                        "#ffffff",
+                        "#ff0000",
+                        "#00ff00",
+                        "#0000ff",
+                        "#ffff00",
+                      ].map((c) => (
                         <button
                           key={c}
                           onClick={() => setBackgroundColor(c)}
                           className={`w-7 h-7 rounded-lg border-2 transition-all cursor-pointer ${
-                            backgroundColor === c ? "border-violet-500 scale-110" : "border-gray-200 dark:border-gray-700"
+                            backgroundColor === c
+                              ? "border-violet-500 scale-110"
+                              : "border-gray-200 dark:border-gray-700"
                           }`}
                           style={{ backgroundColor: c }}
                           title={c}
                         />
                       ))}
                     </div>
-                    <span className="text-[11px] sm:text-[12px] text-gray-400 font-mono">{backgroundColor}</span>
+                    <span className="text-[11px] sm:text-[12px] text-gray-400 font-mono">
+                      {backgroundColor}
+                    </span>
                   </div>
                 </div>
               )}
@@ -1049,7 +1114,14 @@ export default function GifMaker() {
                     Fine Quality
                   </p>
                   <span className="text-[12px] sm:text-[13px] font-bold text-fuchsia-600 dark:text-fuchsia-400">
-                    {quality === 1 ? "Best" : quality <= 5 ? "High" : quality <= 10 ? "Medium" : "Low"} ({quality})
+                    {quality === 1
+                      ? "Best"
+                      : quality <= 5
+                        ? "High"
+                        : quality <= 10
+                          ? "Medium"
+                          : "Low"}{" "}
+                    ({quality})
                   </span>
                 </div>
                 <input
@@ -1109,7 +1181,10 @@ export default function GifMaker() {
                 "Enable Transparency for overlay-ready GIFs",
                 "Drag frames in the grid to reorder instantly",
               ].map((tip, i) => (
-                <li key={i} className="flex items-start gap-2 text-[12px] sm:text-[13px] text-amber-700 dark:text-amber-300">
+                <li
+                  key={i}
+                  className="flex items-start gap-2 text-[12px] sm:text-[13px] text-amber-700 dark:text-amber-300"
+                >
                   <span className="text-amber-500 mt-0.5 flex-shrink-0">✦</span>
                   {tip}
                 </li>

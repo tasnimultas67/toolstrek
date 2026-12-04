@@ -12,7 +12,7 @@ import {
   ChevronDown,
   Check,
   Image as ImageIcon,
-  AlertCircle
+  AlertCircle,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 
@@ -20,7 +20,7 @@ export default function SvgConverter() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [svgText, setSvgText] = useState("");
   const [previewUrl, setPreviewUrl] = useState(null);
-  
+
   // Dimensions state
   const [originalWidth, setOriginalWidth] = useState(0);
   const [originalHeight, setOriginalHeight] = useState(0);
@@ -28,12 +28,12 @@ export default function SvgConverter() {
   const [customHeight, setCustomHeight] = useState("");
   const [aspectRatio, setAspectRatio] = useState(1);
   const [lockAspectRatio, setLockAspectRatio] = useState(true);
-  
+
   // Format state
   const [selectedFormat, setSelectedFormat] = useState("png"); // png | jpeg | webp
   const [quality, setQuality] = useState(90); // For jpeg / webp
   const [isFormatDropdownOpen, setIsFormatDropdownOpen] = useState(false);
-  
+
   // Status states
   const [isConverting, setIsConverting] = useState(false);
   const [error, setError] = useState(null);
@@ -44,9 +44,27 @@ export default function SvgConverter() {
 
   // Available output formats
   const formats = [
-    { id: "png", name: "PNG", icon: "🖼️", desc: "Lossless, transparent background", extension: "png" },
-    { id: "jpeg", name: "JPEG", icon: "📷", desc: "High compatibility, white background", extension: "jpg" },
-    { id: "webp", name: "WebP", icon: "🌐", desc: "Modern web format, optimal compression", extension: "webp" }
+    {
+      id: "png",
+      name: "PNG",
+      icon: "🖼️",
+      desc: "Lossless, transparent background",
+      extension: "png",
+    },
+    {
+      id: "jpeg",
+      name: "JPEG",
+      icon: "📷",
+      desc: "High compatibility, white background",
+      extension: "jpg",
+    },
+    {
+      id: "webp",
+      name: "WebP",
+      icon: "🌐",
+      desc: "Modern web format, optimal compression",
+      extension: "webp",
+    },
   ];
 
   const selectedFormatObj = formats.find((f) => f.id === selectedFormat);
@@ -76,7 +94,7 @@ export default function SvgConverter() {
     try {
       const parser = new DOMParser();
       const doc = parser.parseFromString(xmlText, "image/svg+xml");
-      
+
       // Check for parsing errors
       const parserError = doc.querySelector("parsererror");
       if (parserError) {
@@ -107,17 +125,25 @@ export default function SvgConverter() {
       }
 
       // If dimensions are percentages or missing, fallback to viewBox or standard defaults
-      if (isNaN(parsedWidth) || parsedWidth <= 0 || (widthAttr && widthAttr.includes("%"))) {
+      if (
+        isNaN(parsedWidth) ||
+        parsedWidth <= 0 ||
+        (widthAttr && widthAttr.includes("%"))
+      ) {
         parsedWidth = vbWidth || 800;
       }
-      if (isNaN(parsedHeight) || parsedHeight <= 0 || (heightAttr && heightAttr.includes("%"))) {
+      if (
+        isNaN(parsedHeight) ||
+        parsedHeight <= 0 ||
+        (heightAttr && heightAttr.includes("%"))
+      ) {
         parsedHeight = vbHeight || 600;
       }
 
       return {
         width: parsedWidth,
         height: parsedHeight,
-        aspect: parsedWidth / parsedHeight
+        aspect: parsedWidth / parsedHeight,
       };
     } catch (e) {
       console.error("Error parsing SVG metadata: ", e);
@@ -131,9 +157,12 @@ export default function SvgConverter() {
     if (!file) return;
 
     // Validate if file is an SVG
-    const isSvg = file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg");
+    const isSvg =
+      file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg");
     if (!isSvg) {
-      setError("Please select a valid SVG file (.svg). Only vector SVG formats are supported.");
+      setError(
+        "Please select a valid SVG file (.svg). Only vector SVG formats are supported.",
+      );
       return;
     }
 
@@ -260,23 +289,30 @@ export default function SvgConverter() {
       const parser = new DOMParser();
       const doc = parser.parseFromString(svgContent, "image/svg+xml");
       const svgElement = doc.documentElement;
-      
+
       // Explicitly set width, height and viewBox to match the requested output sizes
       svgElement.setAttribute("width", targetWidth.toString());
       svgElement.setAttribute("height", targetHeight.toString());
-      
+
       // If viewBox isn't set, build one from original or target dimensions
       if (!svgElement.getAttribute("viewBox")) {
-        svgElement.setAttribute("viewBox", `0 0 ${originalWidth || targetWidth} ${originalHeight || targetHeight}`);
+        svgElement.setAttribute(
+          "viewBox",
+          `0 0 ${originalWidth || targetWidth} ${originalHeight || targetHeight}`,
+        );
       }
 
       const serializer = new XMLSerializer();
       const modifiedText = serializer.serializeToString(doc);
-      const blob = new Blob([modifiedText], { type: "image/svg+xml;charset=utf-8" });
+      const blob = new Blob([modifiedText], {
+        type: "image/svg+xml;charset=utf-8",
+      });
       return URL.createObjectURL(blob);
     } catch (e) {
       console.error("Failed to construct scaled SVG Blob. Using fallback.", e);
-      const blob = new Blob([svgContent], { type: "image/svg+xml;charset=utf-8" });
+      const blob = new Blob([svgContent], {
+        type: "image/svg+xml;charset=utf-8",
+      });
       return URL.createObjectURL(blob);
     }
   };
@@ -284,7 +320,9 @@ export default function SvgConverter() {
   // Trigger Client-Side Conversion and Download
   const handleConvert = async () => {
     if (!svgText || !customWidth || !customHeight) {
-      setError("Please ensure you have loaded an SVG and entered valid dimensions.");
+      setError(
+        "Please ensure you have loaded an SVG and entered valid dimensions.",
+      );
       return;
     }
 
@@ -298,13 +336,18 @@ export default function SvgConverter() {
       // 1. Create a modified SVG blob that explicitly specifies target width and height.
       // This is crucial because standard canvas drawImage uses default SVG sizes which
       // causes severe scaling pixelation or partial rendering issues.
-      modifiedBlobUrl = getModifiedSvgBlobUrl(svgText, customWidth, customHeight);
+      modifiedBlobUrl = getModifiedSvgBlobUrl(
+        svgText,
+        customWidth,
+        customHeight,
+      );
 
       // 2. Load the SVG blob into an Image object
       const img = new Image();
       const loadPromise = new Promise((resolve, reject) => {
         img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Unable to parse the SVG image for rendering."));
+        img.onerror = () =>
+          reject(new Error("Unable to parse the SVG image for rendering."));
         img.src = modifiedBlobUrl;
       });
 
@@ -334,11 +377,14 @@ export default function SvgConverter() {
 
       // 6. Generate the image data URL
       const mimeType = `image/${selectedFormat}`;
-      const qualityFactor = selectedFormat === "png" ? undefined : quality / 100;
+      const qualityFactor =
+        selectedFormat === "png" ? undefined : quality / 100;
       const dataUrl = canvas.toDataURL(mimeType, qualityFactor);
 
       if (!dataUrl || dataUrl === "data:,") {
-        throw new Error("Canvas render produced an empty image. The SVG content might be too complex or secure.");
+        throw new Error(
+          "Canvas render produced an empty image. The SVG content might be too complex or secure.",
+        );
       }
 
       // 7. Create a download link and trigger automatic browser download
@@ -352,12 +398,11 @@ export default function SvgConverter() {
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
-
     } catch (err) {
       console.error(err);
       setError(
-        err.message || 
-        "Failed to convert the SVG. Please make sure the SVG file is valid and contains no external dependencies."
+        err.message ||
+          "Failed to convert the SVG. Please make sure the SVG file is valid and contains no external dependencies.",
       );
     } finally {
       // Clean up modified blob URL if it was created
@@ -378,19 +423,8 @@ export default function SvgConverter() {
   };
 
   return (
-    <ToolPageShell widthClassName="max-w-6xl px-4 pt-24 pb-12">
+    <ToolPageShell widthClassName="max-w-6xl pt-24 pb-12">
       <div className="mx-auto flex flex-col gap-6">
-        
-        {/* Header Block */}
-        <div className="text-center mb-4">
-          <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight sm:text-5xl">
-            SVG Converter
-          </h1>
-          <p className="mt-3 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Convert SVG vector graphics to PNG, JPEG, or WebP format instantly in your browser. Complete local privacy, no server uploads.
-          </p>
-        </div>
-
         {/* Global Error Banner */}
         {error && (
           <div className="p-4 bg-rose-50 dark:bg-rose-950/20 border-l-4 border-rose-500 rounded-xl flex items-start gap-3 shadow-sm animate-fadeIn">
@@ -403,8 +437,8 @@ export default function SvgConverter() {
                 {error}
               </p>
             </div>
-            <button 
-              onClick={() => setError(null)} 
+            <button
+              onClick={() => setError(null)}
               className="text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 transition-colors text-sm font-bold px-2"
             >
               Dismiss
@@ -420,8 +454,8 @@ export default function SvgConverter() {
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-3xl p-12 md:p-20 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-6 group ${
-              isDragging 
-                ? "border-blue-500 bg-blue-50/50 dark:border-blue-400 dark:bg-blue-950/15 scale-[1.01]" 
+              isDragging
+                ? "border-blue-500 bg-blue-50/50 dark:border-blue-400 dark:bg-blue-950/15 scale-[1.01]"
                 : "border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900/40 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-blue-50/20 dark:hover:bg-blue-950/5"
             }`}
           >
@@ -432,7 +466,7 @@ export default function SvgConverter() {
               onChange={handleFileChange}
               className="hidden"
             />
-            
+
             <div className="p-5 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-2xl group-hover:scale-110 transition-transform duration-300 shadow-sm">
               <UploadCloud className="h-10 w-10 md:h-12 md:w-12" />
             </div>
@@ -442,10 +476,14 @@ export default function SvgConverter() {
                 Drag & drop your SVG here
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                or <span className="text-blue-600 dark:text-blue-400 font-semibold underline decoration-2 underline-offset-4 group-hover:text-blue-700 dark:group-hover:text-blue-300">browse files</span> from your device
+                or{" "}
+                <span className="text-blue-600 dark:text-blue-400 font-semibold underline decoration-2 underline-offset-4 group-hover:text-blue-700 dark:group-hover:text-blue-300">
+                  browse files
+                </span>{" "}
+                from your device
               </p>
             </div>
-            
+
             <div className="mt-4 flex items-center gap-3 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-xs font-medium text-gray-500 dark:text-gray-400">
               <FileCode className="h-4 w-4" />
               Supports standard vector SVG files
@@ -454,11 +492,9 @@ export default function SvgConverter() {
         ) : (
           /* Active Editing & Conversion Layout */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-fadeIn">
-            
             {/* Left Column: Preview Board */}
             <div className="lg:col-span-7 flex flex-col gap-4">
               <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm flex flex-col gap-4">
-                
                 {/* Board Action Bar */}
                 <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                   <div className="flex items-center gap-2">
@@ -497,7 +533,9 @@ export default function SvgConverter() {
                       Original Width
                     </p>
                     <p className="text-sm font-extrabold text-gray-800 dark:text-gray-200 mt-0.5">
-                      {originalWidth ? `${Math.round(originalWidth)}px` : "Auto"}
+                      {originalWidth
+                        ? `${Math.round(originalWidth)}px`
+                        : "Auto"}
                     </p>
                   </div>
                   <div className="p-3 bg-gray-50 dark:bg-gray-950/40 border border-gray-100 dark:border-gray-800/80 rounded-xl">
@@ -505,7 +543,9 @@ export default function SvgConverter() {
                       Original Height
                     </p>
                     <p className="text-sm font-extrabold text-gray-800 dark:text-gray-200 mt-0.5">
-                      {originalHeight ? `${Math.round(originalHeight)}px` : "Auto"}
+                      {originalHeight
+                        ? `${Math.round(originalHeight)}px`
+                        : "Auto"}
                     </p>
                   </div>
                   <div className="p-3 bg-gray-50 dark:bg-gray-950/40 border border-gray-100 dark:border-gray-800/80 rounded-xl">
@@ -517,14 +557,12 @@ export default function SvgConverter() {
                     </p>
                   </div>
                 </div>
-
               </div>
             </div>
 
             {/* Right Column: Settings & Controls */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm flex flex-col gap-6">
-                
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">
                   Conversion Settings
                 </h2>
@@ -534,22 +572,28 @@ export default function SvgConverter() {
                   <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                     Output Format
                   </label>
-                  
+
                   <div className="relative" ref={dropdownRef}>
                     <button
                       type="button"
-                      onClick={() => setIsFormatDropdownOpen(!isFormatDropdownOpen)}
+                      onClick={() =>
+                        setIsFormatDropdownOpen(!isFormatDropdownOpen)
+                      }
                       className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl hover:border-blue-500 dark:hover:border-blue-400 hover:bg-white dark:hover:bg-gray-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-xl">{selectedFormatObj?.icon}</span>
+                        <span className="text-xl">
+                          {selectedFormatObj?.icon}
+                        </span>
                         <div className="text-left">
                           <span className="block text-sm font-bold text-gray-850 dark:text-white">
                             {selectedFormatObj?.name}
                           </span>
                         </div>
                       </div>
-                      <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFormatDropdownOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFormatDropdownOpen ? "rotate-180" : ""}`}
+                      />
                     </button>
 
                     {isFormatDropdownOpen && (
@@ -563,7 +607,9 @@ export default function SvgConverter() {
                               setIsFormatDropdownOpen(false);
                             }}
                             className={`w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-900 text-left transition-colors ${
-                              selectedFormat === f.id ? "bg-blue-50/40 dark:bg-blue-950/10" : ""
+                              selectedFormat === f.id
+                                ? "bg-blue-50/40 dark:bg-blue-950/10"
+                                : ""
                             }`}
                           >
                             <div className="flex items-center gap-3">
@@ -577,7 +623,9 @@ export default function SvgConverter() {
                                 </span>
                               </div>
                             </div>
-                            {selectedFormat === f.id && <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />}
+                            {selectedFormat === f.id && (
+                              <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                            )}
                           </button>
                         ))}
                       </div>
@@ -598,7 +646,11 @@ export default function SvgConverter() {
                           ? "bg-blue-50/70 border-blue-200 dark:bg-blue-950/20 dark:border-blue-800 text-blue-600 dark:text-blue-400 font-bold"
                           : "bg-gray-50 border-gray-200 dark:bg-gray-950 dark:border-gray-800 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                       }`}
-                      title={lockAspectRatio ? "Unlock aspect ratio" : "Lock aspect ratio"}
+                      title={
+                        lockAspectRatio
+                          ? "Unlock aspect ratio"
+                          : "Lock aspect ratio"
+                      }
                     >
                       {lockAspectRatio ? (
                         <>
@@ -616,7 +668,9 @@ export default function SvgConverter() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-bold text-gray-450 dark:text-gray-500">Width</span>
+                      <span className="text-[11px] font-bold text-gray-450 dark:text-gray-500">
+                        Width
+                      </span>
                       <input
                         type="number"
                         min="1"
@@ -627,7 +681,9 @@ export default function SvgConverter() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-bold text-gray-450 dark:text-gray-500">Height</span>
+                      <span className="text-[11px] font-bold text-gray-450 dark:text-gray-500">
+                        Height
+                      </span>
                       <input
                         type="number"
                         min="1"
@@ -645,7 +701,9 @@ export default function SvgConverter() {
                   <div className="space-y-2 pt-2 border-t border-gray-100 dark:border-gray-850 animate-slideDown">
                     <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                       <span>Compression Quality</span>
-                      <span className="text-blue-600 dark:text-blue-400 font-extrabold text-sm">{quality}%</span>
+                      <span className="text-blue-600 dark:text-blue-400 font-extrabold text-sm">
+                        {quality}%
+                      </span>
                     </div>
                     <input
                       type="range"
@@ -683,12 +741,11 @@ export default function SvgConverter() {
                 </button>
 
                 <p className="text-[10px] text-center text-gray-400 dark:text-gray-500 font-semibold mt-1">
-                  100% Client-Side. Converting vector path nodes directly onto canvas raster cells.
+                  100% Client-Side. Converting vector path nodes directly onto
+                  canvas raster cells.
                 </p>
-
               </div>
             </div>
-
           </div>
         )}
       </div>

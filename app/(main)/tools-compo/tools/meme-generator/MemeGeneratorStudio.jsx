@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -54,7 +60,11 @@ import {
   makeId,
 } from "./memeData";
 
-const TOOL_META = { title: "Meme Generator", link: "/tools/meme-generator", icon: "Laugh" };
+const TOOL_META = {
+  title: "Meme Generator",
+  link: "/tools/meme-generator",
+  icon: "Laugh",
+};
 
 const TEXT_ALIGNS = [
   { value: "left", label: "Left" },
@@ -79,11 +89,18 @@ function measureContext() {
 
 function measureLayer(layer, projectWidth) {
   const context = measureContext();
-  if (!context) return { lines: [], width: 0, height: 0, lineHeight: layer.size * layer.lineHeight };
+  if (!context)
+    return {
+      lines: [],
+      width: 0,
+      height: 0,
+      lineHeight: layer.size * layer.lineHeight,
+    };
   const text = layer.uppercase ? layer.text.toUpperCase() : layer.text;
   const maxWidth = Math.max(40, (layer.maxWidth / 100) * projectWidth);
   context.font = `800 ${layer.size}px ${fontStack(layer.font)}`;
-  if ("letterSpacing" in context) context.letterSpacing = `${layer.letterSpacing}px`;
+  if ("letterSpacing" in context)
+    context.letterSpacing = `${layer.letterSpacing}px`;
   const paragraphs = text.length ? text.split("\n") : [""];
   const lines = [];
   paragraphs.forEach((paragraph) => {
@@ -104,9 +121,18 @@ function measureLayer(layer, projectWidth) {
     });
     lines.push(line);
   });
-  const width = Math.max(0, ...lines.map((line) => context.measureText(line).width));
+  const width = Math.max(
+    0,
+    ...lines.map((line) => context.measureText(line).width),
+  );
   const lineHeight = layer.size * layer.lineHeight;
-  return { lines, width, height: lines.length * lineHeight, lineHeight, maxWidth };
+  return {
+    lines,
+    width,
+    height: lines.length * lineHeight,
+    lineHeight,
+    maxWidth,
+  };
 }
 
 function drawScene(context, project, image) {
@@ -115,7 +141,8 @@ function drawScene(context, project, image) {
 
   if (project.background.type === "gradient") {
     const angle = ((project.background.angle - 90) * Math.PI) / 180;
-    const length = Math.abs(width * Math.cos(angle)) + Math.abs(height * Math.sin(angle));
+    const length =
+      Math.abs(width * Math.cos(angle)) + Math.abs(height * Math.sin(angle));
     const x0 = width / 2 - (Math.cos(angle) * length) / 2;
     const y0 = height / 2 - (Math.sin(angle) * length) / 2;
     const x1 = width / 2 + (Math.cos(angle) * length) / 2;
@@ -163,7 +190,8 @@ function drawScene(context, project, image) {
     context.textAlign = "left";
     context.textBaseline = "middle";
     context.font = `800 ${layer.size}px ${fontStack(layer.font)}`;
-    if ("letterSpacing" in context) context.letterSpacing = `${layer.letterSpacing}px`;
+    if ("letterSpacing" in context)
+      context.letterSpacing = `${layer.letterSpacing}px`;
 
     const left = -metrics.width / 2;
     const top = -metrics.height / 2;
@@ -173,13 +201,23 @@ function drawScene(context, project, image) {
       const padY = layer.size * 0.08;
       context.save();
       context.fillStyle = layer.highlightColor;
-      context.fillRect(left - padX, top - padY, metrics.width + padX * 2, metrics.height + padY * 2);
+      context.fillRect(
+        left - padX,
+        top - padY,
+        metrics.width + padX * 2,
+        metrics.height + padY * 2,
+      );
       context.restore();
     }
 
     let fill = layer.color;
     if (layer.fillType === "gradient") {
-      const gradient = context.createLinearGradient(left, 0, left + metrics.width, 0);
+      const gradient = context.createLinearGradient(
+        left,
+        0,
+        left + metrics.width,
+        0,
+      );
       gradient.addColorStop(0, layer.gradientFrom);
       gradient.addColorStop(1, layer.gradientTo);
       fill = gradient;
@@ -220,7 +258,11 @@ function drawScene(context, project, image) {
     context.fillStyle = "rgba(255,255,255,0.72)";
     context.shadowColor = "rgba(0,0,0,0.45)";
     context.shadowBlur = 6;
-    context.fillText("Made with ToolsTrek", width - width * 0.03, height - height * 0.02);
+    context.fillText(
+      "Made with ToolsTrek",
+      width - width * 0.03,
+      height - height * 0.02,
+    );
     context.restore();
   }
 }
@@ -240,7 +282,9 @@ function hitTest(layer, x, y, projectWidth) {
 }
 
 function safeFileName(value, extension) {
-  const base = (value || "meme").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "meme";
+  const base =
+    (value || "meme").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") ||
+    "meme";
   return `${base}.${extension}`;
 }
 
@@ -282,7 +326,9 @@ function ColorField({ label, value, onChange, className = "" }) {
 
 export default function MemeGeneratorStudio() {
   const { addRecentTool } = useRecentTools();
-  const [project, setProject] = useState(() => cloneProject(MEME_DEFAULT_PROJECT));
+  const [project, setProject] = useState(() =>
+    cloneProject(MEME_DEFAULT_PROJECT),
+  );
   const [selectedId, setSelectedId] = useState(null);
   const [inspector, setInspector] = useState("canvas");
   const [hydrated, setHydrated] = useState(false);
@@ -316,9 +362,18 @@ export default function MemeGeneratorStudio() {
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved?.project?.layers) {
-            const next = { ...cloneProject(MEME_DEFAULT_PROJECT), ...saved.project };
-            next.background = { ...MEME_DEFAULT_PROJECT.background, ...(saved.project.background || {}) };
-            next.layers = saved.project.layers.map((layer) => ({ ...createLayer(next), ...layer }));
+            const next = {
+              ...cloneProject(MEME_DEFAULT_PROJECT),
+              ...saved.project,
+            };
+            next.background = {
+              ...MEME_DEFAULT_PROJECT.background,
+              ...(saved.project.background || {}),
+            };
+            next.layers = saved.project.layers.map((layer) => ({
+              ...createLayer(next),
+              ...layer,
+            }));
             setProject(next);
             projectRef.current = next;
             if (saved.exportFormat) setExportFormat(saved.exportFormat);
@@ -374,7 +429,9 @@ export default function MemeGeneratorStudio() {
     if (!past.length) return;
     const previous = past[past.length - 1];
     setPast((items) => items.slice(0, -1));
-    setFuture((items) => [cloneProject(projectRef.current), ...items].slice(0, 30));
+    setFuture((items) =>
+      [cloneProject(projectRef.current), ...items].slice(0, 30),
+    );
     projectRef.current = previous;
     setProject(previous);
   }, [past]);
@@ -392,7 +449,9 @@ export default function MemeGeneratorStudio() {
     (id, patch, { history = true } = {}) => {
       const update = (current) => ({
         ...current,
-        layers: current.layers.map((layer) => (layer.id === id ? { ...layer, ...patch } : layer)),
+        layers: current.layers.map((layer) =>
+          layer.id === id ? { ...layer, ...patch } : layer,
+        ),
       });
       if (history) commit(update);
       else applyTransient(update);
@@ -400,7 +459,9 @@ export default function MemeGeneratorStudio() {
     [applyTransient, commit],
   );
 
-  const imageElement = project.image ? loadedImages[project.image] || null : null;
+  const imageElement = project.image
+    ? loadedImages[project.image] || null
+    : null;
 
   useEffect(() => {
     if (!project.image) return;
@@ -424,37 +485,42 @@ export default function MemeGeneratorStudio() {
     drawScene(context, project, imageElement);
   }, [project, imageElement]);
 
-  const loadImageFile = useCallback((file) => {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Choose a PNG, JPEG, WebP, GIF or AVIF image.");
-      return;
-    }
-    if (file.size > 24 * 1024 * 1024) {
-      toast.error("Images up to 24 MB are supported.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const source = String(reader.result || "");
-      commit((current) => ({
-        ...current,
-        image: source,
-        imageX: 0,
-        imageY: 0,
-        imageScale: 1,
-      }));
-      setImageName(file.name);
-      setInspector("image");
-      toast.success("Image added to the canvas");
-    };
-    reader.onerror = () => toast.error("Could not read that image.");
-    reader.readAsDataURL(file);
-  }, [commit]);
+  const loadImageFile = useCallback(
+    (file) => {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        toast.error("Choose a PNG, JPEG, WebP, GIF or AVIF image.");
+        return;
+      }
+      if (file.size > 24 * 1024 * 1024) {
+        toast.error("Images up to 24 MB are supported.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const source = String(reader.result || "");
+        commit((current) => ({
+          ...current,
+          image: source,
+          imageX: 0,
+          imageY: 0,
+          imageScale: 1,
+        }));
+        setImageName(file.name);
+        setInspector("image");
+        toast.success("Image added to the canvas");
+      };
+      reader.onerror = () => toast.error("Could not read that image.");
+      reader.readAsDataURL(file);
+    },
+    [commit],
+  );
 
   useEffect(() => {
     const onPaste = (event) => {
-      const item = Array.from(event.clipboardData?.items || []).find((entry) => entry.type.startsWith("image/"));
+      const item = Array.from(event.clipboardData?.items || []).find((entry) =>
+        entry.type.startsWith("image/"),
+      );
       if (!item) return;
       const file = item.getAsFile();
       if (file) loadImageFile(file);
@@ -498,7 +564,12 @@ export default function MemeGeneratorStudio() {
     (id) => {
       const source = projectRef.current.layers.find((layer) => layer.id === id);
       if (!source) return;
-      const copy = { ...source, id: makeId(), x: source.x + 24, y: source.y + 24 };
+      const copy = {
+        ...source,
+        id: makeId(),
+        x: source.x + 24,
+        y: source.y + 24,
+      };
       commit((current) => ({ ...current, layers: [...current.layers, copy] }));
       setSelectedId(copy.id);
       setInspector("text");
@@ -508,7 +579,10 @@ export default function MemeGeneratorStudio() {
 
   const deleteLayer = useCallback(
     (id) => {
-      commit((current) => ({ ...current, layers: current.layers.filter((layer) => layer.id !== id) }));
+      commit((current) => ({
+        ...current,
+        layers: current.layers.filter((layer) => layer.id !== id),
+      }));
       if (selectedId === id) setSelectedId(null);
     },
     [commit, selectedId],
@@ -518,7 +592,8 @@ export default function MemeGeneratorStudio() {
     commit((current) => {
       const index = current.layers.findIndex((layer) => layer.id === id);
       const nextIndex = index + direction;
-      if (index < 0 || nextIndex < 0 || nextIndex >= current.layers.length) return current;
+      if (index < 0 || nextIndex < 0 || nextIndex >= current.layers.length)
+        return current;
       const layers = [...current.layers];
       const [moved] = layers.splice(index, 1);
       layers.splice(nextIndex, 0, moved);
@@ -530,7 +605,13 @@ export default function MemeGeneratorStudio() {
     const next = cloneProject(MEME_DEFAULT_PROJECT);
     next.width = 1080;
     next.height = 1080;
-    next.background = { ...next.background, type: "gradient", from: "#f97316", to: "#db2777", angle: 135 };
+    next.background = {
+      ...next.background,
+      type: "gradient",
+      from: "#f97316",
+      to: "#db2777",
+      angle: 135,
+    };
     next.layers = [
       createLayer(next, {
         text: "WHEN THE DEMO DATA\nIS OPTIONAL",
@@ -561,7 +642,11 @@ export default function MemeGeneratorStudio() {
   }, []);
 
   const resetCanvas = useCallback(() => {
-    if (typeof window !== "undefined" && !window.confirm("Clear the canvas, image and every text layer?")) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm("Clear the canvas, image and every text layer?")
+    )
+      return;
     const next = cloneProject(MEME_DEFAULT_PROJECT);
     next.width = projectRef.current.width;
     next.height = projectRef.current.height;
@@ -610,8 +695,18 @@ export default function MemeGeneratorStudio() {
         layer.id === dragRef.current.id
           ? {
               ...layer,
-              x: Math.round(Math.min(current.width, Math.max(0, point.x - dragRef.current.dx))),
-              y: Math.round(Math.min(current.height, Math.max(0, point.y - dragRef.current.dy))),
+              x: Math.round(
+                Math.min(
+                  current.width,
+                  Math.max(0, point.x - dragRef.current.dx),
+                ),
+              ),
+              y: Math.round(
+                Math.min(
+                  current.height,
+                  Math.max(0, point.y - dragRef.current.dy),
+                ),
+              ),
             }
           : layer,
       ),
@@ -660,8 +755,15 @@ export default function MemeGeneratorStudio() {
     setExporting(true);
     try {
       const canvas = renderExportCanvas();
-      const extension = exportFormat === "image/jpeg" ? "jpg" : exportFormat === "image/webp" ? "webp" : "png";
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, exportFormat, exportQuality));
+      const extension =
+        exportFormat === "image/jpeg"
+          ? "jpg"
+          : exportFormat === "image/webp"
+            ? "webp"
+            : "png";
+      const blob = await new Promise((resolve) =>
+        canvas.toBlob(resolve, exportFormat, exportQuality),
+      );
       if (!blob) throw new Error("The browser could not encode this image.");
       downloadBlob(blob, safeFileName(fileName, extension));
       toast.success(`${extension.toUpperCase()} exported at ${exportScale}×`);
@@ -678,8 +780,12 @@ export default function MemeGeneratorStudio() {
         throw new Error("Image clipboard is not supported in this browser.");
       }
       const canvas = renderExportCanvas();
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      const blob = await new Promise((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
+      );
+      await navigator.clipboard.write([
+        new ClipboardItem({ "image/png": blob }),
+      ]);
       toast.success("Meme copied to the clipboard");
     } catch (error) {
       toast.error(error.message || "Could not copy the image.");
@@ -687,35 +793,56 @@ export default function MemeGeneratorStudio() {
   }, [renderExportCanvas]);
 
   const saveProjectJson = useCallback(() => {
-    const payload = { app: "toolstrek-meme", version: 1, exportedAt: new Date().toISOString(), project };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const payload = {
+      app: "toolstrek-meme",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      project,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
     downloadBlob(blob, safeFileName(fileName, "json"));
     toast.success("Project JSON exported");
   }, [fileName, project]);
 
-  const importProjectJson = useCallback((file) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result || "{}"));
-        const incoming = parsed.project || parsed;
-        if (!incoming || !Array.isArray(incoming.layers)) throw new Error("This file is not a meme project.");
-        const next = { ...cloneProject(MEME_DEFAULT_PROJECT), ...incoming };
-        next.background = { ...MEME_DEFAULT_PROJECT.background, ...(incoming.background || {}) };
-        next.layers = incoming.layers.map((layer) => ({ ...createLayer(next), ...layer }));
-        commit(next);
-        setSelectedId(null);
-        toast.success("Project imported");
-      } catch (error) {
-        toast.error(error.message || "Could not read that project file.");
-      }
-    };
-    reader.readAsText(file);
-  }, [commit]);
+  const importProjectJson = useCallback(
+    (file) => {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const incoming = parsed.project || parsed;
+          if (!incoming || !Array.isArray(incoming.layers))
+            throw new Error("This file is not a meme project.");
+          const next = { ...cloneProject(MEME_DEFAULT_PROJECT), ...incoming };
+          next.background = {
+            ...MEME_DEFAULT_PROJECT.background,
+            ...(incoming.background || {}),
+          };
+          next.layers = incoming.layers.map((layer) => ({
+            ...createLayer(next),
+            ...layer,
+          }));
+          commit(next);
+          setSelectedId(null);
+          toast.success("Project imported");
+        } catch (error) {
+          toast.error(error.message || "Could not read that project file.");
+        }
+      };
+      reader.readAsText(file);
+    },
+    [commit],
+  );
 
   const applySize = (size) => {
-    commit((current) => ({ ...current, width: size.width, height: size.height }));
+    commit((current) => ({
+      ...current,
+      width: size.width,
+      height: size.height,
+    }));
   };
 
   const activeSize = `${project.width}x${project.height}`;
@@ -724,17 +851,13 @@ export default function MemeGeneratorStudio() {
 
   return (
     <div className="tool-page-content space-y-5">
-      <Hero
-        eyebrow="Meme studio"
-        icon={Sparkles}
-        title="Meme Generator"
-        description="Build sharp, shareable memes with a real canvas editor. Add unlimited text layers, drag them into place, style every detail and export at up to three times the resolution — entirely in your browser."
-        badges={["Blank by default", "Drag & style text", "Up to 3× export", "No uploads"]}
-        tone="amber"
-      />
-
       <div className="flex flex-wrap items-center gap-2">
-        <ActionButton variant="primary" tone="amber" icon={Plus} onClick={() => addLayer({ text: "New text" })}>
+        <ActionButton
+          variant="primary"
+          tone="amber"
+          icon={Plus}
+          onClick={() => addLayer({ text: "New text" })}
+        >
           Add text
         </ActionButton>
         <ActionButton icon={Type} onClick={addClassicCaptions}>
@@ -749,7 +872,12 @@ export default function MemeGeneratorStudio() {
         <ActionButton icon={Wand2} onClick={loadDemo}>
           Load demo data
         </ActionButton>
-        <ActionButton variant="ghost" icon={RotateCcw} onClick={resetCanvas} className="ml-auto">
+        <ActionButton
+          variant="ghost"
+          icon={RotateCcw}
+          onClick={resetCanvas}
+          className="ml-auto"
+        >
           Reset canvas
         </ActionButton>
       </div>
@@ -773,7 +901,9 @@ export default function MemeGeneratorStudio() {
               onDragOver={(event) => event.preventDefault()}
               onDrop={(event) => {
                 event.preventDefault();
-                const file = Array.from(event.dataTransfer.files || []).find((entry) => entry.type.startsWith("image/"));
+                const file = Array.from(event.dataTransfer.files || []).find(
+                  (entry) => entry.type.startsWith("image/"),
+                );
                 if (file) loadImageFile(file);
               }}
               className="relative flex min-h-[320px] items-center justify-center rounded-2xl border border-slate-200 bg-[repeating-conic-gradient(#e2e8f0_0%_25%,#f8fafc_0%_50%)] bg-[length:24px_24px] p-3 dark:border-slate-700 dark:bg-[repeating-conic-gradient(#1e293b_0%_25%,#0f172a_0%_50%)] sm:min-h-[420px]"
@@ -790,7 +920,9 @@ export default function MemeGeneratorStudio() {
                 onDrop={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
-                  const file = Array.from(event.dataTransfer.files || []).find((entry) => entry.type.startsWith("image/"));
+                  const file = Array.from(event.dataTransfer.files || []).find(
+                    (entry) => entry.type.startsWith("image/"),
+                  );
                   if (file) loadImageFile(file);
                 }}
                 className="block max-h-[64vh] w-auto max-w-full touch-none rounded-xl shadow-2xl outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-amber-500 dark:ring-offset-slate-900"
@@ -802,9 +934,12 @@ export default function MemeGeneratorStudio() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900/80 text-white shadow-lg">
                     <ImagePlus className="h-6 w-6" />
                   </span>
-                  <p className="text-sm font-black text-slate-800 dark:text-white">Blank canvas</p>
+                  <p className="text-sm font-black text-slate-800 dark:text-white">
+                    Blank canvas
+                  </p>
                   <p className="max-w-xs text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-                    Drop an image here, paste from the clipboard, or add your first text layer. Nothing is pre-filled.
+                    Drop an image here, paste from the clipboard, or add your
+                    first text layer. Nothing is pre-filled.
                   </p>
                 </div>
               )}
@@ -821,7 +956,8 @@ export default function MemeGeneratorStudio() {
                 <Trash2 className="h-3.5 w-3.5" /> Delete removes
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clipboard className="h-3.5 w-3.5" /> Ctrl/Cmd + V pastes an image
+                <Clipboard className="h-3.5 w-3.5" /> Ctrl/Cmd + V pastes an
+                image
               </span>
             </div>
           </SectionCard>
@@ -832,20 +968,31 @@ export default function MemeGeneratorStudio() {
             description="Top of the list is drawn on top. Select a layer to edit it."
             tone="violet"
             actions={
-              <ActionButton icon={Plus} onClick={() => addLayer({ text: "New text" })}>
+              <ActionButton
+                icon={Plus}
+                onClick={() => addLayer({ text: "New text" })}
+              >
                 Add layer
               </ActionButton>
             }
           >
             {project.layers.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6 text-center dark:border-slate-700 dark:bg-slate-800/30">
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No text layers</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  No text layers
+                </p>
                 <p className="mx-auto mt-1 max-w-md text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Add a layer, or start from a blank top-and-bottom caption layout. The demo button fills a complete example
-                  only when you ask for it.
+                  Add a layer, or start from a blank top-and-bottom caption
+                  layout. The demo button fills a complete example only when you
+                  ask for it.
                 </p>
                 <div className="mt-3 flex flex-wrap justify-center gap-2">
-                  <ActionButton variant="primary" tone="amber" icon={Plus} onClick={() => addLayer({ text: "New text" })}>
+                  <ActionButton
+                    variant="primary"
+                    tone="amber"
+                    icon={Plus}
+                    onClick={() => addLayer({ text: "New text" })}
+                  >
                     Add text layer
                   </ActionButton>
                   <ActionButton icon={Wand2} onClick={loadDemo}>
@@ -875,7 +1022,9 @@ export default function MemeGeneratorStudio() {
                         className="min-w-0 flex-1 text-left"
                       >
                         <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">
-                          {layer.text ? layer.text.split("\n")[0] : "Empty text layer"}
+                          {layer.text
+                            ? layer.text.split("\n")[0]
+                            : "Empty text layer"}
                         </span>
                         <span className="block text-[13px] text-slate-500 dark:text-slate-400">
                           {layer.font} · {layer.size}px · {layer.align}
@@ -884,11 +1033,21 @@ export default function MemeGeneratorStudio() {
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
-                          onClick={() => patchLayer(layer.id, { visible: !layer.visible })}
+                          onClick={() =>
+                            patchLayer(layer.id, { visible: !layer.visible })
+                          }
                           className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-700 dark:hover:text-white"
-                          aria-label={layer.visible ? `Hide ${layer.text || "layer"}` : `Show ${layer.text || "layer"}`}
+                          aria-label={
+                            layer.visible
+                              ? `Hide ${layer.text || "layer"}`
+                              : `Show ${layer.text || "layer"}`
+                          }
                         >
-                          {layer.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                          {layer.visible ? (
+                            <Eye className="h-4 w-4" />
+                          ) : (
+                            <EyeOff className="h-4 w-4" />
+                          )}
                         </button>
                         <button
                           type="button"
@@ -932,7 +1091,13 @@ export default function MemeGeneratorStudio() {
         </div>
 
         <div className="space-y-5">
-          <Segmented value={inspector} onChange={setInspector} options={INSPECTOR_TABS} columns={2} tone="amber" />
+          <Segmented
+            value={inspector}
+            onChange={setInspector}
+            options={INSPECTOR_TABS}
+            columns={2}
+            tone="amber"
+          />
 
           {inspector === "text" && (
             <SectionCard
@@ -947,12 +1112,20 @@ export default function MemeGeneratorStudio() {
             >
               {!selectedLayer ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-5 text-center dark:border-slate-700 dark:bg-slate-800/30">
-                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No layer selected</p>
+                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                    No layer selected
+                  </p>
                   <p className="mt-1 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Add a text layer or click one on the canvas. Text fields start empty — type your own caption.
+                    Add a text layer or click one on the canvas. Text fields
+                    start empty — type your own caption.
                   </p>
                   <div className="mt-3 flex flex-wrap justify-center gap-2">
-                    <ActionButton variant="primary" tone="amber" icon={Plus} onClick={() => addLayer({ text: "New text" })}>
+                    <ActionButton
+                      variant="primary"
+                      tone="amber"
+                      icon={Plus}
+                      onClick={() => addLayer({ text: "New text" })}
+                    >
                       Add text layer
                     </ActionButton>
                   </div>
@@ -966,12 +1139,18 @@ export default function MemeGeneratorStudio() {
                     <textarea
                       id="meme-layer-text"
                       value={selectedLayer.text}
-                      onChange={(event) => patchLayer(selectedLayer.id, { text: event.target.value })}
+                      onChange={(event) =>
+                        patchLayer(selectedLayer.id, {
+                          text: event.target.value,
+                        })
+                      }
                       rows={3}
                       placeholder="Type your caption…"
                       className={`${fieldClass(false, "amber")} resize-y`}
                     />
-                    <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">Line breaks are preserved.</p>
+                    <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
+                      Line breaks are preserved.
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
@@ -983,7 +1162,11 @@ export default function MemeGeneratorStudio() {
                         id="meme-layer-font"
                         className={fieldClass(false, "amber")}
                         value={selectedLayer.font}
-                        onChange={(event) => patchLayer(selectedLayer.id, { font: event.target.value })}
+                        onChange={(event) =>
+                          patchLayer(selectedLayer.id, {
+                            font: event.target.value,
+                          })
+                        }
                       >
                         {MEME_FONTS.map((font) => (
                           <option key={font.value} value={font.value}>
@@ -996,7 +1179,9 @@ export default function MemeGeneratorStudio() {
                       <span className={labelClass}>Alignment</span>
                       <Segmented
                         value={selectedLayer.align}
-                        onChange={(value) => patchLayer(selectedLayer.id, { align: value })}
+                        onChange={(value) =>
+                          patchLayer(selectedLayer.id, { align: value })
+                        }
                         options={TEXT_ALIGNS}
                         columns={3}
                         tone="amber"
@@ -1010,7 +1195,9 @@ export default function MemeGeneratorStudio() {
                     min={12}
                     max={Math.round(project.width * 0.3)}
                     step={1}
-                    onChange={(value) => patchLayer(selectedLayer.id, { size: value })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { size: value })
+                    }
                     format={(value) => `${value}px`}
                     tone="amber"
                   />
@@ -1019,18 +1206,26 @@ export default function MemeGeneratorStudio() {
                     <ColorField
                       label="Text colour"
                       value={selectedLayer.color}
-                      onChange={(value) => patchLayer(selectedLayer.id, { color: value })}
+                      onChange={(value) =>
+                        patchLayer(selectedLayer.id, { color: value })
+                      }
                     />
                     <ColorField
                       label="Outline"
                       value={selectedLayer.strokeColor}
-                      onChange={(value) => patchLayer(selectedLayer.id, { strokeColor: value })}
+                      onChange={(value) =>
+                        patchLayer(selectedLayer.id, { strokeColor: value })
+                      }
                     />
                   </div>
 
                   <ToggleRow
                     checked={selectedLayer.fillType === "gradient"}
-                    onChange={(value) => patchLayer(selectedLayer.id, { fillType: value ? "gradient" : "solid" })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, {
+                        fillType: value ? "gradient" : "solid",
+                      })
+                    }
                     label="Gradient fill"
                     description="Blend two colours across the text instead of a solid colour."
                     tone="amber"
@@ -1041,12 +1236,16 @@ export default function MemeGeneratorStudio() {
                       <ColorField
                         label="Gradient start"
                         value={selectedLayer.gradientFrom}
-                        onChange={(value) => patchLayer(selectedLayer.id, { gradientFrom: value })}
+                        onChange={(value) =>
+                          patchLayer(selectedLayer.id, { gradientFrom: value })
+                        }
                       />
                       <ColorField
                         label="Gradient end"
                         value={selectedLayer.gradientTo}
-                        onChange={(value) => patchLayer(selectedLayer.id, { gradientTo: value })}
+                        onChange={(value) =>
+                          patchLayer(selectedLayer.id, { gradientTo: value })
+                        }
                       />
                     </div>
                   )}
@@ -1057,7 +1256,9 @@ export default function MemeGeneratorStudio() {
                     min={0}
                     max={Math.round(project.width * 0.03)}
                     step={1}
-                    onChange={(value) => patchLayer(selectedLayer.id, { strokeWidth: value })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { strokeWidth: value })
+                    }
                     format={(value) => `${value}px`}
                     tone="amber"
                   />
@@ -1068,7 +1269,9 @@ export default function MemeGeneratorStudio() {
                     min={10}
                     max={100}
                     step={1}
-                    onChange={(value) => patchLayer(selectedLayer.id, { opacity: value / 100 })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { opacity: value / 100 })
+                    }
                     format={(value) => `${value}%`}
                     tone="amber"
                   />
@@ -1079,7 +1282,9 @@ export default function MemeGeneratorStudio() {
                     min={-45}
                     max={45}
                     step={1}
-                    onChange={(value) => patchLayer(selectedLayer.id, { rotation: value })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { rotation: value })
+                    }
                     format={(value) => `${value}°`}
                     tone="amber"
                   />
@@ -1090,7 +1295,9 @@ export default function MemeGeneratorStudio() {
                     min={0.8}
                     max={1.8}
                     step={0.02}
-                    onChange={(value) => patchLayer(selectedLayer.id, { lineHeight: value })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { lineHeight: value })
+                    }
                     format={(value) => value.toFixed(2)}
                     tone="amber"
                   />
@@ -1101,7 +1308,9 @@ export default function MemeGeneratorStudio() {
                     min={-6}
                     max={24}
                     step={1}
-                    onChange={(value) => patchLayer(selectedLayer.id, { letterSpacing: value })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { letterSpacing: value })
+                    }
                     format={(value) => `${value}px`}
                     tone="amber"
                   />
@@ -1112,7 +1321,9 @@ export default function MemeGeneratorStudio() {
                     min={20}
                     max={100}
                     step={1}
-                    onChange={(value) => patchLayer(selectedLayer.id, { maxWidth: value })}
+                    onChange={(value) =>
+                      patchLayer(selectedLayer.id, { maxWidth: value })
+                    }
                     format={(value) => `${value}%`}
                     hint="Long captions wrap automatically at this width."
                     tone="amber"
@@ -1126,7 +1337,11 @@ export default function MemeGeneratorStudio() {
                         value={Math.round(selectedLayer.x)}
                         min={0}
                         max={project.width}
-                        onChange={(event) => patchLayer(selectedLayer.id, { x: Number(event.target.value) })}
+                        onChange={(event) =>
+                          patchLayer(selectedLayer.id, {
+                            x: Number(event.target.value),
+                          })
+                        }
                         className={fieldClass(false, "amber")}
                         aria-label="Horizontal position"
                       />
@@ -1138,7 +1353,11 @@ export default function MemeGeneratorStudio() {
                         value={Math.round(selectedLayer.y)}
                         min={0}
                         max={project.height}
-                        onChange={(event) => patchLayer(selectedLayer.id, { y: Number(event.target.value) })}
+                        onChange={(event) =>
+                          patchLayer(selectedLayer.id, {
+                            y: Number(event.target.value),
+                          })
+                        }
                         className={fieldClass(false, "amber")}
                         aria-label="Vertical position"
                       />
@@ -1148,21 +1367,27 @@ export default function MemeGeneratorStudio() {
                   <div className="space-y-2">
                     <ToggleRow
                       checked={selectedLayer.uppercase}
-                      onChange={(value) => patchLayer(selectedLayer.id, { uppercase: value })}
+                      onChange={(value) =>
+                        patchLayer(selectedLayer.id, { uppercase: value })
+                      }
                       label="Uppercase"
                       description="Classic meme styling — convert every character to capitals."
                       tone="amber"
                     />
                     <ToggleRow
                       checked={selectedLayer.shadow}
-                      onChange={(value) => patchLayer(selectedLayer.id, { shadow: value })}
+                      onChange={(value) =>
+                        patchLayer(selectedLayer.id, { shadow: value })
+                      }
                       label="Drop shadow"
                       description="Improves readability over busy photos."
                       tone="amber"
                     />
                     <ToggleRow
                       checked={selectedLayer.highlight}
-                      onChange={(value) => patchLayer(selectedLayer.id, { highlight: value })}
+                      onChange={(value) =>
+                        patchLayer(selectedLayer.id, { highlight: value })
+                      }
                       label="Highlight box"
                       description="Draws a solid box behind the caption."
                       tone="amber"
@@ -1173,15 +1398,24 @@ export default function MemeGeneratorStudio() {
                     <ColorField
                       label="Highlight colour"
                       value={selectedLayer.highlightColor}
-                      onChange={(value) => patchLayer(selectedLayer.id, { highlightColor: value })}
+                      onChange={(value) =>
+                        patchLayer(selectedLayer.id, { highlightColor: value })
+                      }
                     />
                   )}
 
                   <div className="flex flex-wrap gap-2">
-                    <ActionButton icon={Copy} onClick={() => duplicateLayer(selectedLayer.id)}>
+                    <ActionButton
+                      icon={Copy}
+                      onClick={() => duplicateLayer(selectedLayer.id)}
+                    >
                       Duplicate
                     </ActionButton>
-                    <ActionButton variant="danger" icon={Trash2} onClick={() => deleteLayer(selectedLayer.id)}>
+                    <ActionButton
+                      variant="danger"
+                      icon={Trash2}
+                      onClick={() => deleteLayer(selectedLayer.id)}
+                    >
                       Delete
                     </ActionButton>
                   </div>
@@ -1191,7 +1425,12 @@ export default function MemeGeneratorStudio() {
           )}
 
           {inspector === "canvas" && (
-            <SectionCard icon={Maximize} title="Canvas & background" description="Set the output size and the backdrop." tone="violet">
+            <SectionCard
+              icon={Maximize}
+              title="Canvas & background"
+              description="Set the output size and the backdrop."
+              tone="violet"
+            >
               <div className="space-y-4">
                 <div>
                   <span className={labelClass}>Aspect preset</span>
@@ -1208,8 +1447,12 @@ export default function MemeGeneratorStudio() {
                             : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/50"
                         }`}
                       >
-                        <span className="block text-sm font-black text-slate-900 dark:text-white">{size.label}</span>
-                        <span className="block text-[13px] text-slate-500 dark:text-slate-400">{size.blurb}</span>
+                        <span className="block text-sm font-black text-slate-900 dark:text-white">
+                          {size.label}
+                        </span>
+                        <span className="block text-[13px] text-slate-500 dark:text-slate-400">
+                          {size.blurb}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -1227,7 +1470,13 @@ export default function MemeGeneratorStudio() {
                       max={4096}
                       value={project.width}
                       onChange={(event) =>
-                        commit((current) => ({ ...current, width: Math.min(4096, Math.max(320, Number(event.target.value) || 320)) }))
+                        commit((current) => ({
+                          ...current,
+                          width: Math.min(
+                            4096,
+                            Math.max(320, Number(event.target.value) || 320),
+                          ),
+                        }))
                       }
                       className={fieldClass(false, "violet")}
                     />
@@ -1243,7 +1492,13 @@ export default function MemeGeneratorStudio() {
                       max={4096}
                       value={project.height}
                       onChange={(event) =>
-                        commit((current) => ({ ...current, height: Math.min(4096, Math.max(320, Number(event.target.value) || 320)) }))
+                        commit((current) => ({
+                          ...current,
+                          height: Math.min(
+                            4096,
+                            Math.max(320, Number(event.target.value) || 320),
+                          ),
+                        }))
                       }
                       className={fieldClass(false, "violet")}
                     />
@@ -1262,8 +1517,18 @@ export default function MemeGeneratorStudio() {
                             ...current,
                             background:
                               preset.type === "solid"
-                                ? { ...current.background, type: "solid", color: preset.color }
-                                : { ...current.background, type: "gradient", from: preset.from, to: preset.to, angle: preset.angle },
+                                ? {
+                                    ...current.background,
+                                    type: "solid",
+                                    color: preset.color,
+                                  }
+                                : {
+                                    ...current.background,
+                                    type: "gradient",
+                                    from: preset.from,
+                                    to: preset.to,
+                                    angle: preset.angle,
+                                  },
                           }))
                         }
                         className="group overflow-hidden rounded-xl border border-slate-200 text-left dark:border-slate-700"
@@ -1288,7 +1553,12 @@ export default function MemeGeneratorStudio() {
 
                 <Segmented
                   value={project.background.type}
-                  onChange={(value) => commit((current) => ({ ...current, background: { ...current.background, type: value } }))}
+                  onChange={(value) =>
+                    commit((current) => ({
+                      ...current,
+                      background: { ...current.background, type: value },
+                    }))
+                  }
                   options={[
                     { value: "solid", label: "Solid" },
                     { value: "gradient", label: "Gradient" },
@@ -1302,7 +1572,10 @@ export default function MemeGeneratorStudio() {
                     label="Background colour"
                     value={project.background.color}
                     onChange={(value) =>
-                      commit((current) => ({ ...current, background: { ...current.background, color: value } }))
+                      commit((current) => ({
+                        ...current,
+                        background: { ...current.background, color: value },
+                      }))
                     }
                   />
                 ) : (
@@ -1312,14 +1585,20 @@ export default function MemeGeneratorStudio() {
                         label="Gradient start"
                         value={project.background.from}
                         onChange={(value) =>
-                          commit((current) => ({ ...current, background: { ...current.background, from: value } }))
+                          commit((current) => ({
+                            ...current,
+                            background: { ...current.background, from: value },
+                          }))
                         }
                       />
                       <ColorField
                         label="Gradient end"
                         value={project.background.to}
                         onChange={(value) =>
-                          commit((current) => ({ ...current, background: { ...current.background, to: value } }))
+                          commit((current) => ({
+                            ...current,
+                            background: { ...current.background, to: value },
+                          }))
                         }
                       />
                     </div>
@@ -1330,7 +1609,10 @@ export default function MemeGeneratorStudio() {
                       max={360}
                       step={1}
                       onChange={(value) =>
-                        commit((current) => ({ ...current, background: { ...current.background, angle: value } }))
+                        commit((current) => ({
+                          ...current,
+                          background: { ...current.background, angle: value },
+                        }))
                       }
                       format={(value) => `${value}°`}
                       tone="violet"
@@ -1345,7 +1627,10 @@ export default function MemeGeneratorStudio() {
                   max={80}
                   step={1}
                   onChange={(value) =>
-                    commit((current) => ({ ...current, background: { ...current.background, overlay: value } }))
+                    commit((current) => ({
+                      ...current,
+                      background: { ...current.background, overlay: value },
+                    }))
                   }
                   format={(value) => `${value}%`}
                   hint="Darkens photos so white captions stay readable."
@@ -1354,7 +1639,9 @@ export default function MemeGeneratorStudio() {
 
                 <ToggleRow
                   checked={project.watermark}
-                  onChange={(value) => commit((current) => ({ ...current, watermark: value }))}
+                  onChange={(value) =>
+                    commit((current) => ({ ...current, watermark: value }))
+                  }
                   label="ToolsTrek credit"
                   description="Adds a small, subtle credit in the bottom-right corner."
                   tone="violet"
@@ -1364,7 +1651,12 @@ export default function MemeGeneratorStudio() {
           )}
 
           {inspector === "image" && (
-            <SectionCard icon={ImagePlus} title="Background image" description="Upload, paste or drop a photo, then fine-tune the framing." tone="sky">
+            <SectionCard
+              icon={ImagePlus}
+              title="Background image"
+              description="Upload, paste or drop a photo, then fine-tune the framing."
+              tone="sky"
+            >
               <div className="space-y-4">
                 <input
                   ref={imageInputRef}
@@ -1387,9 +1679,12 @@ export default function MemeGeneratorStudio() {
                   className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-6 text-center transition hover:border-sky-400 hover:bg-sky-50/60 dark:border-slate-700 dark:bg-slate-800/30 dark:hover:border-sky-600"
                 >
                   <Upload className="h-6 w-6 text-sky-600 dark:text-sky-300" />
-                  <span className="text-sm font-black text-slate-800 dark:text-slate-100">Upload an image</span>
+                  <span className="text-sm font-black text-slate-800 dark:text-slate-100">
+                    Upload an image
+                  </span>
                   <span className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    PNG, JPEG, WebP, GIF or AVIF · up to 24 MB · or paste with Ctrl/Cmd + V
+                    PNG, JPEG, WebP, GIF or AVIF · up to 24 MB · or paste with
+                    Ctrl/Cmd + V
                   </span>
                 </button>
 
@@ -1397,8 +1692,12 @@ export default function MemeGeneratorStudio() {
                   <>
                     <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 dark:border-slate-700">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{imageName || "Pasted image"}</p>
-                        <p className="text-[13px] text-slate-500 dark:text-slate-400">Loaded in memory only</p>
+                        <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                          {imageName || "Pasted image"}
+                        </p>
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400">
+                          Loaded in memory only
+                        </p>
                       </div>
                       <ActionButton
                         variant="danger"
@@ -1414,7 +1713,9 @@ export default function MemeGeneratorStudio() {
 
                     <Segmented
                       value={project.imageFit}
-                      onChange={(value) => commit((current) => ({ ...current, imageFit: value }))}
+                      onChange={(value) =>
+                        commit((current) => ({ ...current, imageFit: value }))
+                      }
                       options={[
                         { value: "cover", label: "Fill frame" },
                         { value: "contain", label: "Fit inside" },
@@ -1429,7 +1730,9 @@ export default function MemeGeneratorStudio() {
                       min={0.2}
                       max={3}
                       step={0.02}
-                      onChange={(value) => commit((current) => ({ ...current, imageScale: value }))}
+                      onChange={(value) =>
+                        commit((current) => ({ ...current, imageScale: value }))
+                      }
                       format={(value) => `${value.toFixed(2)}×`}
                       tone="sky"
                     />
@@ -1440,7 +1743,9 @@ export default function MemeGeneratorStudio() {
                       min={-Math.round(project.width / 2)}
                       max={Math.round(project.width / 2)}
                       step={2}
-                      onChange={(value) => commit((current) => ({ ...current, imageX: value }))}
+                      onChange={(value) =>
+                        commit((current) => ({ ...current, imageX: value }))
+                      }
                       format={(value) => `${value}px`}
                       tone="sky"
                     />
@@ -1451,7 +1756,9 @@ export default function MemeGeneratorStudio() {
                       min={-Math.round(project.height / 2)}
                       max={Math.round(project.height / 2)}
                       step={2}
-                      onChange={(value) => commit((current) => ({ ...current, imageY: value }))}
+                      onChange={(value) =>
+                        commit((current) => ({ ...current, imageY: value }))
+                      }
                       format={(value) => `${value}px`}
                       tone="sky"
                     />
@@ -1462,7 +1769,12 @@ export default function MemeGeneratorStudio() {
                       min={10}
                       max={100}
                       step={1}
-                      onChange={(value) => commit((current) => ({ ...current, imageOpacity: value / 100 }))}
+                      onChange={(value) =>
+                        commit((current) => ({
+                          ...current,
+                          imageOpacity: value / 100,
+                        }))
+                      }
                       format={(value) => `${value}%`}
                       tone="sky"
                     />
@@ -1473,15 +1785,17 @@ export default function MemeGeneratorStudio() {
                       min={0}
                       max={24}
                       step={1}
-                      onChange={(value) => commit((current) => ({ ...current, imageBlur: value }))}
+                      onChange={(value) =>
+                        commit((current) => ({ ...current, imageBlur: value }))
+                      }
                       format={(value) => `${value}px`}
                       tone="sky"
                     />
                   </>
                 ) : (
                   <Callout tone="sky" variant="info" title="No image yet">
-                    Add a photo or keep the generated background. Images are read locally with the File API and never leave
-                    your device.
+                    Add a photo or keep the generated background. Images are
+                    read locally with the File API and never leave your device.
                   </Callout>
                 )}
               </div>
@@ -1489,11 +1803,24 @@ export default function MemeGeneratorStudio() {
           )}
 
           {inspector === "export" && (
-            <SectionCard icon={Download} title="Export & project" description="Download an image or save the editable project." tone="emerald">
+            <SectionCard
+              icon={Download}
+              title="Export & project"
+              description="Download an image or save the editable project."
+              tone="emerald"
+            >
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-2">
-                  <Stat label="Canvas" value={`${project.width} × ${project.height}`} tone="violet" />
-                  <Stat label="Output" value={`${Math.round(project.width * exportScale)} × ${Math.round(project.height * exportScale)}`} tone="emerald" />
+                  <Stat
+                    label="Canvas"
+                    value={`${project.width} × ${project.height}`}
+                    tone="violet"
+                  />
+                  <Stat
+                    label="Output"
+                    value={`${Math.round(project.width * exportScale)} × ${Math.round(project.height * exportScale)}`}
+                    tone="emerald"
+                  />
                 </div>
 
                 <Segmented
@@ -1547,7 +1874,13 @@ export default function MemeGeneratorStudio() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <ActionButton variant="primary" tone="emerald" icon={Download} onClick={exportMeme} disabled={exporting}>
+                  <ActionButton
+                    variant="primary"
+                    tone="emerald"
+                    icon={Download}
+                    onClick={exportMeme}
+                    disabled={exporting}
+                  >
                     {exporting ? "Rendering…" : "Download image"}
                   </ActionButton>
                   <ActionButton icon={Clipboard} onClick={copyMeme}>
@@ -1556,16 +1889,22 @@ export default function MemeGeneratorStudio() {
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 p-3 dark:border-slate-700">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">Editable project</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    Editable project
+                  </p>
                   <p className="mt-0.5 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Export a JSON project to keep text, layers, settings and the embedded image. Import it later on any
-                    device — the file never touches a server.
+                    Export a JSON project to keep text, layers, settings and the
+                    embedded image. Import it later on any device — the file
+                    never touches a server.
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <ActionButton icon={FileJson} onClick={saveProjectJson}>
                       Export JSON
                     </ActionButton>
-                    <ActionButton icon={Upload} onClick={() => jsonInputRef.current?.click()}>
+                    <ActionButton
+                      icon={Upload}
+                      onClick={() => jsonInputRef.current?.click()}
+                    >
                       Import JSON
                     </ActionButton>
                     <input
@@ -1581,8 +1920,13 @@ export default function MemeGeneratorStudio() {
                   </div>
                 </div>
 
-                <Callout tone="emerald" variant="success" title="Autosaved locally">
-                  Your canvas is restored from this browser when you return. Clearing site data removes it permanently.
+                <Callout
+                  tone="emerald"
+                  variant="success"
+                  title="Autosaved locally"
+                >
+                  Your canvas is restored from this browser when you return.
+                  Clearing site data removes it permanently.
                 </Callout>
               </div>
             </SectionCard>

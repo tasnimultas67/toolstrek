@@ -130,41 +130,6 @@ const ShortenerForm = () => {
   return (
     <ToolPageShell widthClassName="max-w-5xl">
       <div className="space-y-10 font-sans">
-        {/* Header Section */}
-        <div className="text-center space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider"
-          >
-            <Sparkles size={14} className="animate-pulse" />
-            <span>Fast & Secure</span>
-            <span className="w-1 h-1 bg-blue-300 rounded-full" />
-            <span>Free</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-tight"
-          >
-            Shorten Your
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-              Long URLs
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-gray-500 dark:text-gray-400 font-medium max-w-2xl mx-auto"
-          >
-            Transform long links into powerful, shareable URLs with custom QR
-            codes
-          </motion.p>
-        </div>
-
         {/* Form Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

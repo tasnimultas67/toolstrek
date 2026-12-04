@@ -708,51 +708,8 @@ export default function PassportPhotoMaker() {
 
   return (
     <ToolPageShell widthClassName="max-w-none">
-      <div className="mx-auto w-full space-y-7 pb-12 lg:w-11/12">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700 p-6 text-white shadow-xl shadow-indigo-500/15 sm:p-9">
-          <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
-          <div className="pointer-events-none absolute right-12 top-10 hidden h-28 w-44 rounded-[2rem] border border-dashed border-white/20 sm:block" />
-          <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-50 backdrop-blur-sm">
-              <ScanFace className="h-3.5 w-3.5" aria-hidden="true" />
-              Document photo studio
-            </span>
-            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              Passport / ID Photo Maker
-            </h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-blue-50/90 sm:text-base">
-              Turn a phone photo into a correctly sized passport, visa or ID
-              picture. Choose a document preset, align the face guides, check
-              the measurable print requirements, and export a single photo or a
-              multi-copy print sheet — all privately in your browser.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "10 document presets",
-                "Head & eye guides",
-                "Readiness checks",
-                "300 DPI exports",
-                "Print sheets",
-                "100% private",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-blue-50 backdrop-blur-sm"
-                >
-                  <CheckCircle2
-                    className="h-3 w-3 text-cyan-200"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto w-full space-y-7">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Controls */}
           <div className="space-y-6 lg:col-span-7">
             <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">

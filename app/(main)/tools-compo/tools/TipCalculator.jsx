@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import ToolPageShell from "../ToolPageShell";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -12,44 +18,44 @@ import {
   RotateCcw,
   History,
   Trash2,
-  Info,
   Settings2,
-  Sparkles,
   Copy,
   Check,
-  ArrowRight,
   Star,
   TrendingUp,
-  Wallet,
   Clock,
   Plus,
   Minus,
-  Share2,
-  DollarSign,
   Calculator,
   HelpCircle,
   Lightbulb,
   Globe,
   FlaskConical,
+  X,
+  AlertCircle,
 } from "lucide-react";
 
-// ─── Currency Data ────────────────────────────────────────────────────────────
+// ─── Constants ────────────────────────────────────────────────────────────────
+const BRAND = "var(--color-brandColor)";
+const HISTORY_KEY = "tip_calculator_history";
+const HISTORY_LIMIT = 20;
+const MAX_PEOPLE = 50;
+
 const CURRENCIES = [
-  { code: "BDT", symbol: "৳", name: "Bangladeshi Taka" },
-  { code: "USD", symbol: "$", name: "US Dollar" },
-  { code: "EUR", symbol: "€", name: "Euro" },
-  { code: "GBP", symbol: "£", name: "British Pound" },
-  { code: "INR", symbol: "₹", name: "Indian Rupee" },
-  { code: "SAR", symbol: "ر.س", name: "Saudi Riyal" },
-  { code: "AED", symbol: "د.إ", name: "UAE Dirham" },
-  { code: "CAD", symbol: "$", name: "Canadian Dollar" },
-  { code: "AUD", symbol: "$", name: "Australian Dollar" },
-  { code: "JPY", symbol: "¥", name: "Japanese Yen" },
-  { code: "CNY", symbol: "¥", name: "Chinese Yuan" },
-  { code: "CHF", symbol: "Fr", name: "Swiss Franc" },
+  { code: "BDT", symbol: "৳", name: "Bangladeshi Taka", decimals: 2 },
+  { code: "USD", symbol: "$", name: "US Dollar", decimals: 2 },
+  { code: "EUR", symbol: "€", name: "Euro", decimals: 2 },
+  { code: "GBP", symbol: "£", name: "British Pound", decimals: 2 },
+  { code: "INR", symbol: "₹", name: "Indian Rupee", decimals: 2 },
+  { code: "SAR", symbol: "ر.س", name: "Saudi Riyal", decimals: 2 },
+  { code: "AED", symbol: "د.إ", name: "UAE Dirham", decimals: 2 },
+  { code: "CAD", symbol: "CA$", name: "Canadian Dollar", decimals: 2 },
+  { code: "AUD", symbol: "A$", name: "Australian Dollar", decimals: 2 },
+  { code: "JPY", symbol: "¥", name: "Japanese Yen", decimals: 0 },
+  { code: "CNY", symbol: "CN¥", name: "Chinese Yuan", decimals: 2 },
+  { code: "CHF", symbol: "CHF", name: "Swiss Franc", decimals: 2 },
 ];
 
-// ─── Preset Tip Percentages ───────────────────────────────────────────────────
 const TIP_PRESETS = [
   { value: 5, label: "5%", desc: "Below Average" },
   { value: 10, label: "10%", desc: "Average" },
@@ -59,16 +65,14 @@ const TIP_PRESETS = [
   { value: 25, label: "25%", desc: "Outstanding" },
 ];
 
-// ─── Service Quality Labels ───────────────────────────────────────────────────
 const SERVICE_LEVELS = [
-  { emoji: "😤", label: "Poor", tip: 5, color: "#ef4444" },
-  { emoji: "😐", label: "Fair", tip: 10, color: "#f97316" },
-  { emoji: "🙂", label: "Good", tip: 15, color: "#eab308" },
-  { emoji: "😊", label: "Great", tip: 20, color: "#22c55e" },
-  { emoji: "🤩", label: "Amazing", tip: 25, color: "#7c00fe" },
+  { emoji: "😤", label: "Poor", tip: 5 },
+  { emoji: "😐", label: "Fair", tip: 10 },
+  { emoji: "🙂", label: "Good", tip: 15 },
+  { emoji: "😊", label: "Great", tip: 20 },
+  { emoji: "🤩", label: "Amazing", tip: 25 },
 ];
 
-// ─── FAQ Data ─────────────────────────────────────────────────────────────────
 const FAQS = [
   {
     q: "What is the standard tip percentage?",
@@ -76,11 +80,11 @@ const FAQS = [
   },
   {
     q: "Should I tip on the pre-tax or post-tax amount?",
-    a: "Traditionally, tips are calculated on the pre-tax subtotal. However, many people tip on the total including tax, and either approach is acceptable.",
+    a: "Traditionally, tips are calculated on the pre-tax subtotal. However, many people tip on the total including tax, and either approach is acceptable. Use the “Calculate tip on tax-inclusive amount” option to switch.",
   },
   {
     q: "How do I split a bill fairly among multiple people?",
-    a: "Divide the total bill (including tip) by the number of people. Our calculator does this automatically. For unequal splits, use the custom share feature in Advanced Options.",
+    a: "Divide the total bill (including tip) by the number of people. This calculator does it automatically. For unequal splits, turn off “Split bill equally” in Advanced Options and set each person's share.",
   },
   {
     q: "What is a service charge vs. a tip?",
@@ -88,7 +92,7 @@ const FAQS = [
   },
   {
     q: "How does rounding work in bill splitting?",
-    a: "When splitting bills, individual amounts often have decimals. The 'Round Up' feature rounds each person's share up to the nearest dollar, ensuring the restaurant is never short-changed.",
+    a: "When splitting bills, individual amounts often have decimals. “Round up” raises each person's share to the next whole unit of your currency, so the table is never short.",
   },
   {
     q: "Is tipping mandatory?",
@@ -96,30 +100,79 @@ const FAQS = [
   },
 ];
 
-// ─── Tips & Insights ─────────────────────────────────────────────────────────
 const TIPPING_FACTS = [
-  { icon: "🍽️", title: "Restaurant Standard", desc: "15–20% is the standard tip range at full-service restaurants in the US." },
-  { icon: "🚕", title: "Taxi & Rideshare", desc: "Tip 15–20% for taxi rides. For rideshare apps, 10–15% is common." },
-  { icon: "💈", title: "Hair & Beauty", desc: "15–20% is standard for hairdressers, barbers, and beauty services." },
-  { icon: "🏨", title: "Hotel Services", desc: "Tip $1–5 per bag for porters, $2–5/day for housekeeping." },
-  { icon: "🍕", title: "Food Delivery", desc: "Tip at least $3–5, or 15–20% of the order total for delivery drivers." },
-  { icon: "☕", title: "Coffee Shops", desc: "10–15% or $1 per drink is common at coffee shops with counter service." },
+  {
+    icon: "🍽️",
+    title: "Restaurant Standard",
+    desc: "15–20% is the standard tip range at full-service restaurants in the US.",
+  },
+  {
+    icon: "🚕",
+    title: "Taxi & Rideshare",
+    desc: "Tip 15–20% for taxi rides. For rideshare apps, 10–15% is common.",
+  },
+  {
+    icon: "💈",
+    title: "Hair & Beauty",
+    desc: "15–20% is standard for hairdressers, barbers, and beauty services.",
+  },
+  {
+    icon: "🏨",
+    title: "Hotel Services",
+    desc: "In the US, tip about $1–5 per bag for porters and $2–5/day for housekeeping.",
+  },
+  {
+    icon: "🍕",
+    title: "Food Delivery",
+    desc: "Tip at least $3–5, or 15–20% of the order total, for delivery drivers in the US.",
+  },
+  {
+    icon: "☕",
+    title: "Coffee Shops",
+    desc: "10–15% or about $1 per drink is common at counter-service coffee shops in the US.",
+  },
 ];
 
-// ─── localStorage key ─────────────────────────────────────────────────────────
-const HISTORY_KEY = "tip_calculator_history";
+// ─── Utilities ────────────────────────────────────────────────────────────────
 
-// ─── Utility ──────────────────────────────────────────────────────────────────
-function fmt(value, symbol) {
-  if (isNaN(value) || value === null) return `${symbol}0.00`;
-  return `${symbol}${Number(value).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+/** Parse a user-entered string to a finite, non-negative number. */
+function toNum(value) {
+  const n = parseFloat(value);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/** Round to cents to avoid floating-point drift before ceil/compare. */
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+/** Ceil that is immune to 12.000000001-style float noise. */
+function safeCeil(n) {
+  return Math.ceil(round2(n));
+}
+
+function fmt(value, currency) {
+  const { symbol, decimals } = currency;
+  const n = Number.isFinite(Number(value)) ? Number(value) : 0;
+  const sep = symbol.length > 1 ? "\u00A0" : "";
+  return `${symbol}${sep}${n.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   })}`;
 }
 
-function clamp(val, min, max) {
-  return Math.min(Math.max(val, min), max);
+/** Equal percentage split that always sums to exactly 100. */
+function equalShares(count) {
+  const base = Math.floor(100 / count);
+  const remainder = 100 - base * count;
+  return Array.from(
+    { length: count },
+    (_, i) => base + (i < remainder ? 1 : 0),
+  );
+}
+
+function blockInvalidNumberKeys(e) {
+  if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -130,18 +183,23 @@ function NumberStepper({ value, onChange, min = 1, max = 100, label }) {
       <button
         type="button"
         onClick={() => onChange(Math.max(min, value - 1))}
-        className="w-8 h-8 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--muted)] hover:bg-[var(--accent)] transition-all"
+        disabled={value <= min}
+        className="w-8 h-8 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--muted)] hover:bg-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
         aria-label={`Decrease ${label}`}
       >
         <Minus size={14} />
       </button>
-      <span className="w-10 text-center font-semibold text-base tabular-nums">
+      <span
+        className="w-10 text-center font-semibold text-base tabular-nums"
+        aria-live="polite"
+      >
         {value}
       </span>
       <button
         type="button"
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="w-8 h-8 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--muted)] hover:bg-[var(--accent)] transition-all"
+        disabled={value >= max}
+        className="w-8 h-8 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--muted)] hover:bg-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
         aria-label={`Increase ${label}`}
       >
         <Plus size={14} />
@@ -150,10 +208,62 @@ function NumberStepper({ value, onChange, min = 1, max = 100, label }) {
   );
 }
 
-function ResultCard({ label, value, highlight = false, sub }) {
+/** Reusable numeric input: blocks e/+/-, ignores scroll-wheel changes. */
+function NumberField({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  prefix,
+  suffixIcon,
+  max,
+}) {
+  const prefixPad = prefix ? (prefix.length > 2 ? "pl-14" : "pl-9") : "pl-4";
+  return (
+    <div>
+      <label
+        htmlFor={id}
+        className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5"
+      >
+        {label}
+      </label>
+      <div className="relative">
+        {prefix && (
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] font-bold text-sm pointer-events-none">
+            {prefix}
+          </span>
+        )}
+        <input
+          id={id}
+          type="number"
+          inputMode="decimal"
+          step="any"
+          min="0"
+          max={max}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={blockInvalidNumberKeys}
+          onWheel={(e) => e.currentTarget.blur()}
+          className={`w-full ${prefixPad} ${suffixIcon ? "pr-10" : "pr-4"} py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40 focus:border-[var(--color-brandColor)] text-sm transition-all`}
+        />
+        {suffixIcon && (
+          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none">
+            {suffixIcon}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ResultCard({ label, value, highlight = false, sub, dimmed = false }) {
   return (
     <div
-      className={`rounded-2xl p-4 flex flex-col gap-1 ${
+      className={`rounded-2xl p-4 flex flex-col gap-1 transition-opacity ${
+        dimmed ? "opacity-60" : ""
+      } ${
         highlight
           ? "bg-gradient-to-br from-[#7c00fe] to-[#4635b1] text-white shadow-lg shadow-purple-500/20"
           : "bg-[var(--card)] border border-[var(--border)]"
@@ -166,34 +276,21 @@ function ResultCard({ label, value, highlight = false, sub }) {
       >
         {label}
       </span>
-      <span className={`text-2xl font-bold tracking-tight ${highlight ? "text-white" : ""}`}>
+      <span
+        className={`text-2xl font-bold tracking-tight tabular-nums break-all ${
+          highlight ? "text-white" : ""
+        }`}
+      >
         {value}
       </span>
       {sub && (
-        <span className={`text-xs ${highlight ? "text-purple-200" : "text-[var(--muted-foreground)]"}`}>
+        <span
+          className={`text-xs ${highlight ? "text-purple-200" : "text-[var(--muted-foreground)]"}`}
+        >
           {sub}
         </span>
       )}
     </div>
-  );
-}
-
-function CopyButton({ text }) {
-  const [copied, setCopied] = useState(false);
-  const handleCopy = () => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
-  return (
-    <button
-      onClick={handleCopy}
-      className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] transition-all"
-    >
-      {copied ? <Check size={12} className="text-green-500" /> : <Copy size={12} />}
-      {copied ? "Copied!" : "Copy"}
-    </button>
   );
 }
 
@@ -202,7 +299,9 @@ function FAQItem({ q, a }) {
   return (
     <div className="border border-[var(--border)] rounded-xl overflow-hidden">
       <button
-        onClick={() => setOpen(!open)}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[var(--accent)] transition-colors"
       >
         <span className="font-medium text-sm">{q}</span>
@@ -210,7 +309,7 @@ function FAQItem({ q, a }) {
           {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
         </span>
       </button>
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -229,100 +328,189 @@ function FAQItem({ q, a }) {
   );
 }
 
+function ToggleRow({ label, sub, checked, onChange }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={onChange}
+      className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--muted)] border border-[var(--border)] hover:bg-[var(--accent)] transition-colors text-left"
+    >
+      <span className="block">
+        <span className="block text-sm font-medium">{label}</span>
+        <span className="block text-xs text-[var(--muted-foreground)]">
+          {sub}
+        </span>
+      </span>
+      <span
+        aria-hidden="true"
+        className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
+          checked ? "bg-[var(--color-brandColor)]" : "bg-[var(--border)]"
+        }`}
+      >
+        <span
+          className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
+            checked ? "translate-x-5" : "translate-x-0"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
+function SectionDivider({ children }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="h-px flex-1 bg-[var(--border)]" />
+      <span className="text-xs text-[var(--muted-foreground)] font-medium uppercase tracking-wider">
+        {children}
+      </span>
+      <div className="h-px flex-1 bg-[var(--border)]" />
+    </div>
+  );
+}
+
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function TipCalculator() {
-  // ── Core Inputs ──
+  // ── Core inputs ──
   const [billAmount, setBillAmount] = useState("");
   const [tipPercent, setTipPercent] = useState(18);
   const [customTip, setCustomTip] = useState("");
   const [useCustomTip, setUseCustomTip] = useState(false);
+  const [serviceQuality, setServiceQuality] = useState(null); // highlight only
   const [numPeople, setNumPeople] = useState(1);
   const [currency, setCurrency] = useState(CURRENCIES[0]);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const currencyRef = useRef(null);
 
-  // ── Advanced Options ──
+  // ── Advanced ──
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [taxRate, setTaxRate] = useState("");
   const [serviceCharge, setServiceCharge] = useState("");
+  const [discountAmount, setDiscountAmount] = useState("");
   const [roundUp, setRoundUp] = useState(false);
   const [tipOnTax, setTipOnTax] = useState(false);
   const [splitEqually, setSplitEqually] = useState(true);
   const [customShares, setCustomShares] = useState([100]);
-  const [discountAmount, setDiscountAmount] = useState("");
-  const [serviceQuality, setServiceQuality] = useState(null);
 
-  // ── UI State ──
+  // ── UI ──
   const [history, setHistory] = useState([]);
   const [showHistory, setShowHistory] = useState(true);
-  const [activeFaqTab, setActiveFaqTab] = useState("faq");
+  const [activeTab, setActiveTab] = useState("facts");
   const [resultCopied, setResultCopied] = useState(false);
+  const [saved, setSaved] = useState(false);
 
-  // ─── Load History from LocalStorage ──────────────────────────────────────
+  // ─── Hydrate history after mount (avoids SSR mismatch) ───────────────────
   useEffect(() => {
     try {
       const raw = localStorage.getItem(HISTORY_KEY);
-      if (raw) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of persisted history from localStorage; must run post-mount to avoid an SSR hydration mismatch
-        setHistory(JSON.parse(raw));
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage; must run post-mount to avoid SSR mismatch
+        setHistory(parsed.slice(0, HISTORY_LIMIT));
       }
-    } catch {}
+    } catch {
+      /* corrupted storage: ignore */
+    }
   }, []);
 
-  // ─── Close currency dropdown on outside click ─────────────────────────────
+  // ─── Close currency dropdown on outside click / Escape ───────────────────
   useEffect(() => {
-    const handler = (e) => {
+    if (!currencyOpen) return;
+    const onPointer = (e) => {
       if (currencyRef.current && !currencyRef.current.contains(e.target)) {
         setCurrencyOpen(false);
       }
     };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    const onKey = (e) => e.key === "Escape" && setCurrencyOpen(false);
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("touchstart", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("touchstart", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [currencyOpen]);
+
+  // ─── Handlers ─────────────────────────────────────────────────────────────
+  const handlePeopleChange = useCallback((n) => {
+    const count = Math.min(MAX_PEOPLE, Math.max(1, n));
+    setNumPeople(count);
+    setCustomShares(equalShares(count)); // keep shares valid (sum = 100)
   }, []);
 
-  // ─── Custom shares resized to match numPeople (derived during render) ─────
-  const effectiveShares = React.useMemo(() => {
-    if (customShares.length === numPeople) return customShares;
-    return Array.from({ length: numPeople }, (_, i) =>
-      i < customShares.length ? customShares[i] : Math.round(100 / numPeople)
-    );
-  }, [customShares, numPeople]);
+  const selectPreset = (value) => {
+    setTipPercent(value);
+    setServiceQuality(null);
+    setUseCustomTip(false);
+  };
 
-  // ─── Calculations ─────────────────────────────────────────────────────────
-  const calculations = React.useMemo(() => {
-    const bill = parseFloat(billAmount) || 0;
-    const discount = parseFloat(discountAmount) || 0;
-    const tax = parseFloat(taxRate) || 0;
-    const svcCharge = parseFloat(serviceCharge) || 0;
+  const selectQuality = (i) => {
+    if (serviceQuality === i) {
+      setServiceQuality(null);
+      return;
+    }
+    setServiceQuality(i);
+    setTipPercent(SERVICE_LEVELS[i].tip);
+    setUseCustomTip(false);
+  };
+
+  const handleCustomTip = (v) => {
+    const n = parseFloat(v);
+    setCustomTip(Number.isFinite(n) && n > 100 ? "100" : v);
+    setServiceQuality(null);
+  };
+
+  const updateShare = (index, raw) => {
+    const n = Math.min(100, Math.max(0, Number(raw) || 0));
+    setCustomShares((prev) => prev.map((s, i) => (i === index ? n : s)));
+  };
+
+  // ─── Calculations (single source of truth) ───────────────────────────────
+  const calc = useMemo(() => {
+    const bill = toNum(billAmount);
+    const tax = Math.min(100, toNum(taxRate));
+    const svc = Math.min(100, toNum(serviceCharge));
     const activeTip = useCustomTip
-      ? parseFloat(customTip) || 0
-      : serviceQuality !== null
-      ? SERVICE_LEVELS[serviceQuality].tip
+      ? Math.min(100, toNum(customTip))
       : tipPercent;
 
-    const discountedBill = Math.max(0, bill - discount);
+    const discount = Math.min(bill, toNum(discountAmount));
+    const discountedBill = bill - discount;
     const taxAmount = discountedBill * (tax / 100);
-    const svcChargeAmount = discountedBill * (svcCharge / 100);
+    const svcChargeAmount = discountedBill * (svc / 100);
     const tipBase = tipOnTax ? discountedBill + taxAmount : discountedBill;
     const tipAmount = tipBase * (activeTip / 100);
     const totalBill = discountedBill + taxAmount + svcChargeAmount + tipAmount;
 
-    let perPerson = totalBill / (numPeople || 1);
-    if (roundUp) perPerson = Math.ceil(perPerson);
+    const people = Math.max(1, numPeople);
+    const isCustomSplit = !splitEqually && people > 1;
 
-    const effectiveTotal = roundUp ? perPerson * numPeople : totalBill;
+    let perPerson = totalBill / people;
+    let personAmounts = [];
+    let effectiveTotal = totalBill;
+    let shareSum = 100;
 
-    // Custom split shares
-    const shareTotal = effectiveShares.reduce((a, b) => a + b, 0) || 1;
-    const personAmounts = effectiveShares.map((s) => {
-      const amt = (s / shareTotal) * effectiveTotal;
-      return roundUp ? Math.ceil(amt) : amt;
-    });
+    if (isCustomSplit) {
+      shareSum = customShares.reduce((a, b) => a + b, 0);
+      const divisor = shareSum || 1;
+      personAmounts = customShares.map((s) => {
+        const amt = (s / divisor) * totalBill;
+        return roundUp ? safeCeil(amt) : amt;
+      });
+      effectiveTotal = personAmounts.reduce((a, b) => a + b, 0);
+    } else if (roundUp) {
+      perPerson = safeCeil(perPerson);
+      effectiveTotal = perPerson * people;
+    }
 
     return {
       bill,
-      discountedBill,
       discount,
+      discountedBill,
       taxAmount,
       svcChargeAmount,
       tipAmount,
@@ -331,165 +519,195 @@ export default function TipCalculator() {
       effectiveTotal,
       activeTip,
       personAmounts,
+      isCustomSplit,
+      shareSum,
+      extraFromRounding: round2(effectiveTotal - totalBill),
+      discountCapped: toNum(discountAmount) > bill && bill > 0,
     };
   }, [
     billAmount,
+    taxRate,
+    serviceCharge,
+    discountAmount,
     tipPercent,
     customTip,
     useCustomTip,
-    numPeople,
-    taxRate,
-    serviceCharge,
-    roundUp,
     tipOnTax,
-    discountAmount,
-    serviceQuality,
-    effectiveShares,
+    numPeople,
+    roundUp,
+    splitEqually,
+    customShares,
   ]);
 
-  // ─── Load Sample Data ─────────────────────────────────────────────────────
+  const hasBill = calc.bill > 0;
+  const shareSumInvalid =
+    calc.isCustomSplit && Math.round(calc.shareSum) !== 100;
+
+  // ─── Actions ──────────────────────────────────────────────────────────────
   const loadSampleData = () => {
     setBillAmount("2450.00");
-    setTipPercent(15);
-    setUseCustomTip(false);
-    setNumPeople(4);
     setCurrency(CURRENCIES[0]);
+    setTipPercent(20);
+    setServiceQuality(3); // "Great" = 20%, consistent with tipPercent
+    setUseCustomTip(false);
+    setCustomTip("");
+    handlePeopleChange(4);
     setTaxRate("5");
     setServiceCharge("10");
     setDiscountAmount("250.00");
     setRoundUp(true);
     setTipOnTax(false);
     setSplitEqually(true);
-    setServiceQuality(3);
     setShowAdvanced(true);
   };
 
-  // ─── Reset ────────────────────────────────────────────────────────────────
   const resetAll = () => {
     setBillAmount("");
     setTipPercent(18);
     setCustomTip("");
     setUseCustomTip(false);
-    setNumPeople(1);
+    setServiceQuality(null);
+    handlePeopleChange(1);
     setTaxRate("");
     setServiceCharge("");
+    setDiscountAmount("");
     setRoundUp(false);
     setTipOnTax(false);
     setSplitEqually(true);
-    setCustomShares([100]);
-    setDiscountAmount("");
-    setServiceQuality(null);
     setShowAdvanced(false);
   };
 
-  // ─── Save to History ──────────────────────────────────────────────────────
+  const persistHistory = (next) => {
+    setHistory(next);
+    try {
+      if (next.length) localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      else localStorage.removeItem(HISTORY_KEY);
+    } catch {
+      /* storage unavailable (private mode / quota): keep in-memory only */
+    }
+  };
+
   const saveToHistory = () => {
-    if (!billAmount || parseFloat(billAmount) <= 0) return;
+    if (!hasBill) return;
     const entry = {
       id: Date.now(),
       date: new Date().toLocaleString(),
-      bill: billAmount,
-      tip: calculations.activeTip,
-      tipAmount: calculations.tipAmount,
-      total: calculations.totalBill,
-      perPerson: calculations.perPerson,
+      bill: calc.bill,
+      tip: calc.activeTip,
+      tipAmount: calc.tipAmount,
+      total: calc.effectiveTotal,
+      perPerson: calc.perPerson,
       people: numPeople,
+      customSplit: calc.isCustomSplit,
       currency: currency.code,
       symbol: currency.symbol,
+      decimals: currency.decimals,
     };
-    const updated = [entry, ...history].slice(0, 20);
-    setHistory(updated);
+    persistHistory([entry, ...history].slice(0, HISTORY_LIMIT));
     setShowHistory(true);
-    try {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
-    } catch {}
+    setSaved(true);
+    setTimeout(() => setSaved(false), 1800);
   };
 
-  // ─── Clear History ────────────────────────────────────────────────────────
-  const clearHistory = () => {
-    setHistory([]);
-    try {
-      localStorage.removeItem(HISTORY_KEY);
-    } catch {}
-  };
+  const removeHistoryItem = (id) =>
+    persistHistory(history.filter((h) => h.id !== id));
 
-  // ─── Copy Summary ─────────────────────────────────────────────────────────
-  const copySummary = () => {
-    const sym = currency.symbol;
+  const copySummary = async () => {
+    const f = (v) => fmt(v, currency);
     const text = [
-      `=== Tip Calculator Summary ===`,
-      `Bill Amount: ${fmt(calculations.discountedBill, sym)}`,
-      calculations.discount > 0 ? `Discount Applied: -${fmt(calculations.discount, sym)}` : null,
-      calculations.taxAmount > 0 ? `Tax: +${fmt(calculations.taxAmount, sym)}` : null,
-      calculations.svcChargeAmount > 0 ? `Service Charge: +${fmt(calculations.svcChargeAmount, sym)}` : null,
-      `Tip (${calculations.activeTip}%): +${fmt(calculations.tipAmount, sym)}`,
-      `Total Bill: ${fmt(calculations.effectiveTotal, sym)}`,
-      numPeople > 1 ? `Per Person (${numPeople} people): ${fmt(calculations.perPerson, sym)}` : null,
-      `Generated by ToolsTrek Tip Calculator`,
+      "=== Tip Calculator Summary ===",
+      `Bill Amount: ${f(calc.bill)}`,
+      calc.discount > 0 ? `Discount: -${f(calc.discount)}` : null,
+      calc.taxAmount > 0 ? `Tax: +${f(calc.taxAmount)}` : null,
+      calc.svcChargeAmount > 0
+        ? `Service Charge: +${f(calc.svcChargeAmount)}`
+        : null,
+      `Tip (${calc.activeTip}%): +${f(calc.tipAmount)}`,
+      calc.extraFromRounding > 0
+        ? `Rounding: +${f(calc.extraFromRounding)}`
+        : null,
+      `Total: ${f(calc.effectiveTotal)}`,
+      numPeople > 1 && !calc.isCustomSplit
+        ? `Per Person (${numPeople} people): ${f(calc.perPerson)}`
+        : null,
+      ...(calc.isCustomSplit
+        ? calc.personAmounts.map(
+            (a, i) => `Person ${i + 1} (${customShares[i]}%): ${f(a)}`,
+          )
+        : []),
+      "Generated by ToolsTrek Tip Calculator",
     ]
       .filter(Boolean)
       .join("\n");
-    navigator.clipboard.writeText(text).then(() => {
+
+    try {
+      await navigator.clipboard.writeText(text);
       setResultCopied(true);
       setTimeout(() => setResultCopied(false), 2500);
-    });
+    } catch {
+      /* clipboard blocked: fail silently */
+    }
   };
 
-  const sym = currency.symbol;
-  const hasBill = parseFloat(billAmount) > 0;
+  const f = (v) => fmt(v, currency);
+  const show = (v) => (hasBill ? v : 0);
+
+  const breakdownRows = [
+    { label: "Bill Amount", value: f(calc.bill), show: true },
+    {
+      label: "Discount",
+      value: `-${f(calc.discount)}`,
+      show: calc.discount > 0,
+      color: "text-green-500",
+    },
+    {
+      label: `Tax (${toNum(taxRate)}%)`,
+      value: `+${f(calc.taxAmount)}`,
+      show: calc.taxAmount > 0,
+      color: "text-orange-500",
+    },
+    {
+      label: `Service Charge (${toNum(serviceCharge)}%)`,
+      value: `+${f(calc.svcChargeAmount)}`,
+      show: calc.svcChargeAmount > 0,
+      color: "text-blue-500",
+    },
+    {
+      label: `Tip (${calc.activeTip}%)`,
+      value: `+${f(calc.tipAmount)}`,
+      show: true,
+      color: "text-[var(--color-brandColor)]",
+    },
+    {
+      label: "Rounding",
+      value: `+${f(calc.extraFromRounding)}`,
+      show: calc.extraFromRounding > 0,
+    },
+  ].filter((r) => r.show);
 
   return (
     <ToolPageShell widthClassName="max-w-6xl">
-      {/* ── Page Header ── */}
-      <div className="text-center mb-10 px-2">
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--muted)] border border-[var(--border)] text-sm font-medium text-[var(--muted-foreground)] mb-4"
-        >
-          <Sparkles size={14} className="text-[var(--color-brandColor)]" />
-          Smart Dining Companion
-        </motion.div>
-        <motion.h1
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3"
-        >
-          Tip <span className="text-[var(--color-brandColor)]">Calculator</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-[var(--muted-foreground)] max-w-xl mx-auto text-sm sm:text-base"
-        >
-          Calculate tips, split bills, apply taxes & service charges — the
-          smartest tip calculator on the web.
-        </motion.p>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6 items-start">
-        {/* ═══════════════════════════ LEFT COLUMN ═════════════════════════════ */}
+        {/* ═════════════════════════ LEFT COLUMN ═════════════════════════ */}
         <div className="space-y-5">
-          {/* ── Main Calculator Card ── */}
-          <motion.div
+          {/* ── Calculator Card ── */}
+          <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-5 sm:p-6 shadow-sm"
+            aria-label="Bill details"
           >
-            {/* Card Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7c00fe] to-[#4635b1] flex items-center justify-center shadow-lg shadow-purple-500/25">
                   <UtensilsCrossed size={16} className="text-white" />
                 </div>
-                <span className="font-semibold text-base">Bill Details</span>
+                <h2 className="font-semibold text-base">Bill Details</h2>
               </div>
               <div className="flex gap-2">
                 <button
+                  type="button"
                   onClick={loadSampleData}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--muted)] hover:bg-[var(--accent)] border border-[var(--border)] transition-all"
                 >
@@ -497,6 +715,7 @@ export default function TipCalculator() {
                   Sample
                 </button>
                 <button
+                  type="button"
                   onClick={resetAll}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--muted)] hover:bg-[var(--accent)] border border-[var(--border)] transition-all"
                 >
@@ -506,98 +725,95 @@ export default function TipCalculator() {
               </div>
             </div>
 
-            {/* Currency + Bill Amount */}
-            <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-3 mb-5">
-              {/* Currency Dropdown */}
+            {/* Currency + Bill */}
+            <div className="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-3 mb-5">
               <div>
-                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
+                <span className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
                   Currency
-                </label>
+                </span>
                 <div ref={currencyRef} className="relative">
                   <button
                     type="button"
-                    onClick={() => setCurrencyOpen(!currencyOpen)}
+                    onClick={() => setCurrencyOpen((o) => !o)}
+                    aria-haspopup="listbox"
+                    aria-expanded={currencyOpen}
                     className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] hover:bg-[var(--accent)] transition-all text-sm font-medium"
                   >
                     <span>
                       {currency.symbol} {currency.code}
                     </span>
-                    <ChevronDown size={14} className={`transition-transform ${currencyOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform ${currencyOpen ? "rotate-180" : ""}`}
+                    />
                   </button>
                   <AnimatePresence>
                     {currencyOpen && (
-                      <motion.div
+                      <motion.ul
+                        role="listbox"
                         initial={{ opacity: 0, y: 4, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.97 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute top-full left-0 mt-1 z-50 w-56 bg-[var(--popover)] border border-[var(--border)] rounded-xl shadow-xl overflow-hidden max-h-56 overflow-y-auto"
+                        className="absolute top-full left-0 mt-1 z-50 w-64 bg-[var(--popover)] border border-[var(--border)] rounded-xl shadow-xl overflow-y-auto max-h-60"
                       >
                         {CURRENCIES.map((c) => (
-                          <button
+                          <li
                             key={c.code}
-                            type="button"
-                            onClick={() => {
-                              setCurrency(c);
-                              setCurrencyOpen(false);
-                            }}
-                            className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-[var(--accent)] transition-colors ${
-                              currency.code === c.code ? "bg-[var(--accent)]" : ""
-                            }`}
+                            role="option"
+                            aria-selected={currency.code === c.code}
                           >
-                            <span className="font-bold text-[var(--color-brandColor)] w-6">{c.symbol}</span>
-                            <span>{c.code}</span>
-                            <span className="text-[var(--muted-foreground)] text-xs ml-auto">{c.name}</span>
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCurrency(c);
+                                setCurrencyOpen(false);
+                              }}
+                              className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-[var(--accent)] transition-colors ${
+                                currency.code === c.code
+                                  ? "bg-[var(--accent)]"
+                                  : ""
+                              }`}
+                            >
+                              <span className="font-bold text-[var(--color-brandColor)] w-9 text-left shrink-0">
+                                {c.symbol}
+                              </span>
+                              <span className="font-medium">{c.code}</span>
+                              <span className="text-[var(--muted-foreground)] text-xs ml-auto truncate">
+                                {c.name}
+                              </span>
+                            </button>
+                          </li>
                         ))}
-                      </motion.div>
+                      </motion.ul>
                     )}
                   </AnimatePresence>
                 </div>
               </div>
 
-              {/* Bill Amount */}
-              <div>
-                <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
-                  Bill Amount
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] font-bold text-sm pointer-events-none">
-                    {currency.symbol}
-                  </span>
-                  <input
-                    id="tip-bill-amount"
-                    type="number"
-                    inputMode="decimal"
-                    placeholder="0.00"
-                    value={billAmount}
-                    onChange={(e) => setBillAmount(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40 focus:border-[var(--color-brandColor)] text-sm transition-all"
-                  />
-                </div>
-              </div>
+              <NumberField
+                id="tip-bill-amount"
+                label="Bill Amount"
+                placeholder="0.00"
+                prefix={currency.symbol}
+                value={billAmount}
+                onChange={setBillAmount}
+              />
             </div>
 
-            {/* ── Service Quality ── */}
+            {/* Service quality */}
             <div className="mb-5">
-              <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-2">
+              <span className="block text-xs font-medium text-[var(--muted-foreground)] mb-2">
                 Service Quality
-                <span className="ml-2 text-[var(--muted-foreground)] font-normal">
-                  (auto-selects tip%)
-                </span>
-              </label>
+                <span className="ml-2 font-normal">(auto-selects tip %)</span>
+              </span>
               <div className="grid grid-cols-5 gap-2">
                 {SERVICE_LEVELS.map((s, i) => (
                   <button
                     key={s.label}
                     type="button"
-                    onClick={() => {
-                      setServiceQuality(serviceQuality === i ? null : i);
-                      if (serviceQuality !== i) {
-                        setTipPercent(s.tip);
-                        setUseCustomTip(false);
-                      }
-                    }}
+                    aria-pressed={serviceQuality === i}
+                    onClick={() => selectQuality(i)}
                     className={`flex flex-col items-center gap-1 p-2 rounded-xl border-2 transition-all text-center ${
                       serviceQuality === i
                         ? "border-[var(--color-brandColor)] bg-[var(--color-brandColor)]/10"
@@ -605,29 +821,36 @@ export default function TipCalculator() {
                     }`}
                   >
                     <span className="text-xl leading-none">{s.emoji}</span>
-                    <span className="text-[10px] font-medium leading-none">{s.label}</span>
-                    <span className="text-[9px] text-[var(--muted-foreground)] leading-none">{s.tip}%</span>
+                    <span className="text-[10px] font-medium leading-none">
+                      {s.label}
+                    </span>
+                    <span className="text-[10px] text-[var(--muted-foreground)] leading-none">
+                      {s.tip}%
+                    </span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* ── Tip % Presets ── */}
+            {/* Tip presets / custom */}
             <div className="mb-5">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-medium text-[var(--muted-foreground)]">
+                <span className="text-xs font-medium text-[var(--muted-foreground)]">
                   Tip Percentage
-                </label>
+                </span>
                 <button
                   type="button"
-                  onClick={() => setUseCustomTip(!useCustomTip)}
+                  onClick={() => {
+                    setUseCustomTip((v) => !v);
+                    setServiceQuality(null);
+                  }}
                   className="text-xs text-[var(--color-brandColor)] font-medium hover:underline"
                 >
-                  {useCustomTip ? "Use Preset" : "Custom %"}
+                  {useCustomTip ? "Use preset" : "Custom %"}
                 </button>
               </div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 {useCustomTip ? (
                   <motion.div
                     key="custom"
@@ -636,22 +859,15 @@ export default function TipCalculator() {
                     exit={{ opacity: 0, x: -8 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <div className="relative">
-                      <input
-                        id="tip-custom-percent"
-                        type="number"
-                        inputMode="decimal"
-                        placeholder="Enter custom tip %"
-                        value={customTip}
-                        onChange={(e) => setCustomTip(e.target.value)}
-                        min="0"
-                        max="100"
-                        className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40 focus:border-[var(--color-brandColor)] text-sm transition-all"
-                      />
-                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">
-                        <Percent size={14} />
-                      </span>
-                    </div>
+                    <NumberField
+                      id="tip-custom-percent"
+                      label="Custom tip (%)"
+                      placeholder="Enter custom tip %"
+                      value={customTip}
+                      onChange={handleCustomTip}
+                      max={100}
+                      suffixIcon={<Percent size={14} />}
+                    />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -666,18 +882,18 @@ export default function TipCalculator() {
                       <button
                         key={p.value}
                         type="button"
-                        onClick={() => {
-                          setTipPercent(p.value);
-                          setServiceQuality(null);
-                        }}
+                        aria-pressed={tipPercent === p.value}
+                        onClick={() => selectPreset(p.value)}
                         className={`flex flex-col items-center py-2.5 px-1 rounded-xl border-2 transition-all ${
-                          tipPercent === p.value && serviceQuality === null
+                          tipPercent === p.value
                             ? "border-[var(--color-brandColor)] bg-[var(--color-brandColor)]/10 text-[var(--color-brandColor)]"
                             : "border-[var(--border)] hover:border-[var(--color-brandColor)]/40 bg-[var(--muted)]"
                         }`}
                       >
                         <span className="font-bold text-sm">{p.label}</span>
-                        <span className="text-[10px] text-[var(--muted-foreground)] mt-0.5">{p.desc}</span>
+                        <span className="text-[10px] text-[var(--muted-foreground)] mt-0.5">
+                          {p.desc}
+                        </span>
                       </button>
                     ))}
                   </motion.div>
@@ -685,17 +901,17 @@ export default function TipCalculator() {
               </AnimatePresence>
             </div>
 
-            {/* ── Number of People ── */}
+            {/* People */}
             <div className="mb-5">
-              <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-2">
+              <span className="block text-xs font-medium text-[var(--muted-foreground)] mb-2">
                 Number of People
-              </label>
+              </span>
               <div className="flex items-center gap-4">
                 <NumberStepper
                   value={numPeople}
-                  onChange={setNumPeople}
+                  onChange={handlePeopleChange}
                   min={1}
-                  max={50}
+                  max={MAX_PEOPLE}
                   label="people"
                 />
                 <div className="flex items-center gap-2 ml-2">
@@ -707,10 +923,11 @@ export default function TipCalculator() {
               </div>
             </div>
 
-            {/* ── Advanced Options Toggle ── */}
+            {/* Advanced toggle */}
             <button
               type="button"
-              onClick={() => setShowAdvanced(!showAdvanced)}
+              onClick={() => setShowAdvanced((v) => !v)}
+              aria-expanded={showAdvanced}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all ${
                 showAdvanced
                   ? "border-[var(--color-brandColor)] bg-[var(--color-brandColor)]/5"
@@ -720,14 +937,13 @@ export default function TipCalculator() {
               <div className="flex items-center gap-2">
                 <Settings2
                   size={15}
-                  className={showAdvanced ? "text-[var(--color-brandColor)]" : "text-[var(--muted-foreground)]"}
+                  className={
+                    showAdvanced
+                      ? "text-[var(--color-brandColor)]"
+                      : "text-[var(--muted-foreground)]"
+                  }
                 />
                 <span className="text-sm font-medium">Advanced Options</span>
-                {showAdvanced && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-[var(--color-brandColor)] text-white">
-                    ON
-                  </span>
-                )}
               </div>
               <ChevronDown
                 size={15}
@@ -735,8 +951,7 @@ export default function TipCalculator() {
               />
             </button>
 
-            {/* ── Advanced Options Panel ── */}
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {showAdvanced && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
@@ -746,137 +961,71 @@ export default function TipCalculator() {
                   className="overflow-hidden"
                 >
                   <div className="pt-4 space-y-4">
-                    {/* Divider */}
-                    <div className="flex items-center gap-3">
-                      <div className="h-px flex-1 bg-[var(--border)]" />
-                      <span className="text-xs text-[var(--muted-foreground)] font-medium uppercase tracking-wider">
-                        Advanced Settings
-                      </span>
-                      <div className="h-px flex-1 bg-[var(--border)]" />
+                    <SectionDivider>Advanced Settings</SectionDivider>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <NumberField
+                        id="tip-tax-rate"
+                        label="Tax Rate (%)"
+                        placeholder="e.g. 8.5"
+                        value={taxRate}
+                        onChange={setTaxRate}
+                        max={100}
+                        suffixIcon={<Percent size={13} />}
+                      />
+                      <NumberField
+                        id="tip-service-charge"
+                        label="Service Charge (%)"
+                        placeholder="e.g. 10"
+                        value={serviceCharge}
+                        onChange={setServiceCharge}
+                        max={100}
+                        suffixIcon={<Percent size={13} />}
+                      />
+                      <NumberField
+                        id="tip-discount"
+                        label="Discount Amount"
+                        placeholder="0.00"
+                        prefix={currency.symbol}
+                        value={discountAmount}
+                        onChange={setDiscountAmount}
+                      />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {/* Tax Rate */}
-                      <div>
-                        <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
-                          Tax Rate (%)
-                        </label>
-                        <div className="relative">
-                          <input
-                            id="tip-tax-rate"
-                            type="number"
-                            inputMode="decimal"
-                            placeholder="e.g. 8.5"
-                            value={taxRate}
-                            onChange={(e) => setTaxRate(e.target.value)}
-                            min="0"
-                            max="100"
-                            className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40 focus:border-[var(--color-brandColor)] text-sm transition-all"
-                          />
-                          <Percent size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
-                        </div>
-                      </div>
+                    {calc.discountCapped && (
+                      <p className="flex items-center gap-1.5 text-xs text-orange-500">
+                        <AlertCircle size={12} />
+                        Discount can&apos;t exceed the bill — capped at{" "}
+                        {f(calc.bill)}.
+                      </p>
+                    )}
 
-                      {/* Service Charge */}
-                      <div>
-                        <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
-                          Service Charge (%)
-                        </label>
-                        <div className="relative">
-                          <input
-                            id="tip-service-charge"
-                            type="number"
-                            inputMode="decimal"
-                            placeholder="e.g. 10"
-                            value={serviceCharge}
-                            onChange={(e) => setServiceCharge(e.target.value)}
-                            min="0"
-                            max="100"
-                            className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40 focus:border-[var(--color-brandColor)] text-sm transition-all"
-                          />
-                          <Percent size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
-                        </div>
-                      </div>
-
-                      {/* Discount Amount */}
-                      <div>
-                        <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
-                          Discount Amount
-                        </label>
-                        <div className="relative">
-                          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] font-bold text-sm pointer-events-none">
-                            {currency.symbol}
-                          </span>
-                          <input
-                            id="tip-discount"
-                            type="number"
-                            inputMode="decimal"
-                            placeholder="0.00"
-                            value={discountAmount}
-                            onChange={(e) => setDiscountAmount(e.target.value)}
-                            min="0"
-                            className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40 focus:border-[var(--color-brandColor)] text-sm transition-all"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Toggle Options */}
                     <div className="space-y-2">
-                      {[
-                        {
-                          id: "tip-on-tax",
-                          label: "Calculate tip on tax-inclusive amount",
-                          sub: "Tip is calculated after tax is added",
-                          state: tipOnTax,
-                          toggle: () => setTipOnTax(!tipOnTax),
-                        },
-                        {
-                          id: "round-up",
-                          label: "Round up per-person amount",
-                          sub: "Each person pays rounded-up amount",
-                          state: roundUp,
-                          toggle: () => setRoundUp(!roundUp),
-                        },
-                        {
-                          id: "split-equally",
-                          label: "Split bill equally",
-                          sub: "Toggle off for custom split percentages",
-                          state: splitEqually,
-                          toggle: () => setSplitEqually(!splitEqually),
-                        },
-                      ].map((opt) => (
-                        <label
-                          key={opt.id}
-                          htmlFor={opt.id}
-                          className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--muted)] border border-[var(--border)] cursor-pointer hover:bg-[var(--accent)] transition-colors"
-                        >
-                          <div>
-                            <div className="text-sm font-medium">{opt.label}</div>
-                            <div className="text-xs text-[var(--muted-foreground)]">{opt.sub}</div>
-                          </div>
-                          <button
-                            id={opt.id}
-                            type="button"
-                            role="switch"
-                            aria-checked={opt.state}
-                            onClick={opt.toggle}
-                            className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
-                              opt.state ? "bg-[var(--color-brandColor)]" : "bg-[var(--border)]"
-                            }`}
-                          >
-                            <span
-                              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                                opt.state ? "translate-x-5" : "translate-x-0"
-                              }`}
-                            />
-                          </button>
-                        </label>
-                      ))}
+                      <ToggleRow
+                        label="Calculate tip on tax-inclusive amount"
+                        sub="Tip is calculated after tax is added"
+                        checked={tipOnTax}
+                        onChange={() => setTipOnTax((v) => !v)}
+                      />
+                      <ToggleRow
+                        label="Round up amounts"
+                        sub="Each person pays a rounded-up amount"
+                        checked={roundUp}
+                        onChange={() => setRoundUp((v) => !v)}
+                      />
+                      <ToggleRow
+                        label="Split bill equally"
+                        sub="Turn off to set a custom percentage per person"
+                        checked={splitEqually}
+                        onChange={() => {
+                          if (splitEqually)
+                            setCustomShares(equalShares(numPeople));
+                          setSplitEqually((v) => !v);
+                        }}
+                      />
                     </div>
 
-                    {/* Custom Split Shares */}
-                    <AnimatePresence>
+                    <AnimatePresence initial={false}>
                       {!splitEqually && numPeople > 1 && (
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
@@ -886,32 +1035,49 @@ export default function TipCalculator() {
                           className="overflow-hidden"
                         >
                           <div className="pt-1">
-                            <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-2">
-                              Custom Split Percentages
-                              <span className="ml-1 text-[var(--color-brandColor)]">
-                                (total:{" "}
-                                {effectiveShares.reduce((a, b) => a + Number(b), 0)}%)
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-xs font-medium text-[var(--muted-foreground)]">
+                                Custom Split Percentages
                               </span>
-                            </label>
+                              <span
+                                className={`text-xs font-semibold tabular-nums ${
+                                  shareSumInvalid
+                                    ? "text-orange-500"
+                                    : "text-[var(--color-brandColor)]"
+                                }`}
+                              >
+                                Total: {calc.shareSum}%
+                              </span>
+                            </div>
                             <div className="space-y-2">
-                              {effectiveShares.map((share, i) => (
-                                <div key={i} className="flex items-center gap-3">
-                                  <span className="text-xs text-[var(--muted-foreground)] w-16 shrink-0">
+                              {customShares.map((share, i) => (
+                                <div
+                                  key={i}
+                                  className="flex items-center gap-3"
+                                >
+                                  <label
+                                    htmlFor={`share-${i}`}
+                                    className="text-xs text-[var(--muted-foreground)] w-16 shrink-0"
+                                  >
                                     Person {i + 1}
-                                  </span>
+                                  </label>
                                   <input
+                                    id={`share-${i}`}
                                     type="number"
+                                    inputMode="decimal"
                                     value={share}
-                                    onChange={(e) => {
-                                      const updated = [...effectiveShares];
-                                      updated[i] = Math.max(0, Number(e.target.value));
-                                      setCustomShares(updated);
-                                    }}
+                                    onChange={(e) =>
+                                      updateShare(i, e.target.value)
+                                    }
+                                    onKeyDown={blockInvalidNumberKeys}
+                                    onWheel={(e) => e.currentTarget.blur()}
                                     min="0"
                                     max="100"
                                     className="w-20 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-brandColor)]/40"
                                   />
-                                  <span className="text-xs text-[var(--muted-foreground)]">%</span>
+                                  <span className="text-xs text-[var(--muted-foreground)]">
+                                    %
+                                  </span>
                                   <div className="flex-1 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
                                     <div
                                       className="h-full rounded-full bg-[var(--color-brandColor)] transition-all"
@@ -923,6 +1089,26 @@ export default function TipCalculator() {
                                 </div>
                               ))}
                             </div>
+                            <div className="mt-3 flex items-center justify-between gap-2">
+                              {shareSumInvalid ? (
+                                <p className="flex items-center gap-1.5 text-xs text-orange-500">
+                                  <AlertCircle size={12} />
+                                  Shares don&apos;t add up to 100%. Amounts are
+                                  scaled proportionally.
+                                </p>
+                              ) : (
+                                <span />
+                              )}
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCustomShares(equalShares(numPeople))
+                                }
+                                className="text-xs text-[var(--color-brandColor)] font-medium hover:underline shrink-0"
+                              >
+                                Reset to equal
+                              </button>
+                            </div>
                           </div>
                         </motion.div>
                       )}
@@ -931,28 +1117,37 @@ export default function TipCalculator() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </motion.section>
 
-          {/* ── Informational Section ── */}
-          <motion.div
+          {/* ── Info Tabs ── */}
+          <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
+            transition={{ duration: 0.4, delay: 0.25 }}
             className="bg-[var(--card)] rounded-2xl border border-[var(--border)] overflow-hidden shadow-sm"
           >
-            {/* Tabs */}
-            <div className="flex border-b border-[var(--border)]">
+            <div
+              className="flex border-b border-[var(--border)]"
+              role="tablist"
+            >
               {[
-                { id: "facts", label: "Tipping Guide", icon: <Lightbulb size={14} /> },
+                {
+                  id: "facts",
+                  label: "Tipping Guide",
+                  icon: <Lightbulb size={14} />,
+                },
                 { id: "faq", label: "FAQ", icon: <HelpCircle size={14} /> },
               ].map((tab) => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveFaqTab(tab.id)}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-1.5 px-5 py-3.5 text-sm font-medium transition-all border-b-2 -mb-px ${
-                    activeFaqTab === tab.id
+                    activeTab === tab.id
                       ? "border-[var(--color-brandColor)] text-[var(--color-brandColor)]"
-                      : "border-transparent text-[var(--muted-foreground)] hover:text-foreground"
+                      : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {tab.icon}
@@ -962,25 +1157,32 @@ export default function TipCalculator() {
             </div>
 
             <div className="p-5">
-              <AnimatePresence mode="wait">
-                {activeFaqTab === "facts" ? (
+              <AnimatePresence mode="wait" initial={false}>
+                {activeTab === "facts" ? (
                   <motion.div
                     key="facts"
+                    role="tabpanel"
                     initial={{ opacity: 0, x: 10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -10 }}
                     transition={{ duration: 0.2 }}
                     className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                   >
-                    {TIPPING_FACTS.map((fact, i) => (
+                    {TIPPING_FACTS.map((fact) => (
                       <div
-                        key={i}
+                        key={fact.title}
                         className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--muted)] border border-[var(--border)]"
                       >
-                        <span className="text-2xl shrink-0">{fact.icon}</span>
+                        <span className="text-2xl shrink-0" aria-hidden="true">
+                          {fact.icon}
+                        </span>
                         <div>
-                          <div className="font-semibold text-sm mb-0.5">{fact.title}</div>
-                          <div className="text-xs text-[var(--muted-foreground)] leading-relaxed">{fact.desc}</div>
+                          <div className="font-semibold text-sm mb-0.5">
+                            {fact.title}
+                          </div>
+                          <div className="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                            {fact.desc}
+                          </div>
                         </div>
                       </div>
                     ))}
@@ -988,139 +1190,126 @@ export default function TipCalculator() {
                 ) : (
                   <motion.div
                     key="faq"
+                    role="tabpanel"
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 10 }}
                     transition={{ duration: 0.2 }}
                     className="space-y-2"
                   >
-                    {FAQS.map((f, i) => (
-                      <FAQItem key={i} q={f.q} a={f.a} />
+                    {FAQS.map((item) => (
+                      <FAQItem key={item.q} q={item.q} a={item.a} />
                     ))}
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
-          </motion.div>
+          </motion.section>
         </div>
 
-        {/* ═══════════════════════════ RIGHT COLUMN ════════════════════════════ */}
+        {/* ═════════════════════════ RIGHT COLUMN ═════════════════════════ */}
         <div className="space-y-5">
-          {/* ── Results Card ── */}
-          <motion.div
+          {/* ── Results ── */}
+          <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
             className="bg-[var(--card)] rounded-2xl border border-[var(--border)] p-5 shadow-sm"
+            aria-label="Results"
+            aria-live="polite"
           >
-            {/* Results Header */}
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7c00fe] to-[#4635b1] flex items-center justify-center shadow-md shadow-purple-500/25">
                   <Calculator size={14} className="text-white" />
                 </div>
-                <span className="font-semibold text-sm">Your Results</span>
+                <h2 className="font-semibold text-sm">Your Results</h2>
               </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={copySummary}
-                  disabled={!hasBill}
-                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-                >
-                  {resultCopied ? (
-                    <Check size={11} className="text-green-500" />
-                  ) : (
-                    <Copy size={11} />
-                  )}
-                  {resultCopied ? "Copied!" : "Copy"}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={copySummary}
+                disabled={!hasBill}
+                className="flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              >
+                {resultCopied ? (
+                  <Check size={11} className="text-green-500" />
+                ) : (
+                  <Copy size={11} />
+                )}
+                {resultCopied ? "Copied!" : "Copy"}
+              </button>
             </div>
 
-            {/* Result Cards */}
+            {/* Inline empty-state hint (does NOT cover the results) */}
+            {!hasBill && (
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--muted)] px-4 py-3">
+                <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  Enter a bill amount to see your tip and total.
+                </p>
+                <button
+                  type="button"
+                  onClick={loadSampleData}
+                  className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-brandColor)]/10 text-[var(--color-brandColor)] text-xs font-medium hover:bg-[var(--color-brandColor)]/20 transition-all"
+                >
+                  <FlaskConical size={12} />
+                  Try sample
+                </button>
+              </div>
+            )}
+
             <div className="space-y-3 mb-5">
               <ResultCard
                 label="Tip Amount"
-                value={fmt(hasBill ? calculations.tipAmount : 0, sym)}
-                sub={`${calculations.activeTip}% tip rate`}
+                value={f(show(calc.tipAmount))}
+                sub={`${calc.activeTip}% tip rate`}
+                dimmed={!hasBill}
               />
               <ResultCard
                 label="Total Bill"
-                value={fmt(hasBill ? calculations.effectiveTotal : 0, sym)}
+                value={f(show(calc.effectiveTotal))}
                 highlight
-                sub={`${roundUp ? "Rounded up" : "Exact"} amount`}
+                sub={roundUp ? "Rounded up" : "Exact amount"}
+                dimmed={!hasBill}
               />
-              {numPeople > 1 && (
+              {numPeople > 1 && !calc.isCustomSplit && (
                 <ResultCard
                   label={`Per Person (÷${numPeople})`}
-                  value={fmt(hasBill ? calculations.perPerson : 0, sym)}
-                  sub={`${numPeople} people splitting`}
+                  value={f(show(calc.perPerson))}
+                  sub={`${numPeople} people splitting equally`}
+                  dimmed={!hasBill}
                 />
               )}
             </div>
 
             {/* Breakdown */}
             <div className="space-y-2 mb-5">
-              <div className="flex items-center gap-2 mb-1">
-                <div className="h-px flex-1 bg-[var(--border)]" />
-                <span className="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
-                  Breakdown
-                </span>
-                <div className="h-px flex-1 bg-[var(--border)]" />
-              </div>
-
-              {[
-                {
-                  label: "Bill Amount",
-                  value: fmt(hasBill ? calculations.bill : 0, sym),
-                  show: true,
-                },
-                {
-                  label: "Discount",
-                  value: `-${fmt(hasBill ? calculations.discount : 0, sym)}`,
-                  show: hasBill && calculations.discount > 0,
-                  color: "text-green-500",
-                },
-                {
-                  label: `Tax (${taxRate || 0}%)`,
-                  value: `+${fmt(hasBill ? calculations.taxAmount : 0, sym)}`,
-                  show: hasBill && calculations.taxAmount > 0,
-                  color: "text-orange-500",
-                },
-                {
-                  label: `Service Charge (${serviceCharge || 0}%)`,
-                  value: `+${fmt(hasBill ? calculations.svcChargeAmount : 0, sym)}`,
-                  show: hasBill && calculations.svcChargeAmount > 0,
-                  color: "text-blue-500",
-                },
-                {
-                  label: `Tip (${calculations.activeTip}%)`,
-                  value: `+${fmt(hasBill ? calculations.tipAmount : 0, sym)}`,
-                  show: true,
-                  color: "text-[var(--color-brandColor)]",
-                },
-              ]
-                .filter((r) => r.show)
-                .map((row, i) => (
-                  <div key={i} className="flex items-center justify-between text-sm py-1">
-                    <span className="text-[var(--muted-foreground)]">{row.label}</span>
-                    <span className={`font-medium tabular-nums ${row.color || ""}`}>
-                      {row.value}
-                    </span>
-                  </div>
-                ))}
-
+              <SectionDivider>Breakdown</SectionDivider>
+              {breakdownRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-center justify-between text-sm py-1"
+                >
+                  <span className="text-[var(--muted-foreground)]">
+                    {row.label}
+                  </span>
+                  <span
+                    className={`font-medium tabular-nums ${row.color || ""}`}
+                  >
+                    {hasBill ? row.value : f(0)}
+                  </span>
+                </div>
+              ))}
               <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
                 <span className="font-semibold text-sm">Total</span>
                 <span className="font-bold text-base text-[var(--color-brandColor)] tabular-nums">
-                  {fmt(hasBill ? calculations.effectiveTotal : 0, sym)}
+                  {f(show(calc.effectiveTotal))}
                 </span>
               </div>
             </div>
 
-            {/* Custom Split Breakdown */}
-            <AnimatePresence>
-              {!splitEqually && numPeople > 1 && hasBill && (
+            {/* Custom split breakdown */}
+            <AnimatePresence initial={false}>
+              {calc.isCustomSplit && hasBill && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
@@ -1128,80 +1317,48 @@ export default function TipCalculator() {
                   transition={{ duration: 0.25 }}
                   className="overflow-hidden mb-5"
                 >
-                  <div className="pt-2">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="h-px flex-1 bg-[var(--border)]" />
-                      <span className="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
-                        Custom Split
-                      </span>
-                      <div className="h-px flex-1 bg-[var(--border)]" />
-                    </div>
-                    <div className="space-y-1">
-                      {calculations.personAmounts.map((amt, i) => (
-                        <div key={i} className="flex items-center justify-between text-sm py-1">
-                          <span className="text-[var(--muted-foreground)]">
-                            Person {i + 1} ({effectiveShares[i] || 0}%)
-                          </span>
-                          <span className="font-semibold tabular-nums">{fmt(amt, sym)}</span>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="pt-2 space-y-1">
+                    <SectionDivider>Custom Split</SectionDivider>
+                    {calc.personAmounts.map((amt, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center justify-between text-sm py-1"
+                      >
+                        <span className="text-[var(--muted-foreground)]">
+                          Person {i + 1} ({customShares[i]}%)
+                        </span>
+                        <span className="font-semibold tabular-nums">
+                          {f(amt)}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Save to History Button */}
             <button
+              type="button"
               onClick={saveToHistory}
               disabled={!hasBill}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#7c00fe] to-[#4635b1] text-white font-semibold text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-lg shadow-purple-500/25"
             >
-              <History size={15} />
-              Save to History
+              {saved ? <Check size={15} /> : <History size={15} />}
+              {saved ? "Saved" : "Save to History"}
             </button>
+          </motion.section>
 
-            {/* Empty State */}
-            <AnimatePresence>
-              {!hasBill && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[var(--card)]/90 backdrop-blur-sm"
-                >
-                  <div className="text-center px-6">
-                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[var(--muted)] flex items-center justify-center">
-                      <DollarSign size={24} className="text-[var(--muted-foreground)]" />
-                    </div>
-                    <p className="font-semibold mb-1">Enter Bill Amount</p>
-                    <p className="text-sm text-[var(--muted-foreground)]">
-                      Your results will appear here
-                    </p>
-                    <button
-                      onClick={loadSampleData}
-                      className="mt-4 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--color-brandColor)]/10 text-[var(--color-brandColor)] text-sm font-medium hover:bg-[var(--color-brandColor)]/20 transition-all mx-auto"
-                    >
-                      <FlaskConical size={14} />
-                      Try Sample Data
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-
-          {/* ── History Section ── */}
-          <motion.div
+          {/* ── History ── */}
+          <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.35 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
             className="bg-[var(--card)] rounded-2xl border border-[var(--border)] overflow-hidden shadow-sm"
           >
-            {/* History Header */}
             <button
               type="button"
-              onClick={() => setShowHistory(!showHistory)}
+              onClick={() => setShowHistory((v) => !v)}
+              aria-expanded={showHistory}
               className="w-full flex items-center justify-between px-5 py-4 hover:bg-[var(--accent)] transition-colors"
             >
               <div className="flex items-center gap-2">
@@ -1219,7 +1376,7 @@ export default function TipCalculator() {
               />
             </button>
 
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {showHistory && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
@@ -1232,7 +1389,10 @@ export default function TipCalculator() {
                     {history.length === 0 ? (
                       <div className="px-5 py-8 text-center">
                         <div className="w-10 h-10 mx-auto mb-3 rounded-xl bg-[var(--muted)] flex items-center justify-center">
-                          <Clock size={18} className="text-[var(--muted-foreground)]" />
+                          <Clock
+                            size={18}
+                            className="text-[var(--muted-foreground)]"
+                          />
                         </div>
                         <p className="text-sm text-[var(--muted-foreground)]">
                           No history yet. Save a calculation to see it here.
@@ -1242,95 +1402,140 @@ export default function TipCalculator() {
                       <div>
                         <div className="flex items-center justify-end px-5 py-2 border-b border-[var(--border)]">
                           <button
-                            onClick={clearHistory}
+                            type="button"
+                            onClick={() => persistHistory([])}
                             className="flex items-center gap-1 text-xs text-red-500 hover:text-red-600 transition-colors"
                           >
                             <Trash2 size={11} />
-                            Clear All
+                            Clear all
                           </button>
                         </div>
-                        <div className="divide-y divide-[var(--border)] max-h-72 overflow-y-auto">
-                          {history.map((entry, i) => (
-                            <motion.div
-                              key={entry.id}
-                              initial={{ opacity: 0, x: -8 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: i * 0.04 }}
-                              className="px-5 py-3 hover:bg-[var(--accent)] transition-colors"
-                            >
-                              <div className="flex items-center justify-between gap-2 mb-1">
-                                <div className="flex items-center gap-1.5">
-                                  <span className="text-xs font-medium px-1.5 py-0.5 rounded-md bg-[var(--muted)] border border-[var(--border)]">
-                                    {entry.tip}%
-                                  </span>
-                                  <span className="text-xs text-[var(--muted-foreground)]">
-                                    {entry.people > 1 ? `${entry.people} ppl` : "1 person"}
+                        <ul className="divide-y divide-[var(--border)] max-h-72 overflow-y-auto">
+                          {history.map((entry) => {
+                            const cur = {
+                              symbol: entry.symbol ?? "",
+                              decimals: entry.decimals ?? 2,
+                            };
+                            return (
+                              <li
+                                key={entry.id}
+                                className="group px-5 py-3 hover:bg-[var(--accent)] transition-colors"
+                              >
+                                <div className="flex items-center justify-between gap-2 mb-1">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-xs font-medium px-1.5 py-0.5 rounded-md bg-[var(--muted)] border border-[var(--border)]">
+                                      {entry.tip}%
+                                    </span>
+                                    <span className="text-xs text-[var(--muted-foreground)]">
+                                      {entry.people > 1
+                                        ? `${entry.people} people`
+                                        : "1 person"}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-xs text-[var(--muted-foreground)]">
+                                      {entry.date}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        removeHistoryItem(entry.id)
+                                      }
+                                      aria-label="Delete this entry"
+                                      className="text-[var(--muted-foreground)] hover:text-red-500 transition-colors"
+                                    >
+                                      <X size={13} />
+                                    </button>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="text-xs text-[var(--muted-foreground)]">
+                                    Bill:{" "}
+                                    <span className="font-medium text-[var(--foreground)]">
+                                      {fmt(entry.bill, cur)}
+                                    </span>{" "}
+                                    + tip:{" "}
+                                    <span className="font-medium text-[var(--color-brandColor)]">
+                                      {fmt(entry.tipAmount, cur)}
+                                    </span>
+                                  </div>
+                                  <span className="font-bold text-sm tabular-nums">
+                                    {fmt(entry.total, cur)}
                                   </span>
                                 </div>
-                                <span className="text-xs text-[var(--muted-foreground)]">
-                                  {entry.date}
-                                </span>
-                              </div>
-                              <div className="flex items-center justify-between">
-                                <div className="text-xs text-[var(--muted-foreground)]">
-                                  Bill: <span className="font-medium text-foreground">{entry.symbol}{Number(entry.bill).toFixed(2)}</span>
-                                  &nbsp;+&nbsp;tip: <span className="font-medium text-[var(--color-brandColor)]">{entry.symbol}{Number(entry.tipAmount).toFixed(2)}</span>
-                                </div>
-                                <span className="font-bold text-sm tabular-nums">
-                                  {entry.symbol}{Number(entry.total).toFixed(2)}
-                                </span>
-                              </div>
-                              {entry.people > 1 && (
-                                <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
-                                  Each pays:{" "}
-                                  <span className="font-semibold text-foreground">
-                                    {entry.symbol}{Number(entry.perPerson).toFixed(2)}
-                                  </span>
-                                </div>
-                              )}
-                            </motion.div>
-                          ))}
-                        </div>
+                                {entry.people > 1 && (
+                                  <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
+                                    {entry.customSplit ? (
+                                      "Custom split"
+                                    ) : (
+                                      <>
+                                        Each pays:{" "}
+                                        <span className="font-semibold text-[var(--foreground)]">
+                                          {fmt(entry.perPerson, cur)}
+                                        </span>
+                                      </>
+                                    )}
+                                  </div>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
                       </div>
                     )}
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </motion.section>
 
-          {/* ── Tip Rate Visual Guide ── */}
-          <motion.div
+          {/* ── Tip Rate Guide ── */}
+          <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
+            transition={{ duration: 0.4, delay: 0.35 }}
             className="bg-gradient-to-br from-[#7c00fe]/5 to-[#4635b1]/5 rounded-2xl border border-[var(--color-brandColor)]/20 p-5"
           >
             <div className="flex items-center gap-2 mb-4">
-              <TrendingUp size={15} className="text-[var(--color-brandColor)]" />
-              <span className="font-semibold text-sm">Tip Rate Guide</span>
+              <TrendingUp
+                size={15}
+                className="text-[var(--color-brandColor)]"
+              />
+              <h2 className="font-semibold text-sm">Tip Rate Guide</h2>
             </div>
             <div className="space-y-2">
-              {TIP_PRESETS.map((p) => (
-                <div key={p.value} className="flex items-center gap-3">
-                  <span className="text-xs font-bold w-8 text-[var(--color-brandColor)] tabular-nums">
-                    {p.label}
-                  </span>
-                  <div className="flex-1 h-2 rounded-full bg-[var(--border)] overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${(p.value / 25) * 100}%` }}
-                      transition={{ duration: 0.8, delay: 0.5 + p.value * 0.01 }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#7c00fe] to-[#4635b1]"
-                    />
+              {TIP_PRESETS.map((p) => {
+                const active = !useCustomTip && tipPercent === p.value;
+                return (
+                  <div key={p.value} className="flex items-center gap-3">
+                    <span
+                      className={`text-xs w-8 text-[var(--color-brandColor)] tabular-nums ${
+                        active ? "font-extrabold" : "font-bold"
+                      }`}
+                    >
+                      {p.label}
+                    </span>
+                    <div className="flex-1 h-2 rounded-full bg-[var(--border)] overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${(p.value / 25) * 100}%` }}
+                        transition={{
+                          duration: 0.8,
+                          delay: 0.4 + p.value * 0.01,
+                        }}
+                        className={`h-full rounded-full bg-gradient-to-r from-[#7c00fe] to-[#4635b1] ${
+                          active ? "" : "opacity-50"
+                        }`}
+                      />
+                    </div>
+                    <span className="text-xs text-[var(--muted-foreground)] w-24 text-right">
+                      {p.desc}
+                    </span>
                   </div>
-                  <span className="text-xs text-[var(--muted-foreground)] w-20 text-right">
-                    {p.desc}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
-          </motion.div>
+          </motion.section>
         </div>
       </div>
 
@@ -1338,17 +1543,21 @@ export default function TipCalculator() {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.5 }}
+        transition={{ duration: 0.4, delay: 0.45 }}
         className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4"
       >
         {[
           {
-            icon: <Globe size={18} className="text-[var(--color-brandColor)]" />,
+            icon: (
+              <Globe size={18} className="text-[var(--color-brandColor)]" />
+            ),
             title: "Global Currencies",
-            desc: "Supports 12+ world currencies for dining anywhere",
+            desc: `Supports ${CURRENCIES.length} world currencies for dining anywhere`,
           },
           {
-            icon: <Users size={18} className="text-[var(--color-brandColor)]" />,
+            icon: (
+              <Users size={18} className="text-[var(--color-brandColor)]" />
+            ),
             title: "Group Split",
             desc: "Split bills equally or with custom percentages per person",
           },
@@ -1357,9 +1566,9 @@ export default function TipCalculator() {
             title: "Smart Suggestions",
             desc: "Rate service quality and get instant tip recommendations",
           },
-        ].map((item, i) => (
+        ].map((item) => (
           <div
-            key={i}
+            key={item.title}
             className="flex items-start gap-3 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]"
           >
             <div className="w-9 h-9 rounded-xl bg-[var(--color-brandColor)]/10 flex items-center justify-center shrink-0">
@@ -1367,7 +1576,9 @@ export default function TipCalculator() {
             </div>
             <div>
               <div className="font-semibold text-sm mb-0.5">{item.title}</div>
-              <div className="text-xs text-[var(--muted-foreground)] leading-relaxed">{item.desc}</div>
+              <div className="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                {item.desc}
+              </div>
             </div>
           </div>
         ))}

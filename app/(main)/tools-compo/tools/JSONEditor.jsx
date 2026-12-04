@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import {
   Braces,
   Settings2,
@@ -31,7 +37,7 @@ import {
   BookOpen,
   HelpCircle,
   Upload,
-  FileText
+  FileText,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
 import { Button } from "@/components/ui/button";
@@ -47,7 +53,13 @@ function jsonToYaml(val, indent = 0) {
   if (typeof val === "number") return String(val);
   if (typeof val === "string") {
     if (val.includes("\n")) {
-      return "| \n" + val.split("\n").map(line => spaces + "  " + line).join("\n");
+      return (
+        "| \n" +
+        val
+          .split("\n")
+          .map((line) => spaces + "  " + line)
+          .join("\n")
+      );
     }
     if (/[:#{}[\],&*#?|\-<>=!%@`]/.test(val) || val.trim() !== val) {
       return JSON.stringify(val);
@@ -56,29 +68,41 @@ function jsonToYaml(val, indent = 0) {
   }
   if (Array.isArray(val)) {
     if (val.length === 0) return "[]";
-    return val.map(item => {
-      const itemStr = jsonToYaml(item, indent + 2);
-      if (typeof item === "object" && item !== null && !Array.isArray(item)) {
-        const lines = itemStr.split("\n");
-        const firstLine = lines[0];
-        const restLines = lines.slice(1).map(l => "  " + l).join("\n");
-        return spaces + "- " + firstLine.trimStart() + (restLines ? "\n" + restLines : "");
-      }
-      return spaces + "- " + itemStr.trimStart();
-    }).join("\n");
+    return val
+      .map((item) => {
+        const itemStr = jsonToYaml(item, indent + 2);
+        if (typeof item === "object" && item !== null && !Array.isArray(item)) {
+          const lines = itemStr.split("\n");
+          const firstLine = lines[0];
+          const restLines = lines
+            .slice(1)
+            .map((l) => "  " + l)
+            .join("\n");
+          return (
+            spaces +
+            "- " +
+            firstLine.trimStart() +
+            (restLines ? "\n" + restLines : "")
+          );
+        }
+        return spaces + "- " + itemStr.trimStart();
+      })
+      .join("\n");
   }
   if (typeof val === "object") {
     const keys = Object.keys(val);
     if (keys.length === 0) return "{}";
-    return keys.map(k => {
-      const v = val[k];
-      const itemStr = jsonToYaml(v, indent + 2);
-      if (typeof v === "object" && v !== null) {
-        return `${spaces}${k}:\n${itemStr}`;
-      } else {
-        return `${spaces}${k}: ${itemStr}`;
-      }
-    }).join("\n");
+    return keys
+      .map((k) => {
+        const v = val[k];
+        const itemStr = jsonToYaml(v, indent + 2);
+        if (typeof v === "object" && v !== null) {
+          return `${spaces}${k}:\n${itemStr}`;
+        } else {
+          return `${spaces}${k}: ${itemStr}`;
+        }
+      })
+      .join("\n");
   }
   return "";
 }
@@ -87,7 +111,11 @@ function jsonToYaml(val, indent = 0) {
 function jsonToXml(val, rootName = "root", indent = 0) {
   const spaces = " ".repeat(indent);
   if (val === null) return `${spaces}<${rootName} nil="true" />`;
-  if (typeof val === "boolean" || typeof val === "number" || typeof val === "string") {
+  if (
+    typeof val === "boolean" ||
+    typeof val === "number" ||
+    typeof val === "string"
+  ) {
     const escaped = String(val)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -97,12 +125,14 @@ function jsonToXml(val, rootName = "root", indent = 0) {
     return `${spaces}<${rootName}>${escaped}</${rootName}>`;
   }
   if (Array.isArray(val)) {
-    return val.map(item => jsonToXml(item, rootName, indent)).join("\n");
+    return val.map((item) => jsonToXml(item, rootName, indent)).join("\n");
   }
   if (typeof val === "object") {
     const keys = Object.keys(val);
     if (keys.length === 0) return `${spaces}<${rootName} />`;
-    const children = keys.map(k => jsonToXml(val[k], k, indent + 2)).join("\n");
+    const children = keys
+      .map((k) => jsonToXml(val[k], k, indent + 2))
+      .join("\n");
     return `${spaces}<${rootName}>\n${children}\n${spaces}</${rootName}>`;
   }
   return "";
@@ -124,7 +154,11 @@ function jsonToCsv(val) {
     for (const key in obj) {
       if (Object.prototype.hasOwnProperty.call(obj, key)) {
         const propName = prefix ? `${prefix}.${key}` : key;
-        if (typeof obj[key] === "object" && obj[key] !== null && !Array.isArray(obj[key])) {
+        if (
+          typeof obj[key] === "object" &&
+          obj[key] !== null &&
+          !Array.isArray(obj[key])
+        ) {
           Object.assign(result, flattenObject(obj[key], propName));
         } else {
           result[propName] = obj[key];
@@ -134,19 +168,21 @@ function jsonToCsv(val) {
     return result;
   }
 
-  const flattenedArray = array.map(item => flattenObject(item));
+  const flattenedArray = array.map((item) => flattenObject(item));
   const keysSet = new Set();
-  flattenedArray.forEach(item => {
-    Object.keys(item).forEach(k => keysSet.add(k));
+  flattenedArray.forEach((item) => {
+    Object.keys(item).forEach((k) => keysSet.add(k));
   });
   const headers = Array.from(keysSet);
   if (headers.length === 0) return "No CSV headers found.";
 
   const csvRows = [];
-  csvRows.push(headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(","));
+  csvRows.push(
+    headers.map((h) => `"${String(h).replace(/"/g, '""')}"`).join(","),
+  );
 
-  flattenedArray.forEach(item => {
-    const values = headers.map(h => {
+  flattenedArray.forEach((item) => {
+    const values = headers.map((h) => {
       const v = item[h];
       const valStr = v === undefined || v === null ? "" : String(v);
       return `"${valStr.replace(/"/g, '""')}"`;
@@ -173,7 +209,9 @@ function sortJsonKeys(obj, order = "asc", recursive = true) {
   if (obj === null || typeof obj !== "object") return obj;
 
   if (Array.isArray(obj)) {
-    return recursive ? obj.map(item => sortJsonKeys(item, order, recursive)) : obj;
+    return recursive
+      ? obj.map((item) => sortJsonKeys(item, order, recursive))
+      : obj;
   }
 
   const keys = Object.keys(obj);
@@ -187,7 +225,9 @@ function sortJsonKeys(obj, order = "asc", recursive = true) {
 
   const sortedObj = {};
   for (const key of keys) {
-    sortedObj[key] = recursive ? sortJsonKeys(obj[key], order, recursive) : obj[key];
+    sortedObj[key] = recursive
+      ? sortJsonKeys(obj[key], order, recursive)
+      : obj[key];
   }
   return sortedObj;
 }
@@ -205,19 +245,27 @@ function transformStringCase(str, targetCase) {
   if (targetCase === "uppercase") return str.toUpperCase();
   if (targetCase === "camelcase") {
     return words
-      .map((w, i) => i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .map((w, i) =>
+        i === 0
+          ? w.toLowerCase()
+          : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(),
+      )
       .join("");
   }
-  if (targetCase === "snakecase") return words.map(w => w.toLowerCase()).join("_");
+  if (targetCase === "snakecase")
+    return words.map((w) => w.toLowerCase()).join("_");
   if (targetCase === "pascalcase") {
-    return words.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join("");
+    return words
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join("");
   }
   return str;
 }
 
 function convertKeysCase(obj, targetCase) {
   if (obj === null || typeof obj !== "object") return obj;
-  if (Array.isArray(obj)) return obj.map(item => convertKeysCase(item, targetCase));
+  if (Array.isArray(obj))
+    return obj.map((item) => convertKeysCase(item, targetCase));
 
   const result = {};
   for (const key in obj) {
@@ -280,7 +328,7 @@ function diffJsonObjects(obj1, obj2, path = "") {
       oldVal: obj1,
       newVal: obj2,
       oldType: type1,
-      newType: type2
+      newType: type2,
     });
     return diffs;
   }
@@ -318,7 +366,7 @@ function diffJsonObjects(obj1, obj2, path = "") {
         type: "MODIFIED",
         path: path || "root",
         oldVal: obj1,
-        newVal: obj2
+        newVal: obj2,
       });
     }
   }
@@ -339,7 +387,9 @@ function validateJsonAgainstSchema(json, schema, path = "") {
   const jsonType = getJsonType(json);
 
   if (schema.type) {
-    const allowedTypes = Array.isArray(schema.type) ? schema.type : [schema.type];
+    const allowedTypes = Array.isArray(schema.type)
+      ? schema.type
+      : [schema.type];
     let matched = false;
     for (const t of allowedTypes) {
       if (t === "integer" && jsonType === "number" && Number.isInteger(json)) {
@@ -355,7 +405,7 @@ function validateJsonAgainstSchema(json, schema, path = "") {
     if (!matched) {
       errors.push({
         path: path || "root",
-        message: `Expected type "${allowedTypes.join(" or ")}", but got "${jsonType}"`
+        message: `Expected type "${allowedTypes.join(" or ")}", but got "${jsonType}"`,
       });
       return errors;
     }
@@ -367,7 +417,7 @@ function validateJsonAgainstSchema(json, schema, path = "") {
         if (json[reqKey] === undefined) {
           errors.push({
             path: path ? `${path}.${reqKey}` : reqKey,
-            message: `Missing required property "${reqKey}"`
+            message: `Missing required property "${reqKey}"`,
           });
         }
       }
@@ -377,7 +427,13 @@ function validateJsonAgainstSchema(json, schema, path = "") {
       for (const key in schema.properties) {
         if (json[key] !== undefined) {
           const itemPath = path ? `${path}.${key}` : key;
-          errors.push(...validateJsonAgainstSchema(json[key], schema.properties[key], itemPath));
+          errors.push(
+            ...validateJsonAgainstSchema(
+              json[key],
+              schema.properties[key],
+              itemPath,
+            ),
+          );
         }
       }
     }
@@ -387,34 +443,42 @@ function validateJsonAgainstSchema(json, schema, path = "") {
     if (schema.items) {
       for (let i = 0; i < json.length; i++) {
         const itemPath = `${path}[${i}]`;
-        errors.push(...validateJsonAgainstSchema(json[i], schema.items, itemPath));
+        errors.push(
+          ...validateJsonAgainstSchema(json[i], schema.items, itemPath),
+        );
       }
     }
     if (typeof schema.minItems === "number" && json.length < schema.minItems) {
       errors.push({
         path: path || "root",
-        message: `Array has too few items (${json.length}), minimum is ${schema.minItems}`
+        message: `Array has too few items (${json.length}), minimum is ${schema.minItems}`,
       });
     }
     if (typeof schema.maxItems === "number" && json.length > schema.maxItems) {
       errors.push({
         path: path || "root",
-        message: `Array has too many items (${json.length}), maximum is ${schema.maxItems}`
+        message: `Array has too many items (${json.length}), maximum is ${schema.maxItems}`,
       });
     }
   }
 
   if (jsonType === "string") {
-    if (typeof schema.minLength === "number" && json.length < schema.minLength) {
+    if (
+      typeof schema.minLength === "number" &&
+      json.length < schema.minLength
+    ) {
       errors.push({
         path: path || "root",
-        message: `String is too short (${json.length} chars), minimum is ${schema.minLength}`
+        message: `String is too short (${json.length} chars), minimum is ${schema.minLength}`,
       });
     }
-    if (typeof schema.maxLength === "number" && json.length > schema.maxLength) {
+    if (
+      typeof schema.maxLength === "number" &&
+      json.length > schema.maxLength
+    ) {
       errors.push({
         path: path || "root",
-        message: `String is too long (${json.length} chars), maximum is ${schema.maxLength}`
+        message: `String is too long (${json.length} chars), maximum is ${schema.maxLength}`,
       });
     }
     if (schema.pattern) {
@@ -423,7 +487,7 @@ function validateJsonAgainstSchema(json, schema, path = "") {
         if (!re.test(json)) {
           errors.push({
             path: path || "root",
-            message: `String does not match pattern: ${schema.pattern}`
+            message: `String does not match pattern: ${schema.pattern}`,
           });
         }
       } catch {
@@ -436,13 +500,13 @@ function validateJsonAgainstSchema(json, schema, path = "") {
     if (typeof schema.minimum === "number" && json < schema.minimum) {
       errors.push({
         path: path || "root",
-        message: `Value is ${json}, which is less than minimum: ${schema.minimum}`
+        message: `Value is ${json}, which is less than minimum: ${schema.minimum}`,
       });
     }
     if (typeof schema.maximum === "number" && json > schema.maximum) {
       errors.push({
         path: path || "root",
-        message: `Value is ${json}, which is greater than maximum: ${schema.maximum}`
+        message: `Value is ${json}, which is greater than maximum: ${schema.maximum}`,
       });
     }
   }
@@ -541,7 +605,7 @@ function getJsonStats(obj) {
     stringsCount: 0,
     numbersCount: 0,
     booleansCount: 0,
-    nullsCount: 0
+    nullsCount: 0,
   };
 
   if (obj === null || obj === undefined) return stats;
@@ -585,19 +649,24 @@ const defaultSample = {
   version: 2.1,
   active: true,
   theme: "modern-dark",
-  features: ["Tree View Editor", "JSON Schema validation", "XML/YAML converters", "JSON Diff Compare"],
+  features: [
+    "Tree View Editor",
+    "JSON Schema validation",
+    "XML/YAML converters",
+    "JSON Diff Compare",
+  ],
   stats: {
     users: 14200,
     rating: 4.85,
     status: {
       online: true,
-      lastChecked: "2026-07-25T12:00:00Z"
-    }
+      lastChecked: "2026-07-25T12:00:00Z",
+    },
   },
   maintainers: [
     { name: "John Doe", role: "Lead Dev", email: "john@toolstrek.io" },
-    { name: "Jane Smith", role: "UX Architect", email: "jane@toolstrek.io" }
-  ]
+    { name: "Jane Smith", role: "UX Architect", email: "jane@toolstrek.io" },
+  ],
 };
 
 // Document example strings
@@ -638,8 +707,8 @@ const templatesList = {
     metadata: {
       birthDate: "1965-11-10",
       location: "Los Angeles, CA",
-      status: "classified"
-    }
+      status: "classified",
+    },
   },
   apiConfig: {
     server: {
@@ -649,49 +718,71 @@ const templatesList = {
       database: {
         engine: "postgresql",
         url: "postgresql://db_user:password@localhost:5432/production_db",
-        poolSize: 10
+        poolSize: 10,
       },
       cors: {
         allowOrigins: ["*", "https://toolstrek.app"],
-        allowMethods: ["GET", "POST", "PUT", "DELETE"]
-      }
-    }
+        allowMethods: ["GET", "POST", "PUT", "DELETE"],
+      },
+    },
   },
   inventory: [
     { sku: "SKU-992-A", name: "Premium RGB Keyboard", qty: 25, price: 119.99 },
-    { sku: "SKU-312-B", name: "Ergonomic Wireless Mouse", qty: 48, price: 54.50 },
-    { sku: "SKU-805-C", name: "4K IPS Monitor 27-inch", qty: 7, price: 299.99 }
+    {
+      sku: "SKU-312-B",
+      name: "Ergonomic Wireless Mouse",
+      qty: 48,
+      price: 54.5,
+    },
+    { sku: "SKU-805-C", name: "4K IPS Monitor 27-inch", qty: 7, price: 299.99 },
   ],
   ecommerceOrder: {
     orderNo: "ORD-7756-12",
     date: "2026-07-25T00:00:00Z",
     customer: {
       name: "Bruce Wayne",
-      email: "bwayne@waynecorp.com"
+      email: "bwayne@waynecorp.com",
     },
     items: [
-      { productId: 409, title: "Graphite Composite Cape", quantity: 2, price: 650.00 },
-      { productId: 991, title: "Reinforced Tactical Helmet", quantity: 1, price: 1200.00 }
+      {
+        productId: 409,
+        title: "Graphite Composite Cape",
+        quantity: 2,
+        price: 650.0,
+      },
+      {
+        productId: 991,
+        title: "Reinforced Tactical Helmet",
+        quantity: 1,
+        price: 1200.0,
+      },
     ],
     billing: {
-      subtotal: 2500.00,
-      vat: 200.00,
-      totalAmount: 2700.00
+      subtotal: 2500.0,
+      vat: 200.0,
+      totalAmount: 2700.0,
     },
-    paymentConfirmed: true
-  }
+    paymentConfirmed: true,
+  },
 };
 
 /* ─── TREE COMPONENT (RECURSIVE) ───────────────────────────────── */
-function TreeNode({ name, value, path, onAction, expandedState, setExpandedState }) {
+function TreeNode({
+  name,
+  value,
+  path,
+  onAction,
+  expandedState,
+  setExpandedState,
+}) {
   const type = getJsonType(value);
   const pathStr = path.join(".");
   const isExpanded = expandedState[pathStr] !== false;
 
   const toggleExpand = () => {
-    setExpandedState(prev => ({
+    setExpandedState((prev) => ({
       ...prev,
-      [pathStr]: !isExpanded
+      [pathStr]: !isExpanded,
     }));
   };
 
@@ -723,7 +814,7 @@ function TreeNode({ name, value, path, onAction, expandedState, setExpandedState
     else if (childType === "null") defaultValue = null;
 
     onAction(path, "add_child", { key: "newKey", value: defaultValue });
-    setExpandedState(prev => ({ ...prev, [pathStr]: true }));
+    setExpandedState((prev) => ({ ...prev, [pathStr]: true }));
   };
 
   const renderRowControls = () => (
@@ -737,12 +828,42 @@ function TreeNode({ name, value, path, onAction, expandedState, setExpandedState
             <Plus className="w-3.5 h-3.5" />
           </button>
           <div className="absolute left-0 bottom-full mb-1 hidden group-hover/add:flex flex-col gap-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 shadow-lg z-20 text-[10px] w-24">
-            <button onClick={() => handleAddChild("string")} className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300">String</button>
-            <button onClick={() => handleAddChild("number")} className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300">Number</button>
-            <button onClick={() => handleAddChild("boolean")} className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300">Boolean</button>
-            <button onClick={() => handleAddChild("object")} className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300">Object</button>
-            <button onClick={() => handleAddChild("array")} className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300">Array</button>
-            <button onClick={() => handleAddChild("null")} className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300">Null</button>
+            <button
+              onClick={() => handleAddChild("string")}
+              className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
+            >
+              String
+            </button>
+            <button
+              onClick={() => handleAddChild("number")}
+              className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
+            >
+              Number
+            </button>
+            <button
+              onClick={() => handleAddChild("boolean")}
+              className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
+            >
+              Boolean
+            </button>
+            <button
+              onClick={() => handleAddChild("object")}
+              className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
+            >
+              Object
+            </button>
+            <button
+              onClick={() => handleAddChild("array")}
+              className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
+            >
+              Array
+            </button>
+            <button
+              onClick={() => handleAddChild("null")}
+              className="text-left px-2 py-0.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
+            >
+              Null
+            </button>
           </div>
         </div>
       )}
@@ -849,8 +970,9 @@ function TreeNode({ name, value, path, onAction, expandedState, setExpandedState
             className="p-0.5 mr-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-400 dark:text-slate-500 transition-colors"
           >
             <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? "transform rotate-0" : "transform -rotate-90"
-                }`}
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                isExpanded ? "transform rotate-0" : "transform -rotate-90"
+              }`}
             />
           </button>
         ) : (
@@ -869,28 +991,28 @@ function TreeNode({ name, value, path, onAction, expandedState, setExpandedState
       {hasChildren && isExpanded && (
         <div className="mt-0.5">
           {type === "object"
-            ? Object.keys(value).map(k => (
-              <TreeNode
-                key={k}
-                name={k}
-                value={value[k]}
-                path={[...path, k]}
-                onAction={onAction}
-                expandedState={expandedState}
-                setExpandedState={setExpandedState}
-              />
-            ))
+            ? Object.keys(value).map((k) => (
+                <TreeNode
+                  key={k}
+                  name={k}
+                  value={value[k]}
+                  path={[...path, k]}
+                  onAction={onAction}
+                  expandedState={expandedState}
+                  setExpandedState={setExpandedState}
+                />
+              ))
             : value.map((item, idx) => (
-              <TreeNode
-                key={idx}
-                name={String(idx)}
-                value={item}
-                path={[...path, idx]}
-                onAction={onAction}
-                expandedState={expandedState}
-                setExpandedState={setExpandedState}
-              />
-            ))}
+                <TreeNode
+                  key={idx}
+                  name={String(idx)}
+                  value={item}
+                  path={[...path, idx]}
+                  onAction={onAction}
+                  expandedState={expandedState}
+                  setExpandedState={setExpandedState}
+                />
+              ))}
         </div>
       )}
     </div>
@@ -899,13 +1021,21 @@ function TreeNode({ name, value, path, onAction, expandedState, setExpandedState
 
 /* ─── NATIVE TABLE GRID VIEW COMPONENT ────────────────────────── */
 function JsonTableView({ data }) {
-  if (!data) return <p className="text-slate-400 dark:text-slate-505 italic text-center py-6">No JSON loaded.</p>;
+  if (!data)
+    return (
+      <p className="text-slate-400 dark:text-slate-505 italic text-center py-6">
+        No JSON loaded.
+      </p>
+    );
 
   let items = [];
   let isArrayOfObjects = false;
 
   if (Array.isArray(data)) {
-    isArrayOfObjects = data.every(item => item !== null && typeof item === "object" && !Array.isArray(item));
+    isArrayOfObjects = data.every(
+      (item) =>
+        item !== null && typeof item === "object" && !Array.isArray(item),
+    );
     items = data;
   } else if (typeof data === "object" && data !== null) {
     items = [data];
@@ -914,8 +1044,8 @@ function JsonTableView({ data }) {
 
   if (isArrayOfObjects && items.length > 0) {
     const cols = new Set();
-    items.forEach(item => {
-      Object.keys(item).forEach(k => cols.add(k));
+    items.forEach((item) => {
+      Object.keys(item).forEach((k) => cols.add(k));
     });
     const headers = Array.from(cols);
 
@@ -928,9 +1058,14 @@ function JsonTableView({ data }) {
           <table className="w-full text-xs text-left text-slate-650 dark:text-slate-300">
             <thead className="text-[10px] text-slate-700 uppercase bg-slate-50 dark:bg-slate-800 dark:text-slate-355 sticky top-0 border-b border-slate-200 dark:border-slate-700 z-10">
               <tr>
-                <th className="px-4 py-2.5 border-r border-slate-200 dark:border-slate-700 w-12 text-center bg-slate-100 dark:bg-slate-850">#</th>
-                {headers.map(h => (
-                  <th key={h} className="px-4 py-2.5 border-r border-slate-200 dark:border-slate-700 font-bold font-mono">
+                <th className="px-4 py-2.5 border-r border-slate-200 dark:border-slate-700 w-12 text-center bg-slate-100 dark:bg-slate-850">
+                  #
+                </th>
+                {headers.map((h) => (
+                  <th
+                    key={h}
+                    className="px-4 py-2.5 border-r border-slate-200 dark:border-slate-700 font-bold font-mono"
+                  >
                     {h}
                   </th>
                 ))}
@@ -938,11 +1073,14 @@ function JsonTableView({ data }) {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-[11px]">
               {items.map((row, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <tr
+                  key={idx}
+                  className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                >
                   <td className="px-4 py-2 border-r border-slate-150 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-[10px] text-slate-450 font-bold text-center select-none">
                     {idx + 1}
                   </td>
-                  {headers.map(h => {
+                  {headers.map((h) => {
                     const val = row[h];
                     let displayVal = "";
                     let valColor = "text-slate-700 dark:text-slate-300";
@@ -952,7 +1090,8 @@ function JsonTableView({ data }) {
                       valColor = "text-slate-400 font-bold";
                     } else if (typeof val === "boolean") {
                       displayVal = val ? "true" : "false";
-                      valColor = "text-amber-500 dark:text-amber-400 font-semibold";
+                      valColor =
+                        "text-amber-500 dark:text-amber-400 font-semibold";
                     } else if (typeof val === "number") {
                       displayVal = String(val);
                       valColor = "text-emerald-500 dark:text-emerald-400";
@@ -964,7 +1103,11 @@ function JsonTableView({ data }) {
                     }
 
                     return (
-                      <td key={h} className={`px-4 py-2 border-r border-slate-150 dark:border-slate-700 truncate max-w-xs ${valColor}`} title={displayVal}>
+                      <td
+                        key={h}
+                        className={`px-4 py-2 border-r border-slate-150 dark:border-slate-700 truncate max-w-xs ${valColor}`}
+                        title={displayVal}
+                      >
                         {displayVal}
                       </td>
                     );
@@ -1011,9 +1154,16 @@ function JsonTableView({ data }) {
               }
 
               return (
-                <tr key={k} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td className="px-4 py-2 font-semibold text-violet-600 dark:text-violet-400 border-r border-slate-150 dark:border-slate-750 w-1/3">{k}</td>
-                  <td className={`px-4 py-2 truncate max-w-md ${valColor}`}>{displayVal}</td>
+                <tr
+                  key={k}
+                  className="hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                >
+                  <td className="px-4 py-2 font-semibold text-violet-600 dark:text-violet-400 border-r border-slate-150 dark:border-slate-750 w-1/3">
+                    {k}
+                  </td>
+                  <td className={`px-4 py-2 truncate max-w-md ${valColor}`}>
+                    {displayVal}
+                  </td>
                 </tr>
               );
             })}
@@ -1023,7 +1173,11 @@ function JsonTableView({ data }) {
     );
   }
 
-  return <p className="text-slate-400 dark:text-slate-500 italic text-center py-6">This level cannot be displayed as a Table Grid.</p>;
+  return (
+    <p className="text-slate-400 dark:text-slate-500 italic text-center py-6">
+      This level cannot be displayed as a Table Grid.
+    </p>
+  );
 }
 
 /* ─── MAIN COMPONENT ───────────────────────────────────────────── */
@@ -1059,13 +1213,13 @@ export default function JSONEditor() {
           appName: { type: "string", minLength: 3 },
           version: { type: "number", minimum: 1.0 },
           active: { type: "boolean" },
-          features: { type: "array", minItems: 1 }
+          features: { type: "array", minItems: 1 },
         },
-        required: ["appName", "version"]
+        required: ["appName", "version"],
       },
       null,
-      2
-    )
+      2,
+    ),
   );
 
   // Diff comparison states
@@ -1087,7 +1241,10 @@ export default function JSONEditor() {
   // Click outside templates dropdown helper
   useEffect(() => {
     function handleClickOutside(event) {
-      if (templatesRef.current && !templatesRef.current.contains(event.target)) {
+      if (
+        templatesRef.current &&
+        !templatesRef.current.contains(event.target)
+      ) {
         setShowTemplates(false);
       }
     }
@@ -1138,7 +1295,8 @@ export default function JSONEditor() {
       } else {
         parsed = JSON.parse(inputText);
       }
-      const indent = indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
+      const indent =
+        indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
       setInputText(JSON.stringify(parsed, null, indent));
       triggerToast("JSON beautified and formatted.");
     } catch {
@@ -1190,16 +1348,20 @@ export default function JSONEditor() {
   const stats = useMemo(() => getJsonStats(parsedJson), [parsedJson]);
 
   // Handle visual Tree action updates
-  const handleTreeAction = useCallback((path, action, args) => {
-    if (!parsedJson) return;
-    try {
-      const updated = modifyJsonAtPath(parsedJson, path, action, args);
-      const indent = indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
-      setInputText(JSON.stringify(updated, null, indent));
-    } catch (e) {
-      triggerToast(`Visual Edit Failed: ${e.message}`);
-    }
-  }, [parsedJson, indentSize]);
+  const handleTreeAction = useCallback(
+    (path, action, args) => {
+      if (!parsedJson) return;
+      try {
+        const updated = modifyJsonAtPath(parsedJson, path, action, args);
+        const indent =
+          indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
+        setInputText(JSON.stringify(updated, null, indent));
+      } catch (e) {
+        triggerToast(`Visual Edit Failed: ${e.message}`);
+      }
+    },
+    [parsedJson, indentSize],
+  );
 
   // Deep Sort Keys
   const handleSortKeys = (order) => {
@@ -1253,7 +1415,12 @@ export default function JSONEditor() {
         const fn = new Function("data", `return ${queryText}`);
         result = fn(parsedJson);
       } else {
-        const path = queryText.replace(/^\$/, "").replace(/^\[['"]|['"]\]/g, ".").replace(/\[(\d+)\]/g, ".").replace(/\[/g, ".").replace(/\]/g, "");
+        const path = queryText
+          .replace(/^\$/, "")
+          .replace(/^\[['"]|['"]\]/g, ".")
+          .replace(/\[(\d+)\]/g, ".")
+          .replace(/\[/g, ".")
+          .replace(/\]/g, "");
         const parts = path.split(".").filter(Boolean);
         let curr = parsedJson;
         for (const p of parts) {
@@ -1263,7 +1430,8 @@ export default function JSONEditor() {
         result = curr;
       }
 
-      const indent = indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
+      const indent =
+        indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
       setQueryResult(JSON.stringify(result, null, indent));
       setQueryError(null);
     } catch (e) {
@@ -1306,7 +1474,8 @@ export default function JSONEditor() {
             result[k] = v;
           }
         }
-        const indent = indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
+        const indent =
+          indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
         setInputText(JSON.stringify(result, null, indent));
         triggerToast("YAML imported to JSON workspace.");
       } else if (importFormat === "xml") {
@@ -1321,16 +1490,24 @@ export default function JSONEditor() {
           else if (!isNaN(v) && v !== "") v = Number(v);
           result[k] = v;
         }
-        const indent = indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
+        const indent =
+          indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
         setInputText(JSON.stringify(result, null, indent));
         triggerToast("XML parsed into JSON workspace.");
       } else if (importFormat === "csv") {
-        const lines = importText.split("\n").map(l => l.trim()).filter(Boolean);
+        const lines = importText
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
         if (lines.length > 0) {
-          const headers = lines[0].split(",").map(h => h.replace(/^["']|["']$/g, "").trim());
+          const headers = lines[0]
+            .split(",")
+            .map((h) => h.replace(/^["']|["']$/g, "").trim());
           const rows = [];
           for (let i = 1; i < lines.length; i++) {
-            const cells = lines[i].split(",").map(c => c.replace(/^["']|["']$/g, "").trim());
+            const cells = lines[i]
+              .split(",")
+              .map((c) => c.replace(/^["']|["']$/g, "").trim());
             const row = {};
             headers.forEach((h, idx) => {
               let v = cells[idx] || "";
@@ -1341,7 +1518,8 @@ export default function JSONEditor() {
             });
             rows.push(row);
           }
-          const indent = indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
+          const indent =
+            indentSize === "tab" ? "\t" : " ".repeat(Number(indentSize));
           setInputText(JSON.stringify(rows, null, indent));
           triggerToast("CSV table loaded as list JSON.");
         }
@@ -1353,11 +1531,15 @@ export default function JSONEditor() {
 
   // Schema validation (derived during render)
   const { schemaValidationResult, schemaParseError } = useMemo(() => {
-    if (!parsedJson) return { schemaValidationResult: [], schemaParseError: null };
+    if (!parsedJson)
+      return { schemaValidationResult: [], schemaParseError: null };
     try {
       const schemaObj = JSON.parse(schemaText);
       return {
-        schemaValidationResult: validateJsonAgainstSchema(parsedJson, schemaObj),
+        schemaValidationResult: validateJsonAgainstSchema(
+          parsedJson,
+          schemaObj,
+        ),
         schemaParseError: null,
       };
     } catch (e) {
@@ -1371,7 +1553,9 @@ export default function JSONEditor() {
       return { diffResults: [], comparisonParseError: null };
     }
     try {
-      const cleanComp = looseMode ? cleanLooseJson(comparisonText) : comparisonText;
+      const cleanComp = looseMode
+        ? cleanLooseJson(comparisonText)
+        : comparisonText;
       const compObj = JSON.parse(cleanComp);
       return {
         diffResults: diffJsonObjects(parsedJson, compObj),
@@ -1470,19 +1654,6 @@ export default function JSONEditor() {
           </div>
         )}
 
-        {/* ── Header ────────────────────────────────────────────── */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-violet-600 to-indigo-600 rounded-2xl mb-4 shadow-lg shadow-violet-200 dark:shadow-violet-900/30">
-            <Braces className="w-7 h-7 text-white" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent mb-3 dark:from-violet-400 dark:to-indigo-400">
-            Advanced JSON Editor
-          </h1>
-          <p className="text-slate-500 text-lg max-w-2xl mx-auto dark:text-slate-400">
-            A premium developer workstation to format, validate, compare, query, edit, and convert JSON structures seamlessly.
-          </p>
-        </div>
-
         {/* ── Action toolbar ────────────────────────────────────── */}
         <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/50 p-3 mb-6 rounded-xl shadow-xl">
           <div className="flex flex-wrap gap-2 items-center">
@@ -1501,31 +1672,54 @@ export default function JSONEditor() {
               {showTemplates && (
                 <div className="absolute left-0 mt-2 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xl p-2 z-50 flex flex-col gap-1 font-sans animate-in fade-in slide-in-from-top-1 duration-200">
                   <button
-                    onClick={() => { handleLoadDocExample(JSON.stringify(defaultSample)); setShowTemplates(false); }}
+                    onClick={() => {
+                      handleLoadDocExample(JSON.stringify(defaultSample));
+                      setShowTemplates(false);
+                    }}
                     className="text-left px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 transition-colors"
                   >
                     Default Demo Sample
                   </button>
                   <button
-                    onClick={() => { handleLoadDocExample(JSON.stringify(templatesList.profile)); setShowTemplates(false); }}
+                    onClick={() => {
+                      handleLoadDocExample(
+                        JSON.stringify(templatesList.profile),
+                      );
+                      setShowTemplates(false);
+                    }}
                     className="text-left px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 transition-colors"
                   >
                     User Profile Template
                   </button>
                   <button
-                    onClick={() => { handleLoadDocExample(JSON.stringify(templatesList.apiConfig)); setShowTemplates(false); }}
+                    onClick={() => {
+                      handleLoadDocExample(
+                        JSON.stringify(templatesList.apiConfig),
+                      );
+                      setShowTemplates(false);
+                    }}
                     className="text-left px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 transition-colors"
                   >
                     Server API Config
                   </button>
                   <button
-                    onClick={() => { handleLoadDocExample(JSON.stringify(templatesList.inventory)); setShowTemplates(false); }}
+                    onClick={() => {
+                      handleLoadDocExample(
+                        JSON.stringify(templatesList.inventory),
+                      );
+                      setShowTemplates(false);
+                    }}
                     className="text-left px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 transition-colors"
                   >
                     Product Inventory List
                   </button>
                   <button
-                    onClick={() => { handleLoadDocExample(JSON.stringify(templatesList.ecommerceOrder)); setShowTemplates(false); }}
+                    onClick={() => {
+                      handleLoadDocExample(
+                        JSON.stringify(templatesList.ecommerceOrder),
+                      );
+                      setShowTemplates(false);
+                    }}
                     className="text-left px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 transition-colors"
                   >
                     E-Commerce Order Form
@@ -1601,10 +1795,11 @@ export default function JSONEditor() {
               variant={showAdvanced ? "default" : "outline"}
               size="sm"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className={`flex items-center gap-1.5 text-sm font-semibold transition-all rounded-lg ${showAdvanced
+              className={`flex items-center gap-1.5 text-sm font-semibold transition-all rounded-lg ${
+                showAdvanced
                   ? "bg-violet-600 text-white hover:bg-violet-750 shadow-md shadow-violet-200 dark:shadow-none"
                   : ""
-                }`}
+              }`}
             >
               <Settings2 className="w-4 h-4" />
               Advanced Options
@@ -1646,8 +1841,12 @@ export default function JSONEditor() {
 
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/60">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Loose Parser</span>
-                    <span className="text-[10px] text-slate-400">Ignore comments & trailing commas</span>
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Loose Parser
+                    </span>
+                    <span className="text-[10px] text-slate-400">
+                      Ignore comments & trailing commas
+                    </span>
                   </div>
                   <Switch checked={looseMode} onCheckedChange={setLooseMode} />
                 </div>
@@ -1665,7 +1864,9 @@ export default function JSONEditor() {
                         onChange={(e) => setRecursiveSort(e.target.checked)}
                         className="rounded border-slate-300 dark:border-slate-600 text-violet-600 focus:ring-violet-500 w-3 h-3"
                       />
-                      <span className="text-[10px] font-normal text-slate-400">Recursive</span>
+                      <span className="text-[10px] font-normal text-slate-400">
+                        Recursive
+                      </span>
                     </label>
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -1748,10 +1949,20 @@ export default function JSONEditor() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 pt-1">
-                  <Button variant="outline" size="sm" onClick={handleFlatten} className="text-xs font-semibold">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleFlatten}
+                    className="text-xs font-semibold"
+                  >
                     Flatten Structure
                   </Button>
-                  <Button variant="outline" size="sm" onClick={handleUnflatten} className="text-xs font-semibold">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleUnflatten}
+                    className="text-xs font-semibold"
+                  >
                     Unflatten Keys
                   </Button>
                 </div>
@@ -1810,7 +2021,7 @@ export default function JSONEditor() {
                 ref={lineNumbersRef}
                 className="w-12 bg-slate-50/50 dark:bg-slate-900/10 text-right pr-2.5 font-mono text-sm text-slate-400 dark:text-slate-650 select-none py-3 overflow-hidden border-r border-slate-100 dark:border-slate-700/50 leading-[22px]"
               >
-                {lineNumbers.map(n => (
+                {lineNumbers.map((n) => (
                   <div key={n}>{n}</div>
                 ))}
               </div>
@@ -1832,15 +2043,22 @@ export default function JSONEditor() {
                 <div className="flex items-start gap-2 text-rose-500 font-medium bg-rose-50/50 dark:bg-rose-955/20 border border-rose-200/50 dark:border-rose-950/40 p-2.5 rounded-xl">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 animate-pulse" />
                   <div>
-                    <span className="font-bold block mb-0.5">Parsing Exception Details</span>
-                    <span className="font-mono text-[10px] break-all">{validationError}</span>
+                    <span className="font-bold block mb-0.5">
+                      Parsing Exception Details
+                    </span>
+                    <span className="font-mono text-[10px] break-all">
+                      {validationError}
+                    </span>
                   </div>
                 </div>
               ) : inputText.trim() ? (
                 <div>
                   <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50/40 dark:bg-emerald-955/15 border border-emerald-250/30 dark:border-emerald-900/30 p-2.5 rounded-xl">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Strict JSON Validation Passed (Bytes: {new Blob([inputText]).size} B)</span>
+                    <span>
+                      Strict JSON Validation Passed (Bytes:{" "}
+                      {new Blob([inputText]).size} B)
+                    </span>
                   </div>
 
                   {/* Structural analytics expansion */}
@@ -1850,24 +2068,73 @@ export default function JSONEditor() {
                       className="flex items-center gap-1 text-[11px] text-violet-600 dark:text-violet-400 font-bold hover:underline hover:text-violet-700"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      {showAnalytics ? "Hide Data Analytics Breakdown" : "Analyze JSON Key Metrics & Breakdown"}
+                      {showAnalytics
+                        ? "Hide Data Analytics Breakdown"
+                        : "Analyze JSON Key Metrics & Breakdown"}
                     </button>
 
                     {showAnalytics && (
                       <div className="grid grid-cols-4 gap-2 mt-2.5 animate-in fade-in slide-in-from-top-1.5 duration-200">
                         {[
-                          { label: "Total Keys", val: stats.keysCount, color: "bg-violet-50/60 text-violet-600 dark:bg-violet-955/25 dark:text-violet-400 border-violet-100 dark:border-violet-900/30" },
-                          { label: "Max Depth", val: stats.depth, color: "bg-indigo-50/60 text-indigo-600 dark:bg-indigo-950/25 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/30" },
-                          { label: "Objects", val: stats.objectsCount, color: "bg-blue-50/60 text-blue-600 dark:bg-blue-955/25 dark:text-blue-400 border-blue-100 dark:border-blue-900/30" },
-                          { label: "Arrays", val: stats.arraysCount, color: "bg-sky-50/60 text-sky-655 dark:bg-sky-955/25 dark:text-sky-400 border-sky-100 dark:border-sky-900/30" },
-                          { label: "Strings", val: stats.stringsCount, color: "bg-emerald-50/60 text-emerald-600 dark:bg-emerald-955/25 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30" },
-                          { label: "Numbers", val: stats.numbersCount, color: "bg-amber-50/60 text-amber-600 dark:bg-amber-955/25 dark:text-amber-400 border-amber-100 dark:border-amber-900/30" },
-                          { label: "Booleans", val: stats.booleansCount, color: "bg-rose-50/60 text-rose-655 dark:bg-rose-955/25 dark:text-rose-400 border-rose-100 dark:border-rose-900/30" },
-                          { label: "Nulls", val: stats.nullsCount, color: "bg-slate-100 text-slate-655 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700/60" }
-                        ].map(item => (
-                          <div key={item.label} className={`p-1.5 rounded-xl border flex flex-col items-center justify-center text-center ${item.color}`}>
-                            <span className="font-mono text-sm font-extrabold">{item.val}</span>
-                            <span className="text-[8px] font-bold uppercase tracking-wider mt-0.5">{item.label}</span>
+                          {
+                            label: "Total Keys",
+                            val: stats.keysCount,
+                            color:
+                              "bg-violet-50/60 text-violet-600 dark:bg-violet-955/25 dark:text-violet-400 border-violet-100 dark:border-violet-900/30",
+                          },
+                          {
+                            label: "Max Depth",
+                            val: stats.depth,
+                            color:
+                              "bg-indigo-50/60 text-indigo-600 dark:bg-indigo-950/25 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/30",
+                          },
+                          {
+                            label: "Objects",
+                            val: stats.objectsCount,
+                            color:
+                              "bg-blue-50/60 text-blue-600 dark:bg-blue-955/25 dark:text-blue-400 border-blue-100 dark:border-blue-900/30",
+                          },
+                          {
+                            label: "Arrays",
+                            val: stats.arraysCount,
+                            color:
+                              "bg-sky-50/60 text-sky-655 dark:bg-sky-955/25 dark:text-sky-400 border-sky-100 dark:border-sky-900/30",
+                          },
+                          {
+                            label: "Strings",
+                            val: stats.stringsCount,
+                            color:
+                              "bg-emerald-50/60 text-emerald-600 dark:bg-emerald-955/25 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30",
+                          },
+                          {
+                            label: "Numbers",
+                            val: stats.numbersCount,
+                            color:
+                              "bg-amber-50/60 text-amber-600 dark:bg-amber-955/25 dark:text-amber-400 border-amber-100 dark:border-amber-900/30",
+                          },
+                          {
+                            label: "Booleans",
+                            val: stats.booleansCount,
+                            color:
+                              "bg-rose-50/60 text-rose-655 dark:bg-rose-955/25 dark:text-rose-400 border-rose-100 dark:border-rose-900/30",
+                          },
+                          {
+                            label: "Nulls",
+                            val: stats.nullsCount,
+                            color:
+                              "bg-slate-100 text-slate-655 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700/60",
+                          },
+                        ].map((item) => (
+                          <div
+                            key={item.label}
+                            className={`p-1.5 rounded-xl border flex flex-col items-center justify-center text-center ${item.color}`}
+                          >
+                            <span className="font-mono text-sm font-extrabold">
+                              {item.val}
+                            </span>
+                            <span className="text-[8px] font-bold uppercase tracking-wider mt-0.5">
+                              {item.label}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -1875,7 +2142,9 @@ export default function JSONEditor() {
                   </div>
                 </div>
               ) : (
-                <span className="text-slate-400 dark:text-slate-500 italic block py-0.5">Workspace is empty. Paste data to begin.</span>
+                <span className="text-slate-400 dark:text-slate-500 italic block py-0.5">
+                  Workspace is empty. Paste data to begin.
+                </span>
               )}
             </div>
           </div>
@@ -1890,19 +2159,19 @@ export default function JSONEditor() {
                 { id: "diff", label: "JSON Diff", icon: GitCompare },
                 { id: "schema", label: "Schema Validator", icon: CheckCircle2 },
                 { id: "convert", label: "Converters", icon: ArrowRightLeft },
-                { id: "query", label: "Query Console", icon: Search }
-              ].map(tab => {
+                { id: "query", label: "Query Console", icon: Search },
+              ].map((tab) => {
                 const Icon = tab.icon;
                 return (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-205 ${activeTab === tab.id
+                    className={`flex items-center gap-1 px-2 py-1 rounded-md text-sm text-center font-medium whitespace-nowrap transition-all duration-205 ${
+                      activeTab === tab.id
                         ? "bg-violet-600 text-white shadow-md shadow-violet-200 dark:shadow-none"
                         : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/50"
-                      }`}
+                    }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
                     {tab.label}
                   </button>
                 );
@@ -1927,7 +2196,8 @@ export default function JSONEditor() {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-700/50 pb-2">
                         <span className="font-semibold flex items-center gap-1.5">
-                          <Info className="w-3.5 h-3.5 text-violet-500 animate-pulse" /> Hover node items to add child, copy, or delete
+                          <Info className="w-3.5 h-3.5 text-violet-500 animate-pulse" />{" "}
+                          Hover node items to add child, copy, or delete
                         </span>
                         <button
                           onClick={() => setTreeExpanded({})}
@@ -1998,50 +2268,81 @@ export default function JSONEditor() {
                     <div className="grow p-3 overflow-y-auto space-y-2 text-xs">
                       {!parsedJson || !comparisonText.trim() ? (
                         <p className="text-slate-400 dark:text-slate-550 italic text-center py-6">
-                          Input base comparison text to run difference comparator.
+                          Input base comparison text to run difference
+                          comparator.
                         </p>
                       ) : diffResults.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-8 text-emerald-500 gap-1.5 font-semibold">
                           <CheckCircle2 className="w-8 h-8" />
-                          <span>No structural differences! Objects are identical.</span>
+                          <span>
+                            No structural differences! Objects are identical.
+                          </span>
                         </div>
                       ) : (
                         <div className="space-y-1.5">
                           {diffResults.map((diff, index) => (
                             <div
                               key={index}
-                              className={`p-2.5 rounded-xl border flex flex-col gap-1.5 font-mono text-[11px] ${diff.type === "ADDED"
+                              className={`p-2.5 rounded-xl border flex flex-col gap-1.5 font-mono text-[11px] ${
+                                diff.type === "ADDED"
                                   ? "bg-emerald-50 border-emerald-250 dark:bg-emerald-950/20 dark:border-emerald-900/40 text-emerald-600 dark:text-emerald-400"
                                   : diff.type === "DELETED"
                                     ? "bg-rose-50 border-rose-250 dark:bg-rose-955/20 dark:border-rose-900/40 text-rose-600 dark:text-rose-400"
                                     : "bg-amber-50 border-amber-250 dark:bg-amber-955/20 dark:border-amber-900/40 text-amber-600 dark:text-amber-400"
-                                }`}
+                              }`}
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-extrabold uppercase tracking-wider text-[9px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-850">
                                   {diff.type.replace("_", " ")}
                                 </span>
-                                <span className="font-bold break-all">{diff.path}</span>
+                                <span className="font-bold break-all">
+                                  {diff.path}
+                                </span>
                               </div>
 
                               <div className="pl-1.5 border-l-2 border-current/40">
                                 {diff.type === "ADDED" && (
-                                  <div>Added: <span className="font-bold">{JSON.stringify(diff.newVal)}</span></div>
+                                  <div>
+                                    Added:{" "}
+                                    <span className="font-bold">
+                                      {JSON.stringify(diff.newVal)}
+                                    </span>
+                                  </div>
                                 )}
                                 {diff.type === "DELETED" && (
-                                  <div>Removed: <span className="font-bold">{JSON.stringify(diff.oldVal)}</span></div>
+                                  <div>
+                                    Removed:{" "}
+                                    <span className="font-bold">
+                                      {JSON.stringify(diff.oldVal)}
+                                    </span>
+                                  </div>
                                 )}
                                 {diff.type === "MODIFIED" && (
                                   <div>
-                                    Changed from: <span className="line-through opacity-70">{JSON.stringify(diff.oldVal)}</span>
+                                    Changed from:{" "}
+                                    <span className="line-through opacity-70">
+                                      {JSON.stringify(diff.oldVal)}
+                                    </span>
                                     <span className="mx-1">→</span>
-                                    <span className="font-bold">{JSON.stringify(diff.newVal)}</span>
+                                    <span className="font-bold">
+                                      {JSON.stringify(diff.newVal)}
+                                    </span>
                                   </div>
                                 )}
                                 {diff.type === "TYPE_CHANGED" && (
                                   <div>
-                                    Type changed from <span className="font-bold">{diff.oldType}</span> to <span className="font-bold">{diff.newType}</span>
-                                    <div className="mt-0.5">Value: {JSON.stringify(diff.oldVal)} → {JSON.stringify(diff.newVal)}</div>
+                                    Type changed from{" "}
+                                    <span className="font-bold">
+                                      {diff.oldType}
+                                    </span>{" "}
+                                    to{" "}
+                                    <span className="font-bold">
+                                      {diff.newType}
+                                    </span>
+                                    <div className="mt-0.5">
+                                      Value: {JSON.stringify(diff.oldVal)} →{" "}
+                                      {JSON.stringify(diff.newVal)}
+                                    </div>
                                   </div>
                                 )}
                               </div>
@@ -2086,7 +2387,9 @@ export default function JSONEditor() {
                       ) : schemaValidationResult.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-8 text-emerald-500 gap-1.5 font-semibold">
                           <CheckCircle2 className="w-8 h-8 font-semibold" />
-                          <span>Schema compliant! All constraint checks passed.</span>
+                          <span>
+                            Schema compliant! All constraint checks passed.
+                          </span>
                         </div>
                       ) : (
                         <div className="space-y-1.5">
@@ -2120,14 +2423,15 @@ export default function JSONEditor() {
                         Export JSON as Format:
                       </span>
                       <div className="flex border border-slate-205 dark:border-slate-700 rounded-lg overflow-hidden shrink-0 shadow">
-                        {["yaml", "xml", "csv"].map(format => (
+                        {["yaml", "xml", "csv"].map((format) => (
                           <button
                             key={format}
                             onClick={() => setConvertFormat(format)}
-                            className={`px-3 py-1 text-[11px] font-bold uppercase transition ${convertFormat === format
+                            className={`px-3 py-1 text-[11px] font-bold uppercase transition ${
+                              convertFormat === format
                                 ? "bg-violet-600 text-white shadow-sm"
                                 : "bg-white dark:bg-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"
-                              }`}
+                            }`}
                           >
                             {format}
                           </button>
@@ -2150,7 +2454,12 @@ export default function JSONEditor() {
                           <Copy className="w-3.5 h-3.5" />
                         </button>
                         <button
-                          onClick={() => handleDownloadFile(convertedText, `document.${convertFormat}`)}
+                          onClick={() =>
+                            handleDownloadFile(
+                              convertedText,
+                              `document.${convertFormat}`,
+                            )
+                          }
                           title="Download file"
                           className="p-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 rounded-lg shadow-sm"
                         >
@@ -2166,14 +2475,15 @@ export default function JSONEditor() {
                         Import Data into Editor:
                       </span>
                       <div className="flex border border-slate-205 dark:border-slate-700 rounded-lg overflow-hidden shrink-0 shadow">
-                        {["yaml", "xml", "csv"].map(format => (
+                        {["yaml", "xml", "csv"].map((format) => (
                           <button
                             key={format}
                             onClick={() => setImportFormat(format)}
-                            className={`px-3 py-1 text-[11px] font-bold uppercase transition ${importFormat === format
+                            className={`px-3 py-1 text-[11px] font-bold uppercase transition ${
+                              importFormat === format
                                 ? "bg-indigo-650 text-white shadow-sm"
                                 : "bg-white dark:bg-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"
-                              }`}
+                            }`}
                           >
                             {format}
                           </button>
@@ -2205,7 +2515,9 @@ export default function JSONEditor() {
                   <div>
                     <label className="block text-xs font-semibold text-slate-555 dark:text-slate-400 mb-1.5 flex items-center justify-between">
                       <span>Query Filter Engine</span>
-                      <span className="text-[10px] text-slate-450 italic">e.g. stats.users or features[0]</span>
+                      <span className="text-[10px] text-slate-450 italic">
+                        e.g. stats.users or features[0]
+                      </span>
                     </label>
                     <div className="flex gap-2">
                       <input
@@ -2250,7 +2562,8 @@ export default function JSONEditor() {
                         </pre>
                       ) : (
                         <p className="text-slate-400 dark:text-slate-550 italic text-center py-6">
-                          Enter valid query key paths to display filtered matches.
+                          Enter valid query key paths to display filtered
+                          matches.
                         </p>
                       )}
                     </div>
@@ -2263,10 +2576,8 @@ export default function JSONEditor() {
 
         {/* ── INFO & DOCUMENTATION SECTIONS (Added beneath Editor) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-16 pt-10 border-t border-slate-200 dark:border-slate-700/60">
-
           {/* Column 1 & 2: JSON Concept & Practical Examples */}
           <div className="lg:col-span-2 space-y-8">
-
             {/* What is JSON Section */}
             <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-xl shadow-sm">
               <h2 className="text-xl font-bold text-slate-850 dark:text-slate-100 mb-3.5 flex items-center gap-2">
@@ -2275,10 +2586,19 @@ export default function JSONEditor() {
               </h2>
               <div className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-3">
                 <p>
-                  <strong>JSON</strong> stands for <strong>JavaScript Object Notation</strong>. It is a lightweight, text-based, language-independent data interchange format widely used for APIs, web configurations, and local application states.
+                  <strong>JSON</strong> stands for{" "}
+                  <strong>JavaScript Object Notation</strong>. It is a
+                  lightweight, text-based, language-independent data interchange
+                  format widely used for APIs, web configurations, and local
+                  application states.
                 </p>
                 <p>
-                  Built on a collection of key-value pairs (Objects) and ordered lists (Arrays), JSON mimics universal structures shared by almost all programming environments (Python dicts/lists, Java Maps, C# Dictionaries, PHP associative arrays, etc.). This compatibility makes transmitting database records to clients instant and uniform.
+                  Built on a collection of key-value pairs (Objects) and ordered
+                  lists (Arrays), JSON mimics universal structures shared by
+                  almost all programming environments (Python dicts/lists, Java
+                  Maps, C# Dictionaries, PHP associative arrays, etc.). This
+                  compatibility makes transmitting database records to clients
+                  instant and uniform.
                 </p>
               </div>
             </div>
@@ -2289,14 +2609,17 @@ export default function JSONEditor() {
                 JSON Structure & Format Examples
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
-                Click any of the code examples below to load them directly into your text editor.
+                Click any of the code examples below to load them directly into
+                your text editor.
               </p>
 
               <div className="space-y-6">
                 {/* Example 1: Simple Object */}
                 <div className="border border-slate-250 dark:border-slate-750 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-900">
                   <div className="px-4 py-2.5 border-b border-slate-250 dark:border-slate-750 flex justify-between items-center bg-slate-100 dark:bg-slate-800/80">
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono">1. Simple Flat Object</span>
+                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono">
+                      1. Simple Flat Object
+                    </span>
                     <button
                       onClick={() => handleLoadDocExample(exampleObjectStr)}
                       className="text-xs bg-violet-600 hover:bg-violet-750 text-white font-bold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 shadow-sm"
@@ -2313,7 +2636,9 @@ export default function JSONEditor() {
                 {/* Example 2: Nested Object */}
                 <div className="border border-slate-250 dark:border-slate-750 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-900">
                   <div className="px-4 py-2.5 border-b border-slate-250 dark:border-slate-750 flex justify-between items-center bg-slate-100 dark:bg-slate-800/80">
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono">2. Deeply Nested Structures</span>
+                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono">
+                      2. Deeply Nested Structures
+                    </span>
                     <button
                       onClick={() => handleLoadDocExample(exampleNestedStr)}
                       className="text-xs bg-violet-600 hover:bg-violet-750 text-white font-bold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 shadow-sm"
@@ -2330,7 +2655,9 @@ export default function JSONEditor() {
                 {/* Example 3: Array List Matrix */}
                 <div className="border border-slate-250 dark:border-slate-750 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-900">
                   <div className="px-4 py-2.5 border-b border-slate-250 dark:border-slate-750 flex justify-between items-center bg-slate-100 dark:bg-slate-800/80">
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono">3. Array Matrix (CSV Tabular Data)</span>
+                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono">
+                      3. Array Matrix (CSV Tabular Data)
+                    </span>
                     <button
                       onClick={() => handleLoadDocExample(exampleArrayStr)}
                       className="text-xs bg-violet-600 hover:bg-violet-750 text-white font-bold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 shadow-sm"
@@ -2349,7 +2676,6 @@ export default function JSONEditor() {
 
           {/* Column 3: Syntax Checklist & FAQs */}
           <div className="space-y-6">
-
             {/* Syntax Checklist */}
             <div className="bg-gradient-to-br from-violet-50/50 to-indigo-50/30 dark:from-violet-950/10 dark:to-indigo-950/5 border border-violet-100 dark:border-violet-900/30 rounded-xl p-5 shadow-sm">
               <h3 className="text-sm font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 mb-3 flex items-center gap-1.5">
@@ -2358,16 +2684,36 @@ export default function JSONEditor() {
               </h3>
               <ul className="space-y-2.5 text-sm text-slate-650 dark:text-slate-400 leading-relaxed list-disc list-inside">
                 <li>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">Double Quotes Only:</span> All property keys and string values MUST use double quotes (`&quot;key&quot;`), not single quotes (`&apos;key&apos;`).
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    Double Quotes Only:
+                  </span>{" "}
+                  All property keys and string values MUST use double quotes
+                  (`&quot;key&quot;`), not single quotes (`&apos;key&apos;`).
                 </li>
                 <li>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">No Trailing Commas:</span> Extra commas before closing brackets/braces are invalid. (Turn on <span className="font-bold text-violet-650 dark:text-violet-400">Loose Parser</span> to auto-clean them).
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    No Trailing Commas:
+                  </span>{" "}
+                  Extra commas before closing brackets/braces are invalid. (Turn
+                  on{" "}
+                  <span className="font-bold text-violet-650 dark:text-violet-400">
+                    Loose Parser
+                  </span>{" "}
+                  to auto-clean them).
                 </li>
                 <li>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">Supported Values:</span> strings, numbers, booleans (`true`/`false`), objects (`{ }`), arrays (`[]`), and `null`.
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    Supported Values:
+                  </span>{" "}
+                  strings, numbers, booleans (`true`/`false`), objects (`{}`),
+                  arrays (`[]`), and `null`.
                 </li>
                 <li>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">No Comments:</span> Standard JSON doesn&apos;t support comments like `//` or `/* */` (Toggle Loose Parser to strip them).
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    No Comments:
+                  </span>{" "}
+                  Standard JSON doesn&apos;t support comments like `//` or `/*
+                  */` (Toggle Loose Parser to strip them).
                 </li>
               </ul>
             </div>
@@ -2385,7 +2731,9 @@ export default function JSONEditor() {
                     Is my pasted data secure?
                   </h4>
                   <p className="text-sm text-slate-550 dark:text-slate-400 leading-relaxed">
-                    Yes! All JSON parsing, visual tree interactions, diff logic, conversions, and filters run entirely offline inside your local browser. No data ever leaves your device.
+                    Yes! All JSON parsing, visual tree interactions, diff logic,
+                    conversions, and filters run entirely offline inside your
+                    local browser. No data ever leaves your device.
                   </p>
                 </div>
 
@@ -2394,7 +2742,9 @@ export default function JSONEditor() {
                     What is a JSON Schema?
                   </h4>
                   <p className="text-sm text-slate-550 dark:text-slate-400 leading-relaxed">
-                    It is a draft constraint model to validate matching values and properties recursively. Paste your schema rules in the validation tab to see structural warnings immediately.
+                    It is a draft constraint model to validate matching values
+                    and properties recursively. Paste your schema rules in the
+                    validation tab to see structural warnings immediately.
                   </p>
                 </div>
 
@@ -2403,16 +2753,15 @@ export default function JSONEditor() {
                     How do I query deep arrays?
                   </h4>
                   <p className="text-sm text-slate-555 dark:text-slate-400 leading-relaxed">
-                    Switch to the Query Console, type an evaluation string (e.g. <code>maintainers.map(m =&gt; m.name)</code>), and press &quot;Run Filter&quot; to print filtered nodes.
+                    Switch to the Query Console, type an evaluation string (e.g.{" "}
+                    <code>maintainers.map(m =&gt; m.name)</code>), and press
+                    &quot;Run Filter&quot; to print filtered nodes.
                   </p>
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </ToolPageShell>
   );

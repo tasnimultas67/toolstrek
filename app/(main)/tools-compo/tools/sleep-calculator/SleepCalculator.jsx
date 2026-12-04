@@ -192,7 +192,10 @@ export default function SleepCalculator() {
     });
   }, [primary, ageGroup, effectiveLatency, activeFactors]);
 
-  const qualityRating = useMemo(() => getQualityRating(qualityScore), [qualityScore]);
+  const qualityRating = useMemo(
+    () => getQualityRating(qualityScore),
+    [qualityScore],
+  );
 
   // ─── INTERACTIONS ─────────────────────────────────────────────────────────
   const handleFactorToggle = (id) => {
@@ -303,9 +306,17 @@ https://toolstrek.vercel.app/tools/sleep-calculator
       doc.setFont("helvetica", "normal");
       doc.text(`Age Group: ${ageGroup.label} (${ageGroup.range})`, 14, 56);
       doc.text(`Recommended Sleep: ${ageGroup.recommended}`, 14, 62);
-      doc.text(`Chronotype: ${chronotype.label} (${chronotype.subtitle})`, 14, 68);
+      doc.text(
+        `Chronotype: ${chronotype.label} (${chronotype.subtitle})`,
+        14,
+        68,
+      );
       doc.text(`Time to fall asleep: ${effectiveLatency} minutes`, 110, 56);
-      doc.text(`Target wake / bed: ${mode === MODES.WAKE ? formatTime12(parseTimeToMinutes(wakeTime)) : formatTime12(parseTimeToMinutes(bedTime))}`, 110, 62);
+      doc.text(
+        `Target wake / bed: ${mode === MODES.WAKE ? formatTime12(parseTimeToMinutes(wakeTime)) : formatTime12(parseTimeToMinutes(bedTime))}`,
+        110,
+        62,
+      );
 
       // Key recommendation box
       doc.setFillColor(238, 242, 255);
@@ -316,7 +327,9 @@ https://toolstrek.vercel.app/tools/sleep-calculator
       doc.setFontSize(12);
       doc.setFont("helvetica", "bold");
       doc.text(
-        mode === MODES.WAKE ? "Recommended Bedtime" : "Recommended Wake-up Time",
+        mode === MODES.WAKE
+          ? "Recommended Bedtime"
+          : "Recommended Wake-up Time",
         20,
         88,
       );
@@ -353,7 +366,9 @@ https://toolstrek.vercel.app/tools/sleep-calculator
 
         doc.setTextColor(30, 41, 59);
         doc.text(
-          mode === MODES.WAKE ? `Bed at ${item.time12}` : `Wake at ${item.time12}`,
+          mode === MODES.WAKE
+            ? `Bed at ${item.time12}`
+            : `Wake at ${item.time12}`,
           55,
           yPos,
         );
@@ -380,9 +395,21 @@ https://toolstrek.vercel.app/tools/sleep-calculator
 
       doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
-      doc.text(`• ${SLEEP_HYGIENE_TIPS[0].title}: ${SLEEP_HYGIENE_TIPS[0].detail}`, 20, yPos + 22);
-      doc.text(`• ${SLEEP_HYGIENE_TIPS[1].title}: ${SLEEP_HYGIENE_TIPS[1].detail}`, 20, yPos + 30);
-      doc.text(`• ${SLEEP_HYGIENE_TIPS[2].title}: ${SLEEP_HYGIENE_TIPS[2].detail}`, 20, yPos + 38);
+      doc.text(
+        `• ${SLEEP_HYGIENE_TIPS[0].title}: ${SLEEP_HYGIENE_TIPS[0].detail}`,
+        20,
+        yPos + 22,
+      );
+      doc.text(
+        `• ${SLEEP_HYGIENE_TIPS[1].title}: ${SLEEP_HYGIENE_TIPS[1].detail}`,
+        20,
+        yPos + 30,
+      );
+      doc.text(
+        `• ${SLEEP_HYGIENE_TIPS[2].title}: ${SLEEP_HYGIENE_TIPS[2].detail}`,
+        20,
+        yPos + 38,
+      );
 
       // Footer
       doc.setFontSize(9);
@@ -405,27 +432,7 @@ https://toolstrek.vercel.app/tools/sleep-calculator
 
   return (
     <ToolPageShell>
-      <div className="w-full max-w-6xl mx-auto space-y-8 pb-12">
-        {/* HEADER BANNER */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-700 text-white p-6 sm:p-10 shadow-xl">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 w-52 h-52 bg-fuchsia-400/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wide text-white uppercase">
-              <MoonStar className="w-4 h-4 text-violet-100 animate-pulse" />
-              Smart Sleep Tool
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-              Sleep Calculator
-            </h1>
-            <p className="text-indigo-100 max-w-2xl text-sm sm:text-base leading-relaxed">
-              Find the perfect bedtime or wake-up time based on 90-minute sleep
-              cycles, your age, how long you take to fall asleep and the habits
-              that shape your night.
-            </p>
-          </div>
-        </div>
-
+      <div className="w-full max-w-6xl mx-auto space-y-8">
         {/* MAIN TWO-COLUMN DASHBOARD */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: CONTROLS (7 COLS) */}
@@ -508,7 +515,9 @@ https://toolstrek.vercel.app/tools/sleep-calculator
                         Right now
                       </div>
                       <div className="text-sm font-extrabold text-slate-700 dark:text-slate-200">
-                        {nowString ? formatTime12(parseTimeToMinutes(nowString)) : "--:--"}
+                        {nowString
+                          ? formatTime12(parseTimeToMinutes(nowString))
+                          : "--:--"}
                       </div>
                     </div>
                   </div>
@@ -582,8 +591,8 @@ https://toolstrek.vercel.app/tools/sleep-calculator
                 {effectiveLatency !== fallAsleepMinutes && (
                   <p className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5 shrink-0" />
-                    Adjusted to {effectiveLatency} min by your selected lifestyle
-                    habits.
+                    Adjusted to {effectiveLatency} min by your selected
+                    lifestyle habits.
                   </p>
                 )}
               </div>
@@ -641,8 +650,9 @@ https://toolstrek.vercel.app/tools/sleep-calculator
                 {showAdvanced && (
                   <div className="mt-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800 space-y-3 animate-in fade-in duration-200">
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Tell us what tonight looks like. Each habit fine-tunes your
-                      sleep-onset time and the estimated quality of your night.
+                      Tell us what tonight looks like. Each habit fine-tunes
+                      your sleep-onset time and the estimated quality of your
+                      night.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {LIFESTYLE_FACTORS.map((factor) => {
@@ -729,7 +739,9 @@ https://toolstrek.vercel.app/tools/sleep-calculator
                   ) : (
                     <Sunrise className="w-3.5 h-3.5" />
                   )}
-                  {mode === MODES.WAKE ? "Recommended Bedtime" : "Recommended Wake-up"}
+                  {mode === MODES.WAKE
+                    ? "Recommended Bedtime"
+                    : "Recommended Wake-up"}
                 </span>
 
                 <div className="flex items-baseline justify-center gap-2 pt-2">
@@ -747,8 +759,8 @@ https://toolstrek.vercel.app/tools/sleep-calculator
                 </div>
 
                 <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                  In bed by {primary ? primary.time12 : "--"} &bull; asleep around{" "}
-                  {primary ? primary.asleepTime12 : "--"}
+                  In bed by {primary ? primary.time12 : "--"} &bull; asleep
+                  around {primary ? primary.asleepTime12 : "--"}
                 </p>
               </div>
 
@@ -903,7 +915,10 @@ https://toolstrek.vercel.app/tools/sleep-calculator
                 </div>
                 {primary && (
                   <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    ≈ {formatDuration((primary.sleepMinutes * stage.percent) / 100)}{" "}
+                    ≈{" "}
+                    {formatDuration(
+                      (primary.sleepMinutes * stage.percent) / 100,
+                    )}{" "}
                     tonight
                   </div>
                 )}

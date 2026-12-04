@@ -30,14 +30,12 @@ import {
 import CountryFlag from "react-country-flag";
 import copy from "clipboard-copy";
 import {
-  Globe,
   Share2,
   Download,
   Save,
   RefreshCw,
   Search,
   Check,
-  ChevronLeft,
   AlertCircle,
   FileText,
   Upload,
@@ -53,9 +51,6 @@ import {
   X,
   Palette,
   Link2,
-  Twitter,
-  Facebook,
-  Linkedin,
   Mail,
   MessageCircle,
   Sparkles,
@@ -76,6 +71,42 @@ import {
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
+/*  Brand icons (inline SVG: newer lucide-react versions dropped them) */
+/* ------------------------------------------------------------------ */
+
+function BrandSvg({ d, className = "" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
+const XIcon = ({ className }) => (
+  <BrandSvg
+    className={className}
+    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+  />
+);
+const FacebookIcon = ({ className }) => (
+  <BrandSvg
+    className={className}
+    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+  />
+);
+const LinkedinIcon = ({ className }) => (
+  <BrandSvg
+    className={className}
+    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+  />
+);
+
+/* ------------------------------------------------------------------ */
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -87,7 +118,6 @@ const MAP_INTERNAL_W = 1200;
 const MAP_INTERNAL_H = Math.round(MAP_INTERNAL_W / MAP_ASPECT_RATIO);
 
 const BRAND_ORANGE = "#f97316";
-const BRAND_ORANGE_DARK = "#ea580c";
 const SITE_NAME = "ToolsTrek";
 
 const DEFAULT_SETTINGS = {
@@ -196,6 +226,30 @@ function cn(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
+function clampNumber(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
+// Case/diacritic-insensitive text for searching.
+function normText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+// Reliable file download (revoking the URL too early breaks Safari).
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.download = filename;
+  a.href = url;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
 /* ------------------------------------------------------------------ */
 /*  Profile photo helpers                                             */
 /* ------------------------------------------------------------------ */
@@ -205,10 +259,6 @@ const AVATAR_MAX_ZOOM = 3;
 const AVATAR_SOURCE_MAX = 720; // px on the long edge, stored in localStorage
 const AVATAR_MAX_FILE_MB = 15;
 const AVATAR_BUTTON_SIZE = 44;
-
-function clampNumber(value, min, max) {
-  return Math.min(Math.max(value, min), max);
-}
 
 /**
  * Rect (in px) at which the source image must be drawn so it fills a
@@ -266,6 +316,42 @@ function normalizeAvatar(raw) {
     offsetX: Number(raw.offsetX) || 0,
     offsetY: Number(raw.offsetY) || 0,
   };
+}
+
+const HEX_COLOR = /^#[0-9a-f]{3,8}$/i;
+
+/**
+ * Never trust stored / imported settings: keep only known keys with the right
+ * type and sane values, fall back to defaults for everything else.
+ */
+function sanitizeSettings(raw) {
+  const out = { ...DEFAULT_SETTINGS };
+  if (!raw || typeof raw !== "object") return out;
+  for (const key of Object.keys(DEFAULT_SETTINGS)) {
+    if (!(key in raw)) continue;
+    const def = DEFAULT_SETTINGS[key];
+    const v = raw[key];
+    if (key === "avatar") {
+      out.avatar = normalizeAvatar(v);
+    } else if (typeof def === "boolean") {
+      if (typeof v === "boolean") out[key] = v;
+    } else if (typeof def === "number") {
+      const n = Number(v);
+      if (Number.isFinite(n)) {
+        out[key] = clampNumber(n, 0, key === "borderWidth" ? 3 : 1);
+      }
+    } else if (key === "cardName") {
+      out[key] = String(v ?? "").slice(0, 40);
+    } else if (key === "oceanColor" && v === "") {
+      out[key] = "";
+    } else if (
+      typeof v === "string" &&
+      (HEX_COLOR.test(v) || (key === "unvisitedColor" && v === "transparent"))
+    ) {
+      out[key] = v;
+    }
+  }
+  return out;
 }
 
 function readFileAsDataURL(file) {
@@ -475,7 +561,6 @@ async function buildTravelCard({
   continentTotal,
   theme,
   oceanColor,
-  highlightVisited = true,
   showStats = true,
   showProgress = true,
   showAvatar = true,
@@ -483,9 +568,27 @@ async function buildTravelCard({
   accentColor,
   scale = 2,
 }) {
+  // Make sure web fonts are ready before measuring/drawing text.
+  try {
+    await document.fonts?.ready;
+  } catch {
+    // ignore
+  }
+
   const W = 1200;
-  const H = 1143;
   const PAD = 80;
+
+  // Layout is computed from the map's real aspect ratio so the footer can
+  // never overlap the stats, whatever the projection bounds are.
+  const mapX = PAD;
+  const mapY = 280;
+  const mapW = W - PAD * 2;
+  const mapH = Math.round(mapW / MAP_ASPECT_RATIO);
+  const statsY = mapY + mapH + 96;
+  const barY = statsY + 78;
+  const noteY = showProgress !== false ? barY + 68 : barY + 10;
+  const H = Math.round(noteY + 150);
+
   const dark = theme === "dark";
   const accent = accentColor || BRAND_ORANGE;
 
@@ -579,10 +682,6 @@ async function buildTravelCard({
   );
 
   // Map panel
-  const mapX = PAD;
-  const mapY = 280;
-  const mapW = W - PAD * 2;
-  const mapH = Math.round(mapW / MAP_ASPECT_RATIO);
   roundRectPath(ctx, mapX, mapY, mapW, mapH, 26);
   ctx.fillStyle = mapBg;
   ctx.fill();
@@ -605,7 +704,6 @@ async function buildTravelCard({
   ctx.stroke();
 
   // Stats
-  const statsY = mapY + mapH + 96;
   if (showStats !== false) {
     const cols = [
       { value: String(visitedCount), label: "COUNTRIES VISITED" },
@@ -630,7 +728,6 @@ async function buildTravelCard({
   }
 
   // Progress bar
-  const barY = statsY + 78;
   if (showProgress !== false) {
     const barW = W - PAD * 2;
     const barH = 16;
@@ -655,7 +752,7 @@ async function buildTravelCard({
   ctx.fillText(
     `${Math.max(total - visitedCount, 0)} of ${total} countries still to explore`,
     PAD,
-    showProgress !== false ? barY + 68 : barY + 10,
+    noteY,
   );
 
   // Footer
@@ -739,7 +836,7 @@ export default function CountryVisitedMap() {
 
   // ---------- state ----------
   // Initialize as empty Set on both server & client to avoid hydration mismatch.
-  // Saved progress is loaded from localStorage + URL params after mount below.
+  // Saved progress is loaded from URL params / localStorage after mount below.
   const [visited, setVisited] = useState(new Set());
   const [loadingGeo, setLoadingGeo] = useState(true);
   const [geoError, setGeoError] = useState(null);
@@ -763,7 +860,7 @@ export default function CountryVisitedMap() {
 
   // Clamp pan/zoom so the map can never be dragged out of view. When the map
   // fits inside the viewport it is always centred. Works for any viewport shape
-  // (including fullscreen, where the 2:1 map is letterboxed).
+  // (including fullscreen, where the map is letterboxed).
   const clampTransform = useCallback((t) => {
     const scale = clampScale(t.scale);
     const { w, h } = sizeRef.current;
@@ -786,7 +883,6 @@ export default function CountryVisitedMap() {
 
   // ---------- derived ----------
   const visitedCount = visited.size;
-  const unvisitedCount = TOTAL_COUNTRIES - visitedCount;
   const percent = TOTAL_COUNTRIES
     ? Math.round((visitedCount / TOTAL_COUNTRIES) * 100)
     : 0;
@@ -820,15 +916,18 @@ export default function CountryVisitedMap() {
     const el = tooltipRef.current;
     if (!el) return;
     clearTimeout(tooltipTimer.current);
-    el.innerHTML = content;
+    el.textContent = content; // textContent: never inject HTML
     el.style.display = "block";
-    el.style.left = `${x + 14}px`;
+    const w = el.offsetWidth || 120;
+    const left = Math.min(x + 14, window.innerWidth - w - 8);
+    el.style.left = `${Math.max(8, left)}px`;
     el.style.top = `${y + 14}px`;
   }, []);
 
   const hideTooltip = useCallback(() => {
     const el = tooltipRef.current;
     if (!el) return;
+    clearTimeout(tooltipTimer.current);
     tooltipTimer.current = window.setTimeout(() => {
       el.style.display = "none";
     }, 120);
@@ -837,16 +936,17 @@ export default function CountryVisitedMap() {
   // ---------- mount tracking + load saved state ----------
   useEffect(() => {
     mountedRef.current = true;
-    // Load saved visited countries from localStorage / URL params after mount
-    // so the initial server & client renders match (no hydration mismatch).
+    // Load visited countries after mount so the initial server & client
+    // renders match (no hydration mismatch). A shared URL wins over whatever
+    // is saved locally, so opening someone's link shows *their* map.
     try {
       let initial = [];
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) initial = raw.split(",").filter(Boolean);
+      const params = new URLSearchParams(window.location.search);
+      const v = params.get("visited");
+      if (v) initial = v.split(",").filter(Boolean);
       if (!initial.length) {
-        const params = new URLSearchParams(window.location.search);
-        const v = params.get("visited");
-        if (v) initial = v.split(",");
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) initial = raw.split(",").filter(Boolean);
       }
       if (initial.length) {
         // Intentional: load saved state after mount to avoid hydration mismatch
@@ -860,10 +960,7 @@ export default function CountryVisitedMap() {
     try {
       const rawSettings = localStorage.getItem(SETTINGS_KEY);
       if (rawSettings) {
-        const parsed = JSON.parse(rawSettings);
-        const merged = { ...DEFAULT_SETTINGS, ...parsed };
-        // Never trust stored/imported shapes for the photo.
-        merged.avatar = normalizeAvatar(merged.avatar);
+        const merged = sanitizeSettings(JSON.parse(rawSettings));
         settingsRef.current = merged;
         setSettings(merged);
       }
@@ -941,6 +1038,7 @@ export default function CountryVisitedMap() {
     })();
     return () => {
       mountedRef.current = false;
+      clearTimeout(tooltipTimer.current);
     };
   }, [loadWorld]);
 
@@ -1005,13 +1103,6 @@ export default function CountryVisitedMap() {
     });
   }, []);
 
-  const resetMap = useCallback(() => {
-    setVisited(new Set());
-    toast("Map reset", {
-      description: "All progress removed.",
-    });
-  }, []);
-
   const updateSettings = useCallback((next) => {
     const merged = { ...settingsRef.current, ...next };
     settingsRef.current = merged;
@@ -1052,6 +1143,16 @@ export default function CountryVisitedMap() {
     });
   }, [updateSettings]);
 
+  // Reset only the look of the map; keep the user's name and photo.
+  const resetCustomization = useCallback(() => {
+    updateSettings({
+      ...DEFAULT_SETTINGS,
+      cardName: settingsRef.current.cardName,
+      avatar: settingsRef.current.avatar,
+    });
+    toast("Customization reset to default");
+  }, [updateSettings]);
+
   // Wipe everything this tool stores: visited countries, settings and the URL.
   const resetAllData = useCallback(() => {
     setResetOpen(false);
@@ -1080,10 +1181,10 @@ export default function CountryVisitedMap() {
   // ---------- share / export ----------
   const shareUrl = useMemo(() => {
     if (typeof window === "undefined") return "";
-    const params = new URLSearchParams();
     const codes = serializeVisited(visited);
-    if (codes) params.set("visited", codes);
-    return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}${
+      codes ? `?visited=${codes}` : ""
+    }`;
   }, [visited]);
 
   const copyShareLink = useCallback(async () => {
@@ -1142,10 +1243,16 @@ export default function CountryVisitedMap() {
   );
 
   const saveCanvasAsPng = useCallback((canvas, filename) => {
-    const link = document.createElement("a");
-    link.download = filename;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("Could not encode the PNG."));
+          return;
+        }
+        downloadBlob(blob, filename);
+        resolve();
+      }, "image/png");
+    });
   }, []);
 
   const downloadPng = useCallback(async () => {
@@ -1165,7 +1272,10 @@ export default function CountryVisitedMap() {
         background:
           settings.oceanColor || (theme === "dark" ? "#0b1220" : "#ffffff"),
       });
-      saveCanvasAsPng(canvas, buildExportFilename("png", settings.cardName));
+      await saveCanvasAsPng(
+        canvas,
+        buildExportFilename("png", settings.cardName),
+      );
       toast("Map exported", {
         description: "Your travel map was saved as a PNG image.",
       });
@@ -1201,7 +1311,6 @@ export default function CountryVisitedMap() {
         continentTotal: REGIONS.length,
         theme,
         oceanColor: settings.oceanColor,
-        highlightVisited: settings.highlightVisited,
         showStats: settings.cardShowStats,
         showProgress: settings.cardShowProgress,
         showAvatar: settings.cardShowAvatar,
@@ -1209,7 +1318,10 @@ export default function CountryVisitedMap() {
         accentColor: settings.visitedColor,
         scale: 2,
       });
-      saveCanvasAsPng(canvas, buildExportFilename("png", settings.cardName));
+      await saveCanvasAsPng(
+        canvas,
+        buildExportFilename("png", settings.cardName),
+      );
       toast("Photo card exported", {
         description: "A shareable travel card was saved as a PNG.",
       });
@@ -1235,23 +1347,19 @@ export default function CountryVisitedMap() {
     for (const c of COUNTRIES) {
       lines.push(
         [
-          `"${c.name}"`,
+          `"${String(c.name).replace(/"/g, '""')}"`,
           c.iso2,
           c.iso3,
-          regionLabels[c.region] || c.region,
+          `"${String(regionLabels[c.region] || c.region).replace(/"/g, '""')}"`,
           visited.has(c.iso2) ? "Yes" : "No",
         ].join(","),
       );
     }
-    const blob = new Blob([lines.join("\n")], {
+    // BOM so Excel reads the file as UTF-8.
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], {
       type: "text/csv;charset=utf-8",
     });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.download = buildExportFilename("csv", settings.cardName);
-    link.href = url;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, buildExportFilename("csv", settings.cardName));
     toast("Visited list exported", {
       description: "CSV file downloaded.",
     });
@@ -1271,12 +1379,7 @@ export default function CountryVisitedMap() {
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: "application/json",
     });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.download = buildExportFilename("json", settings.cardName);
-    link.href = url;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, buildExportFilename("json", settings.cardName));
     toast("Map exported to JSON", {
       description: "Settings and visited countries saved.",
     });
@@ -1301,8 +1404,10 @@ export default function CountryVisitedMap() {
       };
       reader.onload = (ev) => {
         try {
-          const text = ev.target.result;
-          const parsed = JSON.parse(text);
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== "object") {
+            throw new Error("Invalid file: not a map export.");
+          }
           let codes = [];
           if (Array.isArray(parsed.visited)) codes = parsed.visited;
           else if (Array.isArray(parsed.codes)) codes = parsed.codes;
@@ -1312,13 +1417,12 @@ export default function CountryVisitedMap() {
           const next = normalizeVisited(codes.join(","));
           setVisited(next);
           if (parsed.settings && typeof parsed.settings === "object") {
-            updateSettings({
-              ...parsed.settings,
-              avatar: normalizeAvatar(parsed.settings.avatar),
-            });
+            updateSettings(sanitizeSettings(parsed.settings));
           }
           toast("Map imported", {
-            description: `${next.size} country(ies) restored.`,
+            description: `${next.size} ${
+              next.size === 1 ? "country" : "countries"
+            } restored.`,
           });
         } catch (err) {
           toast.error("Import failed", {
@@ -1337,24 +1441,13 @@ export default function CountryVisitedMap() {
 
   // ---------- embed code ----------
   const embedCode = useMemo(() => {
-    const codes = serializeVisited(visited);
     if (typeof window === "undefined") return "";
-    const src = `${window.location.origin}${window.location.pathname}?${
-      codes ? `visited=${codes}` : ""
+    const codes = serializeVisited(visited);
+    const src = `${window.location.origin}${window.location.pathname}${
+      codes ? `?visited=${codes}` : ""
     }`;
     return `<iframe src="${src}" width="100%" height="600" style="border:none; border-radius:12px; overflow:hidden;" loading="lazy" allowfullscreen></iframe>`;
   }, [visited]);
-
-  const copyEmbedCode = useCallback(async () => {
-    try {
-      await copy(embedCode);
-      toast("Embed code copied", {
-        description: "Paste it into your blog or website.",
-      });
-    } catch {
-      toast.error("Failed to copy embed code");
-    }
-  }, [embedCode]);
 
   // ---------- render country path ----------
   const renderCountryPath = useCallback(
@@ -1364,6 +1457,11 @@ export default function CountryVisitedMap() {
       const path = mapData.paths.get(country.iso3);
       if (!path) return null;
       const isVisited = visited.has(iso2);
+      const label = isVisited ? `✓ ${country.name}` : country.name;
+      const onHover = (e) => {
+        if (!settings.showNames) return;
+        showTooltip(label, e.clientX, e.clientY);
+      };
 
       return (
         <path
@@ -1387,21 +1485,20 @@ export default function CountryVisitedMap() {
                 : Number(settings.unvisitedOpacity ?? 1)
           }
           className="cursor-pointer transition-colors duration-200"
-          onMouseEnter={(e) => {
-            if (!settings.showNames) return;
-            const label = isVisited ? `✓ ${country.name}` : country.name;
-            showTooltip(label, e.clientX, e.clientY);
-          }}
-          onMouseMove={(e) => {
-            if (!settings.showNames) return;
-            const label = isVisited ? `✓ ${country.name}` : country.name;
-            showTooltip(label, e.clientX, e.clientY);
-          }}
+          onMouseEnter={onHover}
+          onMouseMove={onHover}
           onMouseLeave={hideTooltip}
         />
       );
     },
     [visited, mapData, settings, showTooltip, hideTooltip],
+  );
+
+  // Memoised so panning/zooming (which only change the transform) doesn't
+  // rebuild ~250 path elements on every pointer move.
+  const countryPaths = useMemo(
+    () => COUNTRIES.map((c) => renderCountryPath(c.iso2)),
+    [renderCountryPath],
   );
 
   const renderGraticule = useCallback(() => {
@@ -1571,28 +1668,29 @@ export default function CountryVisitedMap() {
   }, [clampTransform]);
 
   const zoomBy = useCallback(
-    (factor, anchor) => {
+    (factor) => {
       const el = mapContainerRef.current;
       const rect = el ? el.getBoundingClientRect() : null;
-      const cx =
-        anchor && rect ? anchor.x - rect.left : rect ? rect.width / 2 : 0;
-      const cy =
-        anchor && rect ? anchor.y - rect.top : rect ? rect.height / 2 : 0;
-      zoomAt(cx, cy, (s) => s * factor);
+      zoomAt(
+        rect ? rect.width / 2 : 0,
+        rect ? rect.height / 2 : 0,
+        (s) => s * factor,
+      );
     },
     [zoomAt],
   );
 
   const zoomIn = useCallback(() => zoomBy(1.25), [zoomBy]);
   const zoomOut = useCallback(() => zoomBy(0.8), [zoomBy]);
-  const fitView = useCallback(() => resetView(), [resetView]);
 
   const toggleFullscreen = useCallback(async () => {
     const el = mapContainerRef.current;
     if (!el) return;
     try {
       if (!document.fullscreenElement) {
-        if (el.requestFullscreen) await el.requestFullscreen();
+        // iPhone Safari has no Fullscreen API for elements.
+        if (!el.requestFullscreen) throw new Error("unsupported");
+        await el.requestFullscreen();
       } else if (document.exitFullscreen) {
         await document.exitFullscreen();
       }
@@ -1625,22 +1723,6 @@ export default function CountryVisitedMap() {
     <div className="min-h-[60vh] text-gray-900 dark:text-slate-100 transition-colors duration-300 relative">
       <Toaster position="bottom-right" richColors />
       <ToolPageShell widthClassName="max-w-[1000px] px-4 pt-12 pb-20">
-        {/* Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider text-orange-600 uppercase bg-orange-50 dark:bg-orange-900/20 mb-3">
-            <Globe className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
-            <span>Travel Tracker</span>
-          </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2 dark:text-slate-100 tracking-tight">
-            Visited Countries Map
-          </h1>
-          <p className="text-gray-600 dark:text-slate-400 max-w-2xl mx-auto text-sm">
-            Mark every country you&apos;ve been to, see what % of the world
-            you&apos;ve explored, and build a shareable travel map you can keep
-            updating.
-          </p>
-        </div>
-
         {/* Top action bar — photo, name, then Search + Customize / Reset / Export / Share */}
         <div className="mb-6 flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
           {/* Profile photo + name (the name field is the widest) */}
@@ -1778,17 +1860,17 @@ export default function CountryVisitedMap() {
               />
               <div className="my-1 h-px bg-border" />
               <MenuItem
-                icon={<Twitter className="w-4 h-4" />}
+                icon={<XIcon className="w-4 h-4" />}
                 label="Share on X"
                 onClick={() => shareTo("twitter")}
               />
               <MenuItem
-                icon={<Facebook className="w-4 h-4" />}
+                icon={<FacebookIcon className="w-4 h-4" />}
                 label="Share on Facebook"
                 onClick={() => shareTo("facebook")}
               />
               <MenuItem
-                icon={<Linkedin className="w-4 h-4" />}
+                icon={<LinkedinIcon className="w-4 h-4" />}
                 label="Share on LinkedIn"
                 onClick={() => shareTo("linkedin")}
               />
@@ -1810,9 +1892,11 @@ export default function CountryVisitedMap() {
         <input
           ref={fileInputRef}
           type="file"
-          accept=".json"
+          accept=".json,application/json"
           onChange={handleImport}
           className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
         />
 
         {/* Non-blocking notice: simplified/partial map data */}
@@ -1874,7 +1958,7 @@ export default function CountryVisitedMap() {
                   onClick={handleMapClick}
                 >
                   {renderGraticule()}
-                  {COUNTRIES.map((c) => renderCountryPath(c.iso2))}
+                  {countryPaths}
                 </svg>
               ) : null}
             </div>
@@ -1925,7 +2009,7 @@ export default function CountryVisitedMap() {
               </button>
               <span className="h-px w-full bg-border" aria-hidden="true" />
               <button
-                onClick={fitView}
+                onClick={resetView}
                 disabled={isDefaultView}
                 className="p-2.5 text-gray-700 transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-200 dark:hover:bg-slate-700"
                 title="Fit map to view"
@@ -2064,6 +2148,15 @@ export default function CountryVisitedMap() {
               </div>
             ) : null}
 
+            {/* Custom tooltip — lives inside the (possibly fullscreen) map
+                container, otherwise it would be invisible in fullscreen. */}
+            <div
+              ref={tooltipRef}
+              role="tooltip"
+              className="pointer-events-none fixed z-[60] hidden whitespace-nowrap rounded-xl border border-white/10 bg-gray-900 px-2.5 py-1.5 text-xs text-white shadow-xl drop-shadow-lg dark:bg-slate-900"
+              suppressHydrationWarning
+            />
+
             {/* Country picker (lives inside the fullscreen element so it
                 stays usable in fullscreen too) */}
             <CountryPickerModal
@@ -2128,13 +2221,6 @@ export default function CountryVisitedMap() {
           </div>
         </div>
 
-        {/* Custom tooltip */}
-        <div
-          ref={tooltipRef}
-          className="fixed z-[60] hidden px-2.5 py-1.5 rounded-xl bg-gray-900 dark:bg-slate-900 text-xs text-white shadow-xl border border-white/10 pointer-events-none whitespace-nowrap drop-shadow-lg"
-          suppressHydrationWarning
-        />
-
         {/* Embed dialog */}
         <EmbedDialog
           open={embedOpen}
@@ -2169,11 +2255,11 @@ export default function CountryVisitedMap() {
         onClose={() => setSettingsOpen(false)}
         settings={settings}
         onUpdate={updateSettings}
+        onResetCustomization={resetCustomization}
         visitedCount={visitedCount}
         total={TOTAL_COUNTRIES}
         percent={percent}
         theme={theme}
-        continentStats={continentStats}
       />
     </div>
   );
@@ -2273,82 +2359,27 @@ function SectionTitle({ children, icon }) {
   );
 }
 
-function StatCard({ label, value, icon, accent }) {
-  return (
-    <div className="rounded-xl border bg-card p-3 shadow-sm dark:bg-input/50">
-      <div className="flex items-center gap-2 mb-1.5">
-        <div
-          className={`w-7 h-7 rounded-lg flex items-center justify-center ${accent}`}
-        >
-          {icon}
-        </div>
-      </div>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
-        {label}
-      </p>
-      <p className="text-xl font-bold text-foreground">{value}</p>
-    </div>
-  );
-}
-
-function ContinentBreakdown({ stats, visitedCount, total, percent }) {
-  const regionOrder = [
-    "europe",
-    "asia",
-    "africa",
-    "north-america",
-    "south-america",
-    "oceania",
-  ];
-  return (
-    <section className="mb-8">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-semibold text-gray-900 dark:text-slate-100 uppercase tracking-wider">
-          Progress by Continent
-        </h2>
-        <span className="text-xs text-gray-500 dark:text-slate-400">
-          {visitedCount} of {total} countries ({percent}%)
-        </span>
-      </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
-        {regionOrder.map((id) => {
-          const s = stats[id];
-          const label = regionLabels[id] || id;
-          return (
-            <div
-              key={id}
-              className="rounded-lg border border-border bg-card dark:bg-input p-3 shadow-sm flex flex-col items-center gap-1.5"
-            >
-              <span className="text-[10px] font-medium text-gray-900 dark:text-slate-100">
-                {label}
-              </span>
-              <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-orange-500"
-                  style={{ width: `${s.percent}%` }}
-                />
-              </div>
-              <span className="text-[10px] font-bold text-orange-600 dark:text-orange-400">
-                {s.visited}/{s.total}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 function SettingsDrawer({
   open,
   onClose,
   settings,
   onUpdate,
+  onResetCustomization,
   visitedCount,
   total,
   percent,
   theme,
 }) {
+  // Escape closes the drawer.
+  useEffect(() => {
+    if (!open) return undefined;
+    function handleKey(e) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [open, onClose]);
+
   return (
     <>
       {/* Backdrop */}
@@ -2360,14 +2391,16 @@ function SettingsDrawer({
             : "pointer-events-none opacity-0",
         )}
         onClick={onClose}
+        aria-hidden="true"
       />
 
-      {/* Drawer */}
+      {/* Drawer — "invisible" when closed so its controls can't be tabbed to */}
       <aside
         aria-hidden={!open}
+        aria-label="Customize map"
         className={cn(
-          "fixed left-0 top-0 z-50 flex h-full w-full max-w-sm flex-col border-r border-border bg-card shadow-2xl transition-transform duration-300 dark:bg-input",
-          open ? "translate-x-0" : "-translate-x-full",
+          "fixed left-0 top-0 z-50 flex h-full w-full max-w-sm flex-col border-r border-border bg-card shadow-2xl transition-[transform,visibility] duration-300 dark:bg-input",
+          open ? "visible translate-x-0" : "invisible -translate-x-full",
         )}
         onClick={(e) => e.stopPropagation()}
       >
@@ -2589,7 +2622,7 @@ function SettingsDrawer({
               </div>
               <div className="flex justify-between text-muted-foreground">
                 <span>Remaining</span>
-                <span>{total - visitedCount}</span>
+                <span>{Math.max(total - visitedCount, 0)}</span>
               </div>
               <div className="flex justify-between font-semibold">
                 <span>World explored</span>
@@ -2606,14 +2639,14 @@ function SettingsDrawer({
 
           <div className="border-t border-border pt-5">
             <button
-              onClick={() => {
-                onUpdate({ ...DEFAULT_SETTINGS });
-                toast("Customization reset to default");
-              }}
+              onClick={onResetCustomization}
               className="w-full rounded-lg border border-destructive py-2 text-center text-sm text-destructive transition hover:bg-destructive/10"
             >
               Reset customization
             </button>
+            <p className="mt-2 text-center text-[11px] text-muted-foreground">
+              Keeps your name and profile photo.
+            </p>
           </div>
         </div>
       </aside>
@@ -2628,6 +2661,7 @@ function ChevronDown({ className = "" }) {
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
+      aria-hidden="true"
     >
       <path
         strokeLinecap="round"
@@ -2640,13 +2674,15 @@ function ChevronDown({ className = "" }) {
 }
 
 function ColorRow({ label, value, onChange }) {
+  // <input type="color"> only accepts #rrggbb.
+  const colorValue = /^#[0-9a-f]{6}$/i.test(value) ? value : "#000000";
   return (
     <div className="flex items-center justify-between gap-3">
       <span className="text-sm text-muted-foreground">{label}</span>
       <div className="flex items-center gap-2">
         <input
           type="color"
-          value={value}
+          value={colorValue}
           onChange={(e) => onChange(e.target.value)}
           className="h-8 w-8 cursor-pointer rounded-lg border border-border bg-transparent p-0.5"
           title={label}
@@ -2672,6 +2708,7 @@ function ToggleRow({ label, checked, onChange }) {
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex w-11 h-6 shrink-0 cursor-pointer rounded-full border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
           checked
@@ -2732,15 +2769,40 @@ function CountrySearchButton({ onClick, compact = false, className = "" }) {
 }
 
 function EmbedDialog({ open, onClose, code }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    function handleKey(e) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [open, onClose]);
+
   if (!open) return null;
+
+  const copyCode = async () => {
+    try {
+      await copy(code);
+      toast("Embed code copied", {
+        description: "Paste it into your blog or website.",
+      });
+    } catch {
+      toast.error("Failed to copy embed code");
+    }
+  };
+
   return (
     <>
       <div
         className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-100 pointer-events-auto"
         onClick={onClose}
+        aria-hidden="true"
       />
       <div
-        className="fixed left-1/2 top-1/2 z-50 w-full max-w-md bg-card dark:bg-input rounded-2xl border border-border shadow-2xl transform translate-x-[-50%] translate-y-[-50%] p-6 max-h-[85vh] flex flex-col"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Embed your map"
+        className="fixed left-1/2 top-1/2 z-50 flex max-h-[85vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl border border-border bg-card p-6 shadow-2xl dark:bg-input"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -2748,10 +2810,12 @@ function EmbedDialog({ open, onClose, code }) {
             Embed your map
           </h3>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 text-gray-500 hover:text-gray-900 dark:hover:text-slate-100"
+            aria-label="Close embed dialog"
+            className="rounded-lg p-1 text-gray-500 transition hover:bg-accent hover:text-gray-900 dark:hover:text-slate-100"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <X className="w-4 h-4" />
           </button>
         </div>
         <p className="text-xs text-muted-foreground mb-4">
@@ -2762,22 +2826,24 @@ function EmbedDialog({ open, onClose, code }) {
           <textarea
             value={code}
             readOnly
-            rows={3}
-            className="w-full text-xs font-mono text-foreground bg-input dark:bg-slate-800 border border-border rounded p-3 focus:ring-2 focus:ring-orange-500 outline-none"
+            rows={4}
+            onFocus={(e) => e.target.select()}
+            aria-label="Embed code"
+            className="w-full text-xs font-mono text-foreground bg-input dark:bg-slate-800 border border-border rounded p-3 pr-10 focus:ring-2 focus:ring-orange-500 outline-none"
           />
           <button
-            onClick={() => {
-              navigator.clipboard.writeText(code);
-              toast("Embed code copied");
-            }}
+            type="button"
+            onClick={copyCode}
             className="absolute right-2 top-2 px-2 py-1 text-xs border rounded bg-orange-500 text-orange-50 hover:bg-orange-600 transition"
             title="Copy"
+            aria-label="Copy embed code"
           >
             <ArrowUpRightFromSquare className="w-3 h-3" />
           </button>
         </div>
         <div className="mt-auto pt-4 border-t border-border">
           <button
+            type="button"
             onClick={onClose}
             className="w-full py-2 rounded-xl border border-border bg-background dark:bg-input text-sm font-semibold text-foreground hover:bg-accent dark:hover:bg-accent/50 transition"
           >
@@ -2833,6 +2899,7 @@ function ConfirmDialog({
           <button
             type="button"
             onClick={onClose}
+            autoFocus
             className="rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent dark:bg-input"
           >
             Cancel
@@ -3332,6 +3399,8 @@ function AvatarModal({ open, onClose, avatar, onSave, onRemove }) {
           type="file"
           accept="image/*"
           className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) applyFile(file);
@@ -3388,14 +3457,16 @@ function CountryPickerModal({
   const byIso = useMemo(() => new Map(COUNTRIES.map((c) => [c.iso2, c])), []);
 
   const list = useMemo(() => {
-    const term = query.trim().toLowerCase();
+    const term = normText(query.trim());
     if (term) {
       return COUNTRIES.filter(
         (c) =>
-          c.name.toLowerCase().includes(term) ||
-          c.iso2.toLowerCase().includes(term) ||
-          (c.iso3 || "").toLowerCase().includes(term),
-      ).sort((a, b) => a.name.localeCompare(b.name));
+          normText(c.name).includes(term) ||
+          normText(c.iso2).includes(term) ||
+          normText(c.iso3).includes(term),
+      )
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name));
     }
     return order.map((iso) => byIso.get(iso)).filter(Boolean);
   }, [query, order, byIso]);
