@@ -1732,6 +1732,86 @@
     ]
   },
   {
+    "title": "GDP Calculator",
+    "link": "/tools/gdp-calculator",
+    "description": "Estimate gross domestic product with the expenditure approach: consumption, investment, government spending and net exports. Starts with Bangladesh, BDT and crore, supports other currencies, and can estimate GDP per capita.",
+    "icon": "Landmark",
+    "keywords": [
+      "GDP calculator",
+      "gross domestic product calculator",
+      "GDP expenditure approach",
+      "GDP per capita calculator",
+      "Bangladesh GDP calculator",
+      "BDT GDP calculator",
+      "GDP formula",
+      "calculator"
+    ],
+    "categories": [
+      "Calculator",
+      "Finance"
+    ]
+  },
+  {
+    "title": "Bandwidth Calculator",
+    "link": "/tools/bandwidth-calculator",
+    "description": "Estimate download or upload time from file size and connection speed, with byte-to-bit conversion and optional protocol overhead for more realistic transfer planning.",
+    "icon": "Wifi",
+    "keywords": [
+      "bandwidth calculator",
+      "download time calculator",
+      "upload time calculator",
+      "file transfer time",
+      "data transfer calculator",
+      "internet speed calculator",
+      "download speed estimate",
+      "calculator"
+    ],
+    "categories": [
+      "Calculator",
+      "Internet"
+    ]
+  },
+  {
+    "title": "Electricity Calculator",
+    "link": "/tools/electricity-calculator",
+    "description": "Estimate appliance energy use in kWh and calculate an electricity cost from power, quantity, usage hours, billing days and your own per-kWh tariff. Starts with Bangladesh and BDT display without preloading a tariff.",
+    "icon": "Zap",
+    "keywords": [
+      "electricity calculator",
+      "electricity bill calculator",
+      "kWh calculator",
+      "energy consumption calculator",
+      "appliance cost calculator",
+      "Bangladesh electricity bill estimate",
+      "BDT electricity calculator",
+      "calculator"
+    ],
+    "categories": [
+      "Calculator",
+      "Utilities"
+    ]
+  },
+  {
+    "title": "Rubik's Cube Solver",
+    "link": "/tools/rubiks-cube-solver",
+    "description": "Solve a 3×3 Rubik's Cube from entered colors, a camera scan or a scramble. Check the cube, follow a verified move-by-move solution on an interactive 3D view, and learn the beginner method.",
+    "icon": "Cuboid",
+    "keywords": [
+      "Rubik's cube solver",
+      "Rubiks cube solver",
+      "3x3 cube solver",
+      "solve Rubik's cube",
+      "cube scramble solver",
+      "Rubik's cube moves",
+      "online cube solver",
+      "puzzle"
+    ],
+    "categories": [
+      "Games",
+      "Education"
+    ]
+  },
+  {
     "title": "View Metadata",
     "link": "/tools/view-metadata",
     "description": "Instantly reveal every hidden metadata detail inside any file — images (EXIF, GPS, camera info), PDFs, audio, video, documents, and more. No upload needed; everything runs 100% in your browser.",

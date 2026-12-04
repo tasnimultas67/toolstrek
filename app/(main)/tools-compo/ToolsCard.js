@@ -50,7 +50,7 @@ const ToolsCard = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: index * 0.08 }}
-        className="h-full relative overflow-hidden rounded-2xl group-hover:rounded-b-none group-focus-within:rounded-b-none border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 group-hover:bg-white dark:group-hover:bg-gray-950 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] group-hover:-translate-y-1 group-hover:border-brandColor/40 dark:group-hover:border-brandColor/60 group-focus-within:border-brandColor/40 dark:group-focus-within:border-brandColor/60 group-hover:border-b-transparent group-focus-within:border-b-transparent transition-all duration-300"
+        className="h-full relative overflow-hidden rounded-2xl group-hover:rounded-b-none group-focus-within:rounded-b-none border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 group-hover:bg-white dark:group-hover:bg-gray-950 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] group-hover:-translate-y-1 group-hover:border-brandColor/40 dark:group-hover:border-brandColor/60 group-focus-within:border-brandColor/40 dark:group-focus-within:border-brandColor/60 group-hover:border-b-transparent group-focus-within:border-b-transparent"
       >
         <div className="relative z-10 flex flex-col h-full">
           <div className="p-4.5">
