@@ -168,11 +168,14 @@ const sections = [
       <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
         Vercel provides the site hosting and Web Analytics services. Some live
         lookup tools also use external providers to retrieve public DNS,
-        certificate, geolocation, email-domain, or website metadata. Those
-        services receive the lookup details needed for the request and handle
-        them under their own policies. The API Request Builder connects
-        directly from your browser to the API URL you enter. ToolsTrek does
-        not use advertising networks or social-media tracking pixels.
+        certificate, geolocation, email-domain, or website metadata. The
+        Internet Speed Test sends download requests and sample upload data
+        directly from your browser to Cloudflare at speed.cloudflare.com;
+        Cloudflare can see your public IP address, and speed-test results are
+        not uploaded to ToolsTrek. These services handle requests under their
+        own policies. The API Request Builder connects directly from your
+        browser to the API URL you enter. ToolsTrek does not use advertising
+        networks or social-media tracking pixels.
       </p>
     ),
   },

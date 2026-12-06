@@ -1,77 +1,65 @@
 # ToolsTrek
 
 <p align="center">
-  <img src="public/brand/toolstrek-app-icon.png" alt="ToolsTrek Logo" width="80" height="80" />
+  <a href="https://toolstrek.vercel.app">
+    <img src="public/brand/toolstrek-app-icon.png" alt="ToolsTrek app icon" width="80" height="80" />
+  </a>
 </p>
 
-<h3 align="center">Your Free, Browser-First Everyday Digital Toolbox</h3>
+<p align="center"><strong>Free browser-based tools for everyday tasks</strong></p>
 
 <p align="center">
-  A high-performance, privacy-focused online utility hub built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.<br />
-  Featuring <strong>218 powerful tools</strong> across developer, text, PDF, image, chart, QR, calculator, finance, health, productivity, media, and security workflows — 100% free with no registration required.
+  ToolsTrek is an open-source website with <strong>227 online tools</strong> for working with text, files, images, data, calculations, and more. It is built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react" alt="React" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-218_Available-10b981?style=flat-square" alt="218 Tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js 16" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react" alt="React 19" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS 4" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-227_Available-10b981?style=flat-square" alt="227 tools" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
----
-
-## ✨ Features
-
-- ⚡ **Browser-First Architecture** — Most tools run in your browser using JavaScript, WebAssembly, or WebCodecs. Live lookup features use server routes when they need DNS, WHOIS, TLS, geolocation, or remote page data.
-- 🔒 **Privacy-Aware Processing** — Local tools process data on your device. Lookup tools send only the requested details to the relevant endpoint or provider; favorites, recents, and theme preferences stay in browser storage.
-- 🎨 **Modern Design System** — Sleek dark/light theme, polished typography, and smooth micro-animations powered by Framer Motion / `motion`.
-- 🔍 **Command Palette Search** — Keyboard-accessible global search (`Cmd + K` / `Ctrl + K`) to launch any tool in milliseconds.
-- ⭐ **Favorites System** — Pin frequently used tools to a dedicated Favorites dashboard, persisted via SSR-safe `localStorage`.
-- 🕐 **Recent Tools Tracker** — Passively indexes recently visited utilities (with a header dropdown) for rapid context switching.
-- 📊 **Chart Studio** — Six interactive, export-ready chart generators (pie/donut, bar/column, line/area, radar/spider, funnel, polar/rose & radial bar) powered by Recharts 3 and shadcn chart primitives, with hover tooltips, responsive legends, CSV/Excel import, WCAG-compliant high-contrast labels, and PNG & SVG export.
-- 🗺️ **Visited Countries Map** — Mark the countries you've travelled to on an interactive flat world map, watch your percentage of the world and continent breakdown update live, then export a branded photo card (with your name and a cropped profile photo), JSON/CSV data or a shareable link.
-- 🪐 **Age on Other Planets** — Turn one birth date into a cosmic birthday report: day-accurate ages on Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, next planetary birthdays with countdowns, a milestone planner, optional weight & jump comparisons, and share link/card/CSV/JSON exports — all in your browser.
-- 🐾 **Dog & Cat Age Calculator** — Convert a dog or cat's age into human years with size-aware dog charts and lifestyle-aware cat ranges, then explore life stages, typical lifespan and remaining years, next-birthday and milestone dates, gotcha-day tracking and playful lifetime statistics — with share link, branded PNG card, CSV and JSON exports.
-- 🗜️ **Image Compressor** — Batch-compress JPG, PNG, WebP and AVIF images to an exact target size or quality level with no artificial batch-count or per-file size caps, compare before/after previews and download results individually or as a ZIP — with automatic EXIF/GPS metadata removal and no uploads.
-- 🧮 **Percentage Calculator** — Five percentage modes in one tool: X% of Y, what percent X is of Y, increase/decrease, add/subtract a percentage and reverse percentages, each with the substituted formula and step-by-step working.
-- 🔀 **Text Diff Checker** — Compare two texts by line, word or character with unified and split views, ignore-case and whitespace options, similarity statistics, and copy/download support for standard `.diff` patches.
-- 🔑 **UUID / ULID Generator** — Generate cryptographically secure UUID v4, v7, v1 and v5 values, sortable ULIDs or custom NanoIDs in batches of up to 1,000. Format case, hyphens, braces and separators, inspect any pasted UUID or ULID for version, variant and embedded timestamp, then copy or download the batch as TXT, JSON or CSV — all locally with Web Crypto.
-- ⛽ **Fuel Cost & Road Trip Calculator** — Turn distance, fuel economy and pump prices into a complete road-trip budget in metric or imperial units. Add round-trip distance, driving-style and load adjustments, up to twelve passengers, tolls, parking, accommodation, food and a trip budget, then see fuel used, per-person cost, full-tank range, planned fuel stops and CO₂ — with copyable summaries and CSV exports.
-- 🗓️ **Meeting Time Planner** — Score every possible meeting slot across up to eight time zones against each participant's working hours, handle daylight saving automatically, compare local times and date shifts on an hourly opportunity map, filter for perfect overlaps, and copy a summary or download a standards-compliant `.ics` calendar invite.
-- 🪪 **Passport / ID Photo Maker** — Turn a portrait into a correctly sized passport, visa or ID photo with 10 international presets, live head and eye guides, print-resolution/background/lighting/framing checks, and 300 DPI JPEG, PNG or multi-copy PDF print-sheet exports — entirely in your browser.
-- ✈️ **Flight Duration Calculator** — Calculate exact airborne time between more than 100 airports with automatic IANA time-zone and daylight-saving handling, duration/arrival/departure modes, up to six connecting flights, domestic and international layover risk scoring, custom door-to-door buffers, distance and average-speed estimates, plus copyable and PDF itinerary reports.
-- 🤰 **Pregnancy Due Date Calculator** — Estimate a due date from last period, conception, ultrasound or IVF transfer, with cycle-length adjustment, gestational and fetal age, trimester progress, conception and implantation estimates, full-term and milestone windows, and copyable or `.ics` calendar exports.
-- ✂️ **Image Cropper** — Crop, straighten, rotate, flip and resize photos with a draggable, resizable crop box, ten aspect ratios, social and print presets, zoom and pan, composition grids, numeric pixel fields, and full-resolution PNG, JPEG or WebP export — with drag-and-drop, file picker and clipboard paste.
-- 🧾 **Invoice Generator** — Build a polished, itemised invoice with live totals, per-item tax and discounts, inclusive or exclusive tax modes, invoice-level discounts, shipping, deposits and rounding, 40 currencies, logo upload, six accent themes and two templates, then download a print-ready vector PDF, print it, or export and import JSON drafts — auto-saved locally.
-- 🔗 **URL Encoder / Decoder** — Encode and decode URLs, query strings and form data with component, full-URL, form and custom-safe-character modes, strict RFC 3986 handling, uppercase or lowercase hex, line-by-line batch processing, a live URL inspector, a query-string builder and a reserved-character reference — with tolerant decoding of malformed input.
-- 📱 **Fully Responsive Layout** — Carefully tuned for mobile touchscreens, tablets, and high-DPI desktop displays, with a responsive type scale that keeps dense workspaces readable as screens grow.
-- 🛠️ **Developer Utilities** — Build cron schedules, inspect DNS and email authentication, send browser-based API requests, OCR scanned PDFs, and validate `robots.txt` and sitemap XML.
-- 📈 **Vercel Analytics** — Aggregate page-view and visitor trends. Vercel documents that Web Analytics does not use cookies.
-- 🧩 **Search & AI Discovery** — Registry-generated sitemap, crawler rules, JSON-LD, per-page OpenGraph/Twitter metadata, and a plain-text `/llms.txt` tool index.
+<p align="center">
+  <a href="https://toolstrek.vercel.app">Open ToolsTrek</a> ·
+  <a href="https://toolstrek.vercel.app/tools">Browse tools</a> ·
+  <a href="https://toolstrek.vercel.app/faq">FAQ</a> ·
+  <a href="https://toolstrek.vercel.app/changelog">Changelog</a> ·
+  <a href="https://toolstrek.vercel.app/privacy-policy">Privacy Policy</a> ·
+  <a href="https://github.com/tasnimultas67/toolstrek">Source code</a>
+</p>
 
 ---
 
-## 🤖 AI & Crawler Discovery
+## What ToolsTrek offers
 
-- `/sitemap.xml` is generated from `lib/toolsData.json`, so each registered tool URL is included once without maintaining a second slug list.
-- `/llms.txt` provides a readable overview and links to the public site pages and tool catalog. The format is an emerging convention, not an indexing protocol or ranking guarantee.
-- `app/robots.js` allows public pages to general crawlers and OpenAI's `OAI-SearchBot`. It continues to disallow training and bulk-crawl agents such as `GPTBot`, `ClaudeBot`, and `Google-Extended`.
-- Google documents that `Google-Extended` controls certain Gemini uses and is separate from Google Search crawling. These preferences take effect after deployment and depend on crawlers honoring `robots.txt`.
+- **227 browser-based utilities** covering developer, text, PDF, image, media, design, productivity, travel, and calculation tasks.
+- **Search and discovery** with a searchable tool directory, category navigation, and keyboard-accessible global search (<kbd>Ctrl</kbd> + <kbd>K</kbd> on Windows/Linux or <kbd>Cmd</kbd> + <kbd>K</kbd> on macOS).
+- **Personal shortcuts** for favorites and recently visited tools, with theme and preference data stored in the browser.
+- **Tools for files and media** including PDF, image, audio, video, chart, and QR workflows. Check each tool for supported formats and limits.
+- **Responsive interface** with light and dark themes for phones, tablets, and desktop browsers.
+- **No desktop installation or account is required** to use the website.
 
-References: [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots), [Google-Extended documentation](https://developers.google.com/crawling/docs/google-extended), [llms.txt proposal](https://llmstxt.org/).
+Most tools do their work in the browser. A smaller set needs an internet connection for live lookups or remote data. See [Privacy and network behavior](#privacy-and-network-behavior) for details.
 
-## 📰 Website Changelog
+## Search and indexing
 
-Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](https://toolstrek.vercel.app/changelog).
+- The sitemap is generated from the tool registry in <code>lib/toolsData.json</code>.
+- Crawler rules are defined in <code>app/robots.js</code>.
+- The text index at <code>app/llms.txt/route.js</code> is available at <code>/llms.txt</code>.
+- Page metadata and structured data are defined with the site and route files.
+
+## Changelog
+
+Read about new tools, improvements, and fixes on the [ToolsTrek changelog](https://toolstrek.vercel.app/changelog).
 
 ---
 
-## 🛠️ Tool Library (218 Tools)
+## 🛠️ Tool Library (227 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
-### Developer (38)
+### Developer (41)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -85,6 +73,7 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **Cron Expression Builder** | `/tools/cron-expression-builder` | Build and explain standard five-field cron expressions with numbers, lists, ranges and steps, then preview upcoming run times in the browser's local timezone or UTC. Supports Unix-style syntax, not Quartz extensions. |
 | **CSS Flexbox Generator** | `/tools/css-flexbox-generator` | Build responsive CSS Flexbox layouts with a live canvas, layout recipes, container alignment and wrapping controls, per-item grow, shrink, basis, order and align-self settings, mobile breakpoint rules, and exports for CSS, SCSS, Tailwind JSX or Bootstrap 5. Connects to the CSS Grid Generator for two-dimensional layouts. |
 | **CSS Grid Generator** | `/tools/css-grid-generator` | Design responsive CSS Grid layouts with a live preview. Set rows, columns, and gaps, add items in the canvas, drag to reposition, resize across tracks, customize the item styling, and copy HTML plus CSS, Tailwind, Bootstrap 5, or SCSS. |
+| **CSS Unit Converter** | `/tools/css-unit-converter` | Convert px, rem, em, percentages, viewport, print and typography units with custom font and viewport references. Review a px conversion table or convert a full stylesheet while preserving comments and strings. |
 | **CSV Editor** | `/tools/csv-viewer` | An advanced, interactive CSV viewer and editor. Upload or paste CSV data to explore dynamically with table pagination, cell editing, column visibility toggles, descriptive column data profiling, custom SVG chart generation, and multi-format exports. |
 | **DNS & Email Authentication Checker** | `/tools/dns-email-auth-checker` | Look up public A, AAAA, CNAME, MX, NS, CAA and TXT records, then check SPF and DMARC records and query a chosen DKIM selector. Results are served from the DNS lookup endpoint; no email content or passwords are requested. |
 | **Domain Age Checker** | `/tools/domain-age-checker` | Uncover critical web history insights by looking up the exact registration date and age of any website domain. Essential for digital marketers, SEO specialists, and cybersecurity researchers analyzing site authority and trustworthiness. |
@@ -94,6 +83,7 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **Full Page Screenshot Tool** | `/tools/full-page-screenshot` | Capture high-quality full-page screenshots of any website. Customize viewports, enforce minimum font sizes (12px on mobile, 14px on desktop), block cookie banners/ads, and download as PNG, JPG, PDF, or WebP. |
 | **Google SERP Preview Tool** | `/tools/google-serp-preview` | Preview a Google-style SERP title and meta description with browser canvas pixel-width measurement, real-time desktop/mobile truncation, custom fonts and budgets, URL breadcrumbs, date and favicon controls. Copy production-ready meta tags; all processing is client-side. |
 | **Gradient Generator** | `/tools/gradient-generator` | Create beautiful CSS and Tailwind gradients. Customize colors, add multiple stops, choose linear, radial, or conic styles, and access advanced options like image export (PNG/SVG) and repeating gradients. |
+| **GraphQL Formatter** | `/tools/graphql-formatter` | Format and minify GraphQL queries, mutations, fragments and schema definitions. Check syntax with line and column details, preserve comments, customize indentation, and export a .graphql file locally. |
 | **Hash Generator** | `/tools/hash-generator` | Generate, verify, benchmark, and analyze cryptographic hashes (SHA-256, MD5, SHA-1, SHA-512, SHA-3, Keccak-256, RIPEMD-160, CRC32, HMAC, PBKDF2). Features custom salt, HMAC keys, batch multi-line mode, file checksums, live matrix, and code generator. |
 | **IP Checker** | `/tools/ip-checker` | Inspect your public IP address or look up any IP address/domain to get detailed geolocation, network provider (ISP), timezone, local time, security flags, and an interactive map location. |
 | **Is It Down?** | `/tools/is-it-down` | Compare a website response from your device and the ToolsTrek server region. Inspect HTTP status, response time, DNS address, redirects, TLS certificate details, repeat attempts and a session response-time chart. |
@@ -107,6 +97,7 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **Robots.txt & Sitemap Validator** | `/tools/robots-sitemap-validator` | Validate robots.txt directives and sitemap XML structure, absolute URLs, duplicate entries and common file limits. Paste content or load a local file; validation happens in your browser without fetching the domain. |
 | **Social Preview** | `/tools/social-preview` | Preview and customize how your web links appear across social media platforms like Facebook, X (Twitter), LinkedIn, Slack, and Discord. Scrape live metadata, simulate card layouts, design cover images, and generate ready-to-use HTML/JSON-LD codes. |
 | **SSL Checker** | `/tools/ssl-checker` | Instantly inspect any domain's SSL/TLS certificate. View issuer, expiry dates, Subject Alternative Names (SANs), certificate type (DV/OV/EV), security score, TLS protocol & cipher suites, SHA fingerprints, and a full certificate chain — all free and server-side. |
+| **Subnet Calculator** | `/tools/subnet-calculator` | Calculate IPv4 and IPv6 network, mask, broadcast or final address, host range and address bits. Split a CIDR block into equal subnets and plan IPv4 VLSM blocks from host requirements. |
 | **SVG Editor** | `/tools/svg-editor` | Create, edit, optimize, and preview SVG code in real-time. Featuring viewBox/dimension adjustment, a global color palette replacement system, SVG optimization/prettification, and flexible format exports. |
 | **Tech Detector** | `/tools/website-tech-detector` | Instantly detect the full technology stack powering any website. Identifies CMS, JavaScript frameworks (React, Vue, Next.js, Angular), web servers (Nginx, Apache), CDNs (Cloudflare, Vercel), analytics tools, and analyzes HTTP security headers with a score. |
 | **Text Diff Checker** | `/tools/text-diff` | Compare two texts and highlight every added, removed and unchanged line, word or character. Switch between unified and split views, ignore case and whitespace, see similarity statistics, and copy or download a standard .diff patch — all in your browser. |
@@ -114,7 +105,7 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **UUID / ULID Generator** | `/tools/uuid-ulid-generator` | Generate cryptographically secure UUID v4, v7, v1 and v5 values, sortable ULIDs or custom NanoIDs. Format batches of up to 1,000, choose case, hyphens, braces and separators, inspect any UUID or ULID, and copy or download as TXT, JSON or CSV. 100% browser-based and private. |
 | **View Metadata** | `/tools/view-metadata` | Instantly reveal every hidden metadata detail inside any file — images (EXIF, GPS, camera info), PDFs, audio, video, documents, and more. No upload needed; everything runs 100% in your browser. |
 
-### Media (21)
+### Media (22)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -139,6 +130,7 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **Video to GIF** | `/tools/video-to-gif` | Turn any moment from an MP4, WebM, MOV, MKV or OGG video into a looping GIF. Scrub to a frame-accurate range, then set width, frame rate, speed, palette quality, dithering, loop count and ping-pong playback. Encoding runs locally in the browser with no uploads and no watermark. |
 | **Video Trimmer** | `/tools/video-trimmer` | Trim video and audio with frame-accurate in and out points, a scrubbable timeline and live selection preview. Resize, set the bitrate, mute audio, then export MP4, WebM, MKV, M4A, MP3, WAV or OGG. Processing runs locally with MediaBunny and WebCodecs, so files never leave your device. |
 | **Voice Recorder & Mic / Camera Test** | `/tools/voice-recorder` | Record voice notes, inspect your microphone with a live waveform, dB meter, noise floor and clipping readout, and check any webcam with resolution selection, framing guides and PNG snapshots. Choose WebM, OGG, M4A or WAV with bitrate, sample rate, mono or stereo and audio processing. Nothing is uploaded. |
+| **White Noise Generator** | `/tools/white-noise-generator` | Play white, pink, brown, blue or violet noise synthesized in your browser. Adjust volume and tone, use sleep and focus presets, and set a fade-out timer without downloading files or signing up. |
 
 ### PDF (18)
 
@@ -238,20 +230,23 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **QR Code Scanner** | `/tools/qr-scanner` | Use your smartphone or computer's built-in camera to quickly decode any QR code or barcode. Instantly read URLs, contact information, text payloads, or Wi-Fi configurations without needing to download external native applications. |
 | **WiFi QR Generator** | `/tools/wifi-qr` | Create a custom QR code that allows guests to instantly connect to your local Wi-Fi network without manually typing complex passwords. Simply fill in your network name and security type, then print or display the generated image. |
 
-### Calculator (32)
+### Calculator (35)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
 | **Age Calculator** | `/tools/age-calculate` | Calculate your precise chronological age or the exact duration between two dates down to the exact number of years, months, weeks, and days. Perfect for birthday countdowns, milestone tracking, and administrative record-keeping. |
 | **Area Calculator** | `/tools/area-calculator` | Calculate area for rectangles, squares, circles, triangles, trapezoids, parallelograms and ellipses. Convert area units, inspect dimensions, include perimeter and optionally estimate material cost. |
+| **Bandwidth Calculator** | `/tools/bandwidth-calculator` | Estimate download or upload time from file size and connection speed, with byte-to-bit conversion and optional protocol overhead for more realistic transfer planning. |
 | **BMI Calculator** | `/tools/bmi-calculator` | Evaluate body composition by calculating your Body Mass Index (BMI) using your height and weight parameters. This health tool categorizes results according to standard medical ranges to help you monitor your overall fitness and wellness. |
 | **Bra Calculator** | `/tools/bra-size-calculator` | Calculate your professional and accurate bra size using the gold-standard r/ABraThatFits 6-measurement algorithm or standard basic sizing. Supports international conversions, sister sizing, shape adjustments, AMAB trans-inclusive sizing, and features an interactive SVG visualizer with exportable PDF fit reports. |
 | **Cooking Converter** | `/tools/cooking-converter` | Convert kitchen volume, weight, ingredient measures and oven temperatures. Scale recipe quantities by servings and customize ingredient density and decimal precision. |
 | **Days Tracker** | `/tools/days-tracker` | An intuitive calendar planning utility that calculates the exact target end date by adding or subtracting a specific number of days from your chosen starting point. Great for project timelines, deadline tracking, and shipping estimations. |
 | **Discount Calculator** | `/tools/discount-calculator` | Calculate discount savings, sale prices, double discounts, tax rates, BOGO deals, and compare unit prices. Features history tracking, custom currencies, and exportable PDF summaries. |
+| **Electricity Calculator** | `/tools/electricity-calculator` | Estimate appliance energy use in kWh and calculate an electricity cost from power, quantity, usage hours, billing days and your own per-kWh tariff. Starts with Bangladesh and BDT display without preloading a tariff. |
 | **EMI Calculator** | `/tools/emi-calculator` | Calculate your Equated Monthly Installment (EMI) for home, car, or personal loans. Get a full amortization schedule, principal vs. interest breakdown, processing fee, insurance add-on, and an interactive repayment chart — all in your browser. |
 | **Factorial Calculator** | `/tools/factorial-calculator` | Calculate factorials with exact BigInt precision, including double factorials, derangements, permutations, combinations and prime factorization. See trailing zeros, digit counts and Stirling's approximation, generate a reference table and copy or download full values up to n = 100,000. |
 | **Fraction Calculator** | `/tools/fraction-calculator` | Add, subtract, multiply, divide and reduce fractions using exact integer arithmetic. Follow every step, enter mixed numbers or decimals, and view improper and mixed forms, exact terminating decimals, percent conversions and a live number line. |
+| **GDP Calculator** | `/tools/gdp-calculator` | Estimate gross domestic product with the expenditure approach: consumption, investment, government spending and net exports. Starts with Bangladesh, BDT and crore, supports other currencies, and can estimate GDP per capita. |
 | **Half Life Calculator** | `/tools/half-life-calculator` | Model exponential decay with customizable half-life and elapsed-time units. Calculate remaining and decayed amounts, decay constant and target time, then view the live decay curve. |
 | **Land Unit Converter** | `/tools/land-unit-converter` | Convert bigha, katha, decimal, acre, hectare, square feet, marla, kanal, guntha, and metric land area units. Choose a regional definition, customize local factors, and see an area-responsive parcel illustration. |
 | **Matrix Calculator** | `/tools/matrix-calculator` | Add, multiply, invert and decompose matrices up to 8 × 8 with live results. Sixteen operations include determinant, inverse, rank, trace, adjugate, cofactor, RREF, integer powers, Kronecker and Hadamard products and solving Ax = b, with precision controls and CSV, TSV, LaTeX or JSON export. |
@@ -317,6 +312,12 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **Turkish Dummy Text Generator** | `/tools/turkish-dummy-text-generator` | Create Turkish placeholder text with adjustable counts, sentence patterns, custom vocabulary, case controls, and exports. |
 | **Ukrainian Dummy Text Generator** | `/tools/ukrainian-dummy-text-generator` | Generate Ukrainian placeholder text with adjustable size and layout, custom vocabulary, repeatable seeds, and export formats. |
 
+### Games (1)
+
+| Tool | Route | Description |
+| :--- | :--- | :--- |
+| **Rubik's Cube Solver** | `/tools/rubiks-cube-solver` | Solve a 3×3 Rubik's Cube from entered colors, a camera scan or a scramble. Check the cube, follow a verified move-by-move solution on an interactive 3D view, and learn the beginner method. |
+
 ### Time & Date (1)
 
 | Tool | Route | Description |
@@ -369,235 +370,163 @@ Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](h
 | **Print Size & DPI Calculator** | `/tools/print-size-calculator` | Convert between pixels, millimetres, centimetres and inches at any DPI or PPI. Check print quality, compare ISO A/B/C, US, photo and custom paper sizes, add bleed, safe margins and crop marks, and export a print-ready spec sheet or resize plan. |
 | **Radar Chart Generator** | `/tools/radar-chart-generator` | Free online radar chart and spider chart generator with an interactive live preview and hover tooltips. Import a CSV, TSV or Excel file or type your data to build radial charts with multiple overlapping series, polygon or circular grids, adjustable scale and rotation, vertex points, custom labels and legends, and one-click PNG or SVG export — all 100% in your browser. |
 
+### Internet (1)
 
-## 🔐 Client-Side vs. Server-Side
-
-ToolsTrek is **browser-first**: most tools complete their work in the client. Features that need live external data use a Next.js Route Handler under `app/(main)/api/`. The API Request Builder instead connects directly from the user's browser to the destination API; it does not use a ToolsTrek proxy.
-
-| API Route | Used By | Purpose |
+| Tool | Route | Description |
 | :--- | :--- | :--- |
-| `/api/check-domain-age` | Domain Age Checker | Authoritative WHOIS registry lookup |
-| `/api/check-ssl` | SSL Certificate Checker | Live TLS handshake & certificate chain inspection |
-| `/api/check-ip` | IP Checker | IP/domain geolocation lookup |
-| `/api/check-email` | Disposable Email Detector | Syntax + MX record verification |
-| `/api/dns-lookup` | DNS & Email Authentication Checker | DNS, SPF, DMARC, and optional DKIM lookup |
-| `/api/detect-tech` | Website Technology Detector | Remote page tech-stack detection |
-| `/api/url-preview` | Social Media URL Preview | Fetch OpenGraph/Twitter metadata |
-| `/api/screenshot` | Full Page Screenshot Tool | Server-side Microlink proxy (bypasses CORS/adblockers) |
+| **Internet Speed Test** | `/tools/internet-speed-test` | Measure download and upload speed, ping, jitter and transfer data from your browser. Compare the result with HD video call and 4K streaming guidelines, and keep a short session history. |
 
----
 
-## 🧰 Tech Stack
+## Privacy and network behavior
 
-| Category | Technologies | Description |
-| :--- | :--- | :--- |
-| **Core Framework** | Next.js 16.4, React 19 | App Router, Server & Client Components, Turbopack |
-| **Styling & Design** | Tailwind CSS 4.3, `@tailwindcss/postcss`, `tw-animate-css` | Next-gen CSS engine, responsive utilities, dark mode |
-| **UI Components** | Radix UI, shadcn/ui, `cmdk`, Headless UI, Heroicons, Lucide | Accessible primitives, command palette, mega-menu |
-| **Animation** | Framer Motion / `motion` 12, `embla-carousel-react` | Physics-based micro-interactions & carousels |
-| **Forms & Validation** | React Hook Form, Zod, `@hookform/resolvers` | Schema validation and performant form state |
-| **Drag & Drop** | `@hello-pangea/dnd` | Reorderable lists (PDF pages, GIF frames, tasks, queues) |
-| **PDF Processing** | `pdf-lib`, `pdfjs-dist`, `jspdf`, `react-pdf` | Client-side PDF manipulation, rendering, and generation |
-| **QR & Barcodes** | `qrcode`, `qrcode.react`, `@zxing/library`, `jsqr` | QR/barcode generation and camera-based decoding |
-| **OCR & Images** | `tesseract.js`, `browser-image-compression`, `piexifjs`, `react-dropzone`, `react-colorful`, `color-thief-browser`, `html2canvas` | In-browser OCR, compression, EXIF editing, color picking |
-| **Media & Audio** | `mediabunny`, `@mediabunny/mp3-encoder`, `@mediabunny/flac-encoder` | Hardware-accelerated WebCodecs transcoding (video & audio) |
-| **Code & Markdown** | `js-beautify`, `sql-formatter`, `diff`, `highlight.js`, `react-markdown`, `remark-gfm`, `remark-breaks`, `rehype-highlight`, `rehype-raw` | Beautification, text comparison, syntax highlighting and GitHub-flavored Markdown rendering |
-| **Charts** | Recharts 3, shadcn chart primitives | Responsive SVG chart previews with hover tooltips, themed legends and PNG/SVG export |
-| **Archive & Utilities** | `jszip`, `date-fns`, `clsx`, `tailwind-merge`, `class-variance-authority`, `clipboard-copy`, `react-country-flag` | Client-side ZIP creation, date math, class merging |
-| **Network & Security** | `whois`, Node.js `tls` | WHOIS lookups and live TLS inspection in Route Handlers |
-| **Camera** | `react-webcam` | QR scanning and image capture |
-| **Notifications** | Sonner | Theme-aware toast notifications that follow the app's dark/light toggle |
-| **Theming** | Custom `ThemeProvider` (`app/theme-context.jsx`) | Class-based dark/light mode persisted in `localStorage`; the app intentionally ignores `prefers-color-scheme` |
-| **Analytics** | `@vercel/analytics` | Aggregate page-view and visitor insights; Vercel documents no cookie use |
-| **Typography** | Google Sans Flex, Playfair Display, Staatliches (via `next/font/google`) | Body, display, and brand wordmark typefaces |
-| **Code Quality** | ESLint 9 (flat config), `eslint-config-next` 16 | Next.js-aware static analysis |
-| **Testing** | Node.js built-in test runner, Playwright | Cron/validator unit tests and production-browser smoke tests |
-| **Catalog Checks** | `scripts/audit-tool-catalog.mjs` | Checks unique slugs, route files, canonical URLs, and Open Graph URLs |
-| **Continuous Integration** | GitHub Actions | Runs lint, catalog checks, unit tests, and browser smoke tests on pushes and pull requests |
+ToolsTrek is browser-first, but not every feature is offline or local-only.
 
----
+- Many tools process input in the browser. For those tools, the input is handled on the visitor’s device.
+- Live lookup tools send the query needed for the lookup to a ToolsTrek API route. Those routes may contact DNS resolvers, registries, geolocation services, screenshot services, or the requested website to return current information.
+- The Internet Speed Test sends measurement requests directly from the browser to Cloudflare at <code>speed.cloudflare.com</code>. Cloudflare can see the visitor’s public IP address; test results stay in the page and are not uploaded to ToolsTrek.
+- The API Request Builder sends requests directly from the visitor’s browser to the selected API. Those requests do not pass through a ToolsTrek proxy.
+- Favorites, recent tools, and theme preferences use browser storage.
+- The website includes Vercel Analytics. See the [Privacy Policy](https://toolstrek.vercel.app/privacy-policy) for the site’s privacy information.
 
-## 🚀 Getting Started
+Avoid entering passwords, private keys, or other sensitive information into any network-backed tool or third-party API unless you understand how that destination handles the data.
 
-### Prerequisites
+### Server-backed lookup routes
 
-- **Node.js** 20.9+ (Node.js 22 or 24 LTS recommended)
-- **npm** (this project uses npm — see `packageManager` in `package.json`)
+| Route | Purpose |
+| :--- | :--- |
+| <code>/api/check-domain-age</code> | Retrieve domain registration information through WHOIS. |
+| <code>/api/check-email</code> | Check an email address or domain, including live mail-routing records when requested. |
+| <code>/api/check-ip</code> | Look up IP address or hostname location information. |
+| <code>/api/check-ssl</code> | Inspect a website’s TLS connection and certificate. |
+| <code>/api/dns-lookup</code> | Query DNS and email-authentication records. |
+| <code>/api/detect-tech</code> | Retrieve and inspect a public website for technology signals. |
+| <code>/api/screenshot</code> | Request a website screenshot through the screenshot provider integration. |
+| <code>/api/site-status</code> | Check DNS resolution and the HTTP/TLS status of a public website. |
+| <code>/api/url-preview</code> | Retrieve public-page metadata for a URL preview. |
 
-### Installation
+The API routes are implemented under <code>app/(main)/api/</code>.
 
-```bash
-# Clone the repository
+## Technology
+
+| Area | Technologies |
+| :--- | :--- |
+| Web framework | Next.js 16 App Router and React 19 |
+| Styling | Tailwind CSS 4 |
+| Language | JavaScript and JSX |
+| UI | Radix UI, Headless UI, shadcn/ui components, Lucide, and Heroicons |
+| Browser capabilities | Web Crypto, Canvas, Web Audio, WebAssembly, and WebCodecs where supported by the browser |
+| Server features | Node.js Route Handlers for selected live lookups |
+| Quality | ESLint, Node.js test runner, Playwright, and GitHub Actions |
+
+## Getting started
+
+### Requirements
+
+Use **Node.js 24** and **npm 11** to match the project’s CI workflow and <code>packageManager</code> setting.
+
+### Install dependencies
+
+~~~bash
 git clone https://github.com/tasnimultas67/toolstrek.git
-
-# Navigate into the project folder
 cd toolstrek
+npm ci
+~~~
 
-# Install dependencies
-npm install
-```
+### Start the development server
 
-### Environment Configuration
-
-ToolsTrek runs with **no required environment variables**. An optional `.env` file (see `.env.example`) may define values for future/optional integrations, but every current tool works without it:
-
-```bash
-cp .env.example .env
-```
-
-### Development Server
-
-Start the local development server with Turbopack:
-
-```bash
+~~~bash
 npm run dev
-```
+~~~
 
-The application will be accessible at **http://localhost:8080**.
+Open [http://localhost:8080](http://localhost:8080).
 
-### Production Build
+No environment variables are required for the standard local setup. Tools that retrieve live information need internet access.
 
-```bash
-# Create an optimized production build
+### Build and run for production
+
+~~~bash
 npm run build
-
-# Start the production server
 npm start
-```
+~~~
 
-### Code Quality
+The development command uses Turbopack. The production build uses the Webpack configuration in <code>package.json</code> and <code>next.config.mjs</code>.
 
-```bash
-npm run lint
+## Deploying the website
 
-# Validate tool routes and canonical/social metadata
-npm run validate:catalog
+ToolsTrek is currently hosted at [toolstrek.vercel.app](https://toolstrek.vercel.app). To deploy your own copy:
 
-# Run focused unit tests for utility logic
-npm run test:unit
+1. Push the repository to GitHub.
+2. In Vercel, import the repository and let Vercel detect Next.js.
+3. Keep the standard install and build settings. The build command is <code>npm run build</code>.
+4. Deploy the project. No environment variables are required for the standard deployment.
 
-# Refresh the README tool catalog after changing lib/toolsData.json
-npm run docs:catalog
-```
+After connecting a Git repository to Vercel, deployments can be created from the branches and pull requests selected in the Vercel project settings.
 
-### End-to-End Smoke Tests
+## Project commands
 
-```bash
-npx playwright install chromium   # one-time: download the browser
-npm run test:e2e
-```
+| Command | Purpose |
+| :--- | :--- |
+| <code>npm run dev</code> | Start the local development server on port 8080. |
+| <code>npm run build</code> | Create a production build. |
+| <code>npm start</code> | Start the production server after a build. |
+| <code>npm run lint</code> | Run ESLint across the project. |
+| <code>npm run validate:catalog</code> | Check tool registry entries, route files, and metadata. |
+| <code>npm run docs:catalog</code> | Regenerate the tool catalog in this README from <code>lib/toolsData.json</code>. |
+| <code>npm run test:unit</code> | Run Node.js unit tests. |
+| <code>npm run test:e2e</code> | Run Playwright browser tests. |
+| <code>npm run test:e2e:ui</code> | Open Playwright’s interactive UI runner. |
 
-The Playwright suite in `e2e/` builds and boots the app, then verifies the
-high-risk tool routes render with no uncaught exceptions or console errors, plus
-key interactions across theme persistence, global search, code-formatter
-prefill, image compression (including nine-image batch and 51-image queue
-regressions), percentage calculation and text diffing. Use
-`npm run test:e2e:ui` for the interactive runner.
+For local end-to-end tests, install Playwright Chromium once:
 
----
+~~~bash
+npx playwright install chromium
+~~~
 
-## 📁 Project Structure
+The GitHub Actions workflow in <code>.github/workflows/ci.yml</code> uses Node.js 24 and runs lint, catalog validation, unit tests, and Chromium browser checks on pushes to <code>main</code> and pull requests.
 
-```text
+## Project structure
+
+~~~text
 toolstrek/
 ├── app/
-│   ├── (main)/                                # Main application route group
-│   │   ├── about-us/                          # About page
-│   │   ├── api/                               # Server-side Route Handlers (9)
-│   │   │   ├── check-domain-age/              #   WHOIS lookup
-│   │   │   ├── check-email/                   #   Disposable email + MX verification
-│   │   │   ├── check-ip/                      #   IP geolocation
-│   │   │   ├── check-ssl/                     #   Live TLS certificate inspection
-│   │   │   ├── dns-lookup/                    #   DNS and email-authentication records
-│   │   │   ├── detect-tech/                   #   Website tech-stack detection
-│   │   │   ├── screenshot/                    #   Microlink screenshot proxy
-│   │   │   └── url-preview/                   #   OpenGraph/Twitter metadata
-│   │   ├── data/
-│   │   │   └── faqs.json                      # FAQ content (categorised Q&A)
-│   │   ├── faq/                               # FAQ page with live search & filters
-│   │   ├── favorites/                         # ⭐ Saved favorite tools
-│   │   ├── privacy-policy/                    # Privacy policy
-│   │   ├── recent/                            # 🕐 Recent tools history
-│   │   ├── tools/                             # 218 tool route pages (one folder per tool)
-│   │   │   ├── <tool-slug>/page.js            #   SEO metadata + renders the tool UI
-│   │   │   └── ...
-│   │   ├── tools-compo/                       # Shared UI & tool logic components
-│   │   │   ├── Home-Compo/                    #   Homepage sections
-│   │   │   ├── tools/                         #   Tool logic components (grouped by tool)
-│   │   │   │   └── _shared/charts/            #     Shared Recharts views, theme & export helpers
-│   │   │   ├── Header.js                      #   Navigation, mega-menu, search, history
-│   │   │   ├── Footer.js                      #   Site footer
-│   │   │   ├── FAQCon.js                      #   FAQ accordion + search/filter UI
-│   │   │   ├── ParentTools.js                 #   Tool grid, category filters & pagination
-│   │   │   └── ...
-│   │   ├── layout.js                          # Route-group layout
-│   │   └── page.js                            # Homepage
-│   ├── layout.js                              # Root layout, fonts, metadata, JSON-LD
-│   ├── globals.css                            # Global styles & CSS design tokens
-│   ├── sitemap.js / robots.js                 # SEO route handlers
-│   ├── llms.txt/route.js                       # AI-readable public tool index
-│   ├── loading.js / error.js / global-error.js / not-found.js
-│   └── theme-context.jsx                      # Theme provider wrapper
-│
-├── components/
-│   ├── FavoriteButton.jsx                     # ⭐ Favorite toggle
-│   ├── RecentToolsTracker.jsx                 # 🕐 Passive visitation tracker
-│   └── ui/                                    # Accessible UI primitives (shadcn/Radix)
-│
-├── hooks/
-│   ├── useFavorites.js                        # SSR-safe localStorage favorites hook
-│   └── useRecentTools.js                      # SSR-safe localStorage recents hook
-│
+│   ├── (main)/
+│   │   ├── api/                 # Server-backed lookup routes
+│   │   ├── changelog/           # Release history page
+│   │   ├── faq/                 # FAQ page and content
+│   │   ├── tools/               # Individual tool pages
+│   │   └── tools-compo/         # Shared website and tool UI
+│   ├── llms.txt/                # Text index route
+│   ├── layout.js                # Root layout, fonts, metadata, analytics
+│   ├── robots.js                # Crawler rules
+│   └── sitemap.js               # Generated sitemap
+├── components/                  # Shared UI components
+├── hooks/                       # Reusable React hooks
 ├── lib/
-│   ├── toolsData.json                         # Central registry for all 218 tools (source of truth)
-│   ├── siteConfig.js                          # Shared site URL and registry-derived count
-│   ├── cronExpression.js                      # Cron parser and next-run calculations
-│   └── siteFileValidators.js                  # Local robots.txt and sitemap XML validation
-│   ├── disposableDomains.json                 # 70,000+ disposable email domain database
-│   ├── cryptoEngine.js                        # Client-side cryptographic helpers
-│   ├── countries.js                           # Country registry for the Visited Countries Map
-│   ├── world-geo.js                           # World GeoJSON loader + map projection helpers
-│   ├── useGlobalSearch.js                     # Global search state logic
-│   └── utils.js                               # `cn` class-merge helper + formatters
-│
-├── tests/                                     # Node.js unit tests
-├── e2e/                                       # Playwright end-to-end smoke tests
-├── scripts/                                   # Catalog audit and README generator
-├── .github/workflows/ci.yml                   # GitHub Actions quality workflow
-├── public/                                    # Static assets, workers, and icons
-├── components.json                            # shadcn/ui configuration
-├── next.config.mjs                            # Next.js configuration
-├── playwright.config.js                       # Playwright test runner configuration
-├── jsconfig.json                              # Path aliases (`@/*` → repo root)
-├── package.json                               # Dependencies and scripts
-└── README.md                                  # Project documentation
-```
+│   ├── toolsData.json           # Central tool registry
+│   ├── changelog.js             # Current and historical changelog entries
+│   ├── changelogData.js         # Versioned release history
+│   └── ...                      # Shared data and utility modules
+├── public/                      # Public images, icons, fonts, and workers
+├── scripts/                     # Catalog validation and README generation
+├── tests/                       # Node.js unit tests
+├── e2e/                         # Playwright browser tests
+└── .github/workflows/ci.yml     # Continuous integration checks
+~~~
 
----
+## Contributing
 
-## 🤝 Contributing
+Contributions are welcome. Before opening a pull request:
 
-Contributions are warmly welcomed! To contribute:
+1. Create a branch for your change.
+2. For a new tool, add its route under <code>app/(main)/tools/</code> and its UI under <code>app/(main)/tools-compo/tools/</code>.
+3. Register the title, route, description, icon, categories, and search keywords in <code>lib/toolsData.json</code>.
+4. Update the FAQ or changelog when the feature changes user-facing behavior.
+5. Run <code>npm run lint</code>, <code>npm run validate:catalog</code>, and the relevant unit or browser tests.
+6. Run <code>npm run docs:catalog</code> after changing the tool registry so the README index stays current.
+7. Open a pull request with a summary and the checks you ran.
 
-1. **Fork** the repository.
-2. **Create a branch** for your feature or fix (`git checkout -b feature/my-cool-tool`).
-3. **Commit your changes** with clear, descriptive commit messages.
-4. **Test locally** — run `npm run lint`, `npm run validate:catalog`, `npm run test:unit`, and `npm run test:e2e`; confirm `npm run build` succeeds.
-5. **Open a Pull Request** describing your changes.
+The CI workflow runs the project quality checks for pull requests.
 
-### Adding a New Tool
+## License
 
-When adding a new utility:
-
-1. Create its page route under `app/(main)/tools/<tool-slug>/page.js` (include SEO metadata: title, description, canonical, OpenGraph).
-2. Implement its interactive UI under `app/(main)/tools-compo/tools/` (use a sub-folder for tool-specific engines/data).
-3. Register the tool metadata (title, link, description, icon, categories, keywords) in `lib/toolsData.json` — this is the **single source of truth** for the grid, filters, search, and FAQ counters.
-4. Add the route to navigation where relevant. The sitemap and `/llms.txt` are generated from the registry automatically.
-5. Run `npm run validate:catalog` and `npm run docs:catalog` to check metadata and update the README table.
-6. Update the FAQ (`app/(main)/data/faqs.json`) and navigation if needed.
-
----
-
-## 📄 License
-
-This project is open-source software licensed under the **[MIT License](./LICENSE)**.
+ToolsTrek is released under the [MIT License](./LICENSE).

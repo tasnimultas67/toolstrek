@@ -21,9 +21,9 @@ async function countRouteHandlers(directory) {
 const apiRouteCount = await countRouteHandlers(path.join(projectRoot, "app", "(main)", "api"));
 
 const start = readme.indexOf("## 🛠️ Tool Library");
-const end = readme.indexOf("## 🔐 Client-Side vs. Server-Side", start);
+const end = readme.indexOf("## Privacy and network behavior", start);
 
-if (start < 0 || end < 0) {
+if (start < 0 || end <= start) {
   throw new Error("README tool catalog boundaries could not be found.");
 }
 
@@ -63,12 +63,13 @@ const catalog = [
 const updated = readme
   .slice(0, start)
   .concat(catalog, "\n\n", readme.slice(end))
-  .replace(/Featuring <strong>\d+ powerful tools<\/strong>/, `Featuring <strong>${tools.length} powerful tools</strong>`)
+  .replace(/<strong>\d+ online tools<\/strong>/, "<strong>" + tools.length + " online tools</strong>")
+  .replace(/\*\*\d+ browser-based utilities\*\*/, "**" + tools.length + " browser-based utilities**")
   .replace(/\b\d+ tool route pages/g, `${tools.length} tool route pages`)
   .replace(/Server-side Route Handlers \(\d+\)/g, `Server-side Route Handlers (${apiRouteCount})`)
   .replace(/Central registry for all \d+ tools/g, `Central registry for all ${tools.length} tools`)
   .replace(/Tools-\d+_Available/g, `Tools-${tools.length}_Available`)
-  .replace(/alt="\d+ Tools"/g, `alt="${tools.length} Tools"`);
+  .replace(/alt="\d+ tools"/g, 'alt="' + tools.length + ' tools"');
 
 await writeFile(readmePath, updated, "utf8");
 console.log(`Updated README catalog with ${tools.length} tools across ${byCategory.size} primary categories.`);

@@ -4432,5 +4432,45 @@
       "Calculator",
       "Education"
     ]
+  },
+  {
+    "title": "CSS Unit Converter",
+    "link": "/tools/css-unit-converter",
+    "description": "Convert px, rem, em, percentages, viewport, print and typography units with custom font and viewport references. Review a px conversion table or convert a full stylesheet while preserving comments and strings.",
+    "icon": "Ruler",
+    "keywords": ["css unit converter", "px to rem", "px to em", "px to vw", "px to vh", "px to pt", "css pixels to rem table", "convert css px to rem", "stylesheet unit converter", "css typography units"],
+    "categories": ["Developer", "Design"]
+  },
+  {
+    "title": "Subnet Calculator",
+    "link": "/tools/subnet-calculator",
+    "description": "Calculate IPv4 and IPv6 network, mask, broadcast or final address, host range and address bits. Split a CIDR block into equal subnets and plan IPv4 VLSM blocks from host requirements.",
+    "icon": "Network",
+    "keywords": ["subnet calculator", "ipv4 subnet calculator", "ipv6 subnet calculator", "cidr calculator", "subnet mask calculator", "network address calculator", "broadcast address calculator", "vlsm calculator", "subnet splitter", "ip address range"],
+    "categories": ["Developer", "Internet"]
+  },
+  {
+    "title": "Internet Speed Test",
+    "link": "/tools/internet-speed-test",
+    "description": "Measure download and upload speed, ping, jitter and transfer data from your browser. Compare the result with HD video call and 4K streaming guidelines, and keep a short session history.",
+    "icon": "Gauge",
+    "keywords": ["internet speed test", "wifi speed test", "download speed test", "upload speed test", "ping test", "jitter test", "internet connection test", "4k streaming speed", "video call internet speed", "bandwidth test"],
+    "categories": ["Internet", "Developer"]
+  },
+  {
+    "title": "GraphQL Formatter",
+    "link": "/tools/graphql-formatter",
+    "description": "Format and minify GraphQL queries, mutations, fragments and schema definitions. Check syntax with line and column details, preserve comments, customize indentation, and export a .graphql file locally.",
+    "icon": "Braces",
+    "keywords": ["graphql formatter", "graphql pretty printer", "graphql minifier", "graphql syntax checker", "graphql query formatter", "graphql schema formatter", "graphql validator", "format graphql query", "graphql comment preservation", "developer tools"],
+    "categories": ["Developer"]
+  },
+  {
+    "title": "White Noise Generator",
+    "link": "/tools/white-noise-generator",
+    "description": "Play white, pink, brown, blue or violet noise synthesized in your browser. Adjust volume and tone, use sleep and focus presets, and set a fade-out timer without downloading files or signing up.",
+    "icon": "AudioLines",
+    "keywords": ["white noise generator", "pink noise generator", "brown noise generator", "blue noise", "violet noise", "sleep sounds", "focus noise", "browser noise generator", "sleep timer sound", "white noise with timer"],
+    "categories": ["Media", "Productivity"]
   }
 ]

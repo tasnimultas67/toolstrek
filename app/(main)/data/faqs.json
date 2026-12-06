@@ -18,7 +18,7 @@
     },
     {
       "question": "What categories of tools are available on ToolsTrek?",
-      "answer": "ToolsTrek features 15 curated categories: Developer (Regex tester, Code beautifier, JSON editor, JWT decoder, SVG visualizer, Viewports, Hash generator, Text Diff Checker, WHOIS/SSL/IP network tools, and metadata tools), Text & Linguistics (Bijoy ⇄ Unicode, NATO phonetic, Case converter, Cipher, Morse, Braille, Binary, Text Diff Checker), PDF Management (11 tools including Merge, Split, Reorder, Compress, Combine, N-Up, Attachments, and Email-to-PDF), Productivity (Countdown Timer & Days Until Calculator, Pomodoro Timer & Deep Work Studio, Dynamic Time Greeting Generator, Custom Calendar Generator & Print Studio, Online Notepad & Scratchpad Studio, Daily Planner Studio, Task Prioritizer, Todo Tool, and Typing Test), Design (Color Converter, CSS Box Shadow Generator, Gradient Generator, and the Pie, Bar, Line, Radar, Funnel & Polar Chart Generators), Calculator (Percentage calculator, CGPA, Age, Days, Unit converter, RNG, Roman numerals), Finance (EMI, Savings, Discount, VAT/GST, Zakat, Currency converter, Wedding & Travel splitters, Tip), Health & Wellness (Health Checkup Recommender, Bra size, Water intake, Smoking cost, BMI, Sleep calculator), Image & Media (Image compressor, Image resizer, GIF maker, AVIF, OCR, Favicon, SVG converter, WebCodecs transcoder), Time & Date, Education, Security, QR Codes, Fun & Astrology, and Travel (Visited Countries Map, Packing List Generator, Travel Budget Splitter and Flight Duration Calculator)."
+      "answer": "Browse ToolsTrek by category, including Developer, Design, Internet, Media, PDF, Security, Productivity, Time & Date, Calculator, Text, Math, Fun, Education, QR Code, Finance, Health, Utilities, Games, and Travel. Some tools appear in more than one category; the directory reflects the current catalog."
     },
     {
       "question": "Can I use ToolsTrek on mobile devices and tablets?",
@@ -52,11 +52,11 @@
   "privacyAndSecurity": [
     {
       "question": "Do my files, images, or documents get uploaded to a server?",
-      "answer": "Most file, image, PDF, media, text, and calculator tools process your content locally in the browser. Some features download libraries or language assets, and live lookup tools send the specific domain, IP address, email address, or URL needed for the lookup to a ToolsTrek endpoint and sometimes an external provider. Check a tool's notes and our Privacy Policy before using it with sensitive data."
+      "answer": "Many file, image, PDF, media, text, and calculator tools process your content locally in the browser. Some features download libraries or language assets. Live lookup tools send the specific domain, IP address, email address, or URL needed for the result to a ToolsTrek endpoint and sometimes an external provider. The Internet Speed Test sends measurement requests directly to Cloudflare from your browser. Check a tool's notes and our Privacy Policy before using a network-backed feature with sensitive data."
     },
     {
       "question": "Which specific tools require server-side requests?",
-      "answer": "Live lookup routes are used by Domain Age Checker (WHOIS), IP Geolocation Checker, SSL Certificate Checker, Disposable Email Detector, DNS & Email Authentication Checker, Website Technology Detector, URL Preview, and Screenshot. The API Request Builder sends requests directly from your browser to the destination API and does not use a ToolsTrek proxy."
+      "answer": "ToolsTrek API routes are used by Domain Age Checker, IP Checker, SSL Checker, Disposable Email Detector, DNS & Email Authentication Checker, Website Tech Detector, Is It Down?, Social Preview, Full Page Screenshot, and screenshot capture in the Responsive Viewport Tester. These features send the requested domain, IP address, email address, or URL to the route needed for the result. The Internet Speed Test sends its measurement requests directly to Cloudflare at speed.cloudflare.com. The API Request Builder also sends requests directly from your browser to the destination API."
     },
     {
       "question": "Are sensitive inputs like passwords, WiFi credentials, or private tokens stored?",
@@ -69,6 +69,10 @@
     {
       "question": "How can I report a bug or suggest a new tool?",
       "answer": "Email contact.toolstrek@gmail.com or submit an issue or pull request on the ToolsTrek GitHub repository."
+    },
+    {
+      "question": "What information does the Internet Speed Test send to Cloudflare?",
+      "answer": "Starting a test sends download requests and sample upload data directly from your browser to speed.cloudflare.com. Cloudflare can see your public IP address. Results remain in the page and are not uploaded to ToolsTrek. See the Privacy Policy for more about network requests and external services."
     }
   ],
   "healthAndWellness": [
@@ -104,7 +108,7 @@
   "developerTools": [
     {
       "question": "What developer and code utilities are available on ToolsTrek?",
-      "answer": "ToolsTrek provides a comprehensive developer and design suite including Random Number Generator (RNG Studio), Regex Tester & Debugger, Code Formatter & Beautifier (JS/TS/HTML/CSS/JSON/XML/SQL), JSON Editor & Schema Validator, JWT Decoder & Verifier, SVG Editor & Visualizer, Markdown Live Previewer, CSV Viewer & Editor, Base64 Nexus, Hash Generator & Verifier, CSS Box Shadow Generator, Gradient Generator, Color Converter, Pie Chart Generator, Bar Chart Generator, Line Chart Generator, Radar Chart Generator, Polar Chart Generator, Responsive Viewport Tester, Full Page Screenshot Tool, Monitor Hz Test, Social Media URL Preview, and Paragraph Formatter."
+      "answer": "The developer collection covers formatting and validation for JavaScript, TypeScript, HTML, CSS, JSON, XML, SQL, and GraphQL; utilities for regex, JSON, CSV, Base64, Markdown, JWT, hashing, and UUID/ULID; and CSS tools for layout and unit conversion. Network diagnostics cover DNS, SSL/TLS, IP addresses, subnets, and website technologies. Browse the developer category for the current tool list."
     },
     {
       "question": "How secure and customizable is the Random Number Generator (RNG Studio)?",
@@ -137,6 +141,14 @@
     {
       "question": "How does the Monitor Hz & Refresh Rate Test work?",
       "answer": "It measures your monitor's actual display refresh rate (60Hz, 120Hz, 144Hz, 240Hz, 360Hz) using high-precision browser requestAnimationFrame hooks, visualizing frame stability, stutter frequency, and peak versus average refresh rate in real-time."
+    },
+    {
+      "question": "What can the CSS Unit Converter convert?",
+      "answer": "Convert CSS lengths across px, rem, em, percentages, viewport units, print units, and typography units. Set custom font-size and viewport references, inspect a pixel conversion table, or convert stylesheet values while preserving comments and strings."
+    },
+    {
+      "question": "What does the GraphQL Formatter support?",
+      "answer": "Format or minify GraphQL queries, mutations, fragments, and schema definitions. It checks syntax, reports line and column details, preserves comments, lets you choose indentation, and exports a .graphql file from your browser."
     }
   ],
   "networkAndDomain": [
@@ -159,12 +171,20 @@
     {
       "question": "How does the Domain Age Checker determine domain registration dates?",
       "answer": "It performs an authoritative WHOIS registry lookup to return the exact registration date, domain age in years, months, and days, current expiration date, registrar information, and domain status codes."
+    },
+    {
+      "question": "What can the Subnet Calculator calculate?",
+      "answer": "Enter an IPv4 or IPv6 address in CIDR notation to view network details such as the mask, address range, host range, and address bits. You can also divide a CIDR block into equal subnets or plan IPv4 VLSM blocks from host requirements."
+    },
+    {
+      "question": "What does the Internet Speed Test measure?",
+      "answer": "The browser-based test measures download speed, upload speed, ping, jitter, and transferred test data, then keeps a short history in the page so you can compare runs. It sends test requests directly to Cloudflare Speed Test; see the Privacy & Security FAQs for what that means for your connection data."
     }
   ],
   "pdfTools": [
     {
       "question": "What PDF tools are available on ToolsTrek?",
-      "answer": "ToolsTrek includes 11 dedicated PDF utilities: PDF Merger, PDF Splitter, PDF Page Reorder, Compress PDF, Crop PDF Pages, Combine Mixed Files to PDF, N-Up PDF (multi-page per sheet printing), Add Attachments to PDF, PDF to High-Res Image, Image to PDF, and Email to PDF."
+      "answer": "The PDF collection covers merging, splitting, reordering, rotating, cropping, and compressing PDFs; converting between PDFs and images; OCR; signing; attachments; annotation and restriction removal; N-Up printing; combining mixed files; and creating PDFs from Markdown or email. Check each tool page for supported formats and options."
     },
     {
       "question": "Are PDF files secure and private when processed on ToolsTrek?",
@@ -399,6 +419,10 @@
     {
       "question": "What is the difference between the NU CGPA and University CGPA Calculators?",
       "answer": "The NU CGPA Calculator is built specifically for National University Bangladesh grading structures. The University CGPA Calculator is built for private and public universities, featuring presets for BUET, NSU, BRAC, UIU, AIUB, AUST, as well as custom grading scale builders and downloadable result cards."
+    },
+    {
+      "question": "What sounds can the White Noise Generator play?",
+      "answer": "It generates white, pink, brown, blue, and violet noise in your browser. Adjust volume and tone, choose a sleep or focus preset, and set a fade-out timer. It does not download audio files or request microphone access."
     }
   ],
   "qrAndSecurity": [
@@ -945,7 +969,7 @@
       "answer": "UUID v1, UUID v7 and ULID all reveal an approximate creation timestamp. That is often useful for debugging and database ordering, but it can leak when a record was created. UUID v4 and random NanoIDs do not contain a timestamp. This generator never embeds a hardware MAC address: UUID v1 uses a random node identifier with the multicast bit set."
     },
     {
-      "question": "Is anything uploaded or stored?",
+      "question": "Does the UUID / ULID Generator upload or save identifiers?",
       "answer": "No. Generation, formatting, validation and downloads happen entirely in your browser. There is no API call, account or analytics event for the identifiers. Refreshing the page discards the current batch."
     }
   ],
@@ -1285,7 +1309,7 @@
       "answer": "Yes. Add your own rows with the size in each system and the matching centimetres, then reorder or delete them. The custom chart can be exported as CSV or printed as a PDF so a shop or tailor can keep a copy."
     },
     {
-      "question": "Is anything uploaded or stored?",
+      "question": "Where are my shoe and clothing measurements saved?",
       "answer": "No. Conversions and custom charts are calculated in your browser. Your measurements and chart are saved only in local storage on this device, and clearing the tool removes them."
     }
   ],
@@ -1351,7 +1375,7 @@
       "answer": "Add 3 mm (0.125 in) of bleed on every edge when any colour or image runs to the edge. That makes the document 94.9 × 56.8 mm for a US card and 91 × 61 mm for a European card. Keep text at least 3–4 mm inside the trim line."
     },
     {
-      "question": "Can I export a print-ready PDF?",
+      "question": "Can I export a print-ready PDF of my business card?",
       "answer": "Yes. The export renders your design at 300 DPI and places it on a page sized to your card or card back. When crop marks are enabled, the PDF adds a margin and corner marks so a print shop can trim the job accurately."
     },
     {
@@ -1367,11 +1391,11 @@
       "answer": "350–400 gsm card stock feels substantial without becoming brittle. A matte or soft-touch laminate is easy to write on, while a gloss finish makes colours pop. Spot UV, foil and letterpress add cost, so ask for a proof before a large run."
     },
     {
-      "question": "Is my logo uploaded to a server?",
+      "question": "Does the Business Card Maker upload my logo?",
       "answer": "No. The logo and contact details never leave your browser. Everything is rendered on your device and saved to local storage so you can pick up where you left off."
     },
     {
-      "question": "Can I reuse the design later?",
+      "question": "Can I reuse or share my business card design?",
       "answer": "Yes. Export the project as JSON from the maker. It stores your brand details, colours, template choices and print settings so you can import it on another device or hand it to a colleague. The logo is included in the file when you add one."
     }
   ],
@@ -1385,7 +1409,7 @@
       "answer": "Keep at least 15–20 mm of clear margin for body copy and leave room for a signature. Add 3 mm of bleed on every edge when a colour band or image runs to the edge. The preview marks the trim and safe area so nothing important is clipped."
     },
     {
-      "question": "Can I export a print-ready PDF?",
+      "question": "Can I export a print-ready PDF of my letterhead?",
       "answer": "Yes. The letterhead is rendered at 300 DPI on a page sized to A4, US Letter, A5 or your chosen paper. With crop marks enabled, the PDF adds a margin and corner marks so a print shop can trim accurately."
     },
     {
@@ -1397,11 +1421,11 @@
       "answer": "Yes. Use the same brand colour, ink colour, typeface and logo. The Business Card Maker uses the same design tokens, so you can build a matching card and letterhead without a separate design file. Layouts can differ to suit the format."
     },
     {
-      "question": "Is my logo uploaded to a server?",
+      "question": "Does the Letterhead Maker upload my logo or letter text?",
       "answer": "No. The logo, company details and letter copy never leave your browser. Everything is rendered on your device and saved to local storage so you can pick up where you left off."
     },
     {
-      "question": "Can I reuse the design later?",
+      "question": "Can I reuse or share my letterhead design?",
       "answer": "Yes. Export the project as JSON and import it on another device or hand it to a colleague. It stores the brand details, colours, template choice, paper size and letter content. The logo is included in the file when you add one."
     },
     {
