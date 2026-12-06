@@ -11,6 +11,7 @@ const about = [
   { name: "Brand & Media Kit", url: "/brand-kit" },
   { name: "Frequently Asked Questions", url: "/faq" },
   { name: "Privacy Policy", url: "/privacy-policy" },
+  { name: "Changelog", url: "/changelog" },
 ];
 const whyus = [
   { name: "Open Source" },

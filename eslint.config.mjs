@@ -10,8 +10,13 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      ".vercel/**",
+      "coverage/**",
+      "test-results/**",
+      "playwright-report/**",
       "node_modules/**",
       "public/**", // static assets + vendored workers (pdf.worker.js, gif.js, ...)
+      "next-env.d.ts",
     ],
   },
 ];

@@ -8,6 +8,7 @@ const INDEXABLE_PAGES = [
   "/brand-kit",
   "/faq",
   "/privacy-policy",
+  "/changelog",
 ];
 
 export default function sitemap() {

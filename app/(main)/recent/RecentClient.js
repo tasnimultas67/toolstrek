@@ -53,7 +53,7 @@ export default function RecentClient() {
         <div className="absolute left-1/2 top-0 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-brandColor/10 dark:bg-brandColor/15 blur-[120px]" />
       </div>
 
-      <div className="w-11/12 mx-auto max-w-7xl">
+      <div className="w-[95%] mx-auto">
         {/* Navigation Breadcrumb */}
         <div className="mb-8">
           <Link

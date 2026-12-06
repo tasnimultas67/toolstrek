@@ -14,9 +14,10 @@ export const metadata = {
     "pdf tools guide",
     "developer tools faq",
     "privacy questions",
+    "website changelog",
   ],
   description:
-    `Find answers about ToolsTrek, browser privacy, and our ${TOOL_COUNT} free online tools.`,
+    `Find answers about our browser-based website, privacy, and ${TOOL_COUNT} free online tools.`,
 };
 
 const page = () => {

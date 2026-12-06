@@ -9,6 +9,14 @@
       "answer": "Yes. ToolsTrek's online tools are free, with no registration, subscription, or hidden paywall required. Most tools run in your browser; live lookup tools connect to the services needed for their results."
     },
     {
+      "question": "Is ToolsTrek available as a desktop application?",
+      "answer": "ToolsTrek is currently a website, not a downloadable desktop application. Open the site in your browser; no software installation is required. Many tools process data in your browser, while live lookups need an internet connection."
+    },
+    {
+      "question": "Where can I see new ToolsTrek website updates?",
+      "answer": "Visit the Changelog page to follow new website tools, improvements, and fixes. It tracks updates to the online ToolsTrek experience."
+    },
+    {
       "question": "What categories of tools are available on ToolsTrek?",
       "answer": "ToolsTrek features 15 curated categories: Developer (Regex tester, Code beautifier, JSON editor, JWT decoder, SVG visualizer, Viewports, Hash generator, Text Diff Checker, WHOIS/SSL/IP network tools, and metadata tools), Text & Linguistics (Bijoy ⇄ Unicode, NATO phonetic, Case converter, Cipher, Morse, Braille, Binary, Text Diff Checker), PDF Management (11 tools including Merge, Split, Reorder, Compress, Combine, N-Up, Attachments, and Email-to-PDF), Productivity (Countdown Timer & Days Until Calculator, Pomodoro Timer & Deep Work Studio, Dynamic Time Greeting Generator, Custom Calendar Generator & Print Studio, Online Notepad & Scratchpad Studio, Daily Planner Studio, Task Prioritizer, Todo Tool, and Typing Test), Design (Color Converter, CSS Box Shadow Generator, Gradient Generator, and the Pie, Bar, Line, Radar, Funnel & Polar Chart Generators), Calculator (Percentage calculator, CGPA, Age, Days, Unit converter, RNG, Roman numerals), Finance (EMI, Savings, Discount, VAT/GST, Zakat, Currency converter, Wedding & Travel splitters, Tip), Health & Wellness (Health Checkup Recommender, Bra size, Water intake, Smoking cost, BMI, Sleep calculator), Image & Media (Image compressor, Image resizer, GIF maker, AVIF, OCR, Favicon, SVG converter, WebCodecs transcoder), Time & Date, Education, Security, QR Codes, Fun & Astrology, and Travel (Visited Countries Map, Packing List Generator, Travel Budget Splitter and Flight Duration Calculator)."
     },
@@ -22,7 +30,7 @@
     },
     {
       "question": "Can I use ToolsTrek offline?",
-      "answer": "Many of our client-side tools (including Countdown Timer & Days Until Calculator, Pomodoro Timer, Dynamic Time Greeting Generator, Custom Calendar Generator, Online Notepad, text converters, calculators, PDF tools, image resizers, Daily Planner, RNG Studio, and ciphers) function completely in your browser without requiring an active internet connection once the page has loaded."
+      "answer": "ToolsTrek is a website, so you need internet to open it and load any required assets. After a page has loaded, many client-side tools (including calculators, text converters, PDF tools, image resizers, planners, and ciphers) can continue working in your browser. Live lookups and tools that need online services still require a connection."
     },
     {
       "question": "What is the Barcode Generator?",

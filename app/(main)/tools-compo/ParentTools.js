@@ -271,7 +271,7 @@ const ParentTools = () => {
 
   return (
     <div
-      className="relative isolate overflow-hidden pt-26 pb-10 px-2 text-gray-900 dark:text-white transition-colors duration-300"
+      className="relative isolate overflow-hidden pt-26 pb-10 text-gray-900 dark:text-white transition-colors duration-300"
       id="tools"
     >
       {/* ───────── Premium grid background ───────── */}
@@ -296,7 +296,7 @@ const ParentTools = () => {
         <div className="absolute left-1/2 top-0 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-brandColor/10 dark:bg-brandColor/15 blur-[120px]" />
       </div>
 
-      <div className="w-11/12 mx-auto relative">
+      <div className="w-[95%] mx-auto relative">
         <div className="mb-8 md:mb-10">
           <SectionInfo
             subtitle={`${

@@ -61,6 +61,10 @@
 
 References: [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots), [Google-Extended documentation](https://developers.google.com/crawling/docs/google-extended), [llms.txt proposal](https://llmstxt.org/).
 
+## 📰 Website Changelog
+
+Follow new tools, improvements, and fixes on the [ToolsTrek website changelog](https://toolstrek.vercel.app/changelog).
+
 ---
 
 ## 🛠️ Tool Library (218 Tools)

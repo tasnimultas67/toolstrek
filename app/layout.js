@@ -13,6 +13,9 @@ const playfairDisplay = Playfair_Display({
 });
 
 const googleSansFlex = Google_Sans_Flex({
+  // This family has no size-adjust metrics in the installed Next.js font data.
+  // Keep the explicit system fallback without generated metric overrides.
+  adjustFontFallback: false,
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   style: ["normal"],
   fallback: ["system-ui", "sans-serif"],

@@ -30,6 +30,7 @@ import SupportModal from "@/components/ui/SupportModal";
 import MegaMenu from "./MegaMenu";
 import LightLogo from "./LightLogo";
 import DarkLogo from "./DarkLogo";
+import { latestVersion } from "@/lib/changelogData";
 
 const staatliches = Staatliches({
   subsets: ["latin"],
@@ -159,13 +160,13 @@ export default function Header() {
           >
             {/* Logo */}
             <div
-              className="flex items-end gap-2 w-28 xl:w-32 2xl:w-40 h-auto"
+              className="flex items-center gap-2 h-auto"
               suppressHydrationWarning
             >
               <Link
                 href="/"
                 aria-label="Axioree Home Page"
-                className="group flex items-center justify-start gap-1 transition duration-300 ease-in-out"
+                className="group flex shrink-0 items-center justify-start gap-1 transition duration-300 ease-in-out"
               >
                 <div className="w-28 xl:w-32 2xl:w-40 h-auto">
                   <div className="block dark:hidden">
@@ -177,6 +178,12 @@ export default function Header() {
                   </div>
                 </div>
               </Link>
+              {latestVersion && (
+                <span className="inline-flex shrink-0 items-center rounded-md border border-brandColor/20 bg-brandColor/5 px-1.5 py-0.5 font-mono text-[9px] font-semibold leading-none tracking-tight text-brandColor dark:border-emerald-300/20 dark:bg-emerald-300/5 dark:text-emerald-300 sm:text-[10px]">
+                  <span className="sr-only">Current release </span>
+                  {latestVersion}
+                </span>
+              )}
             </div>
             {/* Mobile Hamburger */}
             <div className="flex lg:hidden" suppressHydrationWarning>
