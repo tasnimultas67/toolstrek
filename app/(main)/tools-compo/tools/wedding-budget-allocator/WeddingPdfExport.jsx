@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { jsPDF } from "jspdf";
+
 
 export default function WeddingPdfExport({
   totalBudget,
@@ -10,7 +10,8 @@ export default function WeddingPdfExport({
   currencySymbol,
   categories,
 }) {
-  const exportPDF = () => {
+  const exportPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const PW = doc.internal.pageSize.getWidth();   // 210
     const PH = doc.internal.pageSize.getHeight();  // 297

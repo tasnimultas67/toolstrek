@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import ToolPageShell from "../ToolPageShell";
-import { jsPDF } from "jspdf";
+
 import {
   Stethoscope,
   Heart,
@@ -2042,7 +2042,8 @@ export default function HealthCheckupRecommender() {
   };
 
   // ─── PROFESSIONAL PDF GENERATOR ──────────────────────────────────────────
-  const generatePDFReport = () => {
+  const generatePDFReport = async () => {
+    const { jsPDF } = await import("jspdf");
     const theme =
       PDF_COLOR_THEMES[pdfSettings.themeColor] || PDF_COLOR_THEMES.purple;
     const doc = new jsPDF({

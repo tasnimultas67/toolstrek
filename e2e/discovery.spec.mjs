@@ -18,11 +18,14 @@ test("sitemap, robots.txt, and llms.txt stay aligned with the tool registry", as
   expect(sitemapResponse.ok()).toBeTruthy();
   expect(robotsResponse.ok()).toBeTruthy();
   expect(llmsResponse.ok()).toBeTruthy();
+  expect(robotsResponse.headers()["content-type"]).toContain("text/plain");
+  expect(llmsResponse.headers()["content-type"]).toContain("text/plain");
 
   const sitemap = await sitemapResponse.text();
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   const locationSet = new Set(locations);
   expect(locationSet.size).toBe(locations.length);
+  expect(sitemap).toContain("<lastmod>2026-12-13</lastmod>");
   for (const tool of tools) {
     expect(locationSet.has(`${siteUrl}${tool.link}`), tool.link).toBeTruthy();
   }
@@ -41,6 +44,26 @@ test("sitemap, robots.txt, and llms.txt stay aligned with the tool registry", as
   for (const tool of tools) {
     expect(llms).toContain(`${siteUrl}${tool.link}`);
   }
+
+  const socialCardPage = await request.get("/tools/bmi-calculator");
+  expect(socialCardPage.ok()).toBeTruthy();
+  const socialCardHtml = await socialCardPage.text();
+  expect(socialCardHtml).toContain(`${siteUrl}/brand/toolstrek-social-card.png`);
+  expect(socialCardHtml).not.toContain(`${siteUrl}/og/bmi-calculator.jpg`);
+
+  const faqPage = await request.get("/tools/pie-chart-generator");
+  expect(faqPage.ok()).toBeTruthy();
+  const faqHtml = await faqPage.text();
+  const jsonLdScripts = [...faqHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  const toolSchemas = jsonLdScripts
+    .map((match) => JSON.parse(match[1]))
+    .find((schema) => Array.isArray(schema["@graph"]));
+  expect(toolSchemas).toBeTruthy();
+  const graph = toolSchemas["@graph"];
+  const schemaTypes = graph.flatMap((node) => Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]);
+  expect(schemaTypes).toContain("SoftwareApplication");
+  expect(schemaTypes).toContain("FAQPage");
+  expect(schemaTypes).toContain("BreadcrumbList");
 
   const invalidDomain = await request.post("/api/dns-lookup", {
     data: { domain: "127.0.0.1" },

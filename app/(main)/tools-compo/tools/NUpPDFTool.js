@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument, rgb } from "pdf-lib";
+
 import ToolPageShell from "../ToolPageShell";
 
 const NUP_OPTIONS = [
@@ -194,6 +194,7 @@ async function renderPreviewThumbs(sourceBytes, maxPages) {
 }
 
 async function createNupPdf(sourceBytes, config, onProgress) {
+  const { PDFDocument, rgb } = await import("pdf-lib");
   const sourcePdf = await PDFDocument.load(sourceBytes, {
     ignoreEncryption: false,
     updateMetadata: true,
@@ -370,6 +371,7 @@ export default function NUpPDFTool() {
   }
 
   async function handleFile(file) {
+    const { PDFDocument } = await import("pdf-lib");
     setError("");
     setResultNote("");
     setDownloadUrl("");

@@ -1,19 +1,15 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import GraphQLFormatter from "@/app/(main)/tools-compo/tools/GraphQLFormatter";
-import React from "react";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/graphql-formatter", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/graphql-formatter" },
-  title: "GraphQL Formatter & Syntax Checker",
-  description:
-    "Format, minify and check GraphQL queries, mutations, fragments and schema definitions. Find syntax errors by line and column while preserving comments.",
-});
+export const metadata = withToolMetadata("/tools/graphql-formatter");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/graphql-formatter"> <ToolStructuredData toolPath="/tools/graphql-formatter" /><div>
       <GraphQLFormatter />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

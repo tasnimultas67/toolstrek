@@ -1,19 +1,15 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import SubnetCalculator from "@/app/(main)/tools-compo/tools/SubnetCalculator";
-import React from "react";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/subnet-calculator", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/subnet-calculator" },
-  title: "Subnet Calculator — IPv4, IPv6, VLSM & CIDR",
-  description:
-    "Calculate IPv4 and IPv6 subnets, masks, network and host ranges. Visualize address bits, split CIDR blocks, and plan IPv4 VLSM allocations.",
-});
+export const metadata = withToolMetadata("/tools/subnet-calculator");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/subnet-calculator"> <ToolStructuredData toolPath="/tools/subnet-calculator" /><div>
       <SubnetCalculator />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

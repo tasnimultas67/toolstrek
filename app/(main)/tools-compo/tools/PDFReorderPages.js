@@ -2,12 +2,12 @@
 
 import React, { useState, useSyncExternalStore } from "react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
-import * as PDFLib from "pdf-lib";
-import * as pdfjsLib from "pdfjs-dist";
+
+
 import ToolPageShell from "../ToolPageShell";
 
 // Set up the worker for PDF.js
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+
 
 // Client-only flag: false during SSR/hydration, true once running in the browser.
 const emptySubscribe = () => () => {};
@@ -69,6 +69,8 @@ const PDFReorderPages = () => {
 
   // Handle file upload
   const handleFileUpload = async (event) => {
+    const pdfjsLib = await import("pdfjs-dist");
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
     const file = event.target.files[0];
     if (!file || file.type !== "application/pdf") {
       setError("Please upload a valid PDF file.");
@@ -215,6 +217,7 @@ const PDFReorderPages = () => {
 
   // Handle save/reorder PDF
   const handleReorderAndSave = async () => {
+    const PDFLib = await import("pdf-lib");
     if (!originalPdfBuffer || pages.length === 0) {
       setError("No PDF file loaded or no pages to save.");
       return;

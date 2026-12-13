@@ -1,38 +1,15 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import TextRepeater from "@/app/(main)/tools-compo/tools/TextRepeater";
-import React from "react";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/text-repeater", {
-  title: "Text Repeater - Repeat Text Online",
-  description:
-    "Free online text repeater tool to repeat any text multiple times. Customize with separators, prefixes, suffixes. Copy or download repeated text instantly.",
-  keywords:
-    "text repeater, repeat text, text generator, text tool, online text tool, repeat words, copy text multiple times",
-  authors: [{ name: "ToolsTrek" }],
-  openGraph: {
-    title: "Text Repeater - Repeat Text Online | ToolsTrek",
-    description:
-      "Free online text repeater tool to repeat any text multiple times. Customize with separators, prefixes, suffixes.",
-    url: "https://toolstrek.vercel.app/tools/text-repeater",
-    siteName: "ToolsTrek",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Text Repeater - Repeat Text Online | ToolsTrek",
-    description:
-      "Free online text repeater tool to repeat any text multiple times.",
-  },
-  alternates: {
-    canonical: "https://toolstrek.vercel.app/tools/text-repeater",
-  },
-});
+export const metadata = withToolMetadata("/tools/text-repeater");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/text-repeater"> <ToolStructuredData toolPath="/tools/text-repeater" /><div>
       <TextRepeater />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

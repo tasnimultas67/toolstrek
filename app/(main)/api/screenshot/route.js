@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { resolvePublicAddress, safeFetch } from "../../../../lib/safeFetch.js";
 
 // The Microlink capture can legitimately take a while, but we must return our
 // own JSON 504 before the platform's hard kill (which would produce an HTML
@@ -21,6 +23,9 @@ const PROXY_ONLY_PARAMS = new Set(["image_url"]);
  *   Returns the full Microlink JSON response so the client can read screenshot.url.
  */
 export async function GET(request) {
+  const rateLimitResponse = checkApiRateLimit(request, { limit: 12 });
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const { searchParams } = new URL(request.url);
 
@@ -34,17 +39,15 @@ export async function GET(request) {
       } catch {
         return NextResponse.json({ error: "Invalid image_url" }, { status: 400 });
       }
-      if (!parsedImageUrl.hostname.endsWith("microlink.io") && !parsedImageUrl.hostname.endsWith("cdn.microlink.io")) {
+      const imageHost = parsedImageUrl.hostname.toLowerCase();
+      if (parsedImageUrl.protocol !== "https:" || !(imageHost === "microlink.io" || imageHost.endsWith(".microlink.io"))) {
         return NextResponse.json({ error: "Forbidden image host" }, { status: 403 });
       }
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 30_000);
       try {
-        const imgRes = await fetch(imageUrl, { signal: controller.signal });
-        clearTimeout(timer);
+        const imgRes = await safeFetch(imageUrl, { timeoutMs: 30_000, maxBytes: 8 * 1024 * 1024 });
         if (!imgRes.ok) {
-          return new Response(`CDN error: ${imgRes.statusText}`, { status: imgRes.status });
+          return NextResponse.json({ error: `Image provider returned HTTP ${imgRes.status}.` }, { status: imgRes.status });
         }
         const blob = await imgRes.arrayBuffer();
         return new Response(blob, {
@@ -55,11 +58,11 @@ export async function GET(request) {
           },
         });
       } catch (err) {
-        clearTimeout(timer);
-        if (err.name === "AbortError") {
+        console.error("[screenshot/route] Image proxy failed:", err);
+        if (err.code === "REQUEST_TIMEOUT" || err.name === "AbortError") {
           return NextResponse.json({ error: "Image download timed out" }, { status: 504 });
         }
-        throw err;
+        return NextResponse.json({ error: "Could not retrieve this image." }, { status: 502 });
       }
     }
 
@@ -67,6 +70,21 @@ export async function GET(request) {
     const targetUrl = searchParams.get("url");
     if (!targetUrl) {
       return NextResponse.json({ error: "Missing required 'url' parameter." }, { status: 400 });
+    }
+
+    // The capture provider performs the actual target request. Reject invalid
+    // and non-public targets before forwarding them. Microlink still controls
+    // its own DNS resolution and redirects, which this proxy cannot pin.
+    let parsedTargetUrl;
+    try {
+      parsedTargetUrl = new URL(targetUrl);
+      if ((parsedTargetUrl.protocol !== "http:" && parsedTargetUrl.protocol !== "https:") || parsedTargetUrl.username || parsedTargetUrl.password) {
+        throw new Error("INVALID_TARGET_URL");
+      }
+      await resolvePublicAddress(parsedTargetUrl.hostname, 5000);
+    } catch (error) {
+      console.warn("[screenshot/route] Rejected invalid or non-public capture target:", error.code || error.message);
+      return NextResponse.json({ error: "Enter a valid public HTTP or HTTPS URL to capture." }, { status: 400 });
     }
 
     // Build Microlink URL, stripping our private-only params
@@ -77,36 +95,32 @@ export async function GET(request) {
       }
     });
 
-    const controller = new AbortController();
-    // Microlink can take a while for a full-page capture, but stay comfortably
-    // below maxDuration so we can return a friendly JSON timeout instead.
-    const timer = setTimeout(() => controller.abort(), 55_000);
-
     let mlResponse;
     try {
-      mlResponse = await fetch(microlinkUrl.toString(), {
-        signal: controller.signal,
+      // Microlink can take a while for a full-page capture, but stay comfortably
+      // below maxDuration so we can return a friendly JSON timeout instead.
+      mlResponse = await safeFetch(microlinkUrl.toString(), {
+        timeoutMs: 55_000,
+        maxBytes: 2 * 1024 * 1024,
         headers: {
           "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         },
       });
     } catch (err) {
-      clearTimeout(timer);
-      if (err.name === "AbortError") {
+      console.error("[screenshot/route] Capture provider failed:", err);
+      if (err.code === "REQUEST_TIMEOUT" || err.name === "AbortError") {
         return NextResponse.json(
           { error: "Capture timed out. Try reducing the render delay or capturing a simpler page." },
           { status: 504 }
         );
       }
-      throw err;
+      return NextResponse.json({ error: "Screenshot capture failed. Please try again." }, { status: 502 });
     }
-    clearTimeout(timer);
 
     if (!mlResponse.ok) {
-      const text = await mlResponse.text().catch(() => mlResponse.statusText);
       return NextResponse.json(
-        { error: `Screenshot engine error (${mlResponse.status}): ${text}` },
+        { error: `Screenshot engine returned HTTP ${mlResponse.status}.` },
         { status: mlResponse.status }
       );
     }
@@ -119,7 +133,7 @@ export async function GET(request) {
   } catch (error) {
     console.error("[screenshot/route] Unhandled error:", error);
     return NextResponse.json(
-      { error: "Internal server error: " + (error?.message ?? "unknown") },
+      { error: "Internal server error." },
       { status: 500 }
     );
   }

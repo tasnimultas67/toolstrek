@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { jsPDF } from "jspdf";
+
 import { formatCurrency } from "./VatResultCard";
 
 export default function PdfExportButton({
@@ -16,7 +16,8 @@ export default function PdfExportButton({
   countryName,
   reverseCalc,
 }) {
-  const exportPDF = () => {
+  const exportPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const PW = doc.internal.pageSize.getWidth();
     const PH = doc.internal.pageSize.getHeight();

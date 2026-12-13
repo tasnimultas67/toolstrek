@@ -387,6 +387,9 @@ ToolsTrek is browser-first, but not every feature is offline or local-only.
 - The API Request Builder sends requests directly from the visitor’s browser to the selected API. Those requests do not pass through a ToolsTrek proxy.
 - Favorites, recent tools, and theme preferences use browser storage.
 - The website includes Vercel Analytics. See the [Privacy Policy](https://toolstrek.vercel.app/privacy-policy) for the site’s privacy information.
+- Custom analytics events contain the event name and public tool slug only. They do not contain tool inputs, user-entered text, file contents, filenames, submitted URLs, or error messages.
+
+Suggested privacy-page wording: “We record limited events when a tool is opened, a supported action completes, an export is clicked, or a generic client error occurs. These events include only the public tool slug; they never include tool inputs, user-entered text, file contents, filenames, submitted URLs, or error messages.”
 
 Avoid entering passwords, private keys, or other sensitive information into any network-backed tool or third-party API unless you understand how that destination handles the data.
 
@@ -451,6 +454,16 @@ npm start
 
 The development command uses Turbopack. The production build uses the Webpack configuration in <code>package.json</code> and <code>next.config.mjs</code>.
 
+### Analyze production bundles (optional)
+
+Set <code>ANALYZE=true</code> for a production build to generate static client and server reports under <code>.next/analyze/</code>. Reports do not open automatically.
+
+~~~bash
+ANALYZE=true npm run build
+~~~
+
+In PowerShell, use <code>$env:ANALYZE = "true"; npm run build</code>, then clear it with <code>Remove-Item Env:ANALYZE</code>.
+
 ## Deploying the website
 
 ToolsTrek is currently hosted at [toolstrek.vercel.app](https://toolstrek.vercel.app). To deploy your own copy:
@@ -512,6 +525,17 @@ toolstrek/
 ├── e2e/                         # Playwright browser tests
 └── .github/workflows/ci.yml     # Continuous integration checks
 ~~~
+
+## API rate limiting
+
+API routes apply a best-effort in-memory limit of 60 requests per minute per
+client IP and route (12 requests per minute for screenshot capture). This
+protects each running server process, but serverless instances do not share
+the counter and a cold start resets it. For a shared edge limit on Vercel,
+optionally add a rate-limit rule in the project dashboard under **Security →
+Firewall**, match `/api/:path*`, and key it by client IP. WAF quotas and pricing
+depend on the current Vercel plan; the application does not require WAF or any
+third-party account for its in-code limiter.
 
 ## Contributing
 

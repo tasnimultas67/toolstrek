@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { jsPDF } from "jspdf";
+
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -947,7 +947,8 @@ const EMICalculator = () => {
     [startMonth],
   );
 
-  const exportPDF = () => {
+  const exportPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!result) return;
 
     const currCode =

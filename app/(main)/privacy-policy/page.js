@@ -144,8 +144,11 @@ const sections = [
             We use Vercel Web Analytics to understand page views, referrers,
             and aggregate browser, device, and location trends. Vercel says
             Web Analytics uses no cookies and keeps visitor identification
-            hashes for no longer than 24 hours. We do not send tool inputs or
-            file contents as custom analytics events.
+            hashes for no longer than 24 hours. Our custom events indicate a
+            tool opening, a supported action completing, an export click, or
+            a generic client error, and include only the public tool slug.
+            They do not include tool inputs, user-entered text, file contents,
+            filenames, submitted URLs, or error messages.
           </p>
         </div>
       </div>

@@ -65,8 +65,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { toast } from "sonner";
-import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
+
+
 
 // ─── Custom events external store (localStorage) ─────────────────────────────
 const CUSTOM_EVENTS_KEY = "toolstrek_calendar_custom_events";
@@ -332,6 +332,7 @@ export default function CalendarGenerator() {
 
   // ─── High-Resolution Canvas Capture Helper ───
   const captureCanvas = async (scale = 2) => {
+    const { default: html2canvas } = await import("html2canvas");
     const el = document.getElementById("calendar-print-sheet");
     if (!el) throw new Error("Calendar sheet element not found");
 
@@ -362,6 +363,7 @@ export default function CalendarGenerator() {
 
   // ─── EXPORT: PDF (Native Vector + Canvas Fallback) ───
   const handleExportPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     setIsExporting(true);
     setExportType("pdf");
     try {

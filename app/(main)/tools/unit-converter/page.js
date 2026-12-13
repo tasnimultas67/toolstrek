@@ -1,37 +1,9 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
-import React from "react";
 import UnitConverter from "@/app/(main)/tools-compo/UnitConverter";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/unit-converter", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/unit-converter" },
-  title: "Unit Converter - Convert Length, Weight, Temperature & More",
-  description: "Free online unit converter. Convert length, weight, temperature, area, volume, speed, time and data storage units instantly.",
-  keywords: [
-    "unit converter",
-    "metric converter",
-    "convert length",
-    "convert weight",
-    "temperature converter",
-    "area converter",
-    "volume converter",
-    "speed converter",
-    "time converter",
-    "data storage converter",
-    "toolstrek"
-  ],
-  openGraph: {
-    title: "Unit Converter - Convert Length, Weight, Temperature & More | Toolstrek",
-    description: "Free online unit converter. Convert length, weight, temperature, area, volume, speed, time and data storage units instantly.",
-    url: "https://toolstrek.vercel.app/tools/unit-converter",
-    siteName: "Toolstrek",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Unit Converter - Convert Length, Weight, Temperature & More | Toolstrek",
-    description: "Free online unit converter. Convert length, weight, temperature, area, volume, speed, time and data storage units instantly.",
-  }
-});
+export const metadata = withToolMetadata("/tools/unit-converter");
 
 export default function Page() {
   const jsonLd = {
@@ -51,12 +23,8 @@ export default function Page() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <><ToolRouteExperienceServer toolPath="/tools/unit-converter"> <ToolStructuredData toolPath="/tools/unit-converter" /><>
       <UnitConverter />
-    </>
+    </></ToolRouteExperienceServer></>
   );
 }

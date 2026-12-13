@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import { lookup } from "whois";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { safeFetch } from "../../../../lib/safeFetch.js";
 
 // Node.js runtime for the WHOIS socket fallback.
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await request.json();
     const { domain } = body;
@@ -111,14 +116,12 @@ async function queryRdap(domain) {
   let lastError = null;
   for (const endpoint of endpoints) {
     try {
-      const res = await fetch(endpoint, {
+      const res = await safeFetch(endpoint, {
         headers: {
           Accept: "application/rdap+json, application/json",
         },
-        redirect: "follow",
-        // Never let a stalled registry hang the function until the platform
-        // kills it — bail out and fall back to WHOIS instead.
-        signal: AbortSignal.timeout(8000),
+        timeoutMs: 8000,
+        maxBytes: 1024 * 1024,
       });
       if (!res.ok) {
         throw new Error(`RDAP HTTP error! status: ${res.status}`);

@@ -135,7 +135,7 @@ const Footer = () => {
           <div className="w-full h-px bg-white/20 mb-10" />
         </div>
         {/* Bigger Logo */}
-        <div className="relative top-0 px-3 md:px-10 pt-3">
+        <div className="relative top-0 pt-3">
           <DarkLogo />
           <div className="absolute bottom-0 inset-x-0 w-full h-[60px] md:h-[180px] bg-linear-to-b from-transparent to-black z-20" />
           <div className="absolute bottom-0 inset-x-0 w-full h-[60px] md:h-[180px] bg-linear-to-b from-transparent to-black z-20" />

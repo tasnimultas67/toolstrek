@@ -1,4 +1,4 @@
-import { jsPDF } from "jspdf";
+
 import {
   MODES,
   formatClock,
@@ -41,7 +41,8 @@ function addFooter(doc, pageNumber) {
   doc.text(`Page ${pageNumber}`, PAGE_WIDTH - MARGIN, PAGE_HEIGHT - 6, { align: "right" });
 }
 
-export function createFlightPdf({ result, mode, settings, tripName }) {
+export async function createFlightPdf({ result, mode, settings, tripName }) {
+  const { jsPDF } = await import("jspdf");
   if (!result?.ok) {
     throw new Error("A valid itinerary is required to create a report.");
   }

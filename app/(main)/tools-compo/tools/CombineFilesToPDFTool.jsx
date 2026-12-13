@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument } from "pdf-lib";
+
 import ToolPageShell from "../ToolPageShell";
 
 const SUPPORTED_EXTENSIONS = [
@@ -175,6 +175,7 @@ async function fileToPdfImage(pdfDoc, file) {
 }
 
 async function combineQueueToPdf(queue, onProgress) {
+  const { PDFDocument } = await import("pdf-lib");
   const outputDoc = await PDFDocument.create();
   const total = queue.length || 1;
 

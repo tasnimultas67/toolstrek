@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import jsPDF from "jspdf";
+
 import {
   CheckCircle2,
   Copy,
@@ -311,7 +311,8 @@ export default function PrintSizeCalculator() {
     toast.success("CSV exported");
   };
 
-  const handlePdf = () => {
+  const handlePdf = async () => {
+    const { default: jsPDF } = await import("jspdf");
     if (!derived.valid) {
       toast.error("Enter your print values first.");
       return;

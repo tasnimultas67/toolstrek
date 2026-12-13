@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import * as pdfjsLib from "pdfjs-dist";
+
 import {
   AlertTriangle,
   ArrowLeft,
@@ -64,10 +64,7 @@ import {
   selectionToString,
 } from "./pdfRotatorData";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url,
-).toString();
+
 
 const TOOL_META = {
   title: "PDF Page Rotator",
@@ -306,6 +303,11 @@ export default function PDFPageRotator() {
   };
 
   const loadFile = useCallback(async (file) => {
+    const pdfjsLib = await import("pdfjs-dist");
+    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url,
+).toString();
     if (!file) return;
     const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
     if (!isPdf) {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { jsPDF } from "jspdf";
+
 import {
   Activity,
   Baby,
@@ -738,7 +738,8 @@ export default function BabyGrowthFeedingCalculator() {
     return lines;
   };
 
-  const exportPdf = () => {
+  const exportPdf = async () => {
+    const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const margin = 16;
     let cursor = 20;

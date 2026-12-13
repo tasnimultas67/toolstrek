@@ -28,7 +28,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { PDFDocument, rgb } from "pdf-lib";
+
 import imageCompression from "browser-image-compression";
 import StudioPage from "./StudioPage";
 import { StudioCard, StudioStat } from "./StudioUI";
@@ -227,7 +227,7 @@ function formatBytes(bytes) {
   return `${parseFloat(size.toFixed(size >= 10 ? 1 : 2))} ${sizes[index]}`;
 }
 
-function hexToRgb(hex) {
+function hexToRgb(hex, rgb) {
   const normalized = hex.replace("#", "").trim();
   if (normalized.length !== 6) {
     return rgb(1, 1, 1);
@@ -1023,6 +1023,7 @@ export default function ImageToPDF() {
   };
 
   const convertToPDF = async () => {
+    const { PDFDocument, rgb } = await import("pdf-lib");
     if (hasActiveUploads) {
       showNotice(
         "error",
@@ -1060,7 +1061,7 @@ export default function ImageToPDF() {
       pdfDoc.setCreationDate(now);
       pdfDoc.setModificationDate(now);
 
-      const pageBackground = hexToRgb(settings.backgroundColor);
+      const pageBackground = hexToRgb(settings.backgroundColor, rgb);
 
       for (let index = 0; index < images.length; index += 1) {
         const imageState = images[index];

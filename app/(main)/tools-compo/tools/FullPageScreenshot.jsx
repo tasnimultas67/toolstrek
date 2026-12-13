@@ -40,7 +40,7 @@ import {
   BadgeCheck,
 } from "lucide-react";
 import ToolPageShell from "../ToolPageShell";
-import { jsPDF } from "jspdf";
+
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/apiClient";
 
@@ -443,7 +443,8 @@ export default function FullPageScreenshot() {
     a.click();
   };
 
-  const handleDownload = (fmt) => {
+  const handleDownload = async (fmt) => {
+    const { jsPDF } = await import("jspdf");
     if (!imgEl) return;
     const ctx = drawToCanvas();
     if (!ctx) return;

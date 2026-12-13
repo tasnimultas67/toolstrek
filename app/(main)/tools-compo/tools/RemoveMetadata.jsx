@@ -4,7 +4,7 @@ import React, { useState, useCallback, useRef, useMemo } from "react";
 import { toast } from "sonner";
 import JSZip from "jszip";
 import piexif from "piexifjs";
-import { PDFDocument } from "pdf-lib";
+
 import ToolPageShell from "../ToolPageShell";
 import FavoriteButton from "@/components/FavoriteButton";
 import BackButton from "@/components/BackButton";
@@ -250,6 +250,7 @@ function parsePngChunks(buffer) {
 }
 
 async function analyzeFileMetadata(file) {
+  const { PDFDocument } = await import("pdf-lib");
   const result = {
     gps: null,
     camera: null,
@@ -467,6 +468,7 @@ async function stripViaCanvas(file, mimeType = "image/png") {
 }
 
 async function stripPdfMetadata(file) {
+  const { PDFDocument } = await import("pdf-lib");
   const buffer = await file.arrayBuffer();
   const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
   pdfDoc.setTitle("");

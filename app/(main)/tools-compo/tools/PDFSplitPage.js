@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import { PDFDocument } from "pdf-lib";
+
 import JSZip from "jszip";
 import ToolPageShell from "../ToolPageShell";
 
@@ -121,6 +121,7 @@ export default function PDFSplitPage() {
   };
 
   const extractPagesFromPDF = async () => {
+    const { PDFDocument } = await import("pdf-lib");
     if (!pdfFile) {
       setSplitStatus("Please select a PDF file first.");
       return;

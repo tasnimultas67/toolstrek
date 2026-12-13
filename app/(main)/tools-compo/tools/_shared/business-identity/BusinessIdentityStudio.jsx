@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { jsPDF } from "jspdf";
+
 import {
   BadgeCheck,
   CheckCircle2,
@@ -1368,6 +1368,7 @@ export default function BusinessIdentityStudio({
   };
 
   const exportPdf = async () => {
+    const { jsPDF } = await import("jspdf");
     try {
       const margin = state.cropMarks ? 5 : 0;
       const targets =
@@ -1482,6 +1483,7 @@ export default function BusinessIdentityStudio({
   };
 
   const exportSheetPdf = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!layout.count) {
       toast.error("No cards fit on that sheet — reduce the margin or gap.");
       return;

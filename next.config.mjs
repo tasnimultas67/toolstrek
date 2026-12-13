@@ -1,4 +1,15 @@
 /** @type {import('next').NextConfig} */
+import { createRequire } from "node:module";
+
+const withBundleAnalyzer =
+  process.env.ANALYZE === "true"
+    ? createRequire(import.meta.url)("@next/bundle-analyzer")({
+        enabled: true,
+        openAnalyzer: false,
+        analyzerMode: "static",
+      })
+    : (config) => config;
+
 const nextConfig = {
   images: {
     remotePatterns: [
@@ -17,6 +28,22 @@ const nextConfig = {
   // those buffers. Keep the isolation scoped to this one tool and its assets.
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(self), geolocation=(self), clipboard-read=(self), clipboard-write=(self), display-capture=(self)",
+          },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' data: blob: https: wss:; worker-src 'self' blob: data:; child-src 'self' blob: data: https:; frame-src 'self' blob: https:; media-src 'self' blob: data: https:",
+          },
+        ],
+      },
       {
         source: "/tools/pdf-unlocker",
         headers: [
@@ -54,4 +81,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);

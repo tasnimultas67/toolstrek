@@ -473,7 +473,7 @@ test.describe("interactions", () => {
       await expect(
         page.getByRole("heading", { name: "Readiness check" }),
       ).toBeVisible();
-      await expect(page.getByText("Print resolution")).toBeVisible();
+      await expect(page.getByText("Print resolution", { exact: true })).toBeVisible();
       await expect(page.getByText("Background evenness")).toBeVisible();
       await expect(page.getByText("Lighting", { exact: true })).toBeVisible();
       await expect(page.getByText("Subject contrast")).toBeVisible();

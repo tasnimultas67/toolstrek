@@ -1,14 +1,10 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import DummyTextGenerator from "@/app/(main)/tools-compo/tools/DummyTextGenerator";
-import { getDummyTextLanguage, getDummyTextMetadata } from "@/lib/dummyTextLanguages";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-const pageMetadata = getDummyTextMetadata(getDummyTextLanguage("ukrainian"));
-export const metadata = withToolMetadata("/tools/ukrainian-dummy-text-generator", {
-  ...pageMetadata,
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/ukrainian-dummy-text-generator" },
-  openGraph: { ...pageMetadata.openGraph, url: "https://toolstrek.vercel.app/tools/ukrainian-dummy-text-generator" },
-});
+export const metadata = withToolMetadata("/tools/ukrainian-dummy-text-generator");
 
 export default function UkrainianDummyTextGeneratorPage() {
-  return <DummyTextGenerator languageId="ukrainian" />;
+  return <><ToolRouteExperienceServer toolPath="/tools/ukrainian-dummy-text-generator"> <ToolStructuredData toolPath="/tools/ukrainian-dummy-text-generator" /><DummyTextGenerator languageId="ukrainian" /></ToolRouteExperienceServer></>;
 }

@@ -5,7 +5,7 @@ import ToolPageShell from "../ToolPageShell";
 import BackButton from "@/components/BackButton";
 import FavoriteButton from "@/components/FavoriteButton";
 import { toast } from "sonner";
-import html2canvas from "html2canvas";
+
 import {
   Sparkles,
   Calendar,
@@ -1216,6 +1216,7 @@ export default function ZodiacSignCalculator() {
   };
 
   const handleExportCard = async () => {
+    const { default: html2canvas } = await import("html2canvas");
     if (!parsedDateInfo) return;
     try {
       toast.info("Generating high-res Zodiac card...");

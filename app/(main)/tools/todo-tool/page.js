@@ -1,24 +1,10 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import { TodoTool } from "@/app/(main)/tools-compo/TodoTool";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/todo-tool", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/todo-tool" },
-  title: "Todo Tool — Task Manager",
-  description:
-    "A professional, fully customizable task manager. Organize tasks with priorities, categories, subtasks, due dates, tags, and more. Export/import your data, track progress with live stats, and personalize with accent colors.",
-  keywords: [
-    "todo",
-    "task manager",
-    "todo list",
-    "productivity",
-    "task organizer",
-    "to-do app",
-    "task tracker",
-    "subtasks",
-    "priorities",
-  ],
-});
+export const metadata = withToolMetadata("/tools/todo-tool");
 
 export default function Page() {
-  return <TodoTool />;
+  return <><ToolRouteExperienceServer toolPath="/tools/todo-tool"> <ToolStructuredData toolPath="/tools/todo-tool" /><TodoTool /></ToolRouteExperienceServer></>;
 }

@@ -1,14 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import * as pdfjsLib from "pdfjs-dist";
-import { jsPDF } from "jspdf";
+
+
 import ToolPageShell from "../ToolPageShell";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url,
-).toString();
+
 
 const BASE_SCALE = 1.5;
 const MIN_ZOOM = 0.5;
@@ -284,6 +281,11 @@ const CropPDF = () => {
 
   const handleFileUpload = useCallback(
     async (file) => {
+      const pdfjsLib = await import("pdfjs-dist");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url,
+).toString();
       if (
         !file ||
         (!file.type?.includes("pdf") &&
@@ -744,6 +746,7 @@ const CropPDF = () => {
   }, [currentPage, pdfDocument, showPage, showToast]);
 
   const downloadCroppedPDF = useCallback(async () => {
+    const { jsPDF } = await import("jspdf");
     if (!pdfDocument) {
       showToast("No PDF loaded.", "warning");
       return;

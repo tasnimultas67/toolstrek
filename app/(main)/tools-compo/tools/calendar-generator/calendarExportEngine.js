@@ -1,5 +1,5 @@
 // app/(main)/tools-compo/tools/calendar-generator/calendarExportEngine.js
-import { jsPDF } from "jspdf";
+
 import {
   MONTHS,
   DAYS_OF_WEEK,
@@ -28,6 +28,7 @@ export async function generateVectorCalendarPDF({
   customEventsMap = {},
   pageDimensionsMm,
 }) {
+  const { jsPDF } = await import("jspdf");
   const {
     year = 2027,
     periodMode = "year",

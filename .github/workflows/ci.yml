@@ -37,6 +37,9 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
+      - name: Build production app
+        run: npm run build
+
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 

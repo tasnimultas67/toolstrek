@@ -1,5 +1,5 @@
 import tools from "../lib/toolsData.json";
-import { SITE_URL } from "../lib/siteConfig";
+import { SITE_UPDATED_AT, SITE_URL } from "../lib/siteConfig";
 
 const INDEXABLE_PAGES = [
   "/",
@@ -15,11 +15,13 @@ export default function sitemap() {
   const entries = [
     ...INDEXABLE_PAGES.map((pathname) => ({
       url: new URL(pathname, SITE_URL).toString(),
+      lastModified: SITE_UPDATED_AT,
     })),
     ...tools
       .filter((tool) => typeof tool.link === "string" && /^\/tools\/[a-z0-9-]+$/.test(tool.link))
       .map((tool) => ({
         url: new URL(tool.link, SITE_URL).toString(),
+        lastModified: tool.updatedAt || SITE_UPDATED_AT,
       })),
   ];
 

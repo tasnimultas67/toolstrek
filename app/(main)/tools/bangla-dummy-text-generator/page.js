@@ -1,14 +1,10 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import DummyTextGenerator from "@/app/(main)/tools-compo/tools/DummyTextGenerator";
-import { getDummyTextLanguage, getDummyTextMetadata } from "@/lib/dummyTextLanguages";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-const pageMetadata = getDummyTextMetadata(getDummyTextLanguage("bangla"));
-export const metadata = withToolMetadata("/tools/bangla-dummy-text-generator", {
-  ...pageMetadata,
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/bangla-dummy-text-generator" },
-  openGraph: { ...pageMetadata.openGraph, url: "https://toolstrek.vercel.app/tools/bangla-dummy-text-generator" },
-});
+export const metadata = withToolMetadata("/tools/bangla-dummy-text-generator");
 
 export default function BanglaDummyTextGeneratorPage() {
-  return <DummyTextGenerator languageId="bangla" />;
+  return <><ToolRouteExperienceServer toolPath="/tools/bangla-dummy-text-generator"> <ToolStructuredData toolPath="/tools/bangla-dummy-text-generator" /><DummyTextGenerator languageId="bangla" /></ToolRouteExperienceServer></>;
 }

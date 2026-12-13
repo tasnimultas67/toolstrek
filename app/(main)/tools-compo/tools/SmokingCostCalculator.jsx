@@ -4,7 +4,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import ToolPageShell from "../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
-import { jsPDF } from "jspdf";
+
 import {
   Cigarette,
   CigaretteOff,
@@ -422,7 +422,8 @@ Calculated via ToolsTrek Smoking Cost Calculator`;
   };
 
   // ─── DOWNLOAD HIGH-QUALITY PROFESSIONAL PDF REPORT ───────────────────────
-  const handleDownloadPDF = () => {
+  const handleDownloadPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     try {
       const doc = new jsPDF({
         orientation: "portrait",
