@@ -10,7 +10,7 @@ import React, {
 import ToolPageShell from "../../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
-import { jsPDF } from "jspdf";
+
 import {
   AlertTriangle,
   ArrowRight,
@@ -584,6 +584,7 @@ export default function PassportPhotoMaker() {
   };
 
   const handleDownloadPhoto = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!photo) {
       toast.error("Add a photo before exporting.");
       return;
@@ -629,6 +630,7 @@ export default function PassportPhotoMaker() {
   };
 
   const handleDownloadSheet = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!photo) {
       toast.error("Add a photo before creating a print sheet.");
       return;

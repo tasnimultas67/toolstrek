@@ -1,15 +1,10 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import CaseConverterClient from "./CaseConverterClient";
-import { SITE_URL } from "@/lib/siteConfig";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-const PAGE_URL = "https://toolstrek.vercel.app/tools/case-converter";
-
-export const metadata = withToolMetadata("/tools/case-converter", {
-  title: "Text Case Converter",
-  description: "Convert text between uppercase, lowercase, title, sentence, camel, snake, kebab and Pascal case in your browser.",
-  alternates: { canonical: PAGE_URL },
-});
+export const metadata = withToolMetadata("/tools/case-converter");
 
 export default function CaseConverterPage() {
-  return <CaseConverterClient />;
+  return <><ToolRouteExperienceServer toolPath="/tools/case-converter"> <ToolStructuredData toolPath="/tools/case-converter" /><CaseConverterClient /></ToolRouteExperienceServer></>;
 }

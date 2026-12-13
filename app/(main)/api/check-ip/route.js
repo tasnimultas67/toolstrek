@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import dns from "dns";
 import net from "net";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { safeFetch } from "../../../../lib/safeFetch.js";
 
 // Node.js runtime for raw DNS + request headers.
 export const runtime = "nodejs";
@@ -10,14 +12,7 @@ const PROVIDER_TIMEOUT_MS = 5000;
 
 // Helper to wrap fetch with timeout
 async function fetchWithTimeout(url, options = {}, timeout = PROVIDER_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), timeout);
-  try {
-    const response = await fetch(url, { ...options, signal: controller.signal });
-    return response;
-  } finally {
-    clearTimeout(id);
-  }
+  return safeFetch(url, { ...options, timeoutMs: timeout, maxBytes: 256 * 1024 });
 }
 
 // Convert continent code to full name
@@ -234,6 +229,9 @@ async function lookupGeolocation(ip) {
 }
 
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await request.json().catch(() => ({}));
     let { query } = body;

@@ -109,26 +109,30 @@ function RepoLink({ href, children }) {
 const VERSION_CHANNELS = [
   {
     label: "Major",
-    example: "v3.0.0",
+    type: "major",
     description:
-      "Platform rebuilds, architecture changes, and upgrades that can change how the site works.",
+      "Major platform changes that may alter how the site works or affect compatibility.",
     dot: "bg-violet-500",
   },
   {
     label: "Minor",
-    example: "v2.23.0",
+    type: "minor",
     description:
-      "New tools, features, and catalog growth. Most ToolsTrek releases are minor releases.",
+      "Backward-compatible additions such as new tools, features, and catalog growth.",
     dot: "bg-brandColor dark:bg-emerald-400",
   },
   {
     label: "Patch",
-    example: "v2.17.2",
+    type: "patch",
     description:
-      "Fixes, hardening, and production corrections that keep existing tools reliable.",
+      "Backward-compatible fixes, security improvements, and maintenance updates.",
     dot: "bg-amber-500",
   },
-];
+].map((channel) => ({
+  ...channel,
+  example:
+    CHANGELOG_ENTRIES.find((entry) => entry.type === channel.type)?.version ?? "—",
+}));
 
 const Page = async () => {
   const repository = await getRepositoryOverview();
@@ -528,12 +532,14 @@ const Page = async () => {
 
                 <div className="mt-5 rounded-2xl border border-gray-200/80 bg-gray-50/70 p-3.5 text-xs leading-relaxed text-gray-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-gray-400">
                   <span className="font-semibold text-gray-700 dark:text-gray-300">
-                    Current channel:
+                    Latest numbered release:
                   </span>{" "}
-                  {CHANGELOG_STATS.latestVersionedEntry?.version ?? "—"} (
-                  {CHANGELOG_STATS.latestVersionedEntry?.dateLabel ?? "—"}).
-                  GitHub tags and releases are not published yet, so every entry
-                  links to its matching commit window instead of a tag.
+                  {CHANGELOG_STATS.latestVersionedEntry?.version ?? "—"} ·{" "}
+                  {CHANGELOG_STATS.latestVersionedEntry?.typeLabel ?? "Release"} ·{" "}
+                  {CHANGELOG_STATS.latestVersionedEntry?.dateLabel ?? "—"}.
+                  <span className="mt-1 block">
+                    Open a release entry to view its matching GitHub commit history.
+                  </span>
                 </div>
               </div>
             </div>

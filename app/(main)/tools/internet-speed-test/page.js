@@ -1,19 +1,15 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import InternetSpeedTest from "@/app/(main)/tools-compo/tools/InternetSpeedTest";
-import React from "react";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/internet-speed-test", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/internet-speed-test" },
-  title: "Internet Speed Test — Download, Upload, Ping & Jitter",
-  description:
-    "Measure internet download and upload speeds, ping, jitter and test data usage in your browser. Check HD video call and 4K streaming baselines.",
-});
+export const metadata = withToolMetadata("/tools/internet-speed-test");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/internet-speed-test"> <ToolStructuredData toolPath="/tools/internet-speed-test" /><div>
       <InternetSpeedTest />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

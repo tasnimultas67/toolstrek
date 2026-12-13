@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import QRCode from "qrcode";
-import { jsPDF } from "jspdf";
+
 import {
   Select,
   SelectContent,
@@ -88,7 +88,8 @@ const WifiQRGen = () => {
   };
 
   // Generate the PDF template
-  const generatePDF = () => {
+  const generatePDF = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!qrCode || !ssid) return;
 
     const doc = new jsPDF({

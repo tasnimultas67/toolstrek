@@ -1,39 +1,9 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
-import React from "react";
 import TimeConverter from "@/app/(main)/tools-compo/TimeConverter";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/time-converter", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/time-converter" },
-  title: "Time Converter - Convert Seconds, Minutes, Hours & More",
-  description:
-    "Free online time converter. Instantly convert between nanoseconds, microseconds, milliseconds, seconds, minutes, hours, days, weeks, months, years, decades, and centuries.",
-  keywords: [
-    "time converter",
-    "seconds to minutes",
-    "minutes to hours",
-    "hours to seconds",
-    "time unit converter",
-    "milliseconds to seconds",
-    "days to hours",
-    "weeks to days",
-    "online time calculator",
-    "toolstrek",
-  ],
-  openGraph: {
-    title: "Time Converter - Convert Seconds, Minutes, Hours & More | Toolstrek",
-    description:
-      "Free online time converter. Instantly convert between nanoseconds, milliseconds, seconds, minutes, hours, days, weeks, months, years, and more.",
-    url: "https://toolstrek.vercel.app/tools/time-converter",
-    siteName: "Toolstrek",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Time Converter - Convert Seconds, Minutes, Hours & More | Toolstrek",
-    description:
-      "Free online time converter. Instantly convert between nanoseconds, milliseconds, seconds, minutes, hours, days, weeks, months, years, and more.",
-  },
-});
+export const metadata = withToolMetadata("/tools/time-converter");
 
 export default function Page() {
   const jsonLd = {
@@ -54,12 +24,8 @@ export default function Page() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <><ToolRouteExperienceServer toolPath="/tools/time-converter"> <ToolStructuredData toolPath="/tools/time-converter" /><>
       <TimeConverter />
-    </>
+    </></ToolRouteExperienceServer></>
   );
 }

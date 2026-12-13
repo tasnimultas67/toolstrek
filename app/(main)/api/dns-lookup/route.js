@@ -2,6 +2,7 @@ import { resolve4, resolve6, resolveCaa, resolveCname, resolveMx, resolveNs, res
 import { isIP } from "node:net";
 import { domainToASCII } from "node:url";
 import { NextResponse } from "next/server";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
 
 export const runtime = "nodejs";
 export const maxDuration = 15;
@@ -47,6 +48,9 @@ function flattenTxt(records) {
 }
 
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   let rawBody;
   try {
     rawBody = await request.text();

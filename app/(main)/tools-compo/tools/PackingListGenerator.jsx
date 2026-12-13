@@ -4,7 +4,7 @@ import React, { useState, useCallback, useEffect } from "react";
 import ToolPageShell from "../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
-import { jsPDF } from "jspdf";
+
 import {
   Popover,
   PopoverContent,
@@ -571,7 +571,8 @@ export default function PackingListGenerator() {
   }, []);
 
   // ─── EXPORT PDF ────────────────────────────────────────────────────────────
-  const handleExportPDF = useCallback(() => {
+  const handleExportPDF = useCallback(async () => {
+    const { jsPDF } = await import("jspdf");
     try {
       const doc = new jsPDF({
         orientation: "portrait",

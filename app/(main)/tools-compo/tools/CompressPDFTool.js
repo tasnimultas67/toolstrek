@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument } from "pdf-lib";
+
 import ToolPageShell from "../ToolPageShell";
 
 const PRESETS = {
@@ -101,6 +101,7 @@ async function canvasToJpegBytes(canvas, quality) {
 }
 
 async function compressPdfBytes(sourceBytes, presetId, onProgress) {
+  const { PDFDocument } = await import("pdf-lib");
   const preset = PRESETS[presetId] || PRESETS.balanced;
 
   if (preset.mode === "lossless") {

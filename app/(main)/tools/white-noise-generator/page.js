@@ -1,19 +1,15 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import WhiteNoiseGenerator from "@/app/(main)/tools-compo/tools/WhiteNoiseGenerator";
-import React from "react";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/white-noise-generator", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/white-noise-generator" },
-  title: "White Noise Generator — Pink, Brown, Blue & Violet",
-  description:
-    "Generate white, pink, brown, blue or violet noise in your browser with tone filtering, volume control, listening presets and a fading sleep timer.",
-});
+export const metadata = withToolMetadata("/tools/white-noise-generator");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/white-noise-generator"> <ToolStructuredData toolPath="/tools/white-noise-generator" /><div>
       <WhiteNoiseGenerator />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

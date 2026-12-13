@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { trackToolEvent } from "@/lib/trackToolEvent";
 import {
   AlertCircle,
   Clock3,
@@ -150,11 +151,17 @@ export default function ApiRequestBuilder() {
         truncated: payload.truncated,
       });
       setElapsed(Math.round(performance.now() - startedAt));
+      trackToolEvent("tool_action_completed", {
+        toolSlug: "api-request-builder",
+      });
     } catch {
       const timedOut =
         controller.signal.aborted && controller.signal.reason === "timeout";
       const cancelled =
         controller.signal.aborted && controller.signal.reason === "user";
+      if (!cancelled) {
+        trackToolEvent("tool_error", { toolSlug: "api-request-builder" });
+      }
       setError(
         cancelled
           ? "The request was cancelled."

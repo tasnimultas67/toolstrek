@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import tls from "tls";
-import net from "net";
-import dns from "dns";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { resolvePublicAddress } from "../../../../lib/safeFetch.js";
 
 // Needs the Node.js runtime (raw TLS sockets + DNS). Keep the ceiling below the
 // platform default so a slow handshake returns a clean JSON error instead of a
@@ -12,7 +12,7 @@ export const maxDuration = 30;
 // ─────────────────────────────────────────────
 // Helper: fetch cert details from a domain
 // ─────────────────────────────────────────────
-function fetchSSLCert(hostname, port = 443) {
+function fetchSSLCert(hostname, address, port = 443) {
   return new Promise((resolve, reject) => {
     const timeoutMs = 8000;
     let completed = false;
@@ -34,7 +34,8 @@ function fetchSSLCert(hostname, port = 443) {
     try {
       socket = tls.connect(
         {
-          host: hostname,
+          host: address.address,
+          family: address.family,
           port,
           servername: hostname, // SNI support
           rejectUnauthorized: false, // We want to inspect even invalid certs
@@ -148,20 +149,12 @@ function buildChain(cert) {
 }
 
 // ─────────────────────────────────────────────
-// Resolve hostname to IP
-// ─────────────────────────────────────────────
-function resolveHostname(hostname) {
-  return new Promise((resolve) => {
-    dns.lookup(hostname, (err, address) => {
-      resolve(err ? null : address);
-    });
-  });
-}
-
-// ─────────────────────────────────────────────
 // POST /api/check-ssl
 // ─────────────────────────────────────────────
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await request.json();
     let { domain, port = 443 } = body;
@@ -196,11 +189,16 @@ export async function POST(request) {
       );
     }
 
-    // Resolve IP in parallel
-    const [sslResult, resolvedIp] = await Promise.all([
-      fetchSSLCert(domainClean, Number(port)),
-      resolveHostname(domainClean),
-    ]);
+    const numericPort = Number(port);
+    if (!Number.isInteger(numericPort) || numericPort < 1 || numericPort > 65535) {
+      return NextResponse.json({ error: "Enter a valid TCP port." }, { status: 400 });
+    }
+
+    // Resolve and validate every DNS answer, then connect directly to the
+    // selected address so a second DNS lookup cannot rebind the hostname.
+    const address = await resolvePublicAddress(domainClean, 5000);
+    const sslResult = await fetchSSLCert(domainClean, address, numericPort);
+    const resolvedIp = address.address;
 
     const { cert, authorized, authorizationError, protocol, cipher } = sslResult;
 
@@ -227,7 +225,7 @@ export async function POST(request) {
 
     const certInfo = {
       domain: domainClean,
-      port: Number(port),
+      port: numericPort,
       resolvedIp,
 
       // Validity
@@ -279,13 +277,20 @@ export async function POST(request) {
   } catch (error) {
     console.error("SSL check error:", error);
 
+    if (error.code === "PRIVATE_OR_RESERVED_ADDRESS" || error.code === "REDIRECT_BLOCKED") {
+      return NextResponse.json(
+        { error: "This domain resolves to a private or reserved network address and cannot be checked." },
+        { status: 400 }
+      );
+    }
+
     let userMessage = "Failed to retrieve SSL certificate information.";
-    if (error.message?.includes("timed out")) {
+    if (error.code === "DNS_TIMEOUT" || error.message?.includes("timed out")) {
       userMessage = "Connection timed out. The host may be unreachable or blocked.";
-    } else if (error.code === "ENOTFOUND") {
+    } else if (error.code === "ENOTFOUND" || error.code === "DNS_LOOKUP_FAILED") {
       userMessage = "Domain not found. Please check the domain name.";
     } else if (error.code === "ECONNREFUSED") {
-      userMessage = `Connection refused on port 443. The server may not be serving HTTPS.`;
+      userMessage = `Connection refused on port ${Number.isInteger(Number(port)) ? Number(port) : 443}. The server may not be serving HTTPS.`;
     }
 
     return NextResponse.json({ error: userMessage }, { status: 500 });

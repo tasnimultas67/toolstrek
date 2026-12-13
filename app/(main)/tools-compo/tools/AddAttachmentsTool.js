@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument } from "pdf-lib";
+
 import ToolPageShell from "../ToolPageShell";
 
 const MAX_ATTACHMENTS = 50;
@@ -69,6 +69,7 @@ async function readFileBytes(file) {
 }
 
 async function addAttachmentsToPdf(pdfFile, attachmentFiles) {
+  const { PDFDocument } = await import("pdf-lib");
   const pdfBytes = await readFileBytes(pdfFile);
   const pdfDoc = await PDFDocument.load(pdfBytes, {
     ignoreEncryption: false,

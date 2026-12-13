@@ -1,14 +1,10 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import DummyTextGenerator from "@/app/(main)/tools-compo/tools/DummyTextGenerator";
-import { getDummyTextLanguage, getDummyTextMetadata } from "@/lib/dummyTextLanguages";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-const pageMetadata = getDummyTextMetadata(getDummyTextLanguage("italian"));
-export const metadata = withToolMetadata("/tools/italian-dummy-text-generator", {
-  ...pageMetadata,
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/italian-dummy-text-generator" },
-  openGraph: { ...pageMetadata.openGraph, url: "https://toolstrek.vercel.app/tools/italian-dummy-text-generator" },
-});
+export const metadata = withToolMetadata("/tools/italian-dummy-text-generator");
 
 export default function ItalianDummyTextGeneratorPage() {
-  return <DummyTextGenerator languageId="italian" />;
+  return <><ToolRouteExperienceServer toolPath="/tools/italian-dummy-text-generator"> <ToolStructuredData toolPath="/tools/italian-dummy-text-generator" /><DummyTextGenerator languageId="italian" /></ToolRouteExperienceServer></>;
 }

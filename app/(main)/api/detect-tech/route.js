@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { safeFetch } from "../../../../lib/safeFetch.js";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -245,6 +247,9 @@ function dedup(arr) {
 // POST /api/detect-tech
 // ─────────────────────────────────────────────
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await request.json();
     let { url, followRedirects = true, timeout = 10000, userAgent = "default" } = body;
@@ -278,25 +283,17 @@ export async function POST(request) {
 
     const uaString = userAgentStrings[userAgent] || userAgentStrings.default;
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    let response;
-    try {
-      response = await fetch(url, {
-        method: "GET",
-        headers: {
-          "User-Agent": uaString,
-          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-          "Accept-Language": "en-US,en;q=0.5",
-          "Accept-Encoding": "gzip, deflate, br",
-        },
-        redirect: followRedirects ? "follow" : "manual",
-        signal: controller.signal,
-      });
-    } finally {
-      clearTimeout(timeoutId);
-    }
+    const response = await safeFetch(url, {
+      method: "GET",
+      timeoutMs: timeout,
+      maxBytes: 512_000,
+      redirect: followRedirects ? "follow" : "manual",
+      headers: {
+        "User-Agent": uaString,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5",
+      },
+    });
 
     const finalUrl = response.url || url;
     const statusCode = response.status;
@@ -376,15 +373,15 @@ export async function POST(request) {
   } catch (error) {
     console.error("Tech detection error:", error);
 
-    if (error.name === "AbortError") {
+    if (error.code === "REQUEST_TIMEOUT" || error.name === "AbortError") {
       return NextResponse.json({ error: "Request timed out. The website took too long to respond." }, { status: 408 });
     }
-    if (error.code === "ENOTFOUND" || error.message?.includes("getaddrinfo")) {
+    if (error.code === "DNS_LOOKUP_FAILED" || error.code === "ENOTFOUND") {
       return NextResponse.json({ error: "Domain not found. Please check the URL." }, { status: 404 });
     }
 
     return NextResponse.json(
-      { error: error.message || "Failed to analyze website. Please check the URL and try again." },
+      { error: "Failed to analyze website. Please check the URL and try again." },
       { status: 500 }
     );
   }

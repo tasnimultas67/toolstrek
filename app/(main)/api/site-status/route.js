@@ -1,9 +1,10 @@
-import dns from "node:dns/promises";
 import http from "node:http";
 import https from "node:https";
 import net from "node:net";
 import tls from "node:tls";
 import { domainToASCII } from "node:url";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { resolvePublicAddress } from "../../../../lib/safeFetch.js";
 
 export const runtime = "nodejs";
 export const maxDuration = 20;
@@ -14,40 +15,6 @@ const MAX_REDIRECTS = 5;
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-function ipv4IsPublic(address) {
-  const parts = address.split(".").map(Number);
-  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return false;
-  const [a, b, c] = parts;
-  if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
-  if (a === 100 && b >= 64 && b <= 127) return false;
-  if (a === 169 && b === 254) return false;
-  if (a === 172 && b >= 16 && b <= 31) return false;
-  if (a === 192 && (b === 168 || (b === 0 && c <= 2) || (b === 88 && c === 99))) return false;
-  if (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) return false;
-  if (a === 203 && b === 0 && c === 113) return false;
-  if (a === 255 && b === 255 && c === 255) return false;
-  return true;
-}
-
-function ipv6IsPublic(address) {
-  const normalized = address.toLowerCase().split("%", 1)[0];
-  const mapped = normalized.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/u);
-  if (mapped) return ipv4IsPublic(mapped[1]);
-  if (normalized === "::" || normalized === "::1") return false;
-  const firstHextet = Number.parseInt(normalized.split(":")[0] || "0", 16);
-  if (!Number.isFinite(firstHextet) || firstHextet < 0x2000 || firstHextet > 0x3fff) return false;
-  if (/^2001:(?:0|10|20|db8)(?::|$)/u.test(normalized)) return false;
-  if (/^2002:/u.test(normalized) || /^3fff:/u.test(normalized)) return false;
-  return true;
-}
-
-function isPublicAddress(address) {
-  const family = net.isIP(address);
-  if (family === 4) return ipv4IsPublic(address);
-  if (family === 6) return ipv6IsPublic(address);
-  return false;
 }
 
 function normalizeTarget(value) {
@@ -75,28 +42,6 @@ function normalizeTarget(value) {
   if ((url.protocol === "https:" && port !== 443) || (url.protocol === "http:" && port !== 80)) return null;
   if (url.pathname.length + url.search.length > 1500) return null;
   return { url, hostname, port, protocol: url.protocol };
-}
-
-async function resolvePublicAddress(hostname, remainingMs) {
-  const family = net.isIP(hostname);
-  const lookup = family
-    ? Promise.resolve([{ address: hostname, family }])
-    : dns.lookup(hostname, { all: true, verbatim: true });
-  let timeoutId;
-  try {
-    const addresses = await Promise.race([
-      lookup,
-      new Promise((_, reject) => {
-        timeoutId = setTimeout(() => reject(new Error("DNS_TIMEOUT")), Math.max(1, Math.min(4500, remainingMs)));
-      }),
-    ]);
-    if (!addresses.length || addresses.some(({ address }) => !isPublicAddress(address))) {
-      throw new Error("PRIVATE_OR_RESERVED_ADDRESS");
-    }
-    return addresses[0];
-  } finally {
-    clearTimeout(timeoutId);
-  }
 }
 
 function requestTargetMethod(target, address, timeoutMs, method) {
@@ -216,6 +161,9 @@ function errorMessage(error) {
 }
 
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   let rawBody;
   try {
     rawBody = await request.text();
@@ -242,12 +190,14 @@ export async function POST(request) {
     const result = await runProbe(target, { timeoutMs, followRedirects, maxRedirects });
     return json({ ok: true, source: "ToolsTrek server region", checkedAt: new Date().toISOString(), result });
   } catch (error) {
+    console.error("[site-status] Probe failed:", error);
+    const knownMessageCodes = new Set(["DNS_TIMEOUT", "PROBE_TIMEOUT", "PRIVATE_OR_RESERVED_ADDRESS", "REDIRECT_BLOCKED", "REDIRECT_LIMIT"]);
     return json({
       ok: false,
       source: "ToolsTrek server region",
       checkedAt: new Date().toISOString(),
       error: errorMessage(error),
-      errorCode: error.message || error.code || "PROBE_FAILED",
+      errorCode: knownMessageCodes.has(error.message) ? error.message : error.code || "PROBE_FAILED",
       requestedUrl: target.url.href,
     });
   }

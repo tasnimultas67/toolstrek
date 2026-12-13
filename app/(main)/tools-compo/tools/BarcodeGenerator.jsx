@@ -24,6 +24,7 @@ import ToolPageShell from "../ToolPageShell";
 import BackButton from "@/components/BackButton";
 import FavoriteButton from "@/components/FavoriteButton";
 import { useRecentTools } from "@/hooks/useRecentTools";
+import { trackToolEvent } from "@/lib/trackToolEvent";
 
 const TOOL_META = {
   title: "Barcode Generator",
@@ -665,6 +666,7 @@ export default function BarcodeGenerator() {
       new Blob([serializeSvg(cloned)], { type: "image/svg+xml;charset=utf-8" }),
       `${slugify(normalized.value)}.svg`,
     );
+    trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
     toast.success("SVG barcode downloaded.");
   };
 
@@ -683,9 +685,11 @@ export default function BarcodeGenerator() {
         new Blob([dataUrlToUint8(dataUrl)], { type: "image/png" }),
         `${slugify(normalized.value)}-${options.dpi}dpi.png`,
       );
+      trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
       toast.success(`PNG downloaded at ${options.dpi} DPI.`);
     } catch (exportError) {
       console.error("Barcode PNG export failed:", exportError);
+      trackToolEvent("tool_error", { toolSlug: "barcode-generator" });
       toast.error(
         "Could not render the PNG. Try a smaller print width or another format.",
       );
@@ -713,9 +717,11 @@ export default function BarcodeGenerator() {
         new Blob([dataUrlToUint8(dataUrl)], { type: "image/jpeg" }),
         `${slugify(normalized.value)}-${options.dpi}dpi.jpg`,
       );
+      trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
       toast.success("JPEG downloaded with a white background.");
     } catch (exportError) {
       console.error("Barcode JPEG export failed:", exportError);
+      trackToolEvent("tool_error", { toolSlug: "barcode-generator" });
       toast.error(
         "Could not render the JPEG. Try again with a solid background.",
       );
@@ -754,9 +760,11 @@ export default function BarcodeGenerator() {
         "FAST",
       );
       doc.save(`${slugify(normalized.value)}-label.pdf`);
+      trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
       toast.success("Print-ready PDF label downloaded.");
     } catch (exportError) {
       console.error("Barcode PDF export failed:", exportError);
+      trackToolEvent("tool_error", { toolSlug: "barcode-generator" });
       toast.error("Could not build the PDF label. Try PNG or SVG export.");
     }
   };
@@ -780,9 +788,11 @@ export default function BarcodeGenerator() {
         text: result.getText(),
         format: String(result.getBarcodeFormat?.() ?? "barcode"),
       });
+      trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
       toast.success("Scan test passed — the barcode decoded correctly.");
     } catch (scanError) {
       console.warn("Barcode scan test failed:", scanError);
+      trackToolEvent("tool_error", { toolSlug: "barcode-generator" });
       setScanResult({
         ok: false,
         message:
@@ -912,11 +922,13 @@ export default function BarcodeGenerator() {
         compressionOptions: { level: 6 },
       });
       downloadBlob(archive, "toolstrek-barcode-labels.zip");
+      trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
       toast.success(
         `ZIP downloaded with ${batchItems.length} PNG barcode${batchItems.length === 1 ? "" : "s"}.`,
       );
     } catch (exportError) {
       console.error("Batch ZIP export failed:", exportError);
+      trackToolEvent("tool_error", { toolSlug: "barcode-generator" });
       toast.error(
         "Could not create the ZIP archive. Try fewer labels or download the PDF sheet.",
       );
@@ -1010,11 +1022,13 @@ export default function BarcodeGenerator() {
       });
 
       doc.save("toolstrek-barcode-label-sheet.pdf");
+      trackToolEvent("tool_action_completed", { toolSlug: "barcode-generator" });
       toast.success(
         `PDF label sheet downloaded — ${batchItems.length} labels on ${doc.getNumberOfPages()} page${doc.getNumberOfPages() === 1 ? "" : "s"}.`,
       );
     } catch (exportError) {
       console.error("Batch PDF export failed:", exportError);
+      trackToolEvent("tool_error", { toolSlug: "barcode-generator" });
       toast.error(
         "Could not create the PDF label sheet. Try the ZIP export instead.",
       );

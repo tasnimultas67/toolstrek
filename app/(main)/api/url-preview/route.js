@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
+import { safeFetch } from "../../../../lib/safeFetch.js";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -14,6 +16,9 @@ function resolveUrl(baseUrl, targetUrl) {
 }
 
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await request.json();
     let { url, userAgent = "default" } = body;
@@ -54,7 +59,9 @@ export async function POST(request) {
     // Fetch site HTML
     let response;
     try {
-      response = await fetch(url, {
+      response = await safeFetch(url, {
+        timeoutMs: 8000,
+        maxBytes: 2 * 1024 * 1024,
         headers: {
           "User-Agent": selectedUa,
           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8",
@@ -62,15 +69,12 @@ export async function POST(request) {
           "Cache-Control": "no-cache",
           "Pragma": "no-cache",
         },
-        next: { revalidate: 0 }, // Disable server caching in Next.js
-        signal: AbortSignal.timeout(8000), // 8 seconds timeout
       });
     } catch (fetchError) {
       console.error("Network fetch failed:", fetchError);
       return NextResponse.json(
         { 
           error: "Connection failed. Please check the URL or try another link. Many websites block automated scrapers.",
-          details: fetchError.message
         },
         { status: 502 }
       );
@@ -191,7 +195,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Scraper API Error:", error);
     return NextResponse.json(
-      { error: "Internal server error occurred while processing URL", details: error.message },
+      { error: "Internal server error occurred while processing URL" },
       { status: 500 }
     );
   }

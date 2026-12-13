@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { jsPDF } from "jspdf";
+
 import {
   ArrowUpRight,
   BadgeDollarSign,
@@ -323,7 +323,8 @@ export default function FreelanceRateCalculator() {
     toast.success("CSV exported");
   };
 
-  const exportPdf = () => {
+  const exportPdf = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!valid) {
       toast.error("Add your numbers first.");
       return;

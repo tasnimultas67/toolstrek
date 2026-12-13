@@ -1,18 +1,14 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import QRScanner from "@/app/(main)/tools-compo/QRScanner";
-import React from "react";
-export const metadata = withToolMetadata("/tools/qr-scanner", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/qr-scanner" },
-  title: "QR Scanner",
-  keywords: ["qr", "scanner", "tools"],
-  description: "Scan QR codes easily and quickly",
-});
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
+export const metadata = withToolMetadata("/tools/qr-scanner");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/qr-scanner"> <ToolStructuredData toolPath="/tools/qr-scanner" /><div>
       <QRScanner />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

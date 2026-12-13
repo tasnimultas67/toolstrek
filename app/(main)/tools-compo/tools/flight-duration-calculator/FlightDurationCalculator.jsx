@@ -476,13 +476,13 @@ export default function FlightDurationCalculator() {
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!result.ok) {
       toast.error("Fix the highlighted details before downloading a report.");
       return;
     }
     try {
-      const doc = createFlightPdf({ result, mode, settings, tripName });
+      const doc = await createFlightPdf({ result, mode, settings, tripName });
       const safeName =
         tripName
           .trim()

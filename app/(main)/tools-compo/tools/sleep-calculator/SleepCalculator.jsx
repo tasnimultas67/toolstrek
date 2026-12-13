@@ -4,7 +4,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import ToolPageShell from "../../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
-import { jsPDF } from "jspdf";
+
 import {
   Moon,
   MoonStar,
@@ -276,7 +276,8 @@ https://toolstrek.vercel.app/tools/sleep-calculator
   };
 
   // ─── EXPORT: PDF REPORT ───────────────────────────────────────────────────
-  const handleDownloadPDF = () => {
+  const handleDownloadPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     if (!primary) {
       toast.error("Please choose a valid time first.");
       return;

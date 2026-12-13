@@ -27,7 +27,7 @@ import {
   Trash,
 } from "lucide-react";
 import piexif from "piexifjs";
-import { PDFDocument } from "pdf-lib";
+
 
 /* ─────────────────────────── EXIF Specification Lookup ─────────────────────────── */
 
@@ -585,6 +585,7 @@ export default function MetadataEditor() {
   };
 
   const processFile = useCallback(async (f) => {
+    const { PDFDocument } = await import("pdf-lib");
     if (!f) return;
     setLoading(true);
     setFile(f);
@@ -752,6 +753,7 @@ export default function MetadataEditor() {
   };
 
   const handleDownload = async () => {
+    const { PDFDocument } = await import("pdf-lib");
     setLoading(true);
     try {
       if (fileType === "image/jpeg") {
@@ -912,6 +914,7 @@ export default function MetadataEditor() {
   };
 
   const handleStripMetadata = async () => {
+    const { PDFDocument } = await import("pdf-lib");
     setLoading(true);
     try {
       if (fileType === "image/jpeg") {

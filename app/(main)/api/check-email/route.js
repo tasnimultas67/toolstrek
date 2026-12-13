@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkApiRateLimit } from "../../../../lib/apiRateLimit.js";
 import dns from "dns";
 import fs from "fs";
 import path from "path";
@@ -271,6 +272,9 @@ async function validateEmail(email, skipMxCheck = false) {
 }
 
 export async function POST(request) {
+  const rateLimitResponse = checkApiRateLimit(request);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await request.json();
     const { email, emails, domain } = body;

@@ -1,40 +1,16 @@
 import { withToolMetadata } from "@/lib/toolMetadata";
 import FakeInfoGenerator from "@/app/(main)/tools-compo/tools/FakeInfoGenerator";
-import React from "react";
+import ToolStructuredData from "@/app/(main)/tools-compo/ToolStructuredData";
+import ToolRouteExperienceServer from "@/app/(main)/tools/ToolRouteExperienceServer";
 
-export const metadata = withToolMetadata("/tools/fake-info-generator", {
-  alternates: { canonical: "https://toolstrek.vercel.app/tools/fake-info-generator" },
-  title: "Fake Info Generator",
-  description:
-    "Generate random and realistic fake user data, personal info, and test data quickly for your development and testing needs with ToolsTrek.",
-  keywords: [
-    "fake info generator",
-    "random user generator",
-    "test data generator",
-    "ToolsTrek",
-  ],
-  openGraph: {
-    title: "Fake Info Generator | ToolsTrek",
-    description:
-      "Generate random and realistic fake user data, personal info, and test data quickly for your development and testing needs with ToolsTrek.",
-    url: "https://toolstrek.vercel.app/tools/fake-info-generator",
-    siteName: "ToolsTrek",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Fake Info Generator | ToolsTrek",
-    description:
-      "Generate random and realistic fake user data, personal info, and test data quickly for your development and testing needs with ToolsTrek.",
-  },
-});
+export const metadata = withToolMetadata("/tools/fake-info-generator");
 
 const page = () => {
   return (
-    <div>
+    <><ToolRouteExperienceServer toolPath="/tools/fake-info-generator"> <ToolStructuredData toolPath="/tools/fake-info-generator" /><div>
       {/* Fake user data generator */}
       <FakeInfoGenerator />
-    </div>
+    </div></ToolRouteExperienceServer></>
   );
 };
 

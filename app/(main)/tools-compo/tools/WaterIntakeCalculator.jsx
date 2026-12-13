@@ -4,7 +4,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import ToolPageShell from "../ToolPageShell";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { toast } from "sonner";
-import { jsPDF } from "jspdf";
+
 import {
   Droplets,
   GlassWater,
@@ -356,7 +356,8 @@ https://toolstrek.vercel.app/tools/water-intake-calculator
   };
 
   // ─── GENERATE & DOWNLOAD PDF REPORT ──────────────────────────────────────
-  const handleDownloadPDF = () => {
+  const handleDownloadPDF = async () => {
+    const { jsPDF } = await import("jspdf");
     if (calculation.totalMl <= 0) {
       toast.error("Please enter a valid weight first.");
       return;
