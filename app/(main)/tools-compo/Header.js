@@ -26,7 +26,7 @@ import { openGlobalSearch } from "@/lib/useGlobalSearch";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { formatRelativeTime } from "@/lib/utils";
-import SupportModal from "@/components/ui/SupportModal";
+import { useSupportModal } from "@/components/ui/ToolSupportBanner";
 import MegaMenu from "./MegaMenu";
 import LightLogo from "./LightLogo";
 import DarkLogo from "./DarkLogo";
@@ -48,8 +48,8 @@ const getIsMacServer = () => false;
 export default function Header() {
   const { favorites } = useFavorites();
   const { recentTools, clearRecentTools } = useRecentTools();
+  const openSupportModal = useSupportModal();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
 
   // History Dropdown State
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -165,7 +165,7 @@ export default function Header() {
             >
               <Link
                 href="/"
-                aria-label="Axioree Home Page"
+                aria-label="ToolsTrek Home Page"
                 className="group flex shrink-0 items-center justify-start gap-1 transition duration-300 ease-in-out"
               >
                 <div className="w-28 xl:w-32 2xl:w-40 h-auto">
@@ -381,7 +381,7 @@ export default function Header() {
 
                 {/* Support / Heart Button */}
                 <Button
-                  onClick={() => setIsSupportModalOpen(true)}
+                  onClick={openSupportModal}
                   className="bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-950/50 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 text-sm! font-medium shadow-none flex items-center gap-2 transition-all duration-300 cursor-pointer group rounded-lg h-9 px-3.5"
                 >
                   <Heart className="size-4 text-rose-500 fill-rose-500/20 group-hover:fill-rose-500 group-hover:scale-110 transition-all duration-300" />
@@ -588,7 +588,7 @@ export default function Header() {
                   <Button
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      setIsSupportModalOpen(true);
+                      openSupportModal();
                     }}
                     className="w-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-950/50 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 transition-all duration-200 hover:scale-105 cursor-pointer flex items-center justify-center gap-2 group"
                   >
@@ -600,12 +600,6 @@ export default function Header() {
             </div>
           </DialogPanel>
         </Dialog>
-
-        {/* Support Modal */}
-        <SupportModal
-          isOpen={isSupportModalOpen}
-          onClose={setIsSupportModalOpen}
-        />
       </div>
     </div>
   );

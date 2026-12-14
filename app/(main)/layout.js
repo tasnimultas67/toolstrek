@@ -7,6 +7,9 @@ import Footer from "./tools-compo/Footer";
 import GlobalSearchModal from "@/components/ui/GlobalSearchModal";
 import RecentToolsTracker from "@/components/RecentToolsTracker";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
+import ToolSupportBanner, {
+  SupportModalProvider,
+} from "@/components/ui/ToolSupportBanner";
 import { SITE_NAME, SITE_URL, TOOL_COUNT } from "@/lib/siteConfig";
 
 const outfit = Outfit({
@@ -86,16 +89,17 @@ export const metadata = {
 
 export default function MainLayout({ children }) {
   return (
-    <>
+    <SupportModalProvider>
       <div className={`${outfit.className}`} suppressHydrationWarning>
         <Header />
         <RecentToolsTracker />
         {children}
         <GlobalSearchModal />
         <Toaster />
-        <Footer></Footer>
+        <ToolSupportBanner toolCount={TOOL_COUNT} />
+        <Footer />
         <ScrollToTopButton />
       </div>
-    </>
+    </SupportModalProvider>
   );
 }

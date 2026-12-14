@@ -9,14 +9,15 @@
 <p align="center"><strong>Free browser-based tools for everyday tasks</strong></p>
 
 <p align="center">
-  ToolsTrek is an open-source website with <strong>227 online tools</strong> for working with text, files, images, data, calculations, and more. It is built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.
+  ToolsTrek is an open-source website with <strong>229 online tools</strong> for working with text, files, images, data, calculations, and more. It is built with <strong>Next.js 16</strong>, <strong>React 19</strong>, and <strong>Tailwind CSS 4</strong>.
 </p>
 
 <p align="center">
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js" alt="Next.js 16" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react" alt="React 19" /></a>
   <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tailwind-CSS_4-38bdf8?style=flat-square&logo=tailwind-css" alt="Tailwind CSS 4" /></a>
-  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-227_Available-10b981?style=flat-square" alt="227 tools" /></a>
+  <a href="https://github.com/tasnimultas67/toolstrek"><img src="https://img.shields.io/badge/Tools-229_Available-10b981?style=flat-square" alt="229 tools" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-3.1.0-6366f1?style=flat-square" alt="Version 3.1.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blueviolet?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -33,7 +34,8 @@
 
 ## What ToolsTrek offers
 
-- **227 browser-based utilities** covering developer, text, PDF, image, media, design, productivity, travel, and calculation tasks.
+- **229 browser-based utilities** covering developer, text, PDF, image, media, design, productivity, travel, and calculation tasks.
+- **Design and developer workflows** including a visual CSS clip-path editor, public GitHub profile insights, layout generators, and chart makers.
 - **Search and discovery** with a searchable tool directory, category navigation, and keyboard-accessible global search (<kbd>Ctrl</kbd> + <kbd>K</kbd> on Windows/Linux or <kbd>Cmd</kbd> + <kbd>K</kbd> on macOS).
 - **Personal shortcuts** for favorites and recently visited tools, with theme and preference data stored in the browser.
 - **Tools for files and media** including PDF, image, audio, video, chart, and QR workflows. Check each tool for supported formats and limits.
@@ -51,15 +53,15 @@ Most tools do their work in the browser. A smaller set needs an internet connect
 
 ## Changelog
 
-Read about new tools, improvements, and fixes on the [ToolsTrek changelog](https://toolstrek.vercel.app/changelog).
+Read the [in-app changelog](https://toolstrek.vercel.app/changelog) for a filterable release history, or the [CHANGELOG.md](./CHANGELOG.md) file for a concise summary of recent versions.
 
 ---
 
-## 🛠️ Tool Library (227 Tools)
+## 🛠️ Tool Library (229 Tools)
 
 > The registry in [`lib/toolsData.json`](./lib/toolsData.json) drives the tool directory, global search, sitemap, and AI discovery file. Run `npm run docs:catalog` after changing the registry to refresh this README section.
 
-### Developer (41)
+### Developer (43)
 
 | Tool | Route | Description |
 | :--- | :--- | :--- |
@@ -71,6 +73,7 @@ Read about new tools, improvements, and fixes on the [ToolsTrek changelog](https
 | **Color Converter** | `/tools/color-converter` | Convert color codes between HEX, RGB, HSL, HSV, and CMYK formats. Adjust interactive sliders in real-time, generate color harmonies, verify WCAG readability contrast, simulate color blindness, and inspect tints & shades. |
 | **Config File Generator** | `/tools/config-file-generator` | Generate .gitignore, robots.txt, HTML meta tags and Apache .htaccess files from explained, selectable options. Cover operating systems, editors, frameworks, secrets, crawl rules, Open Graph, Twitter cards, security headers, caching, error pages and maintenance mode, then copy or download everything as a ZIP. |
 | **Cron Expression Builder** | `/tools/cron-expression-builder` | Build and explain standard five-field cron expressions with numbers, lists, ranges and steps, then preview upcoming run times in the browser's local timezone or UTC. Supports Unix-style syntax, not Quartz extensions. |
+| **CSS Clip Path Generator** | `/tools/css-clip-path-generator` | Create responsive CSS clip-path masks with draggable polygon points, circles, ellipses, insets, editable SVG paths, image previews, saved shapes, share links, and CSS, Tailwind, or SVG export. |
 | **CSS Flexbox Generator** | `/tools/css-flexbox-generator` | Build responsive CSS Flexbox layouts with a live canvas, layout recipes, container alignment and wrapping controls, per-item grow, shrink, basis, order and align-self settings, mobile breakpoint rules, and exports for CSS, SCSS, Tailwind JSX or Bootstrap 5. Connects to the CSS Grid Generator for two-dimensional layouts. |
 | **CSS Grid Generator** | `/tools/css-grid-generator` | Design responsive CSS Grid layouts with a live preview. Set rows, columns, and gaps, add items in the canvas, drag to reposition, resize across tracks, customize the item styling, and copy HTML plus CSS, Tailwind, Bootstrap 5, or SCSS. |
 | **CSS Unit Converter** | `/tools/css-unit-converter` | Convert px, rem, em, percentages, viewport, print and typography units with custom font and viewport references. Review a px conversion table or convert a full stylesheet while preserving comments and strings. |
@@ -81,6 +84,7 @@ Read about new tools, improvements, and fixes on the [ToolsTrek changelog](https
 | **Email Detector** | `/tools/disposable-email-detector` | Detect temporary and disposable emails instantly. Verify syntax, check live MX records, find role-based addresses, correct common spelling typos, and process email lists in bulk. |
 | **Format Converter** | `/tools/media-format-converter` | Convert video and audio files (MP4, WebM, MKV, MOV, MP3, WAV, OGG, FLAC) directly in your browser. Local, private, and hardware-accelerated transcoding powered by MediaBunny. |
 | **Full Page Screenshot Tool** | `/tools/full-page-screenshot` | Capture high-quality full-page screenshots of any website. Customize viewports, enforce minimum font sizes (12px on mobile, 14px on desktop), block cookie banners/ads, and download as PNG, JPG, PDF, or WebP. |
+| **GitHub Worth Calculator** | `/tools/github-worth` | Create a playful estimate of a public GitHub profile's worth from followers, repository stars, and contributions. View a 12-month contribution graph, convert the result with current reference rates, and export a customized profile card. |
 | **Google SERP Preview Tool** | `/tools/google-serp-preview` | Preview a Google-style SERP title and meta description with browser canvas pixel-width measurement, real-time desktop/mobile truncation, custom fonts and budgets, URL breadcrumbs, date and favicon controls. Copy production-ready meta tags; all processing is client-side. |
 | **Gradient Generator** | `/tools/gradient-generator` | Create beautiful CSS and Tailwind gradients. Customize colors, add multiple stops, choose linear, radial, or conic styles, and access advanced options like image export (PNG/SVG) and repeating gradients. |
 | **GraphQL Formatter** | `/tools/graphql-formatter` | Format and minify GraphQL queries, mutations, fragments and schema definitions. Check syntax with line and column details, preserve comments, customize indentation, and export a .graphql file locally. |
@@ -384,6 +388,7 @@ ToolsTrek is browser-first, but not every feature is offline or local-only.
 - Many tools process input in the browser. For those tools, the input is handled on the visitor’s device.
 - Live lookup tools send the query needed for the lookup to a ToolsTrek API route. Those routes may contact DNS resolvers, registries, geolocation services, screenshot services, or the requested website to return current information.
 - The Internet Speed Test sends measurement requests directly from the browser to Cloudflare at <code>speed.cloudflare.com</code>. Cloudflare can see the visitor’s public IP address; test results stay in the page and are not uploaded to ToolsTrek.
+- The GitHub Worth Calculator sends the requested public username to a ToolsTrek API route, which retrieves public profile, repository, and contribution data from GitHub and a public contribution graph service. No GitHub token, sign-in, private repository, or private contribution data is requested. Currency conversion uses reference rates from <code>api.frankfurter.dev</code>.
 - The API Request Builder sends requests directly from the visitor’s browser to the selected API. Those requests do not pass through a ToolsTrek proxy.
 - Favorites, recent tools, and theme preferences use browser storage.
 - The website includes Vercel Analytics. See the [Privacy Policy](https://toolstrek.vercel.app/privacy-policy) for the site’s privacy information.
@@ -403,6 +408,8 @@ Avoid entering passwords, private keys, or other sensitive information into any 
 | <code>/api/check-ssl</code> | Inspect a website’s TLS connection and certificate. |
 | <code>/api/dns-lookup</code> | Query DNS and email-authentication records. |
 | <code>/api/detect-tech</code> | Retrieve and inspect a public website for technology signals. |
+| <code>/api/github-worth</code> | Retrieve public profile, repository-star, and contribution data for the GitHub Worth Calculator. |
+| <code>/api/github-worth/rates</code> | Retrieve latest available reference currency rates for the GitHub Worth Calculator. |
 | <code>/api/screenshot</code> | Request a website screenshot through the screenshot provider integration. |
 | <code>/api/site-status</code> | Check DNS resolution and the HTTP/TLS status of a public website. |
 | <code>/api/url-preview</code> | Retrieve public-page metadata for a URL preview. |
@@ -443,7 +450,7 @@ npm run dev
 
 Open [http://localhost:8080](http://localhost:8080).
 
-No environment variables are required for the standard local setup. Tools that retrieve live information need internet access.
+No environment variables are required for the standard local setup. Tools that retrieve live information need internet access. The GitHub Worth Calculator uses public, unauthenticated GitHub endpoints, so a shared IP can occasionally receive a temporary rate-limit response; no token is required or accepted.
 
 ### Build and run for production
 
@@ -518,11 +525,13 @@ toolstrek/
 │   ├── toolsData.json           # Central tool registry
 │   ├── changelog.js             # Current and historical changelog entries
 │   ├── changelogData.js         # Versioned release history
+│   ├── githubWorth.js           # GitHub Worth estimate formula
 │   └── ...                      # Shared data and utility modules
 ├── public/                      # Public images, icons, fonts, and workers
 ├── scripts/                     # Catalog validation and README generation
 ├── tests/                       # Node.js unit tests
 ├── e2e/                         # Playwright browser tests
+├── CHANGELOG.md                 # Concise release summary
 └── .github/workflows/ci.yml     # Continuous integration checks
 ~~~
 

@@ -14,7 +14,7 @@
     },
     {
       "question": "Where can I see new ToolsTrek website updates?",
-      "answer": "Visit the Changelog page to follow new website tools, improvements, and fixes. It tracks updates to the online ToolsTrek experience."
+      "answer": "Visit the Changelog page to follow new tools, improvements, and fixes. Each release includes a version, date, summary, and links to the tools that changed. The FAQ header shows the current catalog count."
     },
     {
       "question": "What categories of tools are available on ToolsTrek?",
@@ -56,7 +56,7 @@
     },
     {
       "question": "Which specific tools require server-side requests?",
-      "answer": "ToolsTrek API routes are used by Domain Age Checker, IP Checker, SSL Checker, Disposable Email Detector, DNS & Email Authentication Checker, Website Tech Detector, Is It Down?, Social Preview, Full Page Screenshot, and screenshot capture in the Responsive Viewport Tester. These features send the requested domain, IP address, email address, or URL to the route needed for the result. The Internet Speed Test sends its measurement requests directly to Cloudflare at speed.cloudflare.com. The API Request Builder also sends requests directly from your browser to the destination API."
+      "answer": "ToolsTrek API routes are used by Domain Age Checker, IP Checker, SSL Checker, Disposable Email Detector, DNS & Email Authentication Checker, Website Tech Detector, Is It Down?, Social Preview, Full Page Screenshot, GitHub Worth Calculator, and screenshot capture in the Responsive Viewport Tester. These features send only the requested domain, IP address, email address, username, or URL to the route needed for the result. GitHub Worth requests public profile and contribution data from GitHub and a public contribution graph service, and converts its USD estimate with reference rates from Frankfurter. The Internet Speed Test sends its measurement requests directly to Cloudflare at speed.cloudflare.com. The API Request Builder also sends requests directly from your browser to the destination API."
     },
     {
       "question": "Are sensitive inputs like passwords, WiFi credentials, or private tokens stored?",
@@ -108,7 +108,7 @@
   "developerTools": [
     {
       "question": "What developer and code utilities are available on ToolsTrek?",
-      "answer": "The developer collection covers formatting and validation for JavaScript, TypeScript, HTML, CSS, JSON, XML, SQL, and GraphQL; utilities for regex, JSON, CSV, Base64, Markdown, JWT, hashing, and UUID/ULID; and CSS tools for layout and unit conversion. Network diagnostics cover DNS, SSL/TLS, IP addresses, subnets, and website technologies. Browse the developer category for the current tool list."
+      "answer": "The developer collection covers formatting and validation for JavaScript, TypeScript, HTML, CSS, JSON, XML, SQL, and GraphQL; utilities for regex, JSON, CSV, Base64, Markdown, JWT, hashing, and UUID/ULID; CSS layout, clip-path, shadow, and unit tools; and public GitHub profile insights. Network diagnostics cover DNS, SSL/TLS, IP addresses, subnets, and website technologies. Browse the developer category for the current tool list."
     },
     {
       "question": "How secure and customizable is the Random Number Generator (RNG Studio)?",
@@ -1513,6 +1513,62 @@
     {
       "question": "Is my baby's data uploaded?",
       "answer": "No. The profile, measurements and feeding settings stay in local storage in this browser. PDF and CSV exports are generated on your device, and clearing the tool removes the saved data."
+    }
+  ],
+  "cssClipPathGenerator": [
+    {
+      "question": "What is the CSS Clip Path Generator?",
+      "answer": "The CSS Clip Path Generator turns visual masks into production-ready CSS. Build polygon shapes with draggable vertices, use native circle, ellipse, and inset controls, or edit a custom SVG path. Preview the mask against a sample or your own image, save shapes in your browser, share the editor state, and copy or download CSS, a Tailwind arbitrary property, or SVG."
+    },
+    {
+      "question": "Does clip-path change the element's size or layout?",
+      "answer": "No. A clip path controls which pixels are painted, while the element keeps its original layout box. That means the clipped-away area still reserves space in the document. If surrounding text should wrap around the visible contour, use CSS shape-outside or change the layout structure instead."
+    },
+    {
+      "question": "When should I use polygon() instead of path()?",
+      "answer": "Use polygon() for straight edges and percentage-based shapes that should scale with the element. Use circle(), ellipse(), and inset() for common geometry. Use path() when you need curves, arcs, or highly tailored outlines; path() coordinates are fixed CSS pixels, so match the target element's size for predictable results."
+    },
+    {
+      "question": "Can I preview my own image, and is it uploaded?",
+      "answer": "Yes. Choose a built-in sample, paste a public image URL, or upload a file from your device. Uploaded files are displayed locally in the browser for preview only and are never sent to ToolsTrek. If you use an image URL, your browser requests that image from its host. The generated CSS contains the clip-path value, not the image file."
+    },
+    {
+      "question": "Can I save a shape and share it with someone else?",
+      "answer": "Yes. Named shapes are stored in this browser's local storage so you can reopen them later. Share settings creates a link that restores the shape type, geometry, editor options, and a public image URL when one is short enough to include. Local uploaded files are not embedded in share links."
+    },
+    {
+      "question": "Which code formats can I export?",
+      "answer": "Copy CSS with an optional -webkit-clip-path prefix, a Tailwind arbitrary property such as [clip-path:...], or a complete SVG snippet that uses a clipPath and an image. You can also download the current format as a .css or .svg file. All generation happens in your browser."
+    }
+  ],
+  "githubWorth": [
+    {
+      "question": "What is the GitHub Worth Calculator?",
+      "answer": "The GitHub Worth Calculator creates a playful estimate of a public GitHub profile's value from followers, repository stars, and all-time contributions. It also shows a 12-month contribution graph, converts the USD estimate into a selected currency, and exports a customizable 1200 × 900 PNG card. It is an entertainment tool, not a financial valuation."
+    },
+    {
+      "question": "How is the GitHub worth estimate calculated?",
+      "answer": "The reference formula adds $0.45 per follower, $0.75 per repository star, and $0.25 per all-time contribution, then rounds the total to cents. Missing, invalid, or negative values count as zero. Stars are summed from up to 100 public repositories returned by GitHub, sorted by most recently updated. Profiles with more than 100 public repositories show a notice that the estimate is partial."
+    },
+    {
+      "question": "Which GitHub data is used, and is private activity included?",
+      "answer": "Only public data is requested: public profile fields, public repository stars, and public contribution totals. Private repositories, private contribution activity, email addresses, and account settings are not included. You do not sign in or provide a GitHub token; enter a username or paste a github.com profile link."
+    },
+    {
+      "question": "Why can the totals differ from what I see on GitHub?",
+      "answer": "GitHub's public API returns repositories in pages, and the calculator reads the first 100 public repositories sorted by most recently updated. Contribution totals come from a public contribution graph service and cover all-time public activity, which may differ from a profile view because of caching, organization activity, or GitHub's own aggregation. The result is an estimate, not an official statistic."
+    },
+    {
+      "question": "How does currency conversion work?",
+      "answer": "The estimate is calculated in USD, then converted with the latest available reference rates from Frankfurter. USD and BDT are listed first, and the rate date is shown with the converted amount. Rates are reference values, not bank or card settlement rates, and the currency selector only changes the displayed estimate."
+    },
+    {
+      "question": "Is my username or card data saved?",
+      "answer": "The username is sent to a ToolsTrek API route, which requests public data from GitHub and the contribution graph service. Your currency, card theme, number format, and export options are saved only in this browser. The PNG card is generated locally on your device. ToolsTrek does not require an account or store a history of looked-up profiles."
+    },
+    {
+      "question": "Is the GitHub Worth result a real valuation?",
+      "answer": "No. The score is a lighthearted formula based on public activity signals. It does not measure professional ability, compensation, project quality, or business value, and it should not be used for hiring, investment, credit, or financial decisions."
     }
   ]
 }

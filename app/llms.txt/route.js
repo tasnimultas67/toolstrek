@@ -8,6 +8,7 @@ const PUBLIC_LINKS = [
   ["Browse all tools", "/tools"],
   ["About ToolsTrek", "/about-us"],
   ["Frequently asked questions", "/faq"],
+  ["Release history and changelog", "/changelog"],
   ["Privacy policy", "/privacy-policy"],
   ["Sitemap", "/sitemap.xml"],
 ];

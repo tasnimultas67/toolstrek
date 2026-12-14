@@ -2095,6 +2095,104 @@
     "updatedAt": "2026-12-13"
   },
   {
+    "title": "CSS Clip Path Generator",
+    "link": "/tools/css-clip-path-generator",
+    "description": "Create responsive CSS clip-path masks with draggable polygon points, circles, ellipses, insets, editable SVG paths, image previews, saved shapes, share links, and CSS, Tailwind, or SVG export.",
+    "icon": "Pentagon",
+    "keywords": [
+      "css clip path generator",
+      "clip path generator",
+      "clip-path css",
+      "css polygon generator",
+      "css shape generator",
+      "svg path clip",
+      "image mask generator",
+      "css design tool",
+      "developer",
+      "design"
+    ],
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "seoMetadata": {
+      "title": "CSS Clip Path Generator | Visual CSS Shape & Mask Editor",
+      "description": "Build responsive CSS clip-path masks with draggable polygon vertices, circle, ellipse, inset, and custom SVG path editors. Preview images, save shapes, share settings, and export CSS, Tailwind, or SVG.",
+      "keywords": [
+        "css clip path generator",
+        "clip path generator online",
+        "css clip-path maker",
+        "polygon clip path editor",
+        "css shape generator",
+        "custom svg path clip",
+        "image mask css generator",
+        "circle ellipse inset clip path",
+        "tailwind clip path class",
+        "web design tools",
+        "ToolsTrek"
+      ],
+      "openGraph": {
+        "title": "CSS Clip Path Generator | Visual CSS Shape & Mask Editor | ToolsTrek",
+        "description": "Design responsive clip-path masks with interactive points, custom paths, image previews, shareable settings, and copy-ready CSS, Tailwind, or SVG.",
+        "type": "website",
+        "url": "https://toolstrek.vercel.app/tools/css-clip-path-generator",
+        "siteName": "ToolsTrek"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "CSS Clip Path Generator | ToolsTrek",
+        "description": "Build and preview custom CSS clip paths with interactive geometry and instant code export."
+      },
+      "alternates": {
+        "canonical": "https://toolstrek.vercel.app/tools/css-clip-path-generator"
+      }
+    },
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CSS Clip Path Generator",
+        "description": "Design CSS clip-path masks with draggable polygons, native shape controls, SVG path editing, image previews, saved presets, and code export.",
+        "url": "https://toolstrek.vercel.app/tools/css-clip-path-generator",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Interactive polygon editor with draggable vertices, exact coordinates, rotation, and scaling",
+          "CSS polygon, circle, ellipse, inset, and custom SVG path output",
+          "Curated geometric presets and custom curved path starters",
+          "Image gallery, image URL, and local image previews with canvas controls",
+          "Browser-local saved shapes and shareable editor settings",
+          "Copy and download CSS, Tailwind utility, and SVG clip code",
+          "Browser-based editing with local image previews"
+        ],
+        "creator": { "@type": "Organization", "name": "ToolsTrek" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does clip-path change the element’s size?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. A clip path controls which pixels are painted while the element keeps its original layout box." }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use polygon versus path()?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use polygon() for straight, percentage-based responsive shapes and path() for curves or arcs using fixed CSS pixel coordinates." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my uploaded image sent to a server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Uploaded image files are displayed locally in the browser for preview only." }
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-14"
+  },
+  {
     "title": "Gradient Generator",
     "link": "/tools/gradient-generator",
     "description": "Create beautiful CSS and Tailwind gradients. Customize colors, add multiple stops, choose linear, radial, or conic styles, and access advanced options like image export (PNG/SVG) and repeating gradients.",
@@ -17967,5 +18065,104 @@
     },
     "structuredData": [],
     "updatedAt": "2026-12-13"
+  },
+  {
+    "title": "GitHub Worth Calculator",
+    "link": "/tools/github-worth",
+    "description": "Create a playful estimate of a public GitHub profile's worth from followers, repository stars, and contributions. View a 12-month contribution graph, convert the result with current reference rates, and export a customized profile card.",
+    "icon": "Github",
+    "keywords": [
+      "github worth calculator",
+      "github profile value",
+      "github user worth",
+      "github contribution graph",
+      "github profile stats",
+      "developer tools",
+      "currency conversion",
+      "public github profile"
+    ],
+    "categories": [
+      "Developer",
+      "Calculator"
+    ],
+    "seoMetadata": {
+      "alternates": {
+        "canonical": "https://toolstrek.vercel.app/tools/github-worth"
+      },
+      "title": "GitHub Worth Calculator — Estimate a GitHub Profile",
+      "description": "Estimate a playful GitHub profile value using public followers, stars, and contributions. See a contribution graph, convert currencies, and export a customized card.",
+      "keywords": [
+        "GitHub worth calculator",
+        "GitHub profile value",
+        "GitHub contribution graph",
+        "GitHub profile stats",
+        "currency conversion",
+        "ToolsTrek"
+      ],
+      "openGraph": {
+        "title": "GitHub Worth Calculator | ToolsTrek",
+        "description": "Explore a public GitHub profile's stats, contribution graph, and playful estimated worth.",
+        "url": "https://toolstrek.vercel.app/tools/github-worth",
+        "siteName": "ToolsTrek",
+        "type": "website"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "GitHub Worth Calculator | ToolsTrek",
+        "description": "Estimate a GitHub profile using public stats, view its contribution graph, and export a customized card."
+      }
+    },
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "GitHub Worth Calculator",
+        "description": "Estimate a public GitHub profile's playful worth from followers, repository stars, and contributions, then explore a 12-month contribution graph and export a customized card.",
+        "url": "https://toolstrek.vercel.app/tools/github-worth",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Playful estimate from public followers, repository stars, and all-time contributions",
+          "12-month public contribution graph",
+          "Currency conversion with latest available reference rates",
+          "Customizable 1200 × 900 PNG profile card export",
+          "No GitHub sign-in, token, or private repository access required",
+          "Browser-based card generation with local display preferences"
+        ],
+        "creator": { "@type": "Organization", "name": "ToolsTrek" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is the GitHub worth estimate calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The playful reference formula adds $0.45 per follower, $0.75 per repository star, and $0.25 per all-time contribution, then rounds the total to cents. Stars are summed from up to 100 public repositories returned by GitHub, sorted by most recently updated."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is private GitHub activity included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only public profile fields, public repository stars, and public contribution totals are requested. Private repositories, private contribution activity, and account settings are not included, and no GitHub token or sign-in is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the GitHub Worth result a real valuation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result is an entertainment-only estimate based on public activity signals. It is not a financial valuation or a measure of professional ability, compensation, or project quality."
+            }
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-14"
   }
 ]

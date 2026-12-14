@@ -69,6 +69,8 @@ const formatSectionTitle = (sectionKey) => {
     configFileGenerator: "Config File Generator",
     subtitleEditor: "Subtitle (SRT/VTT) Editor & Sync",
     babyGrowthFeeding: "Baby Growth Percentile & Feeding Calculator",
+    cssClipPathGenerator: "CSS Clip Path Generator",
+    githubWorth: "GitHub Worth Calculator",
   };
 
   return (
@@ -238,7 +240,7 @@ const FAQCon = () => {
             <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search questions by keyword (e.g., PDF, Checkup, Privacy, Regex, Calendar, Notepad, Greeting, Bra size)..."
+              placeholder="Search questions by keyword (e.g., PDF, Privacy, Regex, GitHub, Clip Path)…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-10 py-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-brandColor/40 focus:border-brandColor transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500"

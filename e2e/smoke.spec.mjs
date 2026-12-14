@@ -31,6 +31,8 @@ const HIGH_RISK_ROUTES = [
   "/tools/online-notepad",
   "/tools/daily-planner",
   "/tools/hash-generator",
+  "/tools/github-worth",
+  "/tools/css-clip-path-generator",
   "/tools/json-editor",
   "/tools/country-visited-map",
   "/tools/age-on-other-planets",
